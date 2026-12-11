@@ -4,7 +4,7 @@ import { translate, type Locale, type MessageKey } from '@/lib/i18n';
 import { api } from '@/lib/client-api';
 import { guest } from '@/lib/guest-store';
 
-export interface SessionUser { id: string; email: string; displayName: string; roles: string[]; isStaff: boolean; permissions: string[] }
+export interface SessionUser { id: string; email: string; displayName: string; roles: string[]; isStaff: boolean; permissions: string[]; mfaEnabled: boolean; mfaRequiredForStaff: boolean }
 interface Ctx {
   locale: Locale;
   t: (k: MessageKey, vars?: Record<string, string | number>) => string;

@@ -9,6 +9,8 @@ $EDITOR .env                           # SITE_URL=https://example.com GAME_HOST_
 scripts/deploy.sh                      # build images, migrate + seed (one-shot), start, health-check
 COMPOSE_PROFILES_ARGS="--profile proxy" scripts/deploy.sh   # with the bundled nginx (port 80)
 docker compose run --rm -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... migrate node dist/scripts/create-admin.js
+# then sign in, open Account → Two-step sign-in and scan the QR code (admin pages require it)
+# lost phone and recovery codes? re-run with -e ADMIN_RESET_MFA=true (resets password + 2FA, signs out all sessions)
 ```
 
 - TLS: terminate in front of nginx (Cloudflare, Caddy or certbot). Then set `COOKIE_SECURE=true`.

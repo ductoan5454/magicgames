@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased – Phase 3 (part 1)
+- Two-step sign-in (TOTP) with recovery codes; required for admin actions. New env: `MFA_ENCRYPTION_KEY`, `REQUIRE_STAFF_MFA`.
 - Performance: web runs 2 worker processes on 2 CPUs with GC tuning and cross-worker cache invalidation; 100-VU stress now passes (page p95 1.27 s → 459 ms).
 - Web admin at `/admin`: overview, games (status transitions, license verification, version activation), reports triage, score moderation, users, audit log.
 - Leaderboards: all-time and weekly, best score per signed-in player, recent-play check, moderation with audit.

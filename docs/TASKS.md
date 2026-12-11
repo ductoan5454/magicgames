@@ -16,7 +16,7 @@ Legend: [x] done & tested · [~] partial · [ ] todo. Phases from the master pro
 - [x] Multi-stage non-root Docker images, Compose with healthchecks/limits/read-only FS, nginx template
 - [x] Test foundation: Vitest (unit + API integration on real Postgres), node:test, Playwright, axe, k6
 - [ ] CI pipeline (GitHub Actions) – blocked: no repository/remote yet
-- [ ] Password recovery (needs SMTP provider) · Google OAuth (needs client id/secret) · MFA for admins
+- [ ] Password recovery (needs SMTP provider) · Google OAuth (needs client id/secret) 
 
 ## Phase 2 – Core portal
 - [x] Homepage, category, all-categories, new/popular/featured/originals/trending listings
@@ -29,7 +29,7 @@ Legend: [x] done & tested · [~] partial · [ ] todo. Phases from the master pro
 
 ## Phase 3 – Admin (next)
 - [x] Admin UI at `/admin`: game list, status transitions, license verification, version rollback, reports triage, score moderation, users list, audit viewer (E2E tested)
-- [ ] Staff MFA (TOTP) before public launch
+- [x] Staff two-step sign-in (TOTP + recovery codes), enforced on admin endpoints
 - [x] Leaderboards (all-time/weekly, moderation) – scores are client-reported, see SECURITY.md
 - [ ] Category/tag/collection CRUD, merge, ordering (API + UI)
 - [ ] Role management UI (users list done, read-only)

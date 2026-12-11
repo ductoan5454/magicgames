@@ -20,8 +20,10 @@
 - Leaderboards: scores come from game code in the browser and **cannot be proven genuine**. Damage is bounded: signed-in users only, a recent play of that game by the same user is required, integer range 0…1e9 (DB CHECK), 10 submissions/min per client, staff can delete entries (audited), and the UI labels scores as unverified. Server-authoritative scoring needs per-game replay validation (future work).
 - Admin UI: tabs are hidden without the matching permission, but every action is authorized by `PermissionGuard` in the API (E2E: players get "no access"; API tests cover 401/403). Successful admin writes through `/api` expire the web data cache so takedowns apply on the next request.
 
+- Two-step sign-in (TOTP, RFC 6238, tested against the RFC vectors): password alone creates a 10-minute *pending* session that only allows `POST /v1/auth/mfa/verify`; a valid code replaces it with a new session token (no fixation). Codes are single-use (last accepted step stored, conditional update against races), ±30 s drift, 5 wrong codes lock the account for 15 min and drop the pending session. Secrets are AES-256-GCM encrypted with `MFA_ENCRYPTION_KEY`; recovery codes are stored as HMAC-SHA256. Enabling 2FA signs out every other session. Every admin endpoint returns `403 mfa_required` until the staff account has 2FA. Enable/disable are audited. **Keep `MFA_ENCRYPTION_KEY` with your backups**: without it, every 2FA must be reset with `create-admin.js` + `ADMIN_RESET_MFA=true`.
+
 ## Known gaps (must close before public launch)
-- Admin MFA (TOTP/WebAuthn) – admin UI not built yet.
+- Passkeys/WebAuthn for staff (TOTP is in place).
 - Redis-backed rate limiting for multi-instance; bot detection for play/rating abuse.
 - Dependency & container scanning in CI (`pnpm audit`, Trivy) – no CI yet. Run manually: `pnpm audit --prod`.
 - ZIP upload pipeline (zip bomb, zip slip, malware scan, isolated worker) – Phase 3; no upload endpoint exists yet.
