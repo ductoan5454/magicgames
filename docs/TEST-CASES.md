@@ -12,6 +12,6 @@
 | Load (k6) | tests/load/portal.js | 5 scenarios | smoke, baseline, stress, spike, soak (see PERFORMANCE-REPORT) |
 | Backup/restore | scripts/restore.sh --verify | – | restore into temp DB and compare counts |
 
-`tests/e2e/phase3.spec.ts` (4): leaderboard score from the real game iframe, guest prompt, players denied `/admin`, admin overview + unpublish/republish through the UI with immediate 404/200 on the public page + audit/scores/users tabs + axe light/dark. The admin test needs `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD` for an account created with `create-admin.js` on the test stack (it is skipped without them).
+`tests/e2e/phase3.spec.ts` (4): leaderboard score from the real game iframe, guest prompt, players denied `/admin`, admin overview + unpublish/republish through the UI with immediate 404/200 on the public page + audit/scores/users tabs + axe light/dark. Admin tests (serial): enrol two-step sign-in through the account page (wrong code rejected, 10 recovery codes), sign out, sign in with a fresh TOTP code, then the admin flows. They need `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD` for an account created on the test stack with `create-admin.js` **and `ADMIN_RESET_MFA=true` before each run** (they are skipped without the variables).
 
 Pending: admin UI e2e for import and version rollback through the UI (covered at API level); WebSocket/multiplayer load tests (no realtime service yet).

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { api } from '@/lib/client-api';
 import { useApp } from '@/components/providers';
+import { MfaSettings } from '@/components/mfa-settings';
 
 export default function AccountPage() {
   const { t, user, sessionLoaded, refreshSession } = useApp();
@@ -17,6 +18,7 @@ export default function AccountPage() {
       <meta name="robots" content="noindex" />
       <h1 className="text-2xl font-extrabold">{t('account.title')}</h1>
       <div className="rounded-2xl border border-line bg-surface p-5"><div className="font-semibold">{user.displayName}</div><div className="text-sm text-muted">{user.email}</div></div>
+      <MfaSettings />
       <section className="space-y-3 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-bold">{t('account.privacy')}</h2>
         <button type="button" className="btn-ghost border border-line" onClick={async () => {

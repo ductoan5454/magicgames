@@ -14,22 +14,24 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 - CI: GitHub Actions (typecheck, unit, API integration on PostgreSQL, web build, audit, Docker images) on `ductoan5454/magicgames`.
 - Phase 3 (part 1): web admin at `/admin` (overview, games with status transitions/license verify/version activate, reports triage, score moderation, users, audit log), tabs gated by session permissions and enforced by the API; leaderboards (all-time/weekly, best per player, signed-in only, recent-play check, moderation, audited deletes); admin changes expire the web data cache immediately (fixes up-to-60 s takedown delay).
 
+- Two-step sign-in (TOTP): authenticator-app enrolment with QR code, 10 one-time recovery codes, pending sessions that grant nothing until the code, replay protection, lockout after 5 wrong codes, secrets encrypted with AES-256-GCM (`MFA_ENCRYPTION_KEY`), required for every admin action (`REQUIRE_STAFF_MFA=true`); `create-admin.js` with `ADMIN_RESET_MFA=true` is the owner's recovery path.
+
 ## Test results (latest run)
 | Suite | Result |
 |---|---|
 | SDK + engine + originals + game host unit | 7 + 4 + 20 + 2 passed |
-| API unit + integration (PostgreSQL 16) | 34 / 34 passed |
+| API unit + integration (PostgreSQL 16) | 47 / 47 passed (incl. TOTP RFC 6238 vectors, 2FA sign-in, replay, lockout, recovery codes) |
 | Typecheck (sdk, engine, originals, api, web) | clean |
 | `next build` | success |
-| E2E Playwright against Docker stack (desktop + mobile, 2 web workers) | 17 / 17 passed (incl. admin + leaderboard flows; axe WCAG 2.2 AA light & dark on public and admin pages: 0 serious/critical) |
+| E2E Playwright against Docker stack (desktop + mobile, 2 web workers) | 18 / 18 passed (incl. admin + leaderboard flows; axe WCAG 2.2 AA light & dark on public and admin pages: 0 serious/critical) |
 | Backup → restore verify (encrypted + plain) | verified (counts equal) |
 | k6 smoke / baseline / stress | pass / pass / pass (100 VUs: page p95 459 ms, API p95 165 ms, 0 errors, after the web capacity fix; see PERFORMANCE-REPORT) |
 
 ## In progress
-Nothing running. Next: Phase 3 part 2 (MFA for staff, category/tag CRUD, role management, Import Center).
+Nothing running. Next: Import Center (waiting for the owner to choose game sources), category/tag CRUD.
 
 ## Not done / Pending
-Staff MFA · role management UI · category/tag CRUD · import center (ZIP/JSON/CSV/XML/provider APIs) · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP) · Google OAuth (credentials).
+Role management UI (owner decided: single admin for now) · category/tag CRUD · import center (ZIP/JSON/CSV/XML/provider APIs) · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP) · Google OAuth (credentials).
 
 ## Blocked (needs owner)
 - Production server access, domains (site + separate game host), TLS.
@@ -44,6 +46,6 @@ Staff MFA · role management UI · category/tag CRUD · import center (ZIP/JSON/
 See `docs/adr/`. Notable: NestJS 11 (not ESM-only 12), Prisma 7 with pg adapter, PostgreSQL search first, custom canvas engine for v1 originals, opaque DB sessions, English canonical URLs with cookie UI locale, same-origin `/api` proxy, internal token for SSR→API traffic.
 
 ## Next steps
-1. Staff MFA (TOTP) and role management UI.
+1. Import Center once the owner picks the game sources (see docs/GAME-LICENSING.md).
 2. Import Center with isolated worker + Redis/BullMQ; ZIP security pipeline.
 3. Web scaling beyond one host: Redis-backed cache handler (ADR 0006), then several web containers behind nginx.

@@ -21,6 +21,9 @@ export function AdminFrame({ children }: { children: ReactNode }) {
   if (!sessionLoaded) return <p className="text-muted">{t('admin.loading')}</p>;
   if (!user) return <p>{t('auth.signIn')}: <Link href={`/login?next=${encodeURIComponent(path)}`} className="text-accent hover:underline">/login</Link></p>;
   if (!user.isStaff) return <p data-testid="admin-denied">{t('admin.denied')}</p>;
+  if (user.mfaRequiredForStaff && !user.mfaEnabled) {
+    return <p data-testid="admin-mfa-required">{t('mfa.adminRequired')} <Link href="/account" className="text-accent hover:underline">{t('mfa.goAccount')}</Link></p>;
+  }
   const tabs = TABS.filter((tab) => user.permissions.includes(tab.perm));
   return (
     <div className="space-y-5" data-testid="admin">

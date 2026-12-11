@@ -8,6 +8,7 @@ import type { AuthUser } from '../common/request-context';
 const ARGON = { algorithm: Algorithm.Argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;
 const MAX_FAILED = 5;
 const LOCK_MINUTES = 15;
+export const MFA_PENDING_MINUTES = 10;
 let dummyHash: Promise<string> | null = null;
 
 @Injectable()
@@ -46,22 +47,25 @@ export class AuthService {
       });
       throw new UnauthorizedException({ error: 'invalid_credentials' });
     }
-    await this.db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null, lastLoginAt: new Date() } });
-    return this.createSession(user.id);
+    await this.db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null, ...(user.totpEnabledAt ? {} : { lastLoginAt: new Date() }) } });
+    // Two-factor accounts get a short-lived session that only allows POST /v1/auth/mfa/verify.
+    if (user.totpEnabledAt) return { ...(await this.createSession(user.id, { mfaPending: true })), mfaRequired: true as const };
+    return { ...(await this.createSession(user.id)), mfaRequired: false as const };
   }
 
-  async createSession(userId: string): Promise<{ token: string; expiresAt: Date }> {
+  async createSession(userId: string, opts: { mfaPending?: boolean } = {}): Promise<{ token: string; expiresAt: Date }> {
     const token = newToken();
-    const expiresAt = new Date(Date.now() + this.cfg.SESSION_TTL_DAYS * 86_400_000);
-    await this.db.session.create({ data: { tokenHash: sha256(token), userId, expiresAt } });
+    const ttl = opts.mfaPending ? MFA_PENDING_MINUTES * 60_000 : this.cfg.SESSION_TTL_DAYS * 86_400_000;
+    const expiresAt = new Date(Date.now() + ttl);
+    await this.db.session.create({ data: { tokenHash: sha256(token), userId, expiresAt, mfaPending: !!opts.mfaPending } });
     return { token, expiresAt };
   }
 
-  async resolve(token: string): Promise<{ user: AuthUser; sessionId: string } | null> {
+  async resolve(token: string): Promise<{ user: AuthUser; sessionId: string; mfaPending: boolean } | null> {
     if (!token || token.length > 100) return null;
     const s = await this.db.session.findUnique({
       where: { tokenHash: sha256(token) },
-      include: { user: { select: { id: true, email: true, displayName: true, roles: { select: { role: true } } } } },
+      include: { user: { select: { id: true, email: true, displayName: true, totpEnabledAt: true, roles: { select: { role: true } } } } },
     });
     if (!s) return null;
     if (s.expiresAt < new Date()) { await this.db.session.delete({ where: { id: s.id } }).catch(() => undefined); return null; }
@@ -69,7 +73,7 @@ export class AuthService {
       await this.db.session.update({ where: { id: s.id }, data: { lastSeenAt: new Date() } }).catch(() => undefined);
     }
     const u = s.user;
-    return { sessionId: s.id, user: { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles.map((r) => r.role) } };
+    return { sessionId: s.id, mfaPending: s.mfaPending, user: { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles.map((r) => r.role), mfaEnabled: !!u.totpEnabledAt } };
   }
 
   async logout(sessionId: string): Promise<void> { await this.db.session.deleteMany({ where: { id: sessionId } }); }

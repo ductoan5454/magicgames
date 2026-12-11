@@ -28,7 +28,7 @@ async function signup(email: string, password = 'correct horse battery') {
 }
 
 beforeAll(async () => {
-  const cfg = loadConfig({ ...process.env, NODE_ENV: 'test', DATABASE_URL: DB, WEB_ORIGINS: ORIGIN, GAME_HOST_URL: 'http://localhost:4100', SWAGGER_ENABLED: 'false' });
+  const cfg = loadConfig({ ...process.env, NODE_ENV: 'test', DATABASE_URL: DB, WEB_ORIGINS: ORIGIN, GAME_HOST_URL: 'http://localhost:4100', SWAGGER_ENABLED: 'false', REQUIRE_STAFF_MFA: 'false' });
   app = await createApp(cfg, new JsonLogger('error'));
   await app.init();
   http = request(app.getHttpServer());

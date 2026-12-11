@@ -10,6 +10,7 @@ scripts/setup.sh                # creates .env with random secrets (review SITE_
 scripts/deploy.sh               # builds images, runs migrations + seed, starts the stack, health-checks it
 # site:       http://127.0.0.1:3000      game host: http://127.0.0.1:4100
 docker compose run --rm -e ADMIN_EMAIL=you@example.com -e ADMIN_PASSWORD='a-long-passphrase' migrate node dist/scripts/create-admin.js
+# then sign in and turn on two-step sign-in under Account (required for /admin)
 ```
 Production: put the optional nginx profile (`COMPOSE_PROFILES_ARGS="--profile proxy"`) or your own TLS proxy in front, serve the game host on a **different hostname** (e.g. `play.example.com`), set `COOKIE_SECURE=true` and `ALLOW_INDEXING=true` only on the real domain. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
