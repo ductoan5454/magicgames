@@ -161,6 +161,8 @@ model Game {
   status           GameStatus    @default(DRAFT)
   engine           GameEngine    @default(HTML5)
   isOriginal       Boolean       @default(false)
+  /// Game talks to the host through the Magic Games SDK (ready/pause/score). Imported games often do not.
+  sdkIntegrated    Boolean       @default(true)
   featured         Boolean       @default(false)
   mobileFriendly   Boolean       @default(false)
   multiplayer      Boolean       @default(false)
@@ -294,6 +296,12 @@ model License {
   adsAllowed          Boolean     @default(false)
   territories         String[]    @default(["WORLDWIDE"])
   attribution         String?
+  /// SPDX id of the code license (imports), e.g. MIT.
+  spdx                String?     @db.VarChar(40)
+  /// SPDX id of the art/audio/font license when it differs from the code license.
+  assetSpdx           String?     @db.VarChar(40)
+  /// Path of the license text inside the game package.
+  licenseFilePath     String?
   expiresAt           DateTime?
   verifiedAt          DateTime?
   verifiedById        String?     @db.Uuid

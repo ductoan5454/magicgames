@@ -16,7 +16,7 @@ const LOAD_TIMEOUT_MS = 20_000;
 const SANDBOX = 'allow-scripts allow-same-origin allow-pointer-lock';
 const ALLOW = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope; clipboard-write \'none\'; camera \'none\'; microphone \'none\'; geolocation \'none\'; payment \'none\'';
 
-export function GamePlayer(props: { slug: string; title: string; playUrl: string; gameOrigin: string; thumbnailUrl: string | null; orientation: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; accent: string | null }) {
+export function GamePlayer(props: { slug: string; title: string; playUrl: string; gameOrigin: string; thumbnailUrl: string | null; orientation: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; accent: string | null; sdk: boolean }) {
   const { t, user } = useApp();
   const [phase, setPhase] = useState<Phase>('idle');
   const [progress, setProgress] = useState(0);
@@ -106,6 +106,15 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
   };
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
+  /** Games without the SDK cannot say "ready": treat the loaded page as started. Host pause/mute controls stay hidden. */
+  const onPlainLoad = () => {
+    if (timer.current) clearTimeout(timer.current);
+    setCaps({ pause: false, mute: false, restart: false, keyboard: true, touch: true, gamepad: false });
+    setPhase('ready');
+    recordPlay();
+    frame.current?.focus();
+  };
+
   const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}`;
   const fullscreen = () => { const el = wrapper.current; if (!el) return; if (document.fullscreenElement) void document.exitFullscreen(); else void el.requestFullscreen?.().catch(() => undefined); };
 
@@ -115,7 +124,8 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
         style={{ background: props.accent ? `radial-gradient(circle at 30% 20%, ${props.accent}55, #0B1020 70%)` : undefined }}>
         {phase !== 'idle' && (
           <iframe key={frameKey} ref={frame} src={src} title={props.title} sandbox={SANDBOX} allow={ALLOW} referrerPolicy="no-referrer"
-            loading="eager" className="absolute inset-0 h-full w-full border-0" data-testid="game-frame" />
+            loading="eager" className="absolute inset-0 h-full w-full border-0" data-testid="game-frame"
+            onLoad={props.sdk ? undefined : onPlainLoad} />
         )}
         {phase === 'idle' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-4 text-center">

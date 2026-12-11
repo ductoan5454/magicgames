@@ -9,5 +9,7 @@ export function serverEnv() {
     allowIndexing: process.env.ALLOW_INDEXING === 'true',
     /** Sent only on server-side API calls (never exposed to the browser). */
     internalToken: process.env.INTERNAL_API_TOKEN,
+    /** Largest game ZIP the Import Center accepts (must match the API's IMPORT_MAX_ZIP_MB). */
+    importMaxZipBytes: Math.min(500, Math.max(1, Number(process.env.IMPORT_MAX_ZIP_MB ?? 50) || 50)) * 1024 * 1024,
   };
 }

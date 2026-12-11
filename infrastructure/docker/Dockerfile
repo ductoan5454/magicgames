@@ -41,9 +41,11 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store --mount=type=secret,id=ca_bund
 
 # ─── API (also used for the one-shot migrate/seed job) ───
 FROM ${NODE_IMAGE} AS api
-ENV NODE_ENV=production REPO_ROOT=/app GAMES_SOURCE_DIR=/app/games/originals/src GAMES_DIR=/app/games/dist
+ENV NODE_ENV=production REPO_ROOT=/app GAMES_SOURCE_DIR=/app/games/originals/src GAMES_DIR=/app/games/dist IMPORTED_GAMES_DIR=/data/imported-games
 WORKDIR /app
 COPY --from=builder --chown=node:node /out/api ./
+# Mount point for imported game builds (named volume inherits this ownership on first use).
+RUN mkdir -p /data/imported-games && chown node:node /data/imported-games
 USER node
 EXPOSE 4000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 CMD wget -qO- http://127.0.0.1:4000/healthz || exit 1
@@ -65,10 +67,11 @@ CMD ["node", "apps/web/cluster.cjs"]
 
 # ─── Game host (isolated origin for game builds) ───
 FROM ${NODE_IMAGE} AS game-host
-ENV NODE_ENV=production GAMES_DIR=/app/games GAME_HOST_PORT=4100
+ENV NODE_ENV=production GAMES_DIR=/app/games GAME_HOST_PORT=4100 IMPORTED_GAMES_DIR=/data/imported-games
 WORKDIR /app
 COPY --chown=node:node apps/game-host/server.mjs ./server.mjs
 COPY --from=builder --chown=node:node /repo/games/dist ./games
+RUN mkdir -p /data/imported-games
 USER node
 EXPOSE 4100
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 CMD wget -qO- http://127.0.0.1:4100/healthz || exit 1

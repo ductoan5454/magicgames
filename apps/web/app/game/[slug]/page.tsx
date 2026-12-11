@@ -86,7 +86,7 @@ export default async function GamePage({ params }: Props) {
           </p>
         </div>
       </div>
-      <GamePlayer slug={g.slug} title={g.title} playUrl={g.playUrl} gameOrigin={g.gameOrigin} thumbnailUrl={g.thumbnailUrl} orientation={g.orientation} accent={g.accentColor} />
+      <GamePlayer slug={g.slug} title={g.title} playUrl={g.playUrl} gameOrigin={g.gameOrigin} thumbnailUrl={g.thumbnailUrl} orientation={g.orientation} accent={g.accentColor} sdk={g.sdkIntegrated} />
       <div className="mt-3"><GameActions slug={g.slug} title={g.title} initialRating={g.rating} /></div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
@@ -114,6 +114,17 @@ export default async function GamePage({ params }: Props) {
             {g.copyrightOwner && <div><dt className="text-muted">©</dt><dd>{g.copyrightOwner}{g.attribution ? ` · ${g.attribution}` : ''}</dd></div>}
           </dl>
         </aside>
+        {g.credits && (
+          <aside className="rounded-2xl border border-line bg-surface p-5 text-sm" aria-labelledby="credits-h" data-testid="credits">
+            <h2 id="credits-h" className="mb-3 text-base font-bold">{t('credits.title')}</h2>
+            <dl className="space-y-2">
+              {g.attribution && <div><dd>{g.attribution}</dd></div>}
+              {g.credits.codeLicense && <div><dt className="text-muted">{t('credits.code')}</dt><dd><a href={g.credits.codeLicense.url} rel="license noopener" target="_blank" className="text-accent hover:underline">{g.credits.codeLicense.name}</a></dd></div>}
+              {g.credits.assetLicense && <div><dt className="text-muted">{t('credits.assets')}</dt><dd><a href={g.credits.assetLicense.url} rel="license noopener" target="_blank" className="text-accent hover:underline">{g.credits.assetLicense.name}</a></dd></div>}
+              {g.credits.sourceUrl && <div><dt className="text-muted">{t('credits.source')}</dt><dd><a href={g.credits.sourceUrl} rel="noopener nofollow" target="_blank" className="break-all text-accent hover:underline">{g.credits.sourceUrl}</a></dd></div>}
+            </dl>
+          </aside>
+        )}
         </div>
       </div>
       {related.length > 0 && <div className="mt-10"><Section title={t('game.related')}><GameGrid games={related} /></Section></div>}
