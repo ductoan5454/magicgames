@@ -1,0 +1,51 @@
+{
+  "slug": "glow-serpent",
+  "title": "Glow Serpent",
+  "version": "1.0.0",
+  "shortDescription": "Guide a glowing serpent across the grid, collect amber orbs and grab fleeting star orbs before they fade.",
+  "description": "Glow Serpent is a Magic Games Original take on the classic grid-snake formula. Your serpent moves one cell at a time across a 20×20 arena. Every amber orb you collect adds a segment and 10 points, and every fourth orb makes the serpent a little faster. After every fifth orb a cyan star orb appears for a short time: the sooner you reach it, the more bonus points it is worth. Hit a wall or your own tail and the run ends.",
+  "howToPlay": [
+    "Press an arrow key, WASD or swipe to start moving.",
+    "Steer toward the amber orbs to grow and score 10 points each.",
+    "Grab cyan star orbs quickly: they disappear after about 40 steps and give more points the sooner you take them.",
+    "Avoid the arena walls and your own body."
+  ],
+  "controls": {
+    "keyboard": "Arrow keys or WASD to turn, P or Esc to pause",
+    "touch": "Swipe in the direction you want to turn",
+    "gamepad": "D-pad or left stick to turn, Start to pause"
+  },
+  "tips": [
+    "You can queue up to two turns ahead, which makes tight U-turns possible at high speed.",
+    "Keep the middle of the arena open; hugging walls leaves fewer escape routes.",
+    "Speed increases every four orbs, so plan longer paths early."
+  ],
+  "features": [
+    "Speed ramps up as you grow",
+    "Timed star-orb bonuses",
+    "Personal best saved on your device",
+    "Keyboard, touch and gamepad support"
+  ],
+  "categories": [
+    "arcade",
+    "casual",
+    "classic-games",
+    "html5-games",
+    "2d-games"
+  ],
+  "tags": [
+    "snake",
+    "high-score",
+    "keyboard",
+    "swipe"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#7C3AED",
+  "motif": "serpent",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

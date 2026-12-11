@@ -1,0 +1,51 @@
+{
+  "slug": "rune-memory",
+  "title": "Rune Memory",
+  "version": "1.0.0",
+  "shortDescription": "Flip stone cards to find matching pairs of glowing runes across five increasingly large boards.",
+  "description": "Rune Memory is a pair-matching memory game with five levels, growing from a 12-card board to 30 cards. Each rune is a distinct glyph with its own color and shape. Turn over two cards per move: matching runes stay revealed, mismatches flip back after a moment. Consecutive matches build a combo multiplier, and finishing a level in few moves earns an efficiency bonus.",
+  "howToPlay": [
+    "Tap or click a card to reveal its rune.",
+    "Reveal a second card. If the runes match, both stay face up.",
+    "If they do not match, memorize them before they flip back.",
+    "Clear all pairs to advance; finish all five levels for your final score."
+  ],
+  "controls": {
+    "mouse": "Click a card",
+    "touch": "Tap a card",
+    "keyboard": "Arrow keys to move the highlight, Space or Enter to flip, P to pause"
+  },
+  "tips": [
+    "Each match in a row increases the combo bonus, so play known pairs back to back.",
+    "Fewer moves per level means a bigger efficiency bonus.",
+    "Flip unknown cards in a consistent order (for example row by row) to remember positions more easily."
+  ],
+  "features": [
+    "Five levels from 12 to 30 cards",
+    "Combo and efficiency scoring",
+    "Original procedural rune artwork",
+    "Mouse, touch and keyboard support"
+  ],
+  "categories": [
+    "memory",
+    "brain-games",
+    "puzzle",
+    "casual",
+    "family"
+  ],
+  "tags": [
+    "cards",
+    "pairs",
+    "levels",
+    "relaxing"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#06B6D4",
+  "motif": "runes",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

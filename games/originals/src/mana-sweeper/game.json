@@ -1,0 +1,50 @@
+{
+  "slug": "mana-sweeper",
+  "title": "Mana Sweeper",
+  "version": "1.0.0",
+  "shortDescription": "Reveal a field of crystals without touching a hidden mana trap, using number clues to deduce where traps lie.",
+  "description": "Mana Sweeper is a logic deduction game. Each revealed tile shows how many of its eight neighbours hide a mana trap. Use those numbers to work out which tiles are safe and mark trap tiles with flags. Your first reveal is always safe and opens an area. Three difficulties are available: Apprentice (9×9, 10 traps), Adept (12×12, 24 traps) and Master (16×14, 44 traps). Clear every safe tile to win; faster clears score higher.",
+  "howToPlay": [
+    "Tap or click a tile to reveal it. The first tile is always safe.",
+    "Numbers tell you how many traps touch that tile.",
+    "Long-press, right-click or press F to place a flag on a suspected trap (or turn on Flag mode).",
+    "Tap a revealed number whose traps are all flagged to open its remaining neighbours.",
+    "Reveal every safe tile to win."
+  ],
+  "controls": {
+    "mouse": "Left-click reveal, right-click flag",
+    "touch": "Tap to reveal, long-press to flag, or use Flag mode",
+    "keyboard": "Arrow keys move, Space reveals, F flags, P pauses"
+  },
+  "tips": [
+    "Start from corners of open areas where numbers constrain few tiles.",
+    "A 1 touching only one hidden tile means that tile is a trap.",
+    "Use the chord action on satisfied numbers to clear areas quickly."
+  ],
+  "features": [
+    "Safe first reveal",
+    "Three difficulty levels",
+    "Chording and flag mode for touch",
+    "Mouse, touch and keyboard support"
+  ],
+  "categories": [
+    "puzzle",
+    "brain-games",
+    "classic-games",
+    "strategy"
+  ],
+  "tags": [
+    "logic",
+    "deduction",
+    "grid"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#22C55E",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

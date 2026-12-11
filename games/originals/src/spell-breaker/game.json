@@ -1,0 +1,50 @@
+{
+  "slug": "spell-breaker",
+  "title": "Spell Breaker",
+  "version": "1.0.0",
+  "shortDescription": "Bounce a light orb off your paddle to shatter rows of enchanted bricks through ever-tougher levels.",
+  "description": "Spell Breaker is a paddle-and-ball arcade game. Move the paddle to keep the orb in play and aim it: where the orb hits the paddle decides its angle. Bricks need one to three hits depending on their color, and each level has a new symmetric pattern with more rows and tougher bricks. You have three orbs; clearing a level awards a bonus and the orb gets faster each level.",
+  "howToPlay": [
+    "Move the paddle with the mouse, your finger, or the arrow keys.",
+    "Tap, click or press Space to launch the orb.",
+    "Hit the orb near the paddle edges to send it at a sharper angle.",
+    "Break every brick to clear the level. Don't let the orb fall past the paddle."
+  ],
+  "controls": {
+    "mouse": "Move to steer, click to launch",
+    "touch": "Drag to steer, tap to launch",
+    "keyboard": "Left/Right or A/D to steer, Space to launch, P to pause"
+  },
+  "tips": [
+    "Purple bricks take one hit, cyan two and amber three.",
+    "Aim for gaps to get the orb above the bricks where it breaks many in a row.",
+    "The orb speeds up each level, so keep the paddle centred under it."
+  ],
+  "features": [
+    "Procedurally designed symmetric levels",
+    "Multi-hit bricks",
+    "Angle control from paddle position",
+    "Mouse, touch and keyboard support"
+  ],
+  "categories": [
+    "arcade",
+    "action",
+    "classic-games",
+    "physics"
+  ],
+  "tags": [
+    "paddle",
+    "bricks",
+    "levels",
+    "high-score"
+  ],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#EC4899",
+  "motif": "bricks",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

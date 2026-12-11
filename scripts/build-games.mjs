@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// Builds every Magic Games Original into games/dist/<slug>/<version>/ (index.html, game.js, thumb.svg)
+// plus games/dist/manifest.json. Bundles are content-hashed in the manifest for cache busting/integrity.
+import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const srcDir = join(root, 'games/originals/src');
+const outDir = join(root, 'games/dist');
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function thumb(m) {
+  const a = m.accent;
+  const motifs = {
+    serpent: `<path d="M60 250 C120 180 180 300 240 230 S360 160 420 220" stroke="${a}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="420" cy="220" r="24" fill="#C4B5FD"/><circle cx="150" cy="120" r="16" fill="#F59E0B"/>`,
+    runes: [0, 1, 2].map((i) => `<rect x="${70 + i * 125}" y="95" width="105" height="140" rx="14" fill="${i === 1 ? '#1E2547' : a}"/>`).join('') + `<polygon points="242,130 275,190 209,190" stroke="#06B6D4" stroke-width="6" fill="none"/>`,
+    tiles: [...Array(9)].map((_, i) => i === 8 ? '' : `<rect x="${130 + (i % 3) * 82}" y="${50 + Math.floor(i / 3) * 82}" width="74" height="74" rx="10" fill="${a}"/><text x="${167 + (i % 3) * 82}" y="${98 + Math.floor(i / 3) * 82}" font-size="34" font-family="sans-serif" font-weight="800" fill="#fff" text-anchor="middle">${i + 1}</text>`).join(''),
+    merge: [[1, '#7C3AED'], [2, '#06B6D4'], [3, '#22C55E'], [4, a]].map(([n, c], i) => `<rect x="${60 + i * 95}" y="110" width="85" height="85" rx="12" fill="${c}"/><text x="${102 + i * 95}" y="166" font-size="40" font-family="sans-serif" font-weight="800" fill="#fff" text-anchor="middle">${n}</text>`).join(''),
+    grid: [...Array(30)].map((_, i) => `<rect x="${95 + (i % 6) * 50}" y="${40 + Math.floor(i / 6) * 50}" width="44" height="44" rx="6" fill="${[3, 8, 14, 21].includes(i) ? '#1E2547' : '#312E81'}"/>`).join('') + `<polygon points="270,105 290,128 270,151 250,128" fill="#06B6D4"/><text x="170" y="182" font-size="30" font-family="sans-serif" font-weight="800" fill="${a}" text-anchor="middle">2</text>`,
+    bricks: [...Array(18)].map((_, i) => `<rect x="${55 + (i % 6) * 64}" y="${45 + Math.floor(i / 6) * 32}" width="58" height="24" rx="5" fill="${['#8B5CF6', '#06B6D4', '#F59E0B'][Math.floor(i / 6)]}"/>`).join('') + `<circle cx="260" cy="210" r="12" fill="#FEF3C7"/><rect x="200" y="255" width="110" height="14" rx="7" fill="${a}"/>`,
+  };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="${esc(m.title)}">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient></defs>
+<rect width="480" height="320" fill="url(#bg)"/>${motifs[m.motif] ?? ''}
+<rect x="0" y="276" width="480" height="44" fill="rgba(11,16,32,0.75)"/>
+<text x="20" y="305" font-size="22" font-family="sans-serif" font-weight="800" fill="#F8FAFC">${esc(m.title)}</text></svg>`;
+}
+
+function html(m) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>${esc(m.title)} – Magic Games</title>
+<style>html,body{margin:0;height:100%;background:#0B1020}noscript{color:#fff;font-family:sans-serif}</style>
+</head><body><noscript>This game needs JavaScript.</noscript><script src="game.js"></script></body></html>`;
+}
+
+await rm(outDir, { recursive: true, force: true });
+const manifest = [];
+for (const slug of (await readdir(srcDir)).sort()) {
+  const m = JSON.parse(await readFile(join(srcDir, slug, 'game.json'), 'utf8'));
+  const dest = join(outDir, slug, m.version);
+  await mkdir(dest, { recursive: true });
+  const res = await build({
+    entryPoints: [join(srcDir, slug, 'main.ts')], bundle: true, minify: true, format: 'iife', target: ['es2020'],
+    write: false, legalComments: 'none', logLevel: 'warning',
+  });
+  const js = res.outputFiles[0].contents;
+  await writeFile(join(dest, 'game.js'), js);
+  await writeFile(join(dest, 'index.html'), html(m));
+  await writeFile(join(dest, 'thumb.svg'), thumb(m));
+  const hash = createHash('sha256').update(js).digest('hex');
+  manifest.push({ slug, version: m.version, entry: `${slug}/${m.version}/index.html`, thumbnail: `${slug}/${m.version}/thumb.svg`, sha256: hash, bytes: js.length });
+  console.log(`built ${slug}@${m.version} (${(js.length / 1024).toFixed(1)} KiB)`);
+}
+await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));

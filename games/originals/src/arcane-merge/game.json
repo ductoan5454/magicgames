@@ -1,0 +1,50 @@
+{
+  "slug": "arcane-merge",
+  "title": "Arcane Merge",
+  "version": "1.0.0",
+  "shortDescription": "Slide and merge rune tiles on a 5×5 board while cracking the sealing stones that appear every eight moves.",
+  "description": "Arcane Merge is a sliding merge puzzle on a 5×5 board. Every swipe moves all runes as far as they can go; two runes of the same tier merge into the next tier, from Spark (1) up to Archmage (11). Every eight moves a sealing stone appears on a random empty cell. Stones do not move and block sliding, but any merge directly next to a stone cracks it for bonus points. The game ends when no move can change the board.",
+  "howToPlay": [
+    "Swipe or press an arrow key to slide every rune in that direction.",
+    "Two equal runes that collide merge into one rune of the next tier.",
+    "A stone appears every 8 moves. Merge right next to a stone to break it.",
+    "Reach the Archmage tier (11) to win, then keep going for a higher score."
+  ],
+  "controls": {
+    "keyboard": "Arrow keys or WASD, P to pause",
+    "touch": "Swipe up, down, left or right",
+    "gamepad": "D-pad or left stick"
+  },
+  "tips": [
+    "Keep your highest rune in a corner and build toward it.",
+    "Plan merges next to stones before they box in your board.",
+    "Breaking a stone is worth 25 points and frees a cell."
+  ],
+  "features": [
+    "5×5 board with eleven rune tiers",
+    "Sealing stones that change every game",
+    "Score and best score saved on your device",
+    "Swipe, keyboard and gamepad support"
+  ],
+  "categories": [
+    "puzzle",
+    "number-games",
+    "brain-games",
+    "casual"
+  ],
+  "tags": [
+    "merge",
+    "strategy",
+    "swipe",
+    "stones"
+  ],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F59E0B",
+  "motif": "merge",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

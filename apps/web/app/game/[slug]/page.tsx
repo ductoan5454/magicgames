@@ -1,0 +1,118 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
+import { apiGet, apiGetOrNull } from '@/lib/api';
+import { serverEnv } from '@/lib/env';
+import { getT } from '@/lib/i18n-server';
+import { JsonLd } from '@/lib/jsonld';
+import { formatCount } from '@/lib/format';
+import type { GameCard, GameDetail } from '@/lib/types';
+import { GamePlayer } from '@/components/game-player';
+import { GameActions } from '@/components/game-actions';
+import { GameGrid } from '@/components/game-card';
+import { Section } from '@/components/section';
+
+type Props = { params: Promise<{ slug: string }> };
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+async function load(slug: string) {
+  if (!SLUG.test(slug)) return null;
+  return apiGetOrNull<GameDetail>(`/v1/games/${slug}`, 60);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const g = await load(slug);
+  if (!g) return { title: 'Game not found', robots: { index: false } };
+  const title = `${g.title} – Play Free Online`;
+  return {
+    title, description: g.shortDescription,
+    alternates: { canonical: `/game/${g.slug}` },
+    openGraph: { title, description: g.shortDescription, url: `/game/${g.slug}`, type: 'website', images: g.thumbnailUrl ? [{ url: g.thumbnailUrl, width: 480, height: 320, alt: g.title }] : [] },
+    twitter: { card: 'summary_large_image', title, description: g.shortDescription },
+  };
+}
+
+const CONTROL_LABEL: Record<string, string> = { keyboard: 'Keyboard', mouse: 'Mouse', touch: 'Touch', gamepad: 'Gamepad' };
+
+export default async function GamePage({ params }: Props) {
+  const { slug } = await params;
+  const g = await load(slug);
+  if (!g || !g.playUrl) notFound();
+  const { t, locale } = await getT();
+  const env = serverEnv();
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+  const related = await apiGet<GameCard[]>(`/v1/games/${g.slug}/related`, 300).catch(() => []);
+  const primary = g.categories.find((c) => c.isPrimary) ?? g.categories[0];
+  const url = `${env.siteUrl}/game/${g.slug}`;
+  // Structured data reflects real data only: AggregateRating is emitted only when real ratings exist.
+  const videoGame: Record<string, unknown> = {
+    '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url, description: g.shortDescription,
+    image: g.thumbnailUrl ?? undefined, genre: g.categories.map((c) => c.name), gamePlatform: ['Web browser'],
+    applicationCategory: 'Game', operatingSystem: 'Any', playMode: g.multiplayer ? 'MultiPlayer' : 'SinglePlayer',
+    author: g.developer ? { '@type': 'Organization', name: g.developer.name } : undefined,
+    publisher: { '@type': 'Organization', name: 'Magic Games' },
+    datePublished: g.publishedAt ?? undefined, dateModified: g.updatedAt,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+  };
+  if (g.rating && g.rating.count > 0) videoGame.aggregateRating = { '@type': 'AggregateRating', ratingValue: g.rating.average, ratingCount: g.rating.count, bestRating: 5, worstRating: 1 };
+  const breadcrumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: env.siteUrl },
+      ...(primary ? [{ '@type': 'ListItem', position: 2, name: primary.name, item: `${env.siteUrl}/category/${primary.slug}` }] : []),
+      { '@type': 'ListItem', position: primary ? 3 : 2, name: g.title, item: url },
+    ],
+  };
+
+  return (
+    <article>
+      <JsonLd nonce={nonce} data={[videoGame, breadcrumb]} />
+      <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-1">
+          <li><Link href="/" className="hover:text-fg">{t('nav.home')}</Link></li>
+          {primary && <><li aria-hidden>/</li><li><Link href={`/category/${primary.slug}`} className="hover:text-fg">{primary.name}</Link></li></>}
+          <li aria-hidden>/</li><li aria-current="page" className="text-fg">{g.title}</li>
+        </ol>
+      </nav>
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold sm:text-3xl">{g.title}</h1>
+          <p className="mt-1 text-sm text-muted">
+            {g.developer && <>{t('game.developer')}: {g.developer.name} · </>}
+            {g.playCount > 0 && <>{formatCount(g.playCount, locale)} {t(g.playCount === 1 ? 'game.play1' : 'game.plays')} · </>}
+            {g.isOriginal && <span className="font-medium text-accent">{t('game.original')}</span>}
+          </p>
+        </div>
+      </div>
+      <GamePlayer slug={g.slug} title={g.title} playUrl={g.playUrl} gameOrigin={g.gameOrigin} thumbnailUrl={g.thumbnailUrl} orientation={g.orientation} accent={g.accentColor} />
+      <div className="mt-3"><GameActions slug={g.slug} title={g.title} initialRating={g.rating} /></div>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-3">
+        <div className="prose-mg lg:col-span-2">
+          <h2>{t('game.about')}</h2>
+          <p>{g.description}</p>
+          <h2>{t('game.howToPlay')}</h2>
+          <ol>{g.howToPlay.map((s, i) => <li key={i}>{s}</li>)}</ol>
+          <h2>{t('game.controls')}</h2>
+          <ul>{Object.entries(g.controls).map(([k, v]) => <li key={k}><strong>{CONTROL_LABEL[k] ?? k}:</strong> {v}</li>)}</ul>
+          {g.tips.length > 0 && <><h2>{t('game.tips')}</h2><ul>{g.tips.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
+          {g.features.length > 0 && <><h2>{t('game.features')}</h2><ul>{g.features.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
+        </div>
+        <aside className="h-fit rounded-2xl border border-line bg-surface p-5 text-sm" aria-labelledby="details-h">
+          <h2 id="details-h" className="mb-3 text-base font-bold">{t('game.details')}</h2>
+          <dl className="space-y-2">
+            <div><dt className="text-muted">{t('game.devices')}</dt><dd>{t('game.desktop')}{g.mobileFriendly ? `, ${t('game.mobile')}` : ''}</dd></div>
+            {g.developer && <div><dt className="text-muted">{t('game.developer')}</dt><dd>{g.developer.name}</dd></div>}
+            {g.publishedAt && <div><dt className="text-muted">{t('game.released')}</dt><dd><time dateTime={g.publishedAt}>{new Date(g.publishedAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></dd></div>}
+            <div><dt className="text-muted">{t('game.rating')}</dt><dd>{g.rating ? `${g.rating.average.toFixed(1)}/5 (${g.rating.count})` : t('game.noRatings')}</dd></div>
+            <div><dt className="text-muted">{t('game.categories')}</dt><dd className="flex flex-wrap gap-1.5 pt-1">{g.categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} className="rounded-full bg-surface-2 px-2.5 py-0.5 hover:text-accent">{c.name}</Link>)}</dd></div>
+            {g.tags.length > 0 && <div><dt className="text-muted">{t('game.tags')}</dt><dd className="flex flex-wrap gap-1.5 pt-1">{g.tags.map((x) => <span key={x.slug} className="rounded-full border border-line px-2.5 py-0.5">{x.name}</span>)}</dd></div>}
+            {g.copyrightOwner && <div><dt className="text-muted">©</dt><dd>{g.copyrightOwner}{g.attribution ? ` · ${g.attribution}` : ''}</dd></div>}
+          </dl>
+        </aside>
+      </div>
+      {related.length > 0 && <div className="mt-10"><Section title={t('game.related')}><GameGrid games={related} /></Section></div>}
+    </article>
+  );
+}

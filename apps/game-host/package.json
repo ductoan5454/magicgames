@@ -1,0 +1,8 @@
+{
+  "name": "@magic-games/game-host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated static origin that serves game builds. Never shares cookies or origin with the main site.",
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs", "typecheck": "true" }
+}

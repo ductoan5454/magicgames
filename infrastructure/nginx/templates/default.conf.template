@@ -1,0 +1,32 @@
+# Reverse proxy: main site and isolated game origin on separate hostnames.
+# Put TLS in front (certbot/Cloudflare) and set COOKIE_SECURE=true + https SITE_URL/GAME_HOST_URL.
+limit_req_zone $binary_remote_addr zone=site:10m rate=30r/s;
+server_tokens off;
+
+server {
+  listen 80;
+  server_name ${SITE_DOMAIN};
+  client_max_body_size 1m;
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+  location / {
+    limit_req zone=site burst=60 nodelay;
+    proxy_pass http://web:3000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 30s;
+  }
+}
+
+server {
+  listen 80;
+  server_name ${GAME_DOMAIN};
+  gzip on;
+  gzip_types application/javascript text/html image/svg+xml application/wasm;
+  location / {
+    limit_except GET HEAD { deny all; }
+    proxy_pass http://game-host:4100;
+    proxy_set_header Host $host;
+  }
+}

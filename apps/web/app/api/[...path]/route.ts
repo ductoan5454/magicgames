@@ -1,0 +1,43 @@
+import type { NextRequest } from 'next/server';
+import { serverEnv } from '@/lib/env';
+
+/**
+ * Same-origin proxy to the API so the session cookie is first-party and the browser never talks to the
+ * API origin directly. Only /v1/* is forwarded; hop-by-hop and unexpected headers are dropped.
+ */
+const FORWARD_REQ = ['content-type', 'cookie', 'x-mg-csrf', 'origin', 'accept', 'user-agent', 'x-request-id'];
+const FORWARD_RES = ['content-type', 'set-cookie', 'x-request-id', 'retry-after', 'cache-control'];
+const MAX_BODY = 64 * 1024;
+
+async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
+  const { path } = await ctx.params;
+  if (path[0] !== 'v1' || path.some((p) => p === '..' || p.includes('\\'))) return Response.json({ error: 'not_found' }, { status: 404 });
+  const url = new URL(`${serverEnv().apiInternalUrl}/${path.map(encodeURIComponent).join('/')}`);
+  url.search = req.nextUrl.search;
+  const headers = new Headers();
+  for (const h of FORWARD_REQ) { const v = req.headers.get(h); if (v) headers.set(h, v); }
+  // The reverse proxy (nginx) appends the real client IP as the LAST X-Forwarded-For entry; earlier entries
+  // are client-controlled. Forward only that one so the API (TRUST_PROXY=true, 1 hop) rate-limits per client.
+  const last = req.headers.get('x-forwarded-for')?.split(',').pop()?.trim();
+  if (last && /^[0-9a-fA-F:.]{2,45}$/.test(last)) headers.set('x-forwarded-for', last);
+  let body: ArrayBuffer | undefined;
+  if (!['GET', 'HEAD'].includes(req.method)) {
+    body = await req.arrayBuffer();
+    if (body.byteLength > MAX_BODY) return Response.json({ error: 'payload_too_large' }, { status: 413 });
+  }
+  let upstream: Response;
+  try {
+    upstream = await fetch(url, { method: req.method, headers, body, redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+  } catch {
+    return Response.json({ error: 'upstream_unavailable' }, { status: 502 });
+  }
+  const out = new Headers();
+  for (const h of FORWARD_RES) {
+    if (h === 'set-cookie') upstream.headers.getSetCookie().forEach((c) => out.append('set-cookie', c));
+    else { const v = upstream.headers.get(h); if (v) out.set(h, v); }
+  }
+  if (!out.has('cache-control')) out.set('cache-control', 'no-store');
+  return new Response(upstream.body, { status: upstream.status, headers: out });
+}
+
+export { handler as GET, handler as POST, handler as PUT, handler as PATCH, handler as DELETE };

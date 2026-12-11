@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://ci:ci-only-password@127.0.0.1:5432/magic_games_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build games
+        run: pnpm games:build
+      - name: Typecheck
+        run: pnpm -r typecheck
+      - name: Unit tests (SDK, engine, games, game host)
+        run: |
+          pnpm --filter @magic-games/game-sdk test
+          pnpm --filter @magic-games/game-engine test
+          pnpm --filter @magic-games/originals test
+          pnpm --filter @magic-games/game-host test
+      - name: API integration tests (PostgreSQL)
+        run: scripts/test-api.sh
+      - name: Build web
+        run: pnpm --filter @magic-games/web build
+      - name: Dependency audit
+        run: pnpm audit --audit-level high
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        run: |
+          for target in api web game-host; do
+            docker build -f infrastructure/docker/Dockerfile --target "$target" -t "magic-games-$target:ci" .
+          done
