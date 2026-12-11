@@ -107,6 +107,7 @@ new Game({
 
     return {
       onPointer(p) {
+        if (p.kind === 'release') { press = null; return; }
         if (p.kind === 'down') {
           if (state !== 'play') return;
           const i = cellAt(p.x, p.y);

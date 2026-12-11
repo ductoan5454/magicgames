@@ -170,6 +170,8 @@ new Game({
 
     return {
       onPointer(p) {
+        // A long press suppresses 'up'; finish an open drag on the 'release' that always follows.
+        if (p.kind === 'release') { if (press) this.onPointer!({ ...p, kind: 'up' }); return; }
         if (p.kind === 'down') {
           if (finished) return;
           const slot = slotAt(p.x, p.y);

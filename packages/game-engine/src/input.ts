@@ -1,5 +1,5 @@
 export type Direction = 'up' | 'down' | 'left' | 'right';
-export interface PointerInfo { x: number; y: number; kind: 'down' | 'move' | 'up' | 'long'; button: number; pointerType: string }
+export interface PointerInfo { x: number; y: number; kind: 'down' | 'move' | 'up' | 'long' | 'release'; button: number; pointerType: string }
 
 const KEY_DIRS: Record<string, Direction> = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',

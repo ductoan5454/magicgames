@@ -62,6 +62,8 @@ new Game({
 
     return {
       onPointer(p) {
+        // A long press suppresses 'up'; finish an open drag on the 'release' that always follows.
+        if (p.kind === 'release') { if (drag) this.onPointer!({ ...p, kind: 'up' }); return; }
         if (g.over) { if (p.kind === 'up') reset(); return; }
         if (p.kind === 'down') {
           const k = [0, 1, 2].find((i) => { const r = slotRect(i); return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h; });
