@@ -6,6 +6,9 @@ const config: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@magic-games/game-sdk'],
   outputFileTracingRoot: new URL('../../', import.meta.url).pathname,
+  // Per-worker memory cache with cross-worker tag invalidation (see cache-handler.cjs, ADR 0006).
+  cacheHandler: new URL('./cache-handler.cjs', import.meta.url).pathname,
+  cacheMaxMemorySize: 0,
   async headers() {
     return [{
       source: '/:path*',
