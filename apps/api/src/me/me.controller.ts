@@ -91,6 +91,7 @@ export class MeController {
         favorites: { select: { createdAt: true, game: { select: { slug: true, title: true } } } },
         recent: { select: { lastPlayedAt: true, plays: true, game: { select: { slug: true, title: true } } } },
         ratings: { select: { value: true, updatedAt: true, game: { select: { slug: true } } } },
+        scores: { select: { score: true, createdAt: true, game: { select: { slug: true } } }, orderBy: { createdAt: 'desc' }, take: 1000 },
         sessions: { select: { createdAt: true, lastSeenAt: true, expiresAt: true } },
       },
     });

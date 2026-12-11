@@ -22,7 +22,7 @@ sdk.reportError('texture failed');
 | `init()` | starts listening; posts `init` |
 | `ready(capabilities)` | **declare only what the game really supports** – the player shows only those controls |
 | `gameStart/gamePause/gameResume/gameOver(score?)` | lifecycle; `gameStart` triggers a counted play (dedup 30 min) |
-| `levelStart/levelComplete(level, score?)`, `submitScore(score)` | integers 0…1e9 |
+| `levelStart/levelComplete(level, score?)`, `submitScore(score)` | integers 0…1e9; for signed-in players the score from `gameOver(score)` / `submitScore(score)` is posted to the leaderboard (higher is better) |
 | `saveProgress/loadProgress` | stored in the **game origin's** localStorage, namespaced `mg:progress:<gameId>` (cloud save = Phase 7) |
 | `requestRewardedAd/requestInterstitialAd` | resolves via host; this build has no ad provider → `unavailable` |
 | `getPlayerProfile()` | display name + guest flag only |

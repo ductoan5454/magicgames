@@ -49,7 +49,7 @@ function UserMenu() {
   return (
     <div className="relative" ref={ref}>
       <button type="button" className="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-sm font-bold text-white"
-        aria-haspopup="menu" aria-expanded={open} aria-label={t('auth.account')} onClick={() => setOpen((o) => !o)} data-testid="user-menu">
+        aria-haspopup="menu" aria-expanded={open} aria-label={initials ? `${initials} ${t('auth.account')}` : t('auth.account')} onClick={() => setOpen((o) => !o)} data-testid="user-menu">
         {initials || <IconUser />}
       </button>
       {open && (
@@ -57,6 +57,7 @@ function UserMenu() {
           <div className="px-3 py-2 text-sm"><div className="font-semibold">{user.displayName}</div><div className="truncate text-xs text-muted">{user.email}</div></div>
           <Link role="menuitem" href="/account" className="menu-item" onClick={() => setOpen(false)}>{t('auth.account')}</Link>
           <Link role="menuitem" href="/favorites" className="menu-item" onClick={() => setOpen(false)}>{t('nav.favorites')}</Link>
+          {user.isStaff && <Link role="menuitem" href="/admin" className="menu-item" onClick={() => setOpen(false)} data-testid="admin-link">{t('admin.title')}</Link>}
           <button role="menuitem" className="menu-item" data-testid="signout"
             onClick={async () => { await api('/v1/auth/logout', { method: 'POST' }).catch(() => undefined); setOpen(false); await refreshSession(); router.refresh(); }}>
             {t('auth.signOut')}

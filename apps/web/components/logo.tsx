@@ -7,7 +7,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         <path d="M8 22V10l5 7 3-4 3 4 5-7v12" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="24" cy="7.5" r="1.8" fill="#FDE68A" />
       </svg>
-      {!compact && <span className="text-lg font-extrabold tracking-tight max-[420px]:hidden">Magic<span className="text-accent">Games</span></span>}
+      {!compact && <span className="text-lg font-extrabold tracking-tight max-[420px]:hidden">Magic <span className="text-accent">Games</span></span>}
     </span>
   );
 }

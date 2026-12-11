@@ -15,6 +15,8 @@ import { MeController } from './me/me.controller';
 import { AdminController } from './admin/admin.controller';
 import { HealthController } from './health/health.controller';
 import { SeoController } from './seo/seo.controller';
+import { ScoresController } from './scores/scores.controller';
+import { ScoresService } from './scores/scores.service';
 import { AuditService } from './common/audit.service';
 import { CsrfMiddleware } from './common/http';
 import { timingSafeEqual } from 'node:crypto';
@@ -35,10 +37,10 @@ export function buildAppModule(cfg: AppConfig) {
         return !!cfg.INTERNAL_API_TOKEN && !!token && safeEqual(token, cfg.INTERNAL_API_TOKEN);
       } }),
     ],
-    controllers: [HealthController, AuthController, GamesController, CategoriesController, SearchController, MeController, AdminController, SeoController],
+    controllers: [HealthController, AuthController, GamesController, CategoriesController, SearchController, MeController, AdminController, SeoController, ScoresController],
     providers: [
       { provide: APP_GUARD, useClass: ThrottlerGuard },
-      AuthService, GamesService, SearchService, AuditService,
+      AuthService, GamesService, SearchService, AuditService, ScoresService,
     ],
   })
   class AppModule implements NestModule {

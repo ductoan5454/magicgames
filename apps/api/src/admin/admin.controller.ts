@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, Query, Req, UnprocessableEntityException, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, NotFoundException, Param, Patch, Post, Query, Req, UnprocessableEntityException, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { PrismaService } from '../prisma/prisma.service';
@@ -14,6 +14,9 @@ const ListSchema = z.object({ status: z.enum(STATUSES).optional(), q: z.string()
 const StatusSchema = z.object({ status: z.enum(STATUSES), reason: z.string().max(500).optional() });
 const ReportPatch = z.object({ status: z.enum(['OPEN', 'TRIAGED', 'RESOLVED', 'REJECTED']) });
 const uuid = new ZodPipe(z.string().uuid());
+const UsersQuery = z.object({ q: z.string().trim().max(100).optional() });
+const ScoresQuery = z.object({ game: z.string().regex(/^[a-z0-9-]{1,120}$/).optional() });
+const bigId = new ZodPipe(z.string().regex(/^\d{1,19}$/));
 
 /** Allowed manual transitions. PUBLISHED additionally requires the publish gate. */
 const TRANSITIONS: Record<GameStatus, GameStatus[]> = {
@@ -50,7 +53,7 @@ export class AdminController {
   @Get('games')
   @RequirePermission('games:read_all')
   async games(@Query(new ZodPipe(ListSchema)) q: z.infer<typeof ListSchema>) {
-    return this.db.game.findMany({
+    const rows = await this.db.game.findMany({
       where: { deletedAt: null, ...(q.status ? { status: q.status } : {}), ...(q.q ? { title: { contains: q.q, mode: 'insensitive' } } : {}) },
       orderBy: { updatedAt: 'desc' }, take: 200,
       select: {
@@ -60,6 +63,7 @@ export class AdminController {
         _count: { select: { reports: { where: { status: 'OPEN' } } } },
       },
     });
+    return rows.map((g) => ({ ...g, allowedTransitions: TRANSITIONS[g.status] }));
   }
 
   @Post('games/:id/status')
@@ -145,5 +149,37 @@ export class AdminController {
   async auditLogs() {
     const rows = await this.db.auditLog.findMany({ orderBy: { createdAt: 'desc' }, take: 200 });
     return rows.map((r) => ({ ...r, id: r.id.toString() }));
+  }
+
+  @Get('users')
+  @RequirePermission('users:read')
+  async users(@Query(new ZodPipe(UsersQuery)) q: z.infer<typeof UsersQuery>) {
+    const rows = await this.db.user.findMany({
+      where: q.q ? { OR: [{ email: { contains: q.q, mode: 'insensitive' } }, { displayName: { contains: q.q, mode: 'insensitive' } }] } : {},
+      orderBy: { createdAt: 'desc' }, take: 100,
+      select: { id: true, email: true, displayName: true, createdAt: true, lastLoginAt: true, lockedUntil: true, roles: { select: { role: true } } },
+    });
+    return rows.map((u) => ({ ...u, roles: u.roles.map((r) => r.role), locked: !!u.lockedUntil && u.lockedUntil > new Date() }));
+  }
+
+  @Get('scores')
+  @RequirePermission('reports:read')
+  async scores(@Query(new ZodPipe(ScoresQuery)) q: z.infer<typeof ScoresQuery>) {
+    const rows = await this.db.score.findMany({
+      where: q.game ? { game: { slug: q.game } } : {}, orderBy: { createdAt: 'desc' }, take: 200,
+      select: { id: true, score: true, createdAt: true, game: { select: { slug: true, title: true } }, user: { select: { id: true, displayName: true } } },
+    });
+    return rows.map((r) => ({ ...r, id: r.id.toString() }));
+  }
+
+  /** Moderation: remove an implausible or abusive leaderboard entry. */
+  @Delete('scores/:id')
+  @RequirePermission('reports:write')
+  async deleteScore(@Param('id', bigId) id: string, @Req() req: AppRequest) {
+    const r = await this.db.score.findUnique({ where: { id: BigInt(id) }, select: { id: true, score: true, gameId: true, userId: true } });
+    if (!r) throw new NotFoundException({ error: 'score_not_found' });
+    await this.db.score.delete({ where: { id: r.id } });
+    await this.audit.log(req, 'score.delete', 'score', id, { score: r.score, gameId: r.gameId, userId: r.userId }, null);
+    return { ok: true };
   }
 }

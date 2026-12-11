@@ -12,4 +12,6 @@
 | Load (k6) | tests/load/portal.js | 5 scenarios | smoke, baseline, stress, spike, soak (see PERFORMANCE-REPORT) |
 | Backup/restore | scripts/restore.sh --verify | – | restore into temp DB and compare counts |
 
-Pending: admin UI e2e (import, approve, publish/unpublish, rollback through UI) – the workflows are covered at API level; WebSocket/multiplayer load tests (no realtime service yet).
+`tests/e2e/phase3.spec.ts` (4): leaderboard score from the real game iframe, guest prompt, players denied `/admin`, admin overview + unpublish/republish through the UI with immediate 404/200 on the public page + audit/scores/users tabs + axe light/dark. The admin test needs `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD` for an account created with `create-admin.js` on the test stack (it is skipped without them).
+
+Pending: admin UI e2e for import and version rollback through the UI (covered at API level); WebSocket/multiplayer load tests (no realtime service yet).

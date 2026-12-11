@@ -21,3 +21,6 @@ Resource peak during stress (`docker stats`): web **~103 % CPU (saturated at its
 Not yet measured: spike and soak runs (scripts ready), Core Web Vitals from real users (needs RUM once live), game startup time distribution, multiplayer/WebSocket (no realtime service yet), behaviour with thousands of games.
 
 Bundle sizes (built): each Original game is 15–17 KiB minified JS; no game code is loaded until the player presses *Play now*.
+
+## Re-run after Phase 3 (2026-12-11, restarted VM)
+Baseline (20 VUs, 60 s) on the same container type after a VM restart: **page p95 ≈ 506 ms, API p95 ≈ 165 ms, ~50 req/s, 0 % errors** (thresholds pass). To check whether Phase 3 caused the difference from the earlier 362 ms, the previous web image was rebuilt and measured under identical conditions: page p95 493 ms, API p95 179 ms, 48.9 req/s. The two builds are within noise, so the change comes from the host, not the code. Single-request render time is 10–15 ms per page, which puts one web process at roughly 70–100 req/s; more throughput needs more web processes (see Bottleneck step 1, plus a shared cache handler so admin cache expiry reaches every instance).

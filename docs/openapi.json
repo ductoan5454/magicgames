@@ -1,1 +1,784 @@
-{"openapi":"3.0.0","paths":{"/healthz":{"get":{"operationId":"HealthController_live","parameters":[],"responses":{"200":{"description":""}},"tags":["health"]}},"/readyz":{"get":{"operationId":"HealthController_ready","parameters":[],"responses":{"200":{"description":""}},"tags":["health"]}},"/v1/auth/register":{"post":{"operationId":"AuthController_register","parameters":[],"responses":{"201":{"description":""}},"tags":["auth"]}},"/v1/auth/login":{"post":{"operationId":"AuthController_login","parameters":[],"responses":{"200":{"description":""}},"tags":["auth"]}},"/v1/auth/logout":{"post":{"operationId":"AuthController_logout","parameters":[],"responses":{"200":{"description":""}},"tags":["auth"]}},"/v1/auth/session":{"get":{"operationId":"AuthController_session","parameters":[],"responses":{"200":{"description":""}},"tags":["auth"]}},"/v1/auth/me":{"get":{"operationId":"AuthController_me","parameters":[],"responses":{"200":{"description":""}},"tags":["auth"]}},"/v1/games":{"get":{"operationId":"GamesController_list","parameters":[],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/home":{"get":{"operationId":"GamesController_home","parameters":[],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/random":{"get":{"operationId":"GamesController_random","parameters":[],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/lookup":{"get":{"operationId":"GamesController_lookup","parameters":[],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/{slug}":{"get":{"operationId":"GamesController_detail","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/{slug}/related":{"get":{"operationId":"GamesController_related","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/{slug}/plays":{"post":{"operationId":"GamesController_play","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/{slug}/rating":{"put":{"operationId":"GamesController_rate","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/{slug}/rating/me":{"get":{"operationId":"GamesController_myRating","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["games"]}},"/v1/games/{slug}/reports":{"post":{"operationId":"GamesController_report","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"201":{"description":""}},"tags":["games"]}},"/v1/categories":{"get":{"operationId":"CategoriesController_list","parameters":[],"responses":{"200":{"description":""}},"tags":["categories"]}},"/v1/categories/{slug}":{"get":{"operationId":"CategoriesController_get","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["categories"]}},"/v1/search":{"get":{"operationId":"SearchController_find","parameters":[],"responses":{"200":{"description":""}},"tags":["search"]}},"/v1/search/suggest":{"get":{"operationId":"SearchController_suggest","parameters":[],"responses":{"200":{"description":""}},"tags":["search"]}},"/v1/search/trending":{"get":{"operationId":"SearchController_trending","parameters":[],"responses":{"200":{"description":""}},"tags":["search"]}},"/v1/me/favorites":{"get":{"operationId":"MeController_favorites","parameters":[],"responses":{"200":{"description":""}},"tags":["me"]}},"/v1/me/favorites/{slug}":{"put":{"operationId":"MeController_addFavorite","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["me"]},"delete":{"operationId":"MeController_removeFavorite","parameters":[{"name":"slug","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["me"]}},"/v1/me/recent":{"get":{"operationId":"MeController_recent","parameters":[],"responses":{"200":{"description":""}},"tags":["me"]}},"/v1/me/merge-guest":{"post":{"operationId":"MeController_merge","parameters":[],"responses":{"200":{"description":""}},"tags":["me"]}},"/v1/me/export":{"get":{"operationId":"MeController_export","parameters":[],"responses":{"200":{"description":""}},"tags":["me"]}},"/v1/me/delete":{"post":{"operationId":"MeController_deleteAccount","parameters":[],"responses":{"200":{"description":""}},"tags":["me"]}},"/v1/admin/stats":{"get":{"operationId":"AdminController_stats","parameters":[],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/games":{"get":{"operationId":"AdminController_games","parameters":[],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/games/{id}/status":{"post":{"operationId":"AdminController_setStatus","parameters":[{"name":"id","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/games/{id}/license/verify":{"post":{"operationId":"AdminController_verifyLicense","parameters":[{"name":"id","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/games/{id}/versions/{versionId}/activate":{"post":{"operationId":"AdminController_activate","parameters":[{"name":"id","required":true,"in":"path","schema":{"type":"string"}},{"name":"versionId","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/reports":{"get":{"operationId":"AdminController_reports","parameters":[{"name":"status","required":true,"in":"query","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/reports/{id}":{"patch":{"operationId":"AdminController_patchReport","parameters":[{"name":"id","required":true,"in":"path","schema":{"type":"string"}}],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/admin/audit-logs":{"get":{"operationId":"AdminController_auditLogs","parameters":[],"responses":{"200":{"description":""}},"tags":["admin"]}},"/v1/seo/sitemap":{"get":{"operationId":"SeoController_sitemap","parameters":[],"responses":{"200":{"description":""}},"tags":["seo"]}}},"info":{"title":"Magic Games API","description":"","version":"1.0","contact":{}},"tags":[],"servers":[],"components":{"securitySchemes":{"cookie":{"type":"apiKey","in":"cookie","name":"mg_session"}},"schemas":{}}}
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "HealthController_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/session": {
+      "get": {
+        "operationId": "AuthController_session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/games": {
+      "get": {
+        "operationId": "GamesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/home": {
+      "get": {
+        "operationId": "GamesController_home",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/random": {
+      "get": {
+        "operationId": "GamesController_random",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/lookup": {
+      "get": {
+        "operationId": "GamesController_lookup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/{slug}": {
+      "get": {
+        "operationId": "GamesController_detail",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/{slug}/related": {
+      "get": {
+        "operationId": "GamesController_related",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/{slug}/plays": {
+      "post": {
+        "operationId": "GamesController_play",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/{slug}/rating": {
+      "put": {
+        "operationId": "GamesController_rate",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/{slug}/rating/me": {
+      "get": {
+        "operationId": "GamesController_myRating",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/games/{slug}/reports": {
+      "post": {
+        "operationId": "GamesController_report",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/v1/categories": {
+      "get": {
+        "operationId": "CategoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "categories"
+        ]
+      }
+    },
+    "/v1/categories/{slug}": {
+      "get": {
+        "operationId": "CategoriesController_get",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "categories"
+        ]
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "operationId": "SearchController_find",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/v1/search/suggest": {
+      "get": {
+        "operationId": "SearchController_suggest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/v1/search/trending": {
+      "get": {
+        "operationId": "SearchController_trending",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/v1/me/favorites": {
+      "get": {
+        "operationId": "MeController_favorites",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/v1/me/favorites/{slug}": {
+      "put": {
+        "operationId": "MeController_addFavorite",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      },
+      "delete": {
+        "operationId": "MeController_removeFavorite",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/v1/me/recent": {
+      "get": {
+        "operationId": "MeController_recent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/v1/me/merge-guest": {
+      "post": {
+        "operationId": "MeController_merge",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/v1/me/export": {
+      "get": {
+        "operationId": "MeController_export",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/v1/me/delete": {
+      "post": {
+        "operationId": "MeController_deleteAccount",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "me"
+        ]
+      }
+    },
+    "/v1/admin/stats": {
+      "get": {
+        "operationId": "AdminController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/games": {
+      "get": {
+        "operationId": "AdminController_games",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/games/{id}/status": {
+      "post": {
+        "operationId": "AdminController_setStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/games/{id}/license/verify": {
+      "post": {
+        "operationId": "AdminController_verifyLicense",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/games/{id}/versions/{versionId}/activate": {
+      "post": {
+        "operationId": "AdminController_activate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "versionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/reports": {
+      "get": {
+        "operationId": "AdminController_reports",
+        "parameters": [
+          {
+            "name": "status",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/reports/{id}": {
+      "patch": {
+        "operationId": "AdminController_patchReport",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/audit-logs": {
+      "get": {
+        "operationId": "AdminController_auditLogs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/users": {
+      "get": {
+        "operationId": "AdminController_users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/scores": {
+      "get": {
+        "operationId": "AdminController_scores",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/scores/{id}": {
+      "delete": {
+        "operationId": "AdminController_deleteScore",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/seo/sitemap": {
+      "get": {
+        "operationId": "SeoController_sitemap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "seo"
+        ]
+      }
+    },
+    "/v1/games/{slug}/scores": {
+      "post": {
+        "operationId": "ScoresController_submit",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "scores"
+        ]
+      }
+    },
+    "/v1/games/{slug}/leaderboard": {
+      "get": {
+        "operationId": "ScoresController_leaderboard",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "scores"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Magic Games API",
+    "description": "",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "mg_session"
+      }
+    },
+    "schemas": {}
+  }
+}
