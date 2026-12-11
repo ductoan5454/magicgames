@@ -20,13 +20,14 @@ export class GamesService {
 
   cards(rows: Parameters<typeof toCard>[0][]): GameCard[] { return rows.map((r) => toCard(r, this.cfg.GAME_HOST_URL)); }
 
-  async list(q: { category?: string; tag?: string; sort: SortKey; mobile?: boolean; original?: boolean; limit: number; cursor?: string }) {
+  async list(q: { category?: string; tag?: string; sort: SortKey; mobile?: boolean; original?: boolean; featured?: boolean; limit: number; cursor?: string }) {
     const where: Prisma.GameWhereInput = {
       ...publicWhere(),
       ...(q.category ? { categories: { some: { category: { slug: q.category, isHidden: false } } } } : {}),
       ...(q.tag ? { tags: { some: { tag: { slug: q.tag } } } } : {}),
       ...(q.mobile ? { mobileFriendly: true } : {}),
       ...(q.original ? { isOriginal: true } : {}),
+      ...(q.featured ? { featured: true } : {}),
     };
     const rows = await this.db.game.findMany({
       where, select: cardSelect, orderBy: ORDER[q.sort], take: q.limit + 1,

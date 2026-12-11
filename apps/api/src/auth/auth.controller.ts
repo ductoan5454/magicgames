@@ -52,6 +52,13 @@ export class AuthController {
     return { ok: true };
   }
 
+  /** Always 200: returns the signed-in user or null (avoids noisy 401s for guests). */
+  @Get('session')
+  session(@Req() req: AppRequest) {
+    const u = req.user;
+    return { user: u ? { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles, isStaff: hasPermission(u.roles, 'games:read_all') } : null };
+  }
+
   @Get('me')
   @UseGuards(AuthRequiredGuard)
   me(@Req() req: AppRequest) {

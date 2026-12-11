@@ -16,6 +16,7 @@ const ListSchema = z.object({
   sort: z.enum(['newest', 'popular', 'rating', 'title']).default('newest'),
   mobile: z.enum(['true', 'false']).optional().transform((v) => v === 'true'),
   original: z.enum(['true', 'false']).optional().transform((v) => v === 'true'),
+  featured: z.enum(['true', 'false']).optional().transform((v) => v === 'true'),
   limit: z.coerce.number().int().min(1).max(60).default(24),
   cursor: z.string().uuid().optional(),
 });

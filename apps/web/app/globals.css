@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens (brand: Primary #7C3AED, Secondary #06B6D4, Dark #0B1020, Light #F8FAFC, Success #22C55E) */
+@theme {
+  --color-primary: #7C3AED;
+  --color-secondary: #06B6D4;
+  --color-success: #22C55E;
+  --color-bg: var(--mg-bg);
+  --color-fg: var(--mg-fg);
+  --color-surface: var(--mg-surface);
+  --color-surface-2: var(--mg-surface-2);
+  --color-line: var(--mg-line);
+  --color-muted: var(--mg-muted);
+  /* Text-safe variant of the brand primary (WCAG AA contrast on both themes) */
+  --color-accent: var(--mg-accent);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --mg-bg: #F8FAFC; --mg-fg: #0F172A; --mg-surface: #FFFFFF; --mg-surface-2: #EEF2F7; --mg-line: #E2E8F0; --mg-muted: #526077; --mg-accent: #6D28D9;
+  color-scheme: light;
+}
+.dark {
+  --mg-bg: #0B1020; --mg-fg: #F1F5F9; --mg-surface: #121933; --mg-surface-2: #1B2343; --mg-line: #26304F; --mg-muted: #9AA6BF; --mg-accent: #B79CFF;
+  color-scheme: dark;
+}
+
+html, body { background: var(--mg-bg); color: var(--mg-fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+
+@layer components {
+  .icon-btn { @apply inline-flex h-10 w-10 items-center justify-center rounded-full text-fg/80 transition hover:bg-surface-2 hover:text-fg; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary font-semibold text-white shadow transition hover:brightness-110 disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium text-fg/85 transition hover:bg-surface-2 hover:text-fg disabled:opacity-60; }
+  .menu { @apply absolute z-50 mt-2 min-w-44 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-xl; }
+  .menu-item { @apply flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-surface-2; }
+  .badge { @apply rounded-md px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide; }
+  .input { @apply w-full rounded-xl border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30; }
+  .prose-mg { @apply space-y-3 leading-relaxed text-fg/90; }
+  .prose-mg h2 { @apply mt-6 text-lg font-bold text-fg; }
+  .prose-mg ul { @apply list-disc space-y-1 pl-5; }
+  .prose-mg ol { @apply list-decimal space-y-1 pl-5; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
