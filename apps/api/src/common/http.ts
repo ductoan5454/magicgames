@@ -58,6 +58,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
       res.status(err.getStatus()).json({ ...(payload as object), requestId: req.requestId });
       return;
     }
+    // body-parser / http-errors (e.g. 413 payload too large, 400 malformed JSON)
+    const he = err as { status?: unknown; expose?: unknown; type?: unknown };
+    if (typeof he.status === 'number' && he.status >= 400 && he.status < 500 && he.expose === true) {
+      res.status(he.status).json({ error: typeof he.type === 'string' ? he.type.replace(/\./g, '_') : 'bad_request', requestId: req.requestId });
+      return;
+    }
     this.logger.error({ msg: 'unhandled_error', requestId: req.requestId, error: err instanceof Error ? err.message : String(err) }, err instanceof Error ? err.stack : undefined, 'exception');
     res.status(500).json({ error: 'internal_error', requestId: req.requestId });
   }
