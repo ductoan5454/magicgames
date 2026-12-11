@@ -5,7 +5,8 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 ## Completed (Implemented + Tested)
 - Phase 0: environment audit, version check, docs, ADRs 0001–0005, git baseline (local repo, no remote yet).
 - Monorepo (pnpm 10, TS strict). Packages: game-sdk (protocol v1), game-engine.
-- 6 Originals: Glow Serpent, Rune Memory, Crystal Slide, Arcane Merge, Mana Sweeper, Spell Breaker (logic unit-tested, playable via keyboard/mouse/touch, gamepad where declared).
+- 10 Originals: Glow Serpent, Rune Memory, Crystal Slide, Arcane Merge, Mana Sweeper, Spell Breaker, Rune Solitaire, Potion Match, Block Garden, Wisp Glide (logic unit-tested, playable via keyboard/mouse/touch, gamepad where declared). Genre mechanics only; names, art, levels and rules variants are our own.
+- Import Center (`/admin/import`): owner uploads open-source games; ZIP safety checks, license allowlist, IMPORTED → verify → publish, credits shown publicly (see GAME-IMPORT-GUIDE).
 - Game host (isolated origin, strict headers, traversal-safe).
 - API: auth/sessions/lockout, catalog, home (real-data sections), search (FTS + trigram + aggregated analytics), favorites/recent/merge, ratings, reports, plays (dedup), data export/delete, admin workflow (state machine, publish gate, license verify, rollback, reports, audit), RBAC, CSRF, rate limits, health, OpenAPI.
 - Web: home, game page + sandboxed player, categories, listings, search, favorites, recent, login/register/account, legal pages, EN/VI UI, dark/light/system, SEO (metadata, canonical, OG, JSON-LD, sitemap, robots, real 404, noindex variants), nonce CSP.
@@ -19,19 +20,19 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 ## Test results (latest run)
 | Suite | Result |
 |---|---|
-| SDK + engine + originals + game host unit | 7 + 4 + 20 + 2 passed |
-| API unit + integration (PostgreSQL 16) | 47 / 47 passed (incl. TOTP RFC 6238 vectors, 2FA sign-in, replay, lockout, recovery codes) |
+| SDK + engine + originals + game host unit | 7 + 4 + 44 + 3 passed |
+| API unit + integration (PostgreSQL 16) | 57 / 57 passed (incl. TOTP vectors, 2FA, Import Center: zip-slip, symlink, zip bomb, file types, license policy, import → verify → publish) |
 | Typecheck (sdk, engine, originals, api, web) | clean |
 | `next build` | success |
-| E2E Playwright against Docker stack (desktop + mobile, 2 web workers) | 18 / 18 passed (incl. admin + leaderboard flows; axe WCAG 2.2 AA light & dark on public and admin pages: 0 serious/critical) |
+| E2E Playwright against Docker stack (desktop + mobile, 2 web workers) | 19 / 19 passed (incl. admin, leaderboard and Import Center flows; axe WCAG 2.2 AA light & dark on public and admin pages: 0 serious/critical) |
 | Backup → restore verify (encrypted + plain) | verified (counts equal) |
 | k6 smoke / baseline / stress | pass / pass / pass (100 VUs: page p95 459 ms, API p95 165 ms, 0 errors, after the web capacity fix; see PERFORMANCE-REPORT) |
 
 ## In progress
-Nothing running. Next: Import Center (waiting for the owner to choose game sources), category/tag CRUD.
+Nothing running. Waiting for the owner to approve the candidate open-source games (GAME-IMPORT-GUIDE). Next: category/tag CRUD, Import Center hardening.
 
 ## Not done / Pending
-Role management UI (owner decided: single admin for now) · category/tag CRUD · import center (ZIP/JSON/CSV/XML/provider APIs) · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP) · Google OAuth (credentials).
+Role management UI (owner decided: single admin for now) · category/tag CRUD · bulk import (JSON/CSV/XML/provider APIs), ClamAV + headless health check · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP) · Google OAuth (credentials).
 
 ## Blocked (needs owner)
 - Production server access, domains (site + separate game host), TLS.

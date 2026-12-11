@@ -23,3 +23,5 @@ docker compose run --rm -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... migrate node di
 
 ## Environment variables
 See `.env.example` (all runtime; images are environment-agnostic).
+
+Imported game builds are stored in the `imported-games` Docker volume (written by `api`, read-only in `game-host`). It is not in the database: `scripts/backup.sh` archives it separately, and moving to another server means copying this volume too.
