@@ -15,6 +15,10 @@ const EnvSchema = z.object({
   COOKIE_SECURE: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
   /** Salt for hashing IPs / client ids in logs. Must be set in production. */
   HASH_SALT: z.string().min(16).default('dev-only-salt-change-me'),
+  /** Shared secret the web server sends on server-side fetches so SSR traffic is not rate-limited as one client. */
+  INTERNAL_API_TOKEN: z.string().min(32).optional(),
+  /** Global per-client request budget per minute (route-specific limits still apply). */
+  RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(10).max(100_000).default(300),
   SWAGGER_ENABLED: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   TRUST_PROXY: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),

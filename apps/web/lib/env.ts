@@ -7,5 +7,7 @@ export function serverEnv() {
     gameHostUrl: (process.env.GAME_HOST_URL ?? 'http://localhost:4100').replace(/\/$/, ''),
     /** Search engines may index only when explicitly enabled (avoid indexing staging). */
     allowIndexing: process.env.ALLOW_INDEXING === 'true',
+    /** Sent only on server-side API calls (never exposed to the browser). */
+    internalToken: process.env.INTERNAL_API_TOKEN,
   };
 }

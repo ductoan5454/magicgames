@@ -1,0 +1,6 @@
+# SEO strategy
+- **URL policy (decided):** English canonical, unprefixed: `/game/<slug>`, `/category/<slug>`, later `/tag/`, `/collection/`, `/developer/`, `/guides/`, `/blog/`. Future locales prefixed (`/vi/…`) with hreflang + self-canonical (ADR 0005). One indexable URL per content item.
+- **Implemented:** SSR HTML; per-page title/description; canonical; Open Graph/Twitter; JSON-LD WebSite (+SearchAction), Organization, VideoGame (AggregateRating only when real ratings exist), BreadcrumbList; sitemap with only published + licensed games and non-empty categories; robots (staging fully disallowed unless `ALLOW_INDEXING=true`); real 404 for unknown games; `noindex,follow` for search results, sort variants and pagination; empty categories noindexed and excluded.
+- **Quality gate (publishing):** verified license, active build, description ≥ 200 chars, short description ≥ 50, how-to-play present, ≥ 1 category, no open broken reports. Content must describe the real gameplay (Originals' content is written from the actual game rules).
+- **Not done:** redirect manager (301/410), image sitemap, Search Console API (no simulated numbers will be shown before it is connected), internal-link suggestions, broken-link crawler, CWV RUM.
+- **Never:** cloaking, doorway pages, keyword stuffing, fake reviews/ratings, mass low-quality AI pages, empty tag/filter pages.

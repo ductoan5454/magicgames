@@ -58,7 +58,9 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       HASH_SALT: ${HASH_SALT:?set HASH_SALT in .env}
       SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN in .env}
       TRUST_PROXY: "true"
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-300}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     depends_on: { migrate: { condition: service_completed_successfully } }
     networks: [backend]
@@ -72,6 +74,7 @@ services:
     environment:
       SITE_URL: ${SITE_URL:-http://localhost:3000}
       API_INTERNAL_URL: http://api:4000
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN}
       GAME_HOST_URL: ${GAME_HOST_URL:-http://localhost:4100}
       ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
