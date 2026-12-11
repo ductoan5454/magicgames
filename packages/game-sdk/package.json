@@ -1,0 +1,16 @@
+{
+  "name": "@magic-games/game-sdk",
+  "version": "1.0.0",
+  "description": "Magic Games SDK: postMessage bridge between a sandboxed game and the Magic Games player.",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts", "./protocol": "./src/protocol.ts" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "5.1.2" }
+}

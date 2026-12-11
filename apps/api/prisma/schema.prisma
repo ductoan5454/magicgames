@@ -1,0 +1,413 @@
+// Magic Games – MVP schema (Phase 1–2). Only modules that are actually implemented have tables.
+// See docs/DATABASE.md for the full roadmap entity list.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  extensions = [pg_trgm]
+  provider = "postgresql"
+}
+
+// ───────────── Identity & access ─────────────
+
+enum RoleKey {
+  SUPER_ADMIN
+  ADMIN
+  GAME_MANAGER
+  CONTENT_EDITOR
+  SEO_MANAGER
+  MODERATOR
+  MARKETING_MANAGER
+  DEVELOPER
+  ANALYST
+  SUPPORT
+  PLAYER
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String
+  displayName  String     @db.VarChar(40)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  lastLoginAt  DateTime?
+  failedLogins Int        @default(0)
+  lockedUntil  DateTime?
+  roles        UserRole[]
+  sessions     Session[]
+  favorites    Favorite[]
+  recent       RecentlyPlayed[]
+  ratings      Rating[]
+
+  @@map("users")
+}
+
+model UserRole {
+  userId    String   @db.Uuid
+  role      RoleKey
+  grantedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@map("user_roles")
+}
+
+/// Opaque server-side sessions. Only a SHA-256 hash of the token is stored.
+model Session {
+  id         String   @id @default(uuid()) @db.Uuid
+  tokenHash  String   @unique
+  userId     String   @db.Uuid
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+// ───────────── Catalog ─────────────
+
+enum GameStatus {
+  DRAFT
+  IMPORTED
+  PENDING_REVIEW
+  APPROVED
+  PUBLISHED
+  UNPUBLISHED
+  BROKEN
+  SUSPENDED
+  LICENSE_EXPIRED
+  ARCHIVED
+}
+
+enum GameEngine {
+  CANVAS
+  PHASER
+  PIXI
+  WASM
+  UNITY_WEBGL
+  GODOT
+  CONSTRUCT
+  GDEVELOP
+  HTML5
+  EXTERNAL_IFRAME
+}
+
+enum AgeRating {
+  EVERYONE
+  EVERYONE_10
+  TEEN
+  MATURE
+}
+
+enum Orientation {
+  ANY
+  PORTRAIT
+  LANDSCAPE
+}
+
+model Developer {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique
+  name      String
+  website   String?
+  createdAt DateTime @default(now())
+  games     Game[]
+
+  @@map("developers")
+}
+
+model Provider {
+  id        String   @id @default(uuid()) @db.Uuid
+  key       String   @unique
+  name      String
+  enabled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  games     Game[]
+
+  @@map("providers")
+}
+
+model Game {
+  id               String        @id @default(uuid()) @db.Uuid
+  slug             String        @unique
+  title            String        @db.VarChar(120)
+  shortDescription String        @db.VarChar(300)
+  description      String
+  howToPlay        String[]
+  controls         Json
+  tips             String[]
+  features         String[]
+  status           GameStatus    @default(DRAFT)
+  engine           GameEngine    @default(HTML5)
+  isOriginal       Boolean       @default(false)
+  featured         Boolean       @default(false)
+  mobileFriendly   Boolean       @default(false)
+  multiplayer      Boolean       @default(false)
+  orientation      Orientation   @default(ANY)
+  ageRating        AgeRating     @default(EVERYONE)
+  accentColor      String?       @db.VarChar(9)
+  developerId      String?       @db.Uuid
+  providerId       String?       @db.Uuid
+  sourceGameId     String?
+  sourceUrl        String?
+  /// Real counters, incremented only by accepted play events / ratings.
+  playCount        Int           @default(0)
+  ratingSum        Int           @default(0)
+  ratingCount      Int           @default(0)
+  publishedAt      DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  deletedAt        DateTime?
+  developer        Developer?    @relation(fields: [developerId], references: [id])
+  provider         Provider?     @relation(fields: [providerId], references: [id])
+  versions         GameVersion[]
+  categories       GameCategory[]
+  tags             GameTag[]
+  license          License?
+  favorites        Favorite[]
+  recent           RecentlyPlayed[]
+  ratings          Rating[]
+  plays            GamePlay[]
+  reports          GameReport[]
+  /// Generated column (see init migration): weighted tsvector of title/short/description.
+  searchVector     Unsupported("tsvector")? @map("search_vector")
+
+  @@unique([providerId, sourceGameId])
+  @@index([searchVector], type: Gin, map: "games_search_vector_idx")
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "games_title_trgm_idx")
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([status, playCount(sort: Desc)])
+  @@index([status, featured])
+  @@index([developerId])
+  @@map("games")
+}
+
+/// Immutable build versions; exactly one is active. Rollback = activate an older version.
+model GameVersion {
+  id         String   @id @default(uuid()) @db.Uuid
+  gameId     String   @db.Uuid
+  version    String   @db.VarChar(40)
+  entryPath  String
+  thumbPath  String?
+  sha256     String?  @db.Char(64)
+  sizeBytes  Int?
+  isActive   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, version])
+  @@index([gameId, isActive])
+  @@map("game_versions")
+}
+
+model Category {
+  id          String         @id @default(uuid()) @db.Uuid
+  slug        String         @unique
+  name        String         @db.VarChar(60)
+  description String?
+  parentId    String?        @db.Uuid
+  sortOrder   Int            @default(0)
+  isHidden    Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  parent      Category?      @relation("CategoryTree", fields: [parentId], references: [id])
+  children    Category[]     @relation("CategoryTree")
+  games       GameCategory[]
+
+  @@index([parentId])
+  @@index([isHidden, sortOrder])
+  @@map("categories")
+}
+
+model GameCategory {
+  gameId     String   @db.Uuid
+  categoryId String   @db.Uuid
+  isPrimary  Boolean  @default(false)
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, categoryId])
+  @@index([categoryId])
+  @@map("game_categories")
+}
+
+model Tag {
+  id    String    @id @default(uuid()) @db.Uuid
+  slug  String    @unique
+  name  String    @db.VarChar(60)
+  games GameTag[]
+
+  @@map("tags")
+}
+
+model GameTag {
+  gameId String @db.Uuid
+  tagId  String @db.Uuid
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, tagId])
+  @@index([tagId])
+  @@map("game_tags")
+}
+
+// ───────────── Licensing ─────────────
+
+enum LicenseType {
+  OWNED
+  EXCLUSIVE
+  NON_EXCLUSIVE
+  REVENUE_SHARE
+  OPEN_SOURCE
+  PROVIDER_TERMS
+}
+
+model License {
+  id                  String      @id @default(uuid()) @db.Uuid
+  gameId              String      @unique @db.Uuid
+  type                LicenseType
+  copyrightOwner      String
+  proofReference      String?
+  distributionAllowed Boolean     @default(false)
+  selfHostAllowed     Boolean     @default(false)
+  adsAllowed          Boolean     @default(false)
+  territories         String[]    @default(["WORLDWIDE"])
+  attribution         String?
+  expiresAt           DateTime?
+  verifiedAt          DateTime?
+  verifiedById        String?     @db.Uuid
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  game                Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("licenses")
+}
+
+// ───────────── Player data ─────────────
+
+model Favorite {
+  userId    String   @db.Uuid
+  gameId    String   @db.Uuid
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([userId, gameId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("favorites")
+}
+
+model RecentlyPlayed {
+  userId       String   @db.Uuid
+  gameId       String   @db.Uuid
+  lastPlayedAt DateTime @default(now())
+  plays        Int      @default(1)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game         Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([userId, gameId])
+  @@index([userId, lastPlayedAt(sort: Desc)])
+  @@map("recently_played")
+}
+
+model Rating {
+  userId    String   @db.Uuid
+  gameId    String   @db.Uuid
+  value     Int      @db.SmallInt
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([userId, gameId])
+  @@index([gameId])
+  @@map("ratings")
+}
+
+/// One row per accepted play start (deduplicated per client per game per 30 min).
+/// Used for real play counts and trending. To be moved to batched analytics at scale.
+model GamePlay {
+  id        BigInt   @id @default(autoincrement())
+  gameId    String   @db.Uuid
+  userId    String?  @db.Uuid
+  clientId  String   @db.VarChar(64)
+  startedAt DateTime @default(now())
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, startedAt(sort: Desc)])
+  @@index([startedAt])
+  @@index([clientId, gameId, startedAt(sort: Desc)])
+  @@map("game_plays")
+}
+
+enum ReportReason {
+  NOT_LOADING
+  CRASHES
+  CONTROLS_BROKEN
+  INAPPROPRIATE
+  COPYRIGHT
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  TRIAGED
+  RESOLVED
+  REJECTED
+}
+
+model GameReport {
+  id        String       @id @default(uuid()) @db.Uuid
+  gameId    String       @db.Uuid
+  userId    String?      @db.Uuid
+  reason    ReportReason
+  details   String?      @db.VarChar(1000)
+  status    ReportStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  game      Game         @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([gameId])
+  @@map("game_reports")
+}
+
+// ───────────── Search analytics & audit ─────────────
+
+/// Aggregated per normalized query per day (not one row per search).
+model SearchQueryDaily {
+  day       DateTime @db.Date
+  query     String   @db.VarChar(100)
+  count     Int      @default(0)
+  noResults Int      @default(0)
+
+  @@id([day, query])
+  @@index([day, count(sort: Desc)])
+  @@map("search_queries_daily")
+}
+
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  actorId    String?  @db.Uuid
+  action     String   @db.VarChar(80)
+  resource   String   @db.VarChar(60)
+  resourceId String?  @db.VarChar(80)
+  oldValue   Json?
+  newValue   Json?
+  requestId  String?  @db.VarChar(64)
+  ip         String?  @db.VarChar(64)
+  createdAt  DateTime @default(now())
+
+  @@index([resource, resourceId])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

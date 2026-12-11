@@ -1,0 +1,49 @@
+{
+  "slug": "crystal-slide",
+  "title": "Crystal Slide",
+  "version": "1.0.0",
+  "shortDescription": "Slide numbered crystal tiles back into order on 3×3, 4×4 or 5×5 boards in as few moves as possible.",
+  "description": "Crystal Slide is a sliding-tile puzzle. The board is shuffled with random legal moves, so every puzzle is guaranteed to be solvable. Slide tiles into the empty space until they read in order from 1 in the top-left, with the gap in the bottom-right. Tiles already in their correct position glow cyan. Choose 3×3 for a quick puzzle or 5×5 for a long challenge; your fewest-moves record is kept per board size.",
+  "howToPlay": [
+    "Pick a board size: 3×3, 4×4 or 5×5.",
+    "Tap a tile in the same row or column as the gap to slide it (and any tiles between) toward the gap.",
+    "Arrange the tiles in order from 1 to the last number, left to right and top to bottom.",
+    "The puzzle is solved when the gap ends up in the bottom-right corner."
+  ],
+  "controls": {
+    "mouse": "Click a tile in line with the gap",
+    "touch": "Tap a tile, or swipe to push a tile into the gap",
+    "keyboard": "Arrow keys push the neighbouring tile into the gap"
+  },
+  "tips": [
+    "Solve the top row first, then the left column, and repeat on the smaller remaining board.",
+    "Place the last two tiles of a row together by rotating them around the gap.",
+    "Cyan tiles are already in the right place; try not to disturb them."
+  ],
+  "features": [
+    "Always-solvable shuffles",
+    "Three board sizes",
+    "Fewest-moves record per size",
+    "Mouse, touch, swipe and keyboard support"
+  ],
+  "categories": [
+    "puzzle",
+    "brain-games",
+    "number-games",
+    "classic-games"
+  ],
+  "tags": [
+    "sliding-puzzle",
+    "logic",
+    "numbers"
+  ],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#8B5CF6",
+  "motif": "tiles",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

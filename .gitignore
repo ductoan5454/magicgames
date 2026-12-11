@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+coverage/
+games/dist/
+apps/api/src/generated/
+*.log
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+backups/
+*.tsbuildinfo
+.DS_Store

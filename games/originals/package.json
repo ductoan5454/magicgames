@@ -1,0 +1,10 @@
+{
+  "name": "@magic-games/originals",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Magic Games Originals: first-party HTML5 games built on @magic-games/game-engine.",
+  "scripts": { "typecheck": "tsc -p tsconfig.json --noEmit", "test": "vitest run" },
+  "dependencies": { "@magic-games/game-engine": "workspace:*", "@magic-games/game-sdk": "workspace:*" },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "5.1.2" }
+}
