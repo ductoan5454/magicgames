@@ -22,6 +22,10 @@ const EnvSchema = z.object({
   SWAGGER_ENABLED: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   TRUST_PROXY: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+  /** Key material for encrypting TOTP secrets (≥ 32 random characters). Required in production. */
+  MFA_ENCRYPTION_KEY: z.string().min(32).optional(),
+  /** Staff (any admin permission) must have two-factor sign-in enabled to use admin endpoints. */
+  REQUIRE_STAFF_MFA: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;
@@ -35,6 +39,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const cfg = parsed.data;
   if (cfg.NODE_ENV === 'production' && cfg.HASH_SALT === 'dev-only-salt-change-me') {
     throw new Error('HASH_SALT must be set in production');
+  }
+  if (cfg.NODE_ENV === 'production' && !cfg.MFA_ENCRYPTION_KEY) {
+    throw new Error('MFA_ENCRYPTION_KEY must be set in production');
   }
   return cfg;
 }

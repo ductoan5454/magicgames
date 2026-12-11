@@ -86,7 +86,7 @@ export class MeController {
     const u = await this.db.user.findUniqueOrThrow({
       where: { id: req.user!.id },
       select: {
-        id: true, email: true, displayName: true, createdAt: true, lastLoginAt: true,
+        id: true, email: true, displayName: true, createdAt: true, lastLoginAt: true, totpEnabledAt: true,
         roles: { select: { role: true, grantedAt: true } },
         favorites: { select: { createdAt: true, game: { select: { slug: true, title: true } } } },
         recent: { select: { lastPlayedAt: true, plays: true, game: { select: { slug: true, title: true } } } },

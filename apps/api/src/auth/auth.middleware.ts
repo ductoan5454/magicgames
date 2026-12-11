@@ -14,7 +14,8 @@ export class AuthMiddleware implements NestMiddleware {
     if (token) {
       try {
         const r = await this.auth.resolve(token);
-        if (r) { req.user = r.user; req.sessionId = r.sessionId; }
+        if (r?.mfaPending) req.pendingMfa = { sessionId: r.sessionId, userId: r.user.id };
+        else if (r) { req.user = r.user; req.sessionId = r.sessionId; }
       } catch { /* treat as anonymous */ }
     }
     next();
