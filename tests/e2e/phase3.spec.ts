@@ -30,9 +30,20 @@ async function fromGame(page: Page, msgs: Array<Record<string, unknown>>) {
   }, msgs);
 }
 
-test('a signed-in player’s final score reaches the leaderboard', async ({ page }) => {
-  const name = `Ace ${uniq().slice(-4)}`;
-  await register(page, name);
+// Registration is rate-limited per IP (5/min), so the whole file shares one player account.
+const PLAYER = `Ace ${uniq().slice(-4)}`;
+let playerState: Awaited<ReturnType<import('@playwright/test').BrowserContext['storageState']>>;
+test.beforeAll(async ({ browser }) => {
+  const ctx = await browser.newContext();
+  await register(await ctx.newPage(), PLAYER);
+  playerState = await ctx.storageState();
+  await ctx.close();
+});
+
+test('a signed-in player’s final score reaches the leaderboard', async ({ browser }) => {
+  const ctx = await browser.newContext({ storageState: playerState });
+  const page = await ctx.newPage();
+  const name = PLAYER;
   await page.goto('/game/rune-memory');
   await expect(page.getByTestId('leaderboard')).toBeVisible();
   await page.getByTestId('play-button').click();
@@ -42,7 +53,8 @@ test('a signed-in player’s final score reaches the leaderboard', async ({ page
   await fromGame(page, [{ type: 'gameOver', score: 4321 }]);
   await expect(page.getByTestId('board-note')).toContainText('4,321');
   await expect(page.getByTestId('board-entries')).toContainText(name);
-  await expect(page.getByText('Your best: 4,321')).toBeVisible();
+  await expect(page.getByText(/Your best: [\d,]+/)).toBeVisible();
+  await ctx.close();
 });
 
 test('guests see the leaderboard with a sign-in prompt', async ({ page }) => {
@@ -50,10 +62,12 @@ test('guests see the leaderboard with a sign-in prompt', async ({ page }) => {
   await expect(page.getByTestId('leaderboard')).toContainText('Sign in to save your scores');
 });
 
-test('players cannot open the admin area', async ({ page }) => {
-  await register(page, 'Not Staff');
+test('players cannot open the admin area', async ({ browser }) => {
+  const ctx = await browser.newContext({ storageState: playerState });
+  const page = await ctx.newPage();
   await page.goto('/admin');
   await expect(page.getByTestId('admin-denied')).toBeVisible();
+  await ctx.close();
 });
 
 test.describe('admin', () => {
@@ -66,17 +80,20 @@ test.describe('admin', () => {
     await expect(page.getByTestId('admin-overview')).toContainText('PUBLISHED');
 
     await page.getByRole('link', { name: 'Games', exact: true }).click();
+    // Warm the page cache in every web worker (WEB_WORKERS) before changing anything.
+    const statuses = async () => Promise.all(Array.from({ length: 8 }, async () => (await page.request.get('/game/mana-sweeper')).status()));
+    expect(new Set(await statuses())).toEqual(new Set([200]));
     const row = page.getByTestId('admin-game-mana-sweeper');
     await expect(row.getByTestId('status')).toHaveText('PUBLISHED');
     await row.getByLabel('Change status: Mana Sweeper').selectOption('UNPUBLISHED');
     await row.getByRole('button', { name: 'Apply' }).click();
     await expect(row.getByTestId('status')).toHaveText('UNPUBLISHED');
-    expect((await page.request.get('/game/mana-sweeper')).status()).toBe(404); // cached page expired immediately
+    expect(new Set(await statuses())).toEqual(new Set([404])); // cache expired immediately in every worker
 
     await row.getByLabel('Change status: Mana Sweeper').selectOption('PUBLISHED');
     await row.getByRole('button', { name: 'Apply' }).click();
     await expect(row.getByTestId('status')).toHaveText('PUBLISHED');
-    expect((await page.request.get('/game/mana-sweeper')).status()).toBe(200);
+    expect(new Set(await statuses())).toEqual(new Set([200]));
 
     await page.getByRole('link', { name: 'Audit log' }).click();
     await expect(page.getByRole('table')).toContainText('game.status_change');

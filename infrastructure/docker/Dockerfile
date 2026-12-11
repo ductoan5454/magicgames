@@ -56,10 +56,12 @@ WORKDIR /app
 COPY --from=builder --chown=node:node /repo/apps/web/.next/standalone ./
 COPY --from=builder --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static
 COPY --from=builder --chown=node:node /repo/apps/web/public ./apps/web/public
+COPY --from=builder --chown=node:node /repo/apps/web/cluster.cjs ./apps/web/cluster.cjs
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 CMD wget -qO- http://127.0.0.1:3000/robots.txt >/dev/null || exit 1
-CMD ["node", "apps/web/server.js"]
+# WEB_WORKERS > 1 runs several server processes (Node cluster) with shared cache invalidation.
+CMD ["node", "apps/web/cluster.cjs"]
 
 # ─── Game host (isolated origin for game builds) ───
 FROM ${NODE_IMAGE} AS game-host

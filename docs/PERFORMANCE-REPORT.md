@@ -24,3 +24,17 @@ Bundle sizes (built): each Original game is 15–17 KiB minified JS; no game cod
 
 ## Re-run after Phase 3 (2026-12-11, restarted VM)
 Baseline (20 VUs, 60 s) on the same container type after a VM restart: **page p95 ≈ 506 ms, API p95 ≈ 165 ms, ~50 req/s, 0 % errors** (thresholds pass). To check whether Phase 3 caused the difference from the earlier 362 ms, the previous web image was rebuilt and measured under identical conditions: page p95 493 ms, API p95 179 ms, 48.9 req/s. The two builds are within noise, so the change comes from the host, not the code. Single-request render time is 10–15 ms per page, which puts one web process at roughly 70–100 req/s; more throughput needs more web processes (see Bottleneck step 1, plus a shared cache handler so admin cache expiry reaches every instance).
+
+## Fix for the stress latency miss (2026-12-11)
+**Diagnosis.** Native (no container) web at 20 VUs: page p95 172 ms, ~7 ms CPU per request. Same image in Docker with the compose limits: page p95 491 ms, ~12 ms CPU per request and 337 CFS throttling events in 60 s. Isolating each limit showed the 1-CPU quota was the main cause: Node's GC and libuv threads run beside the render thread and get throttled together. The CPU profile had no single hot spot in our code (React/Next rendering dominates), so the remedy is capacity, not a code rewrite.
+
+**Changes.** Web CPU limit 1 → 2, `--max-semi-space-size=32`, two Next.js worker processes per container with a cache handler that broadcasts tag invalidations between workers (ADR 0006).
+
+| Run (same container type, through the published port) | req/s | page p95 | API p95 | errors | thresholds |
+|---|---|---|---|---|---|
+| Stress 0→100 VUs, before | 83.9 | 1.27 s | 444 ms | 0 % | fail |
+| Stress, 2 CPUs + GC tuning, 1 worker | 112.7 | 753 ms | 210 ms | 0 % | pass (thin margin) |
+| **Stress, 2 CPUs + GC tuning, 2 workers (new default)** | **154.7** | **459 ms** | **165 ms** | **0 %** | **pass** |
+| Baseline 20 VUs, new default | 78.5 | 121 ms | 46 ms | 0 % | pass |
+
+These numbers come from a 4-vCPU cloud dev container where k6, PostgreSQL, the API and the web share the CPUs. They are not a capacity statement for the production server; re-run `scripts/benchmark.sh stress` there.

@@ -21,9 +21,9 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 | API unit + integration (PostgreSQL 16) | 34 / 34 passed |
 | Typecheck (sdk, engine, originals, api, web) | clean |
 | `next build` | success |
-| E2E Playwright against Docker stack (desktop + mobile) | 17 / 17 passed (incl. admin + leaderboard flows; axe WCAG 2.2 AA light & dark on public and admin pages: 0 serious/critical) |
+| E2E Playwright against Docker stack (desktop + mobile, 2 web workers) | 17 / 17 passed (incl. admin + leaderboard flows; axe WCAG 2.2 AA light & dark on public and admin pages: 0 serious/critical) |
 | Backup → restore verify (encrypted + plain) | verified (counts equal) |
-| k6 smoke / baseline / stress | pass / pass / latency threshold fail at 100 VUs, 0 errors (see PERFORMANCE-REPORT) |
+| k6 smoke / baseline / stress | pass / pass / pass (100 VUs: page p95 459 ms, API p95 165 ms, 0 errors, after the web capacity fix; see PERFORMANCE-REPORT) |
 
 ## In progress
 Nothing running. Next: Phase 3 part 2 (MFA for staff, category/tag CRUD, role management, Import Center).
@@ -36,7 +36,6 @@ Staff MFA · role management UI · category/tag CRUD · import center (ZIP/JSON/
 - SMTP provider, Google OAuth credentials, legal review, ad accounts.
 
 ## Known issues
-- Web SSR saturates 1 vCPU at ~80 req/s mixed traffic (stress p95 1.27 s).
 - API image 771 MB (Prisma CLI) – slim it.
 - In-memory rate limiter (single instance only).
 - Prisma emits a spurious `search_vector DROP DEFAULT` in new migrations (remove by hand).
@@ -47,4 +46,4 @@ See `docs/adr/`. Notable: NestJS 11 (not ESM-only 12), Prisma 7 with pg adapter,
 ## Next steps
 1. Staff MFA (TOTP) and role management UI.
 2. Import Center with isolated worker + Redis/BullMQ; ZIP security pipeline.
-3. Web scaling: multiple web instances need a shared Next cache handler (Redis) so admin cache expiry reaches every instance; then re-run stress.
+3. Web scaling beyond one host: Redis-backed cache handler (ADR 0006), then several web containers behind nginx.

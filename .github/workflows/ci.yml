@@ -49,6 +49,7 @@ jobs:
           pnpm --filter @magic-games/game-engine test
           pnpm --filter @magic-games/originals test
           pnpm --filter @magic-games/game-host test
+          pnpm --filter @magic-games/web test
       - name: API integration tests (PostgreSQL)
         run: scripts/test-api.sh
       - name: Build web
