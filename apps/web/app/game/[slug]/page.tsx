@@ -10,6 +10,7 @@ import { formatCount } from '@/lib/format';
 import type { GameCard, GameDetail } from '@/lib/types';
 import { GamePlayer } from '@/components/game-player';
 import { GameActions } from '@/components/game-actions';
+import { Leaderboard } from '@/components/leaderboard';
 import { GameGrid } from '@/components/game-card';
 import { Section } from '@/components/section';
 
@@ -99,7 +100,9 @@ export default async function GamePage({ params }: Props) {
           {g.tips.length > 0 && <><h2>{t('game.tips')}</h2><ul>{g.tips.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
           {g.features.length > 0 && <><h2>{t('game.features')}</h2><ul>{g.features.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
         </div>
-        <aside className="h-fit rounded-2xl border border-line bg-surface p-5 text-sm" aria-labelledby="details-h">
+        <div className="h-fit space-y-5">
+        <Leaderboard slug={g.slug} />
+        <aside className="rounded-2xl border border-line bg-surface p-5 text-sm" aria-labelledby="details-h">
           <h2 id="details-h" className="mb-3 text-base font-bold">{t('game.details')}</h2>
           <dl className="space-y-2">
             <div><dt className="text-muted">{t('game.devices')}</dt><dd>{t('game.desktop')}{g.mobileFriendly ? `, ${t('game.mobile')}` : ''}</dd></div>
@@ -111,6 +114,7 @@ export default async function GamePage({ params }: Props) {
             {g.copyrightOwner && <div><dt className="text-muted">©</dt><dd>{g.copyrightOwner}{g.attribution ? ` · ${g.attribution}` : ''}</dd></div>}
           </dl>
         </aside>
+        </div>
       </div>
       {related.length > 0 && <div className="mt-10"><Section title={t('game.related')}><GameGrid games={related} /></Section></div>}
     </article>

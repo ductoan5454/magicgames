@@ -28,14 +28,16 @@ Legend: [x] done & tested · [~] partial · [ ] todo. Phases from the master pro
 - [ ] Leaderboards / Achievements / Multiplayer sidebar sections (hidden until implemented – Phase 7/9)
 
 ## Phase 3 – Admin (next)
-- [ ] Admin UI (separate app or `/admin` with MFA): game list/edit, status transitions, license verification, version rollback, reports triage, audit viewer (API endpoints already exist and are tested)
+- [x] Admin UI at `/admin`: game list, status transitions, license verification, version rollback, reports triage, score moderation, users list, audit viewer (E2E tested)
+- [ ] Staff MFA (TOTP) before public launch
+- [x] Leaderboards (all-time/weekly, moderation) – scores are client-reported, see SECURITY.md
 - [ ] Category/tag/collection CRUD, merge, ordering (API + UI)
-- [ ] User & role management UI
+- [ ] Role management UI (users list done, read-only)
 - [ ] Import Center: ZIP upload → quarantine → validation (size, zip-bomb, zip-slip, file-type allowlist, malware scan via ClamAV) in an isolated worker → health check (headless browser) → review → publish
 - [ ] Media library, scheduled publishing, soft delete/restore, revision history
 
 ## Phase 4+ (see ROADMAP.md)
-SEO center & redirect manager · provider adapters & bulk import (BullMQ + Redis) · object storage (S3/R2) + CDN · analytics pipeline · consent + ads adapter · cloud saves, achievements, leaderboards · translated content & locale URLs · realtime/multiplayer · scaling.
+SEO center & redirect manager · provider adapters & bulk import (BullMQ + Redis) · object storage (S3/R2) + CDN · analytics pipeline · consent + ads adapter · cloud saves, achievements · translated content & locale URLs · realtime/multiplayer · scaling.
 
 ## Known gaps / tech debt
 - API image is 771 MB (Prisma CLI kept for migrations) – split a slim runtime image from the migrate image.

@@ -53,7 +53,7 @@ export class AdminController {
   @Get('games')
   @RequirePermission('games:read_all')
   async games(@Query(new ZodPipe(ListSchema)) q: z.infer<typeof ListSchema>) {
-    return this.db.game.findMany({
+    const rows = await this.db.game.findMany({
       where: { deletedAt: null, ...(q.status ? { status: q.status } : {}), ...(q.q ? { title: { contains: q.q, mode: 'insensitive' } } : {}) },
       orderBy: { updatedAt: 'desc' }, take: 200,
       select: {
@@ -63,6 +63,7 @@ export class AdminController {
         _count: { select: { reports: { where: { status: 'OPEN' } } } },
       },
     });
+    return rows.map((g) => ({ ...g, allowedTransitions: TRANSITIONS[g.status] }));
   }
 
   @Post('games/:id/status')

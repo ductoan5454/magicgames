@@ -31,6 +31,7 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
   const frame = useRef<HTMLIFrameElement>(null);
   const wrapper = useRef<HTMLDivElement>(null);
   const counted = useRef(false);
+  const playReq = useRef<Promise<unknown> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const send = useCallback((msg: HostToGameMessage) => {
@@ -41,8 +42,18 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     if (counted.current) return;
     counted.current = true;
     guest.addRecent(props.slug);
-    void api(`/v1/games/${props.slug}/plays`, { method: 'POST', body: { clientId: guest.clientId() } }).catch(() => undefined);
+    playReq.current = api(`/v1/games/${props.slug}/plays`, { method: 'POST', body: { clientId: guest.clientId() } }).catch(() => undefined);
   }, [props.slug]);
+
+  /** Signed-in players' final scores go to the leaderboard; the leaderboard panel listens for the result. */
+  const submitScore = useCallback(async (value: number) => {
+    if (!user || value <= 0) return;
+    await playReq.current;
+    try {
+      const r = await api<{ accepted: boolean; best: number; personalBest?: boolean }>(`/v1/games/${props.slug}/scores`, { method: 'POST', body: { score: value } });
+      window.dispatchEvent(new CustomEvent('mg:score', { detail: { slug: props.slug, score: value, ...r } }));
+    } catch { /* rate-limited or no recent play: the game still shows the score locally */ }
+  }, [user, props.slug]);
 
   useEffect(() => {
     if (phase === 'idle') return;
@@ -62,7 +73,8 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
         case 'gameStart': recordPlay(); setScore(null); setPaused(false); break;
         case 'gamePause': setPaused(true); break;
         case 'gameResume': setPaused(false); break;
-        case 'gameOver': if (msg.score !== undefined) setScore(msg.score); break;
+        case 'gameOver': if (msg.score !== undefined) { setScore(msg.score); void submitScore(msg.score); } break;
+        case 'submitScore': void submitScore(msg.score); break;
         case 'requestAd':
           // No ad provider is configured in this build (see Advertising Manager roadmap): report honestly.
           send({ type: 'adResult', requestId: msg.requestId, status: 'unavailable' });
@@ -73,7 +85,7 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [phase, props.gameOrigin, props.slug, send, recordPlay, muted, volume, user]);
+  }, [phase, props.gameOrigin, props.slug, send, recordPlay, submitScore, muted, volume, user]);
 
   useEffect(() => {
     if (props.orientation === 'ANY') return;

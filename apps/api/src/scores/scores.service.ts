@@ -29,7 +29,8 @@ export class ScoresService {
     if (!Number.isInteger(score) || score < 0 || score > MAX_SCORE) throw new UnprocessableEntityException({ error: 'invalid_score' });
     const gameId = await this.gameId(slug);
     const since = new Date(Date.now() - PLAY_WINDOW_HOURS * 3_600_000);
-    const played = await this.db.gamePlay.findFirst({ where: { gameId, userId, startedAt: { gte: since } }, select: { id: true } });
+    // recordPlay() refreshes recently_played for signed-in users on every start, even when the play count is deduplicated.
+    const played = await this.db.recentlyPlayed.findFirst({ where: { gameId, userId, lastPlayedAt: { gte: since } }, select: { userId: true } });
     if (!played) throw new UnprocessableEntityException({ error: 'no_recent_play' });
     if (score === 0) return { accepted: false, best: await this.best(gameId, userId) };
     const prevBest = await this.best(gameId, userId);

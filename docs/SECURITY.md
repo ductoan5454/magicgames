@@ -17,6 +17,9 @@
 | Containers | non-root `node` user, `cap_drop: ALL`, `no-new-privileges`, read-only root FS, resource limits, Postgres not published | compose |
 | Privacy | data export, account deletion (ratings removed from aggregates), aggregated search analytics, no third-party trackers | API integration |
 
+- Leaderboards: scores come from game code in the browser and **cannot be proven genuine**. Damage is bounded: signed-in users only, a recent play of that game by the same user is required, integer range 0…1e9 (DB CHECK), 10 submissions/min per client, staff can delete entries (audited), and the UI labels scores as unverified. Server-authoritative scoring needs per-game replay validation (future work).
+- Admin UI: tabs are hidden without the matching permission, but every action is authorized by `PermissionGuard` in the API (E2E: players get "no access"; API tests cover 401/403). Successful admin writes through `/api` expire the web data cache so takedowns apply on the next request.
+
 ## Known gaps (must close before public launch)
 - Admin MFA (TOTP/WebAuthn) – admin UI not built yet.
 - Redis-backed rate limiting for multi-instance; bot detection for play/rating abuse.

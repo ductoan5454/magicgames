@@ -1,3 +1,4 @@
+import { revalidateTag } from 'next/cache';
 import type { NextRequest } from 'next/server';
 import { serverEnv } from '@/lib/env';
 
@@ -37,6 +38,9 @@ async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[]
     else { const v = upstream.headers.get(h); if (v) out.set(h, v); }
   }
   if (!out.has('cache-control')) out.set('cache-control', 'no-store');
+  // A successful admin change (unpublish, takedown, version rollback...) must not linger in cached pages.
+  // Expires this instance's data cache; multi-instance deployments need a shared cache handler (SCALING-PLAN).
+  if (path[1] === 'admin' && req.method !== 'GET' && upstream.ok) revalidateTag('catalog', { expire: 0 });
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }
 
