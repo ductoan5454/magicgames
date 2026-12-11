@@ -45,6 +45,7 @@ model User {
   favorites    Favorite[]
   recent       RecentlyPlayed[]
   ratings      Rating[]
+  scores       Score[]
 
   @@map("users")
 }
@@ -179,6 +180,7 @@ model Game {
   ratings          Rating[]
   plays            GamePlay[]
   reports          GameReport[]
+  scores           Score[]
   /// Generated column (see init migration): weighted tsvector of title/short/description.
   searchVector     Unsupported("tsvector")? @map("search_vector")
 
@@ -410,4 +412,20 @@ model AuditLog {
   @@index([actorId, createdAt(sort: Desc)])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+/// Client-reported scores from the game SDK (signed-in players only). Not server-verified: see docs/SECURITY.md.
+model Score {
+  id        BigInt   @id @default(autoincrement())
+  gameId    String   @db.Uuid
+  userId    String   @db.Uuid
+  score     Int
+  createdAt DateTime @default(now())
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, score(sort: Desc)])
+  @@index([gameId, createdAt(sort: Desc)])
+  @@index([userId, gameId, createdAt(sort: Desc)])
+  @@map("scores")
 }

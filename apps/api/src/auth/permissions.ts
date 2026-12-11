@@ -25,3 +25,8 @@ export const ROLE_PERMISSIONS: Record<RoleKey, readonly Permission[]> = {
 export function hasPermission(roles: readonly RoleKey[], p: Permission): boolean {
   return roles.some((r) => ROLE_PERMISSIONS[r]?.includes(p));
 }
+
+/** Effective permissions for UI hints only; every endpoint still checks on the server. */
+export function permissionsFor(roles: readonly RoleKey[]): Permission[] {
+  return PERMISSIONS.filter((p) => hasPermission(roles, p));
+}

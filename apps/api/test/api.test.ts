@@ -290,3 +290,59 @@ describe('admin & RBAC', () => {
     await db.gameVersion.delete({ where: { id: v2.id } });
   });
 });
+
+describe('leaderboards', () => {
+  it('accepts scores only from signed-in players with a recent play, and ranks best per player', async () => {
+    const slug = 'rune-memory';
+    expect((await http.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: 10 })).status).toBe(401);
+    const ann = await signup('ann@test.local');
+    const bob = await signup('bob@test.local');
+    const noPlay = await ann.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: 50 });
+    expect(noPlay.status).toBe(422);
+    expect(noPlay.body.error).toBe('no_recent_play');
+    await ann.post(`/v1/games/${slug}/plays`).set(csrf).send({ clientId: 'client-ann-1' }).expect(200);
+    await bob.post(`/v1/games/${slug}/plays`).set(csrf).send({ clientId: 'client-bob-1' }).expect(200);
+    expect((await ann.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: -1 })).status).toBe(400);
+    expect((await ann.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: 1.5 })).status).toBe(400);
+    const first = await ann.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: 120 });
+    expect(first.body).toMatchObject({ accepted: true, best: 120, personalBest: true });
+    const lower = await ann.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: 80 });
+    expect(lower.body).toMatchObject({ accepted: true, best: 120, personalBest: false });
+    await bob.post(`/v1/games/${slug}/scores`).set(csrf).send({ score: 200 }).expect(200);
+
+    const board = await ann.get(`/v1/games/${slug}/leaderboard`);
+    expect(board.body.verified).toBe(false);
+    expect(board.body.entries.map((e: { displayName: string; score: number }) => [e.displayName, e.score])).toEqual([['bob', 200], ['ann', 120]]);
+    expect(board.body.entries[1].isMe).toBe(true);
+    expect(board.body.me).toEqual({ best: 120 });
+    const anon = await http.get(`/v1/games/${slug}/leaderboard?period=week`);
+    expect(anon.body.me).toBeNull();
+    expect(anon.body.entries[0]).not.toHaveProperty('userId');
+    expect((await http.get(`/v1/games/${slug}/leaderboard?period=year`)).status).toBe(400);
+    expect((await http.get('/v1/games/does-not-exist/leaderboard')).status).toBe(404);
+  });
+
+  it('lets moderators remove entries (audited) and blocks players from moderation', async () => {
+    const mod = await signup('mod@test.local');
+    const u = await db.user.findUniqueOrThrow({ where: { email: 'mod@test.local' } });
+    await db.userRole.create({ data: { userId: u.id, role: 'MODERATOR' } });
+    const list = await mod.get('/v1/admin/scores?game=rune-memory');
+    expect(list.status).toBe(200);
+    const bobEntry = list.body.find((s: { user: { displayName: string } }) => s.user.displayName === 'bob');
+    const player = await signup('eve@test.local');
+    expect((await player.delete(`/v1/admin/scores/${bobEntry.id}`).set(csrf)).status).toBe(403);
+    await mod.delete(`/v1/admin/scores/${bobEntry.id}`).set(csrf).expect(200);
+    const board = await http.get('/v1/games/rune-memory/leaderboard');
+    expect(board.body.entries.map((e: { displayName: string }) => e.displayName)).toEqual(['ann']);
+    expect(await db.auditLog.count({ where: { action: 'score.delete', resourceId: bobEntry.id } })).toBe(1);
+    expect((await mod.get('/v1/admin/users')).status).toBe(403); // MODERATOR lacks users:read
+  });
+
+  it('exposes effective permissions in the session for UI hints', async () => {
+    const mod = agent();
+    await mod.post('/v1/auth/login').set(csrf).send({ email: 'mod@test.local', password: 'correct horse battery' }).expect(200);
+    const s = await mod.get('/v1/auth/session');
+    expect(s.body.user.permissions).toEqual(expect.arrayContaining(['reports:read', 'reports:write']));
+    expect(s.body.user.permissions).not.toContain('games:publish');
+  });
+});

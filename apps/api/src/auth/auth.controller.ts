@@ -9,7 +9,7 @@ import { AuthRequiredGuard } from './guards';
 import { ZodPipe } from '../common/zod.pipe';
 import { APP_CONFIG, type AppConfig } from '../config';
 import type { AppRequest } from '../common/request-context';
-import { hasPermission } from './permissions';
+import { hasPermission, permissionsFor } from './permissions';
 
 const RegisterSchema = z.object({
   email: z.string().trim().email().max(254),
@@ -56,13 +56,13 @@ export class AuthController {
   @Get('session')
   session(@Req() req: AppRequest) {
     const u = req.user;
-    return { user: u ? { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles, isStaff: hasPermission(u.roles, 'games:read_all') } : null };
+    return { user: u ? { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles, isStaff: hasPermission(u.roles, 'games:read_all'), permissions: permissionsFor(u.roles) } : null };
   }
 
   @Get('me')
   @UseGuards(AuthRequiredGuard)
   me(@Req() req: AppRequest) {
     const u = req.user!;
-    return { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles, isStaff: hasPermission(u.roles, 'games:read_all') };
+    return { id: u.id, email: u.email, displayName: u.displayName, roles: u.roles, isStaff: hasPermission(u.roles, 'games:read_all'), permissions: permissionsFor(u.roles) };
   }
 }
