@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { createHmac } from 'node:crypto';
+import { crc32 } from 'node:zlib';
 
 /** RFC 6238 TOTP for the test, independent of the app's implementation. */
 function totpAtStep(secret: string, step: number): string {
@@ -46,6 +47,26 @@ async function signIn(page: Page, email: string, password: string, totpSecret?: 
     await page.getByTestId('mfa-submit').click();
   }
   await expect(page.getByTestId('user-menu')).toBeVisible();
+}
+
+/** Minimal ZIP writer (stored, no compression) so the test needs no extra dependency. */
+function makeZip(files: Record<string, string>): Buffer {
+  const locals: Buffer[] = [], centrals: Buffer[] = [];
+  let offset = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const data = Buffer.from(text), n = Buffer.from(name), crc = crc32(data);
+    const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(20, 4); local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(data.length, 18); local.writeUInt32LE(data.length, 22); local.writeUInt16LE(n.length, 26);
+    const central = Buffer.alloc(46); central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(20, 4); central.writeUInt16LE(20, 6);
+    central.writeUInt32LE(crc, 16); central.writeUInt32LE(data.length, 20); central.writeUInt32LE(data.length, 24); central.writeUInt16LE(n.length, 28);
+    central.writeUInt32LE(offset, 42);
+    locals.push(local, n, data); centrals.push(central, n);
+    offset += 30 + n.length + data.length;
+  }
+  const cd = Buffer.concat(centrals), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(Object.keys(files).length, 8); end.writeUInt16LE(Object.keys(files).length, 10);
+  end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, cd, end]);
 }
 
 /** Sends SDK messages from inside the real game iframe, exactly as a game would. */
@@ -171,5 +192,84 @@ test.describe.serial('admin', () => {
       const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     }
+  });
+
+  test('Import Center: upload an open-source game, verify its license, publish it with credits', async ({ page }) => {
+    test.skip(!adminSecret, 'needs the enrolment test above');
+    const slug = `e2e-import-${uniq()}`;
+    const zip = makeZip({
+      'pkg/index.html': '<!doctype html><html><head><title>Box</title></head><body><canvas id="c" width="200" height="100"></canvas><script src="game.js"></script></body></html>',
+      'pkg/game.js': 'const x = document.getElementById("c").getContext("2d"); x.fillStyle = "#0f0"; x.fillRect(10, 10, 50, 50); document.title = "box-ready";',
+      'pkg/LICENSE': 'MIT License\n\nCopyright (c) 2025 Test Author\n\nPermission is hereby granted, free of charge, to any person obtaining a copy...',
+      'pkg/thumb.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#0f0"/></svg>',
+    });
+    await signIn(page, ADMIN_EMAIL!, ADMIN_PASSWORD!, adminSecret);
+    await page.goto('/admin/import');
+    await page.locator('input[name=zip]').setInputFiles({ name: 'box.zip', mimeType: 'application/zip', buffer: zip });
+    await page.getByRole('button', { name: 'Check package' }).click();
+    await expect(page.getByTestId('import-report')).toContainText('passed the safety checks (4 files');
+    await expect(page.getByTestId('import-report')).toContainText('License files found: LICENSE');
+    const f = page.getByTestId('import-form');
+    await f.locator('[name=title]').fill('E2E Box');
+    await f.locator('[name=slug]').fill(slug);
+    await f.locator('[name=thumbnail]').selectOption('thumb.svg');
+    await f.locator('[name=shortDescription]').fill('A tiny MIT-licensed test game used to check the Magic Games Import Center.');
+    await f.locator('[name=description]').fill('This is a deliberately small open-source game used by the end-to-end test suite. '.repeat(4));
+    await f.locator('[name=howToPlay]').fill('Look at the green box.\nThat is all.');
+    await f.getByText('Arcade', { exact: true }).click();
+    await f.getByText('Casual', { exact: true }).click();
+    await f.locator('[name=developerName]').fill('Test Author');
+    await f.locator('[name=sourceUrl]').fill('https://example.com/box-game');
+    await f.locator('[name=codeLicense]').selectOption('MIT');
+    await f.locator('[name=assetLicense]').selectOption('CC0-1.0');
+    await f.locator('[name=copyrightOwner]').fill('Test Author');
+    await f.locator('[name=attribution]').fill('Box by Test Author, MIT License');
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      const r = await new AxeBuilder({ page }).include('[data-testid=admin-import]').analyze();
+      expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    }
+    await f.locator('[name=confirmRights]').check();
+    await f.getByRole('button', { name: 'Import game' }).click();
+    await expect(page.getByRole('status')).toContainText('was imported as IMPORTED');
+
+    await page.goto('/admin/games');
+    const row = page.getByTestId(`admin-game-${slug}`);
+    await expect(row.getByTestId('status')).toHaveText('IMPORTED');
+    expect((await page.request.get(`/game/${slug}`)).status()).toBe(404);
+    for (const next of ['PENDING_REVIEW', 'APPROVED']) {
+      await row.getByLabel('Change status: E2E Box').selectOption(next);
+      await row.getByRole('button', { name: 'Apply' }).click();
+      await expect(row.getByTestId('status')).toHaveText(next);
+    }
+    await row.getByLabel('Change status: E2E Box').selectOption('PUBLISHED');
+    await row.getByRole('button', { name: 'Apply' }).click();
+    await expect(page.getByRole('status')).toContainText('license_not_verified');
+    await row.getByRole('button', { name: 'Verify' }).click();
+    await expect(row).toContainText('verified');
+    await row.getByLabel('Change status: E2E Box').selectOption('PUBLISHED');
+    await row.getByRole('button', { name: 'Apply' }).click();
+    await expect(row.getByTestId('status')).toHaveText('PUBLISHED');
+
+    await page.goto(`/game/${slug}`);
+    const credits = page.getByTestId('credits');
+    await expect(credits).toContainText('Box by Test Author, MIT License');
+    await expect(credits.getByRole('link', { name: 'MIT License' })).toHaveAttribute('href', 'https://opensource.org/license/mit');
+    await expect(credits.getByRole('link', { name: 'Creative Commons Zero 1.0' })).toBeVisible();
+    await page.getByTestId('play-button').click();
+    const frame = page.frameLocator('[data-testid=game-frame]');
+    await expect(frame.locator('canvas#c')).toBeVisible();
+    // No SDK in this game: the player treats the loaded page as started (no load-timeout error, no pause button).
+    await expect(page.getByRole('toolbar', { name: 'Game controls' })).toBeVisible();
+    await expect(page.getByTestId('pause-button')).toHaveCount(0);
+    // The imported build is served from the isolated game origin, from the imported-games volume.
+    const src = await page.locator('[data-testid=game-frame]').getAttribute('src');
+    expect(src).toContain(`/g/${slug}/1.0.0/index.html`);
+    expect(new URL(src!).origin).not.toBe(new URL(page.url()).origin);
+
+    await page.goto('/admin/games');
+    await row.getByLabel('Change status: E2E Box').selectOption('UNPUBLISHED');
+    await row.getByRole('button', { name: 'Apply' }).click();
+    await expect(row.getByTestId('status')).toHaveText('UNPUBLISHED');
   });
 });

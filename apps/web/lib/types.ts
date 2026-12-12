@@ -7,7 +7,10 @@ export interface GameDetail extends GameCard {
   id: string; description: string; howToPlay: string[]; controls: Record<string, string>; tips: string[]; features: string[];
   engine: string; ageRating: string; orientation: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; status: string; version: string | null;
   playUrl: string | null; gameOrigin: string; developer: { slug: string; name: string } | null; copyrightOwner: string | null;
-  attribution: string | null; categories: Array<{ slug: string; name: string; isPrimary: boolean }>; tags: Array<{ slug: string; name: string }>;
+  attribution: string | null;
+  sdkIntegrated: boolean;
+  credits: { sourceUrl: string | null; codeLicense: LicenseRef | null; assetLicense: LicenseRef | null } | null;
+  categories: Array<{ slug: string; name: string; isPrimary: boolean }>; tags: Array<{ slug: string; name: string }>;
   publishedAt: string | null; updatedAt: string;
 }
 export interface Category { slug: string; name: string; gameCount: number; description?: string | null }
@@ -16,3 +19,4 @@ export interface HomeData {
   newReleases: GameCard[]; originals: GameCard[]; topMobile: GameCard[]; popularCategories: Category[];
 }
 export interface Paged<T> { items: T[]; nextCursor: string | null }
+export interface LicenseRef { spdx: string; name: string; url: string }

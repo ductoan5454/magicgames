@@ -38,7 +38,7 @@ test('category filter lists only games in that category', async ({ page }) => {
   await expect(page).toHaveURL(/\/category\/arcade/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Arcade Games');
   const titles = await page.getByTestId('game-card').locator('h3').allTextContents();
-  expect(titles.sort()).toEqual(['Glow Serpent', 'Spell Breaker']);
+  expect(titles.sort()).toEqual(['Glow Serpent', 'Spell Breaker', 'Wisp Glide']);
 });
 
 test('play a game in the sandboxed player; controls work; plays are counted', async ({ page }) => {

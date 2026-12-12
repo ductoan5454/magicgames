@@ -33,7 +33,9 @@ Legend: [x] done & tested · [~] partial · [ ] todo. Phases from the master pro
 - [x] Leaderboards (all-time/weekly, moderation) – scores are client-reported, see SECURITY.md
 - [ ] Category/tag/collection CRUD, merge, ordering (API + UI)
 - [ ] Role management UI (users list done, read-only)
-- [ ] Import Center: ZIP upload → quarantine → validation (size, zip-bomb, zip-slip, file-type allowlist, malware scan via ClamAV) in an isolated worker → health check (headless browser) → review → publish
+- [x] Import Center (owner uploads): ZIP validation (size, zip-bomb ratio, zip-slip, symlinks, file-type allowlist, entry point), license allowlist for code and assets, IMPORTED → review → verify → publish, credits on game page (API + E2E tested)
+- [ ] Import Center hardening: ClamAV scan and headless health check in an isolated worker, metadata editing, new versions of imported games, per-game subdomains
+- [x] 4 more Originals: Rune Solitaire, Potion Match, Block Garden, Wisp Glide
 - [ ] Media library, scheduled publishing, soft delete/restore, revision history
 
 ## Phase 4+ (see ROADMAP.md)

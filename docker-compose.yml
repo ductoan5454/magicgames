@@ -61,9 +61,12 @@ services:
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN in .env}
       MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?set MFA_ENCRYPTION_KEY in .env}
       REQUIRE_STAFF_MFA: ${REQUIRE_STAFF_MFA:-true}
+      IMPORT_MAX_ZIP_MB: ${IMPORT_MAX_ZIP_MB:-50}
+      IMPORT_MAX_UNPACKED_MB: ${IMPORT_MAX_UNPACKED_MB:-200}
       TRUST_PROXY: "true"
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-300}
       LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes: ["imported-games:/data/imported-games"]
     depends_on: { migrate: { condition: service_completed_successfully } }
     networks: [backend]
     deploy: { resources: { limits: { cpus: "1.0", memory: 512m } } }
@@ -98,6 +101,7 @@ services:
     build: { context: ., dockerfile: infrastructure/docker/Dockerfile, target: game-host }
     environment:
       GAME_HOST_FRAME_ANCESTORS: ${SITE_URL:-http://localhost:3000}
+    volumes: ["imported-games:/data/imported-games:ro"]
     ports: ["${GAMES_BIND:-127.0.0.1}:${GAMES_PORT:-4100}:4100"]
     networks: [frontend]
     deploy: { resources: { limits: { cpus: "0.5", memory: 256m } } }
@@ -121,3 +125,4 @@ networks:
 
 volumes:
   pgdata: {}
+  imported-games: {}

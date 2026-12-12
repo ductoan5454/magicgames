@@ -10,6 +10,8 @@ export interface Scene {
   onAction?(): void;
   onPointer?(p: PointerInfo): void;
   onKey?(code: string): void;
+  /** Key released (for hold-to-act controls). Also called for every held key when the window loses focus. */
+  onKeyUp?(code: string): void;
 }
 
 export interface GameOptions {
@@ -99,6 +101,10 @@ export class Game {
       if (e.code === 'Space' || e.code === 'Enter') this.scene.onAction?.();
       this.scene.onKey?.(e.code);
     });
+    const held = new Set<string>();
+    window.addEventListener('keydown', (e) => held.add(e.code));
+    window.addEventListener('keyup', (e) => { held.delete(e.code); this.scene.onKeyUp?.(e.code); });
+    window.addEventListener('blur', () => { held.forEach((c) => this.scene.onKeyUp?.(c)); held.clear(); });
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     this.canvas.addEventListener('pointerdown', (e) => {
       this.canvas.focus();
@@ -127,14 +133,17 @@ export class Game {
       if (this.longTimer) { clearTimeout(this.longTimer); this.longTimer = null; }
       const start = this.pointerStart;
       this.pointerStart = null;
-      if (this.paused || !start || this.longFired) return;
       const p = this.toLogical(e.clientX, e.clientY);
-      const dir = swipeDirection(p.x - start.x, p.y - start.y, 28);
-      if (dir && performance.now() - start.t < 600) this.scene.onDirection?.(dir);
-      this.scene.onPointer?.({ ...p, kind: 'up', button: e.button, pointerType: e.pointerType });
+      if (!this.paused && start && !this.longFired) {
+        const dir = swipeDirection(p.x - start.x, p.y - start.y, 28);
+        if (dir && performance.now() - start.t < 600) this.scene.onDirection?.(dir);
+        this.scene.onPointer?.({ ...p, kind: 'up', button: e.button, pointerType: e.pointerType });
+      }
+      // 'release' always follows, even after a long press or a cancel, so hold/drag controls never get stuck.
+      this.scene.onPointer?.({ ...p, kind: 'release', button: e.button, pointerType: e.pointerType });
     };
     this.canvas.addEventListener('pointerup', up);
-    this.canvas.addEventListener('pointercancel', () => { this.pointerStart = null; });
+    this.canvas.addEventListener('pointercancel', up);
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.pause(); });
     this.sdk.on('pause', () => this.pause());
     this.sdk.on('resume', () => this.resume());

@@ -831,6 +831,58 @@
           "scores"
         ]
       }
+    },
+    "/v1/admin/imports/licenses": {
+      "get": {
+        "operationId": "ImportsController_licenses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/imports/upload": {
+      "post": {
+        "operationId": "ImportsController_upload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Buffer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/imports": {
+      "post": {
+        "operationId": "ImportsController_create",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ]
+      }
     }
   },
   "info": {
@@ -849,6 +901,11 @@
         "name": "mg_session"
       }
     },
-    "schemas": {}
+    "schemas": {
+      "Buffer": {
+        "type": "object",
+        "properties": {}
+      }
+    }
   }
 }

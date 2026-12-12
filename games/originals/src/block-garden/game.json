@@ -1,0 +1,41 @@
+{
+  "slug": "block-garden",
+  "title": "Block Garden",
+  "version": "1.0.0",
+  "shortDescription": "Plant shaped flower beds on an 8×8 plot; complete rows and columns to make them bloom and clear.",
+  "description": "Block Garden is a relaxing placement puzzle with no timer and nothing falling. You get three flower-bed pieces at a time; drag each one onto the 8×8 garden plot. When a whole row or column is planted it blooms and clears, making room for more. Clear several lines with one piece for big bonuses, and keep clearing on consecutive turns to build a bloom streak. A new set of three arrives when you have planted all of them. The game ends when none of your pieces fit anywhere, so think ahead about where the big pieces will go.",
+  "howToPlay": [
+    "Drag one of the three beds from the tray onto the garden plot.",
+    "Fill a complete row or column to make it bloom and clear.",
+    "When all three beds are planted, three new ones appear.",
+    "Pieces cannot be rotated, so keep space for long and square beds.",
+    "The game ends when no remaining bed fits on the plot."
+  ],
+  "controls": {
+    "mouse": "Drag a bed onto the plot, or click a bed then click a spot",
+    "touch": "Drag a bed (it floats above your finger), or tap a bed then tap a spot",
+    "keyboard": "1-3 or Tab choose a bed, arrow keys move it, Space plants, P pauses"
+  },
+  "tips": [
+    "Keep one 3×3 area open for the large square bed.",
+    "Clearing a row and a column together scores far more than two separate clears.",
+    "Faded beds in the tray do not fit anywhere right now."
+  ],
+  "features": [
+    "No timer: think at your own pace",
+    "Line preview shows which rows and columns will bloom",
+    "Multi-line and streak bonuses",
+    "Drag, tap and keyboard controls"
+  ],
+  "categories": ["puzzle", "brain-games", "casual"],
+  "tags": ["blocks", "placement", "lines", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#4ADE80",
+  "motif": "garden",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

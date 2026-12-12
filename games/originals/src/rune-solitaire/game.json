@@ -1,0 +1,41 @@
+{
+  "slug": "rune-solitaire",
+  "title": "Rune Solitaire",
+  "version": "1.0.0",
+  "shortDescription": "Classic patience card game: build four suit foundations from Ace to King using alternating-colour tableau columns.",
+  "description": "Rune Solitaire is our take on the traditional Klondike patience game, dealt with rune-etched cards. Seven tableau columns hide cards face down; build them downward in alternating colours, reveal hidden cards, and move every card onto the four foundations from Ace to King. Choose Draw 1 for a relaxed game or Draw 3 for a harder challenge. Tap a card to send it to its best spot, drag to choose exactly where it goes, and undo freely. When every card is revealed the game finishes itself.",
+  "howToPlay": [
+    "Build each foundation by suit from Ace up to King.",
+    "In the tableau, place a card on one that is one rank higher and of the opposite colour.",
+    "Only a King (or a run starting with a King) can fill an empty column.",
+    "Tap the deck to draw cards; when it runs out, tap again to turn the waste pile over.",
+    "Move all 52 cards to the foundations to win."
+  ],
+  "controls": {
+    "mouse": "Click a card to auto-move it or drag it to a pile; click the deck to draw",
+    "touch": "Tap a card to auto-move it, or drag it to a pile; tap the deck to draw",
+    "keyboard": "Arrow keys move, Space picks up/places, A auto-moves, D draws, U undoes, N deals again, P pauses"
+  },
+  "tips": [
+    "Reveal face-down cards early: each flip earns points and opens options.",
+    "Keep empty columns until you have a King ready to fill them.",
+    "Do not rush cards to the foundations if you still need them to hold lower cards."
+  ],
+  "features": [
+    "Draw 1 and Draw 3 modes",
+    "Tap-to-move, drag-and-drop and keyboard play",
+    "Unlimited undo (last 50 moves)",
+    "Automatic finish when the game is solved"
+  ],
+  "categories": ["card-games", "solitaire", "classic-games", "casual"],
+  "tags": ["cards", "klondike", "patience"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#7C3AED",
+  "motif": "cards",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

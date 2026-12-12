@@ -21,14 +21,18 @@ async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[]
   // are client-controlled. Forward only that one so the API (TRUST_PROXY=true, 1 hop) rate-limits per client.
   const last = req.headers.get('x-forwarded-for')?.split(',').pop()?.trim();
   if (last && /^[0-9a-fA-F:.]{2,45}$/.test(last)) headers.set('x-forwarded-for', last);
+  // Game ZIP uploads (Import Center) are the only large bodies; the API re-checks size, session and permission.
+  const isUpload = req.method === 'POST' && path.join('/') === 'v1/admin/imports/upload';
+  const limit = isUpload ? serverEnv().importMaxZipBytes : MAX_BODY;
   let body: ArrayBuffer | undefined;
   if (!['GET', 'HEAD'].includes(req.method)) {
+    if (Number(req.headers.get('content-length') ?? 0) > limit) return Response.json({ error: 'payload_too_large' }, { status: 413 });
     body = await req.arrayBuffer();
-    if (body.byteLength > MAX_BODY) return Response.json({ error: 'payload_too_large' }, { status: 413 });
+    if (body.byteLength > limit) return Response.json({ error: 'payload_too_large' }, { status: 413 });
   }
   let upstream: Response;
   try {
-    upstream = await fetch(url, { method: req.method, headers, body, redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+    upstream = await fetch(url, { method: req.method, headers, body, redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(isUpload ? 120_000 : 15_000) });
   } catch {
     return Response.json({ error: 'upstream_unavailable' }, { status: 502 });
   }

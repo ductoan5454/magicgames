@@ -25,6 +25,11 @@ const EnvSchema = z.object({
   /** Key material for encrypting TOTP secrets (≥ 32 random characters). Required in production. */
   MFA_ENCRYPTION_KEY: z.string().min(32).optional(),
   /** Staff (any admin permission) must have two-factor sign-in enabled to use admin endpoints. */
+  /** Where imported game builds are stored; the game host serves this directory read-only. */
+  IMPORTED_GAMES_DIR: z.string().min(1).default('./data/imported-games'),
+  IMPORT_MAX_ZIP_MB: z.coerce.number().int().min(1).max(500).default(50),
+  IMPORT_MAX_UNPACKED_MB: z.coerce.number().int().min(1).max(2000).default(200),
+  IMPORT_MAX_FILES: z.coerce.number().int().min(10).max(20_000).default(3000),
   REQUIRE_STAFF_MFA: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
 });
 

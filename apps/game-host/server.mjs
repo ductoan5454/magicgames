@@ -8,6 +8,8 @@ import { extname, join, resolve, sep } from 'node:path';
 
 const PORT = Number(process.env.GAME_HOST_PORT ?? 4100);
 const ROOT = resolve(process.env.GAMES_DIR ?? new URL('../../games/dist', import.meta.url).pathname);
+// Imported third-party builds live in their own (read-only mounted) directory; first-party builds win on a clash.
+const IMPORTED_ROOT = process.env.IMPORTED_GAMES_DIR ? resolve(process.env.IMPORTED_GAMES_DIR) : null;
 const FRAME_ANCESTORS = (process.env.GAME_HOST_FRAME_ANCESTORS ?? 'http://localhost:3000')
   .split(/[\s,]+/).filter((o) => /^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(o));
 
@@ -17,6 +19,11 @@ const TYPES = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
   '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.wasm': 'application/wasm',
   '.woff2': 'font/woff2', '.data': 'application/octet-stream', '.txt': 'text/plain; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8', '.map': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.ico': 'image/x-icon', '.bmp': 'image/bmp',
+  '.oga': 'audio/ogg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.opus': 'audio/ogg',
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf',
+  '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.ktx2': 'image/ktx2',
 };
 
 export function securityHeaders(ext) {
@@ -26,7 +33,7 @@ export function securityHeaders(ext) {
     'Cross-Origin-Resource-Policy': 'cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()',
   };
-  if (ext === '.html') {
+  if (ext === '.html' || ext === '.htm') {
     h['Content-Security-Policy'] = [
       "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:", "media-src 'self' blob:", "connect-src 'self'", "font-src 'self'",
@@ -55,19 +62,20 @@ export async function resolveSafe(root, urlPath) {
   } catch { return null; }
 }
 
-export function createGameHost(root = ROOT) {
+export function createGameHost(root = ROOT, extraRoots = IMPORTED_ROOT ? [IMPORTED_ROOT] : []) {
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://x');
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
     if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"status":"ok"}'); return; }
-    const file = await resolveSafe(root, url.pathname);
+    let file = await resolveSafe(root, url.pathname);
+    for (const r of extraRoots) { if (file) break; file = await resolveSafe(r, url.pathname); }
     if (!file) { res.writeHead(404, { 'Content-Type': 'text/plain', ...securityHeaders('') }).end('Not found'); return; }
     const ext = extname(file.path).toLowerCase();
     res.writeHead(200, {
       'Content-Type': TYPES[ext] ?? 'application/octet-stream',
       'Content-Length': file.size,
       // Versioned paths are immutable; HTML stays revalidated so a kill switch/redeploy takes effect.
-      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
+      'Cache-Control': ext === '.html' || ext === '.htm' ? 'no-cache' : 'public, max-age=31536000, immutable',
       ...securityHeaders(ext),
     });
     if (req.method === 'HEAD') { res.end(); return; }
@@ -77,7 +85,7 @@ export function createGameHost(root = ROOT) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const server = createGameHost();
-  server.listen(PORT, () => console.log(JSON.stringify({ level: 'info', msg: 'game-host listening', port: PORT, root: ROOT, frameAncestors: FRAME_ANCESTORS })));
+  server.listen(PORT, () => console.log(JSON.stringify({ level: 'info', msg: 'game-host listening', port: PORT, root: ROOT, importedRoot: IMPORTED_ROOT, frameAncestors: FRAME_ANCESTORS })));
   const shutdown = () => server.close(() => process.exit(0));
   process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
 }

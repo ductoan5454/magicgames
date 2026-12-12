@@ -1,3 +1,4 @@
+import { findLicense } from '../imports/licenses';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { APP_CONFIG, type AppConfig } from '../config';
@@ -53,7 +54,8 @@ export class GamesService {
         developer: { select: { slug: true, name: true } },
         categories: { select: { isPrimary: true, category: { select: { slug: true, name: true } } }, orderBy: { isPrimary: 'desc' } },
         tags: { select: { tag: { select: { slug: true, name: true } } } },
-        license: { select: { attribution: true, copyrightOwner: true } },
+        sourceUrl: true, sdkIntegrated: true,
+        license: { select: { attribution: true, copyrightOwner: true, spdx: true, assetSpdx: true } },
       },
     });
     if (!g) throw new NotFoundException({ error: 'game_not_found' });
@@ -71,11 +73,18 @@ export class GamesService {
       orientation: g.orientation,
       status: g.status,
       version: v?.version ?? null,
+      sdkIntegrated: g.sdkIntegrated,
       playUrl: v ? `${this.cfg.GAME_HOST_URL}/g/${v.entryPath}` : null,
       gameOrigin: new URL(this.cfg.GAME_HOST_URL).origin,
       developer: g.developer,
       copyrightOwner: g.license?.copyrightOwner ?? null,
       attribution: g.license?.attribution ?? null,
+      // Third-party open-source games: the license terms require crediting the author and linking the license.
+      credits: g.isOriginal ? null : {
+        sourceUrl: g.sourceUrl,
+        codeLicense: licenseRef(g.license?.spdx),
+        assetLicense: g.license?.assetSpdx && g.license.assetSpdx !== g.license.spdx ? licenseRef(g.license.assetSpdx) : null,
+      },
       categories: g.categories.map((c) => ({ ...c.category, isPrimary: c.isPrimary })),
       tags: g.tags.map((t) => t.tag),
       publishedAt: g.publishedAt,
@@ -204,4 +213,9 @@ export class GamesService {
     });
     return r;
   }
+}
+
+function licenseRef(spdx?: string | null) {
+  const l = spdx ? findLicense(spdx) : undefined;
+  return l ? { spdx: l.spdx, name: l.name, url: l.url } : null;
 }

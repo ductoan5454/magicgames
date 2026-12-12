@@ -1,0 +1,41 @@
+{
+  "slug": "potion-match",
+  "title": "Potion Match",
+  "version": "1.0.0",
+  "shortDescription": "Swap neighbouring potions to line up three or more, brew special potions and reach each level's goal before moves run out.",
+  "description": "Potion Match is a swap-and-match puzzle set in an alchemist's workshop. Swap two neighbouring potions to line up three or more of the same kind; matched potions vanish, new ones drop in, and chain reactions score combo multipliers. Brew special potions by making bigger matches: four in a line creates a Streak that clears its row or column, an L or T shape creates a Burst that clears the surrounding area, and five in a line creates a Prism that wipes out every potion of the colour you swap it with. Each level sets a score goal and a number of moves; unused moves become bonus points. Every potion has its own shape as well as its own colour.",
+  "howToPlay": [
+    "Swipe a potion toward a neighbour, or tap two neighbouring potions, to swap them.",
+    "A swap only counts if it lines up three or more matching potions.",
+    "Reach the level's score goal before you run out of moves.",
+    "Make bigger matches to create Streak, Burst and Prism potions.",
+    "Chain reactions multiply the points of each extra clear."
+  ],
+  "controls": {
+    "mouse": "Drag a potion onto a neighbour, or click two neighbours",
+    "touch": "Swipe a potion toward a neighbour, or tap two neighbours",
+    "keyboard": "Arrow keys move, Space selects, then an arrow swaps; H shows a hint; P pauses"
+  },
+  "tips": [
+    "Work near the bottom of the board: falling potions can start free chain reactions.",
+    "Save a Prism for the colour that covers most of the board.",
+    "If you get stuck, wait a few seconds and a hint will glow."
+  ],
+  "features": [
+    "Endless levels with rising goals",
+    "Three special potions and chain combos",
+    "Colour-blind friendly shapes",
+    "Swipe, tap and keyboard controls"
+  ],
+  "categories": ["match-3", "puzzle", "casual"],
+  "tags": ["match 3", "swap", "potions", "combo"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#EC4899",
+  "motif": "potions",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

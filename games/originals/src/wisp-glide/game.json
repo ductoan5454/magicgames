@@ -1,0 +1,41 @@
+{
+  "slug": "wisp-glide",
+  "title": "Wisp Glide",
+  "version": "1.0.0",
+  "shortDescription": "Guide a glowing wisp through a winding crystal cave with one button: hold to rise, release to sink.",
+  "description": "Wisp Glide is a one-button endless flyer. Your wisp drifts through a winding cave that gets faster and narrower the further you go. Hold to rise and let go to sink, steering between the cave walls and around floating crystals. Collect golden sparks along the way for bonus points. Every run generates a new cave, so no two flights are the same. Your score is the distance you travel plus 25 points for every spark.",
+  "howToPlay": [
+    "Press and hold anywhere (or hold Space) to make the wisp rise.",
+    "Release to let it sink.",
+    "Avoid the cave walls and the floating crystals.",
+    "Collect golden sparks for 25 bonus points each.",
+    "The cave speeds up and narrows as you go further."
+  ],
+  "controls": {
+    "mouse": "Hold the mouse button to rise, release to sink",
+    "touch": "Hold your finger on the screen to rise, lift it to sink",
+    "keyboard": "Hold Space, Up arrow or W to rise; P pauses"
+  },
+  "tips": [
+    "Use short taps for small corrections instead of long holds.",
+    "Look ahead: crystals always leave a passage on one side.",
+    "Do not chase every spark near a narrow turn."
+  ],
+  "features": [
+    "One-button controls",
+    "Endless, procedurally generated caves",
+    "Increasing speed and difficulty",
+    "Works with mouse, touch and keyboard"
+  ],
+  "categories": ["flying", "endless-runner", "hyper-casual", "arcade"],
+  "tags": ["one button", "endless", "cave", "reflex"],
+  "orientation": "landscape",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#A78BFA",
+  "motif": "cave",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
