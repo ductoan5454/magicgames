@@ -122,7 +122,12 @@ export async function inspectArchive(buf: Buffer, entryPath: string, limits: Arc
   if (evalUse) warnings.push({ code: 'eval_blocked' });
   if (ignored) warnings.push({ code: 'ignored_files', detail: String(ignored) });
 
-  const licenseFiles = files.map((f) => rel(f.path)).filter((p) => LICENSE_FILE.test(p));
+  // Prefer the actual licence text (LICENSE/LICENCE/COPYING) over NOTICE-style files, shallowest first.
+  const rank = (p: string) => (/(^|\/)(licen[cs]e|copying)[^/]*$/i.test(p) ? 0 : 1) * 100 + p.split('/').length;
+  const licenseFiles = files
+    .map((f) => rel(f.path))
+    .filter((p) => LICENSE_FILE.test(p))
+    .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   return { ok: errors.length === 0, errors, warnings, files: files.map((f) => ({ path: rel(f.path), size: f.size })), stripPrefix, totalBytes: total, licenseFiles, externalHosts: [...hosts], usesSdk };
 }
 

@@ -8,7 +8,7 @@ Only games whose license lets anyone **redistribute them commercially, on a site
 | Accepted | Notes |
 |---|---|
 | MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, Zlib | LICENSE/COPYING/NOTICE file must be inside the package; credit required |
-| MPL-2.0 (code only) | file-level copyleft: changed files must stay MPL; LICENSE file required |
+| MPL-2.0 | file-level copyleft: changed files must stay MPL; LICENSE file required; also accepted for assets when the repository license covers them |
 | Unlicense, CC0-1.0 | public-domain style, no credit required (we still recommend it) |
 | CC-BY-3.0/4.0, CC-BY-SA-3.0/4.0 | credit required; SA: changes to the work must stay under the same license |
 | OFL-1.1 (assets only) | fonts |

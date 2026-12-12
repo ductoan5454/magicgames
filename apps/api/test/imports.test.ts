@@ -39,6 +39,7 @@ describe('license policy', () => {
   it('accepts permissive and attribution licenses and refuses NC, ND, GPL-family and unknown ones', () => {
     for (const ok of ['MIT', 'Apache-2.0', 'BSD-3-Clause', 'CC0-1.0', 'CC-BY-4.0', 'cc-by-sa-4.0', 'Zlib']) expect(checkLicense(ok, 'code')).toBeNull();
     expect(checkLicense('OFL-1.1', 'assets')).toBeNull();
+    expect(checkLicense('MPL-2.0', 'assets')).toBeNull(); // repository-wide MPL also covers bundled media
     expect(checkLicense('OFL-1.1', 'code')).toBe('license_not_for_code');
     expect(checkLicense('CC-BY-NC-4.0', 'assets')).toBe('license_non_commercial');
     expect(checkLicense('CC-BY-ND-4.0', 'assets')).toBe('license_no_derivatives');
@@ -56,6 +57,12 @@ describe('archive inspection', () => {
     expect(r.stripPrefix).toBe('demo/');
     expect(r.files.map((f) => f.path).sort()).toEqual(['LICENSE', 'game.js', 'index.html', 'thumb.png']);
     expect(r.licenseFiles).toEqual(['LICENSE']);
+  });
+
+  it('lists the licence text before NOTICE files and nested licences', async () => {
+    const buf = await zip({ 'index.html': HTML, 'NOTICE.txt': 'notice', 'lib/LICENSE': MIT, 'LICENSE.md': MIT });
+    const r = await inspectArchive(buf, 'index.html', LIMITS);
+    expect(r.licenseFiles).toEqual(['LICENSE.md', 'lib/LICENSE', 'NOTICE.txt']);
   });
 
   it('refuses path traversal, symlinks, executables, odd names and a missing entry point', async () => {

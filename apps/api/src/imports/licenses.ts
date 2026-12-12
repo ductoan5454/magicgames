@@ -29,7 +29,7 @@ export const ALLOWED_LICENSES: readonly LicenseRule[] = [
   r('Apache-2.0', 'Apache License 2.0', 'https://www.apache.org/licenses/LICENSE-2.0', { requiresLicenseFile: true }),
   r('ISC', 'ISC License', 'https://opensource.org/license/isc-license-txt', { requiresLicenseFile: true }),
   r('Zlib', 'zlib License', 'https://opensource.org/license/zlib', { requiresLicenseFile: true }),
-  r('MPL-2.0', 'Mozilla Public License 2.0', 'https://www.mozilla.org/MPL/2.0/', { requiresLicenseFile: true, shareAlike: true, scope: 'code' }),
+  r('MPL-2.0', 'Mozilla Public License 2.0', 'https://www.mozilla.org/MPL/2.0/', { requiresLicenseFile: true, shareAlike: true }),
   r('Unlicense', 'The Unlicense', 'https://unlicense.org/', { attribution: false }),
   r('CC0-1.0', 'Creative Commons Zero 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/', { attribution: false }),
   r('CC-BY-3.0', 'Creative Commons Attribution 3.0', 'https://creativecommons.org/licenses/by/3.0/'),
