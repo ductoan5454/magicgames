@@ -23,8 +23,8 @@ export function LanguageSwitcher() {
   };
   return (
     <div className="relative" ref={ref}>
-      <button type="button" className="icon-btn sm:w-auto sm:px-3" aria-haspopup="menu" aria-expanded={open} aria-label={t('lang.label')} title={t('lang.label')} onClick={() => setOpen((o) => !o)} data-testid="lang-toggle">
-        <IconGlobe /><span className="ml-1 hidden text-xs font-bold uppercase sm:inline" aria-hidden>{locale}</span><span className="sr-only">{LOCALE_NAMES[locale]}</span>
+      <button type="button" className="icon-btn sm:w-auto sm:px-3" aria-haspopup="menu" aria-expanded={open} aria-label={`${t('lang.label')} ${locale.toUpperCase()}`} title={`${t('lang.label')}: ${LOCALE_NAMES[locale]}`} onClick={() => setOpen((o) => !o)} data-testid="lang-toggle">
+        <IconGlobe /><span className="ml-1 hidden text-xs font-bold sm:inline">{locale.toUpperCase()}</span>
       </button>
       {open && (
         <div role="menu" aria-label={t('lang.label')} className="menu right-0 max-h-[70vh] w-56 overflow-y-auto">
