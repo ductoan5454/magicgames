@@ -1,5 +1,19 @@
-/** UI-chrome translations. Game content is authored in English; translated content is Phase 8 (see ROADMAP). */
-export const LOCALES = ['en', 'vi'] as const;
+/**
+ * UI-chrome translations. English and Vietnamese are complete (admin included); the other locales cover every
+ * public screen and fall back to English for admin, MFA and import screens. Game content is authored in English.
+ */
+import zh from './locales/zh';
+import ja from './locales/ja';
+import ko from './locales/ko';
+import th from './locales/th';
+import id from './locales/id';
+import es from './locales/es';
+import pt from './locales/pt';
+import fr from './locales/fr';
+import de from './locales/de';
+import ru from './locales/ru';
+
+export const LOCALES = ['en', 'vi', 'zh', 'ja', 'ko', 'th', 'id', 'es', 'pt', 'fr', 'de', 'ru'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const LOCALE_COOKIE = 'mg_locale';
 
@@ -71,7 +85,7 @@ const en = {
   'fav.title': 'Favorites', 'fav.empty': 'No favorites yet. Tap the heart on any game to save it here.',
   'recent.title': 'Recently Played', 'recent.empty': 'Games you play will show up here.', 'recent.clear': 'Clear history',
   'list.loadMore': 'Load more', 'list.empty': 'No games here yet.', 'list.sort': 'Sort', 'sort.newest': 'Newest', 'sort.popular': 'Most played',
-  'sort.rating': 'Top rated', 'sort.title': 'A–Z', 'cat.games': '{n} games', 'cat.title': 'All categories', 'cat.empty': 'Categories without games are hidden.',
+  'sort.rating': 'Top rated', 'sort.title': 'A–Z', 'cat.games': '{n} games', 'cat.title': 'All categories', 'cat.empty': 'Categories without games are hidden.', 'cat.heading': '{name} Games',
   'account.title': 'Your account', 'account.export': 'Download my data', 'account.delete': 'Delete my account',
   'account.deleteConfirm': 'Type DELETE to permanently remove your account and data.', 'account.privacy': 'Privacy',
   'footer.about': 'About', 'footer.privacy': 'Privacy Policy', 'footer.terms': 'Terms of Service', 'footer.cookies': 'Cookie Policy',
@@ -82,6 +96,9 @@ const en = {
 
 export type MessageKey = keyof typeof en;
 type Dict = Record<MessageKey, string>;
+/** Keys every public locale must translate (admin, import and MFA screens may fall back to English). */
+export type PublicKey = Exclude<MessageKey, `admin.${string}` | `imp.${string}` | `mfa.${string}`>;
+export type LocaleDict = Record<PublicKey, string> & Partial<Record<MessageKey, string>>;
 
 const vi: Dict = {
   ...en,
@@ -152,7 +169,7 @@ const vi: Dict = {
   'fav.title': 'Yêu thích', 'fav.empty': 'Chưa có game yêu thích. Nhấn biểu tượng trái tim trên game để lưu tại đây.',
   'recent.title': 'Chơi gần đây', 'recent.empty': 'Các game bạn chơi sẽ hiển thị ở đây.', 'recent.clear': 'Xóa lịch sử',
   'list.loadMore': 'Xem thêm', 'list.empty': 'Chưa có game nào.', 'list.sort': 'Sắp xếp', 'sort.newest': 'Mới nhất', 'sort.popular': 'Chơi nhiều',
-  'sort.rating': 'Đánh giá cao', 'sort.title': 'A–Z', 'cat.games': '{n} game', 'cat.title': 'Tất cả danh mục', 'cat.empty': 'Danh mục chưa có game được ẩn.',
+  'sort.rating': 'Đánh giá cao', 'sort.title': 'A–Z', 'cat.games': '{n} game', 'cat.title': 'Tất cả danh mục', 'cat.empty': 'Danh mục chưa có game được ẩn.', 'cat.heading': 'Game {name}',
   'account.title': 'Tài khoản của bạn', 'account.export': 'Tải xuống dữ liệu của tôi', 'account.delete': 'Xóa tài khoản',
   'account.deleteConfirm': 'Nhập DELETE để xóa vĩnh viễn tài khoản và dữ liệu.', 'account.privacy': 'Quyền riêng tư',
   'footer.about': 'Giới thiệu', 'footer.privacy': 'Chính sách bảo mật', 'footer.terms': 'Điều khoản sử dụng', 'footer.cookies': 'Chính sách cookie',
@@ -161,7 +178,27 @@ const vi: Dict = {
   'notFound.home': 'Về trang chủ',
 };
 
-export const DICTS: Record<Locale, Dict> = { en, vi };
+export const DICTS: Record<Locale, Partial<Dict>> = { en, vi, zh, ja, ko, th, id, es, pt, fr, de, ru };
+/** Each language's own name, shown in the language menu. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: 'English', vi: 'Tiếng Việt', zh: '简体中文', ja: '日本語', ko: '한국어', th: 'ไทย', id: 'Bahasa Indonesia',
+  es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский',
+};
+/** BCP 47 tags for <html lang> and Intl formatting. */
+export const LOCALE_TAGS: Record<Locale, string> = {
+  en: 'en', vi: 'vi', zh: 'zh-Hans', ja: 'ja', ko: 'ko', th: 'th', id: 'id', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de', ru: 'ru',
+};
+/** Picks the best supported locale from an Accept-Language header (q-values honoured, region ignored). */
+export function negotiateLocale(header: string | null | undefined): Locale {
+  if (!header) return 'en';
+  const prefs = header.split(',').map((part, i) => {
+    const [tag = '', ...params] = part.trim().toLowerCase().split(';');
+    const q = Number(params.find((p) => p.trim().startsWith('q='))?.split('=')[1] ?? 1);
+    return { lang: tag.split('-')[0] ?? '', q: Number.isFinite(q) ? q : 0, i };
+  }).filter((p) => p.lang && p.q > 0).sort((a, b) => b.q - a.q || a.i - b.i);
+  for (const p of prefs) if (isLocale(p.lang)) return p.lang;
+  return 'en';
+}
 export function isLocale(x: unknown): x is Locale { return typeof x === 'string' && (LOCALES as readonly string[]).includes(x); }
 export function translate(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
   let s: string = DICTS[locale][key] ?? en[key];

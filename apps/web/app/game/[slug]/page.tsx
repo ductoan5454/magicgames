@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { apiGet, apiGetOrNull } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
 import { getT } from '@/lib/i18n-server';
+import { LOCALE_TAGS } from '@/lib/i18n';
 import { JsonLd } from '@/lib/jsonld';
 import { formatCount } from '@/lib/format';
 import type { GameCard, GameDetail } from '@/lib/types';
@@ -13,6 +14,7 @@ import { GameActions } from '@/components/game-actions';
 import { Leaderboard } from '@/components/leaderboard';
 import { GameGrid } from '@/components/game-card';
 import { Section } from '@/components/section';
+import { categoryName } from '@/lib/category-names';
 
 type Props = { params: Promise<{ slug: string }> };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -72,7 +74,7 @@ export default async function GamePage({ params }: Props) {
       <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li><Link href="/" className="hover:text-fg">{t('nav.home')}</Link></li>
-          {primary && <><li aria-hidden>/</li><li><Link href={`/category/${primary.slug}`} className="hover:text-fg">{primary.name}</Link></li></>}
+          {primary && <><li aria-hidden>/</li><li><Link href={`/category/${primary.slug}`} className="hover:text-fg">{categoryName(locale, primary.name)}</Link></li></>}
           <li aria-hidden>/</li><li aria-current="page" className="text-fg">{g.title}</li>
         </ol>
       </nav>
@@ -107,9 +109,9 @@ export default async function GamePage({ params }: Props) {
           <dl className="space-y-2">
             <div><dt className="text-muted">{t('game.devices')}</dt><dd>{t('game.desktop')}{g.mobileFriendly ? `, ${t('game.mobile')}` : ''}</dd></div>
             {g.developer && <div><dt className="text-muted">{t('game.developer')}</dt><dd>{g.developer.name}</dd></div>}
-            {g.publishedAt && <div><dt className="text-muted">{t('game.released')}</dt><dd><time dateTime={g.publishedAt}>{new Date(g.publishedAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></dd></div>}
+            {g.publishedAt && <div><dt className="text-muted">{t('game.released')}</dt><dd><time dateTime={g.publishedAt}>{new Date(g.publishedAt).toLocaleDateString(LOCALE_TAGS[locale], { year: 'numeric', month: 'long', day: 'numeric' })}</time></dd></div>}
             <div><dt className="text-muted">{t('game.rating')}</dt><dd>{g.rating ? `${g.rating.average.toFixed(1)}/5 (${g.rating.count})` : t('game.noRatings')}</dd></div>
-            <div><dt className="text-muted">{t('game.categories')}</dt><dd className="flex flex-wrap gap-1.5 pt-1">{g.categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} className="rounded-full bg-surface-2 px-2.5 py-0.5 hover:text-accent">{c.name}</Link>)}</dd></div>
+            <div><dt className="text-muted">{t('game.categories')}</dt><dd className="flex flex-wrap gap-1.5 pt-1">{g.categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} className="rounded-full bg-surface-2 px-2.5 py-0.5 hover:text-accent">{categoryName(locale, c.name)}</Link>)}</dd></div>
             {g.tags.length > 0 && <div><dt className="text-muted">{t('game.tags')}</dt><dd className="flex flex-wrap gap-1.5 pt-1">{g.tags.map((x) => <span key={x.slug} className="rounded-full border border-line px-2.5 py-0.5">{x.name}</span>)}</dd></div>}
             {g.copyrightOwner && <div><dt className="text-muted">©</dt><dd>{g.copyrightOwner}{g.attribution ? ` · ${g.attribution}` : ''}</dd></div>}
           </dl>

@@ -8,6 +8,7 @@ import { themeInitScript } from '@/components/theme';
 import { apiGet } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
 import { getT } from '@/lib/i18n-server';
+import { LOCALE_TAGS } from '@/lib/i18n';
 import type { Category } from '@/lib/types';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   try { categories = (await apiGet<Category[]>('/v1/categories', 300)).filter((c) => c.gameCount > 0); } catch { /* API down: shell still renders */ }
   const year = new Date().getFullYear();
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={LOCALE_TAGS[locale]} suppressHydrationWarning>
       <head><script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>
       <body className="min-h-screen">
         <a href="#main" className="sr-only z-[100] rounded bg-primary px-3 py-2 text-white focus:not-sr-only focus:fixed focus:left-2 focus:top-2">{t('nav.skip')}</a>

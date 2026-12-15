@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { IconClock, IconFlame, IconGrid, IconHeart, IconHome, IconSparkles, IconStar, IconTrophy, IconWand, IconX } from './icons';
 import { useApp } from './providers';
 import type { MessageKey } from '@/lib/i18n';
+import { categoryName } from '@/lib/category-names';
 
 const ITEMS: Array<{ href: string; key: MessageKey; Icon: typeof IconHome }> = [
   { href: '/', key: 'nav.home', Icon: IconHome },
@@ -39,7 +40,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function Sidebar({ categories }: { categories: Array<{ slug: string; name: string }> }) {
-  const { t } = useApp();
+  const { t, locale } = useApp();
   return (
     <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 overflow-y-auto border-r border-line px-3 py-4 lg:block" aria-label="Main">
       <nav aria-label="Primary"><NavList /></nav>
@@ -48,7 +49,7 @@ export function Sidebar({ categories }: { categories: Array<{ slug: string; name
           <h2 className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted">{t('nav.categories')}</h2>
           <ul className="space-y-0.5">
             {categories.map((c) => (
-              <li key={c.slug}><Link href={`/category/${c.slug}`} className="block rounded-lg px-3 py-1.5 text-sm text-fg/80 hover:bg-surface-2 hover:text-fg">{c.name}</Link></li>
+              <li key={c.slug}><Link href={`/category/${c.slug}`} className="block rounded-lg px-3 py-1.5 text-sm text-fg/80 hover:bg-surface-2 hover:text-fg">{categoryName(locale, c.name)}</Link></li>
             ))}
           </ul>
         </nav>

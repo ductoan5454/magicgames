@@ -9,9 +9,10 @@ import { GameGrid } from '@/components/game-card';
 import { Section } from '@/components/section';
 import { ContinuePlaying } from '@/components/continue-playing';
 import { IconPlay } from '@/components/icons';
+import { categoryName } from '@/lib/category-names';
 
 export default async function HomePage() {
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const env = serverEnv();
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const home = await apiGet<HomeData>('/v1/games/home', 60);
@@ -55,7 +56,7 @@ export default async function HomePage() {
         <Section title={t('home.categories')} href="/categories" linkLabel={t('home.seeAll')}>
           <ul className="flex flex-wrap gap-2">
             {home.popularCategories.map((c) => (
-              <li key={c.slug}><Link href={`/category/${c.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-accent">{c.name}<span className="text-xs text-muted">{c.gameCount}</span></Link></li>
+              <li key={c.slug}><Link href={`/category/${c.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-accent">{categoryName(locale, c.name)}<span className="text-xs text-muted">{c.gameCount}</span></Link></li>
             ))}
           </ul>
         </Section>
