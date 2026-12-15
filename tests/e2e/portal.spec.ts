@@ -111,8 +111,29 @@ test('language switching changes the interface language', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
   await expect(page.getByRole('link', { name: 'Trang chủ' }).first()).toBeVisible();
   await page.getByTestId('lang-toggle').click();
+  await page.getByTestId('lang-ja').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.getByRole('link', { name: 'ホーム' }).first()).toBeVisible();
+  await page.goto('/category/puzzle');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('パズルゲーム');
+  await page.getByTestId('lang-toggle').click();
+  await expect(page.getByRole('menuitemradio')).toHaveCount(12);
   await page.getByTestId('lang-en').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('first visit follows the browser language', async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: 'de-DE' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.getByRole('link', { name: 'Startseite' }).first()).toBeVisible();
+  await ctx.close();
+});
+
+test('the site opens in the dark theme by default', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
 test('dark / light / system theme toggles and persists', async ({ page }) => {
@@ -163,8 +184,10 @@ test('SEO: metadata, canonical, structured data, sitemap and 404', async ({ page
 
 test('accessibility: no serious or critical axe violations on key pages (light and dark)', async ({ page }) => {
   for (const [scheme, path] of (['light', 'dark'] as const).flatMap((s) => ['/', '/game/glow-serpent', '/category/puzzle', '/login'].map((p) => [s, p] as const))) {
-    await page.emulateMedia({ colorScheme: scheme });
+    // The site defaults to dark; the visitor's choice is stored in localStorage.
+    await page.addInitScript((m) => localStorage.setItem('mg:theme', m), scheme);
     await page.goto(path);
+    await expect(page.locator('html')).toHaveClass(scheme === 'dark' ? /dark/ : /^(?!.*dark)/);
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => `${scheme} ${path}: ${v.id} (${v.nodes.length})`)).toEqual([]);

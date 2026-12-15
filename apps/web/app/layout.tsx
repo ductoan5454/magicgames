@@ -4,6 +4,7 @@ import Link from 'next/link';
 import './globals.css';
 import { AppProviders } from '@/components/providers';
 import { Shell } from '@/components/shell';
+import '@fontsource-variable/exo-2';
 import { themeInitScript } from '@/components/theme';
 import { apiGet } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1,
-  themeColor: [{ media: '(prefers-color-scheme: dark)', color: '#0B1020' }, { media: '(prefers-color-scheme: light)', color: '#F8FAFC' }],
+  themeColor: '#06070D',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -37,13 +38,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   try { categories = (await apiGet<Category[]>('/v1/categories', 300)).filter((c) => c.gameCount > 0); } catch { /* API down: shell still renders */ }
   const year = new Date().getFullYear();
   return (
-    <html lang={LOCALE_TAGS[locale]} suppressHydrationWarning>
+    <html lang={LOCALE_TAGS[locale]} className="dark" suppressHydrationWarning>
       <head><script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>
       <body className="min-h-screen">
         <a href="#main" className="sr-only z-[100] rounded bg-primary px-3 py-2 text-white focus:not-sr-only focus:fixed focus:left-2 focus:top-2">{t('nav.skip')}</a>
         <AppProviders locale={locale}>
           <Shell categories={categories.map(({ slug, name }) => ({ slug, name }))} footer={
-            <footer className="mt-10 border-t border-line px-5 py-8 text-sm text-muted">
+            <footer className="mt-10 border-t border-line bg-surface/40 px-5 py-8 text-sm text-muted">
               <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
                 <Link href="/about" className="hover:text-fg">{t('footer.about')}</Link>
                 <Link href="/privacy" className="hover:text-fg">{t('footer.privacy')}</Link>

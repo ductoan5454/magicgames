@@ -13,7 +13,7 @@ import { Logo } from './logo';
 export function Header({ onMenu }: { onMenu: () => void }) {
   const { t } = useApp();
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/60">
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4">
         <button type="button" className="icon-btn lg:hidden" aria-label={t('nav.menu')} onClick={onMenu} data-testid="menu-button"><IconMenu /></button>
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg" aria-label="Magic Games – Home"><Logo /></Link>

@@ -27,11 +27,20 @@ function thumb(m) {
     garden: `<rect x="130" y="40" width="220" height="220" rx="14" fill="#14361F"/>` + [...Array(25)].map((_, i) => { const on = [0, 1, 2, 5, 7, 10, 11, 12, 13, 14, 18, 23].includes(i); return `<rect x="${140 + (i % 5) * 41}" y="${50 + Math.floor(i / 5) * 41}" width="37" height="37" rx="7" fill="${on ? ['#F472B6', '#FACC15', a, '#38BDF8'][i % 4] : '#1C4A2A'}"/>`; }).join('') + `<rect x="80" y="110" width="30" height="30" rx="6" fill="#FB923C"/><rect x="80" y="144" width="30" height="30" rx="6" fill="#FB923C"/><rect x="370" y="127" width="30" height="30" rx="6" fill="#A78BFA"/><rect x="404" y="127" width="30" height="30" rx="6" fill="#A78BFA"/>`,
     cave: `<path d="M0 0 H480 V70 C400 110 330 40 260 80 S120 50 60 95 L0 110 Z" fill="#312E81" stroke="#8B5CF6" stroke-width="4"/><path d="M0 276 V210 C80 190 150 240 230 205 S380 230 480 190 V276 Z" fill="#312E81" stroke="#8B5CF6" stroke-width="4"/><polygon points="330,120 345,150 330,180 315,150" fill="#22D3EE"/><circle cx="420" cy="140" r="7" fill="#FDE68A"/><circle cx="150" cy="150" r="30" fill="${a}" opacity="0.35"/><circle cx="150" cy="150" r="14" fill="#F8FAFC"/>`,
   };
+  // Deterministic star field per game so thumbnails differ but rebuilds are byte-identical.
+  let seed = [...m.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const stars = [...Array(26)].map(() => `<circle cx="${(rnd() * 480).toFixed(1)}" cy="${(rnd() * 270).toFixed(1)}" r="${(0.6 + rnd() * 1.4).toFixed(2)}" fill="#fff" opacity="${(0.25 + rnd() * 0.5).toFixed(2)}"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="${esc(m.title)}">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient></defs>
-<rect width="480" height="320" fill="url(#bg)"/>${motifs[m.motif] ?? ''}
-<rect x="0" y="276" width="480" height="44" fill="rgba(11,16,32,0.75)"/>
-<text x="20" y="305" font-size="22" font-family="sans-serif" font-weight="800" fill="#F8FAFC">${esc(m.title)}</text></svg>`;
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070812"/><stop offset="1" stop-color="#1A1040"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="${a}" stop-opacity="0.55"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>
+<radialGradient id="rim" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070812" stop-opacity="0"/><stop offset="1" stop-color="#070812" stop-opacity="0.92"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+<rect width="480" height="320" fill="url(#bg)"/><rect width="480" height="320" fill="url(#glow)"/>${stars}${motifs[m.motif] ?? ''}
+<rect width="480" height="320" fill="url(#rim)"/><rect x="0" y="238" width="480" height="82" fill="url(#fade)"/>
+<rect x="20" y="284" width="44" height="4" rx="2" fill="url(#bar)"/>
+<text x="20" y="274" font-size="26" font-family="'Exo 2', 'Segoe UI', sans-serif" font-weight="900" fill="#F8FAFC">${esc(m.title)}</text></svg>`;
 }
 
 function html(m) {
