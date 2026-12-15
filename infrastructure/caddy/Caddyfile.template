@@ -1,0 +1,25 @@
+# Host-level Caddy in front of Magic Games: automatic HTTPS (Let's Encrypt) for both hostnames.
+# scripts/server-setup-ubuntu.sh renders this into /etc/caddy/Caddyfile with SITE_DOMAIN / GAME_DOMAIN from .env.
+# Caddy is the edge: it trusts no incoming X-Forwarded-For and passes the real client IP to the site.
+
+__SITE_DOMAIN__ {
+	encode zstd gzip
+	# Import Center uploads (admin only) may be large; everything else stays small.
+	@upload path /api/v1/admin/imports/upload
+	@other not path /api/v1/admin/imports/upload
+	request_body @upload {
+		max_size 60MB
+	}
+	request_body @other {
+		max_size 1MB
+	}
+	reverse_proxy 127.0.0.1:3000
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+}
+
+__GAME_DOMAIN__ {
+	encode zstd gzip
+	@write not method GET HEAD
+	respond @write 405
+	reverse_proxy 127.0.0.1:4100
+}
