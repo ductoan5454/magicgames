@@ -1,5 +1,12 @@
 # Changelog
-## Unreleased – Phase 3 (part 1)
+## Unreleased – Phase 3 (part 2)
+- Interface in 12 languages (English, Vietnamese, Chinese, Japanese, Korean, Thai, Indonesian, Spanish, Portuguese, French, German, Russian); admin screens fall back to English except Vietnamese. First visits follow the browser's Accept-Language; the 90 base category names are translated.
+- Dark-first redesign: dark is the default theme, display font (Exo 2, OFL), blurred-art hero, glowing cards, gradient buttons, category chip strip, starfield thumbnails.
+- 4 new Originals: Bubble Spell (orb shooter), Temple Tiles (stacked pair matching, always solvable), Nebula Defender (one-thumb space shooter), Rune Sudoku (unique-solution generator).
+- In-game text follows the portal language: shared HUD lines in all 12 languages, game-specific lines in English and Vietnamese.
+- Deploy: `scripts/server-setup-ubuntu.sh` (Docker + Caddy with automatic HTTPS), step-by-step Ubuntu guide. Fix: the nginx profile now accepts Import Center uploads.
+
+## Phase 3 (part 1)
 - Import Center at `/admin/import`: upload a ZIP, safety checks, license allowlist (MIT/BSD/Apache/ISC/Zlib/MPL/Unlicense/CC0/CC BY/BY-SA/OFL; NC, ND, GPL-family refused), games land as IMPORTED and need license verification; game pages show credits. New env: `IMPORTED_GAMES_DIR`, `IMPORT_MAX_ZIP_MB`, `IMPORT_MAX_UNPACKED_MB`, `IMPORT_MAX_FILES`; new volume `imported-games`; backups include it.
 - 4 new Originals: Rune Solitaire (Klondike patience), Potion Match (swap-and-match), Block Garden (8×8 placement puzzle), Wisp Glide (one-button cave flyer).
 - Engine: `onKeyUp` and an always-sent pointer `release` event for hold/drag controls.
