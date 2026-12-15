@@ -17,7 +17,7 @@ const SANDBOX = 'allow-scripts allow-same-origin allow-pointer-lock';
 const ALLOW = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope; clipboard-write \'none\'; camera \'none\'; microphone \'none\'; geolocation \'none\'; payment \'none\'';
 
 export function GamePlayer(props: { slug: string; title: string; playUrl: string; gameOrigin: string; thumbnailUrl: string | null; orientation: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; accent: string | null; sdk: boolean }) {
-  const { t, user } = useApp();
+  const { t, user, locale } = useApp();
   const [phase, setPhase] = useState<Phase>('idle');
   const [progress, setProgress] = useState(0);
   const [caps, setCaps] = useState<GameCapabilities | null>(null);
@@ -115,7 +115,8 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     frame.current?.focus();
   };
 
-  const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}`;
+  // Our own games read ?lang= to show their in-game text in the visitor's language.
+  const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}${props.sdk ? `&lang=${locale}` : ''}`;
   const fullscreen = () => { const el = wrapper.current; if (!el) return; if (document.fullscreenElement) void document.exitFullscreen(); else void el.requestFullscreen?.().catch(() => undefined); };
 
   return (

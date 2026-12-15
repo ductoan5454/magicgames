@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
 import { canPlace, createGarden, place, shapeSize, type GardenState, type Piece } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"streak": "Bloom streak ×{n}", "goal": "Fill a whole row or column to make it bloom", "help": "Drag a bed onto the plot · or tap one, then tap a spot", "full": "No room left · {score} points", "again2": "Tap to plant a new garden", "lines": "{n} lines! +{p}"},
+  vi: {"streak": "Chuỗi nở hoa ×{n}", "goal": "Lấp kín cả hàng hoặc cột để hoa nở", "help": "Kéo luống hoa vào vườn · hoặc chạm luống rồi chạm vị trí", "full": "Hết chỗ trồng · {score} điểm", "again2": "Chạm để trồng khu vườn mới", "lines": "{n} hàng! +{p}"},
+});
+
 
 const W = 640, H = 920, N = 8, CELL = 66, X0 = (W - CELL * N) / 2, Y0 = 150;
 const TRAY_Y = Y0 + CELL * N + 40, TRAY_H = 150, MINI = 30;
@@ -47,7 +54,7 @@ new Game({
       res.cleared.forEach((i) => blooms.push({ i, t: 0 }));
       const lines = res.rows.length + res.cols.length;
       if (lines) {
-        popups.push({ x: W / 2, y: Y0 - 20, text: lines > 1 ? `${lines} lines! +${res.gained}` : `+${res.gained}`, t: 0 });
+        popups.push({ x: W / 2, y: Y0 - 20, text: lines > 1 ? tr('lines', { n: lines, p: res.gained }) : `+${res.gained}`, t: 0 });
         game.sound.chord(lines > 1 ? [523, 659, 784, 1046] : [523, 659, 784]);
       } else game.sound.tone(330, 50, 'triangle', 0.1);
       if (g.over) { game.recordScore(g.score); game.sdk.gameOver(g.score); game.sound.tone(160, 400, 'sawtooth', 0.12, 50); }
@@ -109,10 +116,10 @@ new Game({
         popups = popups.filter((q) => (q.t += dt) < 1.1);
       },
       render(ctx) {
-        text(ctx, `Score ${g.score}`, X0, 40, 26, palette.text, 'left', 800);
-        text(ctx, `Best ${Math.max(game.best, g.score)}`, W - X0, 40, 18, palette.muted, 'right');
-        if (g.streak > 1) text(ctx, `Bloom streak ×${g.streak}`, W - X0, 72, 18, palette.warn, 'right', 700);
-        text(ctx, 'Fill a whole row or column to make it bloom', X0, 72, 15, palette.muted, 'left');
+        text(ctx, tr('scoreN', { score: g.score }), X0, 40, 26, palette.text, 'left', 800);
+        text(ctx, `${tr('best')} ${Math.max(game.best, g.score)}`, W - X0, 40, 18, palette.muted, 'right');
+        if (g.streak > 1) text(ctx, tr('streak', { n: g.streak }), W - X0, 72, 18, palette.warn, 'right', 700);
+        text(ctx, tr('goal'), X0, 72, 15, palette.muted, 'left');
 
         ctx.fillStyle = '#14361F'; roundRect(ctx, X0 - 10, Y0 - 10, CELL * N + 20, CELL * N + 20, 16); ctx.fill();
         for (let i = 0; i < N * N; i++) {
@@ -155,8 +162,8 @@ new Game({
         }
         if (drag && g.tray[drag.slot]) { const c = dragCenter()!; drawPiece(ctx, g.tray[drag.slot]!, c.x, c.y, CELL * 0.92, 0.95); }
         popups.forEach((q) => text(ctx, q.text, q.x, q.y - q.t * 30, 24, `rgba(254,240,138,${Math.max(0, 1 - q.t)})`, 'center', 800));
-        if (!started) text(ctx, 'Drag a bed onto the plot · or tap one, then tap a spot', W / 2, H - 16, 15, palette.muted);
-        if (g.over) overlay(ctx, W, H, `No room left · ${g.score} points`, 'Tap to plant a new garden');
+        if (!started) text(ctx, tr('help'), W / 2, H - 16, 15, palette.muted);
+        if (g.over) overlay(ctx, W, H, tr('full', { score: g.score }), tr('again2'));
       },
     };
   },

@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, type Scene } from '@magic-games/game-engine';
 import { createWisp, score, step, VIEW_H as H, VIEW_W as W, WISP_R, WISP_X, type WispState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"sparks": "Sparks {n}", "hold": "Hold to rise, release to sink · press to start", "fly": "Press to fly again"},
+  vi: {"sparks": "Tia sáng {n}", "hold": "Giữ để bay lên, thả để hạ xuống · nhấn để bắt đầu", "fly": "Nhấn để bay lại"},
+});
+
 
 const HOLD_KEYS = new Set(['Space', 'ArrowUp', 'KeyW', 'Enter']);
 
@@ -84,10 +91,10 @@ new Game({
           ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(WISP_X, s.y, WISP_R * 2.4, 0, Math.PI * 2); ctx.fill();
         }
         text(ctx, `${score(s)}`, W / 2, 34, 28, palette.text, 'center', 800);
-        text(ctx, `Sparks ${s.sparks}`, W - 16, 30, 16, '#FDE68A', 'right', 700);
-        text(ctx, `Best ${game.best}`, 16, 30, 16, palette.muted, 'left');
-        if (phase === 'ready') overlay(ctx, W, H, 'Wisp Glide', 'Hold to rise, release to sink · press to start');
-        if (phase === 'over') overlay(ctx, W, H, isBest ? `New best: ${score(s)}!` : `Score ${score(s)}`, 'Press to fly again');
+        text(ctx, tr('sparks', { n: s.sparks }), W - 16, 30, 16, '#FDE68A', 'right', 700);
+        text(ctx, `${tr('best')} ${game.best}`, 16, 30, 16, palette.muted, 'left');
+        if (phase === 'ready') overlay(ctx, W, H, 'Wisp Glide', tr('hold'));
+        if (phase === 'over') overlay(ctx, W, H, isBest ? tr('newBest', { score: score(s) }) : tr('scoreN', { score: score(s) }), tr('fly'));
       },
     };
   },

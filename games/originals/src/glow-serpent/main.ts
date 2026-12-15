@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
 import { createSerpent, speed, step, turn, type SerpentState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"start2": "Arrows / WASD / swipe to start", "again2": "Tap or press a direction to play again"},
+  vi: {"start2": "Mũi tên / WASD / vuốt để bắt đầu", "again2": "Chạm hoặc nhấn phím hướng để chơi lại"},
+});
+
 
 const CELL = 24, COLS = 20, ROWS = 20, TOP = 56;
 
@@ -36,8 +43,8 @@ new Game({
         }
       },
       render(ctx) {
-        text(ctx, `Score ${s.score}`, 16, 28, 20, palette.text, 'left');
-        text(ctx, `Best ${Math.max(game.best, s.score)}`, COLS * CELL - 16, 28, 20, palette.muted, 'right');
+        text(ctx, tr('scoreN', { score: s.score }), 16, 28, 20, palette.text, 'left');
+        text(ctx, `${tr('best')} ${Math.max(game.best, s.score)}`, COLS * CELL - 16, 28, 20, palette.muted, 'right');
         ctx.save();
         ctx.translate(0, TOP);
         ctx.fillStyle = palette.panel;
@@ -65,8 +72,8 @@ new Game({
         });
         ctx.shadowBlur = 0;
         ctx.restore();
-        if (!started && !over) overlay(ctx, COLS * CELL, ROWS * CELL + TOP, 'Glow Serpent', 'Arrows / WASD / swipe to start');
-        if (over) overlay(ctx, COLS * CELL, ROWS * CELL + TOP, newBest ? `New best: ${s.score}!` : `Score: ${s.score}`, 'Tap or press a direction to play again');
+        if (!started && !over) overlay(ctx, COLS * CELL, ROWS * CELL + TOP, 'Glow Serpent', tr('start2'));
+        if (over) overlay(ctx, COLS * CELL, ROWS * CELL + TOP, newBest ? tr('newBest', { score: s.score }) : tr('scoreN', { score: s.score }), tr('again2'));
       },
     };
   },

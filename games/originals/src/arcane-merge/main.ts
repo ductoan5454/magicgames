@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
 import { createMerge, move, SIZE, STONE, WIN_TIER, type MergeState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"top": "Top rune: {rune} · Goal: {goal}", "help": "Swipe or use arrow keys. Merges crack nearby stones.", "won": "Archmage! {score}", "restart": "Swipe or press any arrow to restart"},
+  vi: {"top": "Rune cao nhất: {rune} · Mục tiêu: {goal}", "help": "Vuốt hoặc dùng phím mũi tên. Mỗi lần gộp làm nứt đá bên cạnh.", "won": "Đại pháp sư! {score}", "restart": "Vuốt hoặc nhấn phím mũi tên để chơi lại"},
+});
+
 
 const W = 540, H = 660, TOP = 110, PAD = 20;
 const NAMES = ['', 'Spark', 'Ember', 'Flame', 'Glyph', 'Sigil', 'Totem', 'Relic', 'Oracle', 'Arcana', 'Mythic', 'Archmage', 'Beyond'];
@@ -28,9 +35,9 @@ new Game({
       update(dt) { flashT = Math.max(0, flashT - dt); },
       render(ctx) {
         text(ctx, 'Arcane Merge', PAD, 34, 26, palette.text, 'left', 800);
-        text(ctx, `Score ${s.score}`, W - PAD, 30, 20, palette.text, 'right');
-        text(ctx, `Best ${Math.max(game.best, s.score)}`, W - PAD, 58, 16, palette.muted, 'right');
-        text(ctx, `Top rune: ${NAMES[s.best] ?? s.best} · Goal: ${NAMES[WIN_TIER]}`, PAD, 72, 15, palette.muted, 'left', 500);
+        text(ctx, tr('scoreN', { score: s.score }), W - PAD, 30, 20, palette.text, 'right');
+        text(ctx, `${tr('best')} ${Math.max(game.best, s.score)}`, W - PAD, 58, 16, palette.muted, 'right');
+        text(ctx, tr('top', { rune: NAMES[s.best] ?? s.best, goal: NAMES[WIN_TIER]! }), PAD, 72, 15, palette.muted, 'left', 500);
         const board = W - PAD * 2, cell = board / SIZE;
         ctx.fillStyle = palette.panel; roundRect(ctx, PAD, TOP, board, board, 16); ctx.fill();
         s.cells.forEach((v, i) => {
@@ -49,8 +56,8 @@ new Game({
             text(ctx, NAMES[v] ?? '', x + cell / 2, y + cell * 0.74, cell * 0.14, 'rgba(255,255,255,0.85)', 'center', 600);
           }
         });
-        if (!started) text(ctx, 'Swipe or use arrow keys. Merges crack nearby stones.', W / 2, H - 22, 15, palette.muted);
-        if (s.over) overlay(ctx, W, H, s.won ? `Archmage! ${s.score}` : `No moves left · ${s.score}`, 'Swipe or press any arrow to restart');
+        if (!started) text(ctx, tr('help'), W / 2, H - 22, 15, palette.muted);
+        if (s.over) overlay(ctx, W, H, s.won ? tr('won', { score: s.score }) : `${tr('noMoves')} · ${s.score}`, tr('restart'));
       },
     };
   },
