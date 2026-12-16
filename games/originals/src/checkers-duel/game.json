@@ -1,0 +1,31 @@
+{
+  "slug": "checkers-duel",
+  "title": "Checkers Duel",
+  "version": "1.0.0",
+  "shortDescription": "Classic 8x8 checkers against the computer on three levels or with a friend: forced jumps, multi-jumps and crowned kings.",
+  "description": "Checkers Duel is the classic board game of checkers (also called draughts) on an 8x8 board. Move your red pieces diagonally forward, jump over the opponent's pieces to capture them, and chain several jumps in one turn. Captures are mandatory, so plan ahead and set traps. Reach the far row to crown a piece as a king that can move both forward and backward. Play against the computer on Easy, Normal or Hard, or pass the device to a friend for a two-player game. Pieces that can or must move are highlighted, there is an undo button, and your last move is always marked, so the rules are easy to pick up even if you have never played before.",
+  "howToPlay": [
+    "Tap one of your pieces, then tap a highlighted square to move it.",
+    "Pieces move one square diagonally forward. Jump over an opponent piece to capture it.",
+    "If a capture is possible you must take it, and keep jumping while you can.",
+    "Reach the far row to become a king, which moves both ways. Capture or block all enemy pieces to win."
+  ],
+  "controls": { "touch": "Tap a piece, then tap where to move", "mouse": "Click a piece, then click where to move" },
+  "tips": [
+    "Keep your back row filled as long as you can: it stops the opponent from crowning kings.",
+    "Pieces in the centre are stronger than pieces on the edge.",
+    "Use forced captures to lure the opponent into a double jump."
+  ],
+  "features": ["Official 8x8 rules with forced and multi-jumps", "Computer opponent with three levels", "Two-player mode on one device", "Undo and move highlights"],
+  "categories": ["board-games", "checkers", "strategy", "two-player"],
+  "tags": ["checkers", "draughts", "board game", "classic", "2 player"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#DC2626",
+  "motif": "checkers",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
