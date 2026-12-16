@@ -1,0 +1,27 @@
+{
+  "title": "Wobble Wheels – Xe lắc leo đồi",
+  "shortDescription": "Lái chiếc xe nhún nhảy vượt đồi bất tận: cân ga và phanh, nhặt xăng và xu, và đừng để chúi đầu xuống đất.",
+  "description": "Wobble Wheels là game lái xe vật lý với chiếc xe tí hon có bánh nhún và anh tài xế có cái đầu lắc lư không ngừng. Giữ ga để leo dốc, nhả ga trước khi lên đỉnh và dùng phanh để xe không bị lật ngửa. Khi xe bay trên không, hai nút này giúp nghiêng xe, nên bạn có thể căn để đáp đất êm, thậm chí lộn trọn một vòng để lấy điểm thưởng. Đồi lúc đầu thoai thoải rồi càng đi càng dốc và gập ghềnh, còn các can xăng thì ngày càng thưa. Hãy nhặt xu, giữ bình xăng luôn đầy và xem bạn đi được bao nhiêu mét trước khi hết xăng hoặc cắm đầu xuống đất. Mỗi lượt chơi là một con đường mới, không lần nào giống lần nào.",
+  "howToPlay": [
+    "Giữ phím Phải / D (hoặc nửa phải màn hình) để tăng ga.",
+    "Giữ phím Trái / A (hoặc nửa trái màn hình) để phanh và lùi.",
+    "Khi bay, ga làm ngóc đầu xe lên, phanh làm chúi xuống: hãy đáp bằng cả hai bánh.",
+    "Nhặt can xăng trước khi bình cạn. Đầu tài xế chạm đất là kết thúc lượt chơi."
+  ],
+  "controls": {
+    "touch": "Giữ nửa phải để ga, nửa trái để phanh",
+    "mouse": "Giữ chuột ở nửa phải để ga, nửa trái để phanh",
+    "keyboard": "Phải/D hoặc Lên/W để ga, Trái/A hoặc Xuống/S để phanh"
+  },
+  "tips": [
+    "Nhả ga gần đỉnh dốc cao để xe không lật ngửa.",
+    "Nhấp phanh khi đang bay nếu đầu xe ngóc quá cao.",
+    "Lộn trọn một vòng được 50 điểm, nhưng chỉ khi bạn đáp an toàn."
+  ],
+  "features": [
+    "Vật lý xe nhún vui nhộn với tài xế lắc lư",
+    "Đồi ngẫu nhiên bất tận, càng đi càng dốc",
+    "Xăng, xu và điểm thưởng lộn vòng",
+    "Điều khiển bằng bàn phím, cảm ứng và tay cầm"
+  ]
+}
