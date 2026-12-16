@@ -1,0 +1,18 @@
+{
+  "title": "Moonlit Vigil – Sinh tồn đêm trăng",
+  "shortDescription": "Sống sót qua một đêm dài trước bầy quái vô tận. Bạn chỉ cần di chuyển, phép tự bắn. Lên cấp, chọn phước lành và chờ bình minh.",
+  "description": "Moonlit Vigil là game hành động sinh tồn ngắn gọn. Bạn là người cầm đèn lồng một mình giữa cánh đồng dưới ánh trăng, và quái vật tràn tới từ mọi phía cho đến khi trời sáng. Bạn chỉ di chuyển, phép thuật tự động tấn công. Quái bị hạ rơi ra tia sáng, tia sáng làm đầy thanh cấp, và mỗi lần lên cấp bạn được chọn một trong ba phước lành: phép mới như Cầu Trăng, Sóng Nguyệt, Gai Bảo Hộ, hoặc nâng máu, tốc độ, sát thương, tốc độ hồi phép và hồi máu. Mỗi phút lại có một Trùm Gác Đêm tham gia săn đuổi, và những vòng dơi khép lại từ mọi hướng. Mỗi lượt là một bộ kỹ năng khác nhau; hãy luôn di chuyển và thử trụ đủ sáu phút đến lúc mặt trời mọc. Chơi bằng một ngón tay trên điện thoại, hoặc WASD và phím mũi tên trên máy tính.",
+  "howToPlay": [
+    "Kéo ở bất kỳ đâu trên màn hình để di chuyển như cần điều khiển. Trên máy tính dùng WASD hoặc phím mũi tên.",
+    "Phép tự bắn. Hãy tập trung né quái và nhặt tia sáng.",
+    "Khi thanh cấp phía trên đầy, chọn một trong ba phước lành (chạm vào thẻ hoặc nhấn 1, 2, 3).",
+    "Trụ đến khi đồng hồ về 0:00 để đón bình minh."
+  ],
+  "controls": { "touch": "Kéo để di chuyển, chạm thẻ để chọn", "mouse": "Kéo để di chuyển, bấm thẻ để chọn", "keyboard": "WASD hoặc mũi tên để di chuyển, 1-3 để chọn" },
+  "tips": [
+    "Chạy vòng tròn rộng: quái dồn lại phía sau, Cầu Trăng và Sóng Nguyệt sẽ đánh trúng nhiều con cùng lúc.",
+    "Có Cầu Trăng sớm thì mấy phút đầu dễ hơn hẳn.",
+    "Lấy phước lành máu hoặc hồi máu trước phút thứ tư; cuối đêm quái rất dữ."
+  ],
+  "features": ["Phép tự tấn công, điều khiển một ngón tay", "Mười phước lành để kết hợp mỗi lượt", "Trùm Gác Đêm mỗi phút và bầy dơi vây quanh", "Mỗi lượt sáu phút, không lượt nào giống lượt nào"]
+}

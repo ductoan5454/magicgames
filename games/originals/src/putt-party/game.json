@@ -17,7 +17,7 @@
     "Look for hole-in-one lines: every hole has at least one route that saves strokes."
   ],
   "features": ["Nine hand-made holes", "Walls, bumpers, sand and water", "Par and scorecard", "Simple one-finger aiming"],
-  "categories": ["sports", "casual", "physics"],
+  "categories": ["sports", "golf", "casual"],
   "tags": ["golf", "mini golf", "putt", "physics", "relaxing"],
   "orientation": "portrait",
   "mobileFriendly": true,

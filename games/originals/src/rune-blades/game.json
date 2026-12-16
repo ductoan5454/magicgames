@@ -17,7 +17,7 @@
     "On reversing shields, wait for the turn; the gap you need often comes back."
   ],
   "features": ["One-tap timing gameplay", "Five spin rhythms that keep changing", "Guardian shield every five levels", "Collectible gems saved between runs"],
-  "categories": ["arcade", "casual"],
+  "categories": ["arcade", "hyper-casual", "casual"],
   "tags": ["knife", "throwing", "timing", "one touch", "hyper casual"],
   "orientation": "portrait",
   "mobileFriendly": true,

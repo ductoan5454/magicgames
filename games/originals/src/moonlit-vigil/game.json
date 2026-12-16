@@ -1,0 +1,31 @@
+{
+  "slug": "moonlit-vigil",
+  "title": "Moonlit Vigil",
+  "version": "1.0.0",
+  "shortDescription": "Survive one long night against endless creatures. Just steer: your spells fire by themselves. Level up, pick blessings and reach dawn.",
+  "description": "Moonlit Vigil is a bite-sized survival action game. You are a lantern-bearer alone in a moonlit meadow, and creatures pour in from every side until dawn. You only move; your spells attack automatically. Defeated creatures drop glowing sparks, sparks fill your level bar, and every level lets you pick one of three blessings: new spells like Moon Orbs, Lunar Nova and Bramble Ward, or upgrades for health, speed, damage, spell speed and healing. Every minute a Night Warden joins the hunt, and rings of bats close in from all sides. Build a different combination every run, keep moving, and see if you can last the six minutes until the sun comes up. Works with a single finger on phones and with WASD or the arrow keys on a computer.",
+  "howToPlay": [
+    "Drag anywhere on the screen to move, like a joystick. On a computer use WASD or the arrow keys.",
+    "Your spells fire on their own. Focus on dodging and on collecting sparks.",
+    "When the level bar at the top is full, pick one of three blessings (tap a card or press 1, 2 or 3).",
+    "Survive until the timer reaches 0:00 to see the dawn."
+  ],
+  "controls": { "touch": "Drag to move, tap a card to choose", "mouse": "Drag to move, click a card to choose", "keyboard": "WASD or arrows to move, 1-3 to choose" },
+  "tips": [
+    "Move in wide circles: creatures bunch up behind you where orbs and novas hit many at once.",
+    "Moon Orbs early make the first minutes much easier.",
+    "Take a health or healing blessing before the fourth minute; the late night is fierce."
+  ],
+  "features": ["Auto-attacking spells, one-finger controls", "Ten blessings to combine in every run", "Night Wardens every minute and bat swarms", "Six-minute runs that are different each time"],
+  "categories": ["action", "survival", "arcade"],
+  "tags": ["survivors", "roguelite", "bullet heaven", "auto shooter", "upgrades"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#6366F1",
+  "motif": "vigil",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
