@@ -6,6 +6,9 @@
 - API: `?locale=vi` / `X-MG-Locale: vi` return translated text; game detail has `contentLocale` and `locales`.
 - Visitors who prefer Vietnamese are redirected to `/vi/` URLs; crawlers are never redirected.
 - `import-games` script: batch import of owner-approved open-source packages with the Import Center checks, Vietnamese content and optional publish; 7 packages in `games/imports` (2048, A Dark Room, Astray, Tower Builder, Trap the Cat, HexGL, Star Battle).
+- `import-games` adds a new build of an imported game when metadata.json names a new version (2048 1.0.1 fits the player frame and speaks Vietnamese).
+- Fix: Vietnamese pages are now prefetched and navigated client-side (prefetches skipped the proxy and got 404); every game frame gets `?lang=`, so A Dark Room, 2048, Star Battle and Trap the Cat follow the site language.
+- New Originals: Block Drop, Gem Lines, Pair Link, Word Guess, Mandarin Squares (Ô Ăn Quan), Xiangqi (Cờ Tướng), Chess Duel, Tien Len, Picture Words, Crown of Choices, Lantern Swing, Trickster Tower (12 trick rooms, every room checked by a solver).
 - New Original: Comet Courier, three-lane endless runner with always-passable rows, jumps and stars.
 - New Original: Potion Pour, colour-sort puzzle with solver-checked levels (3 to 11 colours), undo, restart and hints.
 - New Original: Caro Five (Cờ Caro), five in a row on 15×15 against the computer (Easy, Normal, Hard) or 2 players, optional blocked-ends rule, undo.

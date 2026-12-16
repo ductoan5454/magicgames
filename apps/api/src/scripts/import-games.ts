@@ -7,7 +7,8 @@
  *   zip   – ZIP file name, relative to metadata.json
  *   entry – start page inside the ZIP (default index.html)
  *   vi    – optional Vietnamese content { title?, shortDescription, description, howToPlay?, controls?, tips?, features? }
- * The archive and license checks of ImportsService run unchanged. A slug that already exists is skipped
+ * The archive and license checks of ImportsService run unchanged. A slug that already exists is skipped,
+ * unless its metadata names a version it does not have yet: then that build is added as the active version
  * (its translations are still refreshed). With --publish the license is marked verified (the owner approved the
  * list; recorded in the audit log as "owner-approved batch") and the game goes IMPORTED → PENDING_REVIEW →
  * APPROVED → PUBLISHED, but only when the publish gate passes.
@@ -50,9 +51,16 @@ async function main() {
     for (const e of entries) {
       const tag = `[${e.slug}]`;
       try {
-        let game = await db.game.findUnique({ where: { slug: e.slug }, select: { id: true, status: true } });
-        if (game) console.log(`${tag} exists (${game.status}), skipping import`);
-        else {
+        let game = await db.game.findUnique({ where: { slug: e.slug }, select: { id: true, status: true, versions: { select: { version: true } } } });
+        if (game && game.versions.some((v) => v.version === e.version)) console.log(`${tag} v${e.version} exists (${game.status}), skipping import`);
+        else if (game) {
+          // A newer build of a game that is already in the catalog: add it as the active version.
+          const up = await imports.upload(await readFile(join(dirname(file), e.zip)), e.entry, req);
+          if (!up.report.ok) { failed++; console.error(`${tag} archive rejected:`, up.report.errors); continue; }
+          if (dryRun) { console.log(`${tag} new version ${e.version} OK (dry run)`); continue; }
+          await imports.addVersion({ slug: e.slug, version: e.version, entry: e.entry, thumbnail: e.thumbnail, uploadId: up.uploadId }, req);
+          console.log(`${tag} updated to v${e.version}`);
+        } else {
           const buf = await readFile(join(dirname(file), e.zip));
           const up = await imports.upload(buf, e.entry, req);
           if (!up.report.ok) { failed++; console.error(`${tag} archive rejected:`, up.report.errors); continue; }
@@ -61,7 +69,7 @@ async function main() {
           const { zip: _zip, vi: _vi, ...form } = e;
           const created = await imports.create({ ...form, uploadId: up.uploadId }, req);
           console.log(`${tag} imported v${created.version}`);
-          game = { id: created.id, status: created.status };
+          game = { id: created.id, status: created.status, versions: [] };
         }
         if (dryRun) continue;
         if (e.vi) {

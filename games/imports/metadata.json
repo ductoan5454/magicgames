@@ -3,7 +3,7 @@
   "zip": "2048.zip",
   "slug": "2048",
   "title": "2048",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "thumbnail": "meta/apple-touch-icon.png",
   "shortDescription": "Slide numbered tiles on a 4×4 grid and merge equal numbers to build the 2048 tile before the board fills up.",
   "description": "2048 is the classic open-source sliding puzzle by Gabriele Cirulli. Every move slides all tiles on the 4×4 board in one direction; two tiles with the same number merge into their sum, and a new 2 or 4 appears in an empty cell. Plan your moves so big numbers stay together in a corner, keep merging, and try to reach the 2048 tile. The game ends when no move is possible. Your best score is kept on this device. This copy is hosted by Magic Games under the MIT License, with credit to the original author.",

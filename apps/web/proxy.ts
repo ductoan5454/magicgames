@@ -10,7 +10,9 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const { locale: urlLocale, path } = splitLocalePath(pathname);
   if (urlLocale && NO_PREFIX.test(path)) return NextResponse.redirect(new URL(path + search, request.url), 308);
-  if (!urlLocale && !NO_PREFIX.test(pathname) && !/\.[a-z0-9]+$/i.test(pathname) && !BOT_UA.test(request.headers.get('user-agent') ?? '')) {
+  // Client-side navigations and prefetches (RSC requests) are never redirected: the router follows the page's own links.
+  const isRsc = request.headers.has('rsc') || request.headers.has('next-router-prefetch') || request.nextUrl.searchParams.has('_rsc');
+  if (!urlLocale && !isRsc && !NO_PREFIX.test(pathname) && !/\.[a-z0-9]+$/i.test(pathname) && !BOT_UA.test(request.headers.get('user-agent') ?? '')) {
     // People who chose Vietnamese (cookie), or whose browser prefers it on a first visit, go to the /vi/ URL.
     const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
     const wanted = cookie ?? negotiateLocale(request.headers.get('accept-language'));
@@ -56,5 +58,7 @@ function withCsp(request: NextRequest, pathLocale: string | null, rewriteTo: str
 function safeOrigin(u: string): string { try { return new URL(u).origin; } catch { return "'none'"; } }
 
 export const config = {
-  matcher: [{ source: '/((?!api|_next/static|_next/image|favicon.ico|icon.svg).*)', missing: [{ type: 'header', key: 'next-router-prefetch' }, { type: 'header', key: 'purpose', value: 'prefetch' }] }],
+  // Prefetches must pass through too: /vi/... only exists as a rewrite, so skipping them here made every
+  // Vietnamese prefetch a 404 and client-side navigation fell back to full page loads.
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|icon.svg).*)'],
 };

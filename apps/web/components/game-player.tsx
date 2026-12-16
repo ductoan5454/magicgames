@@ -116,8 +116,9 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     frame.current?.focus();
   };
 
-  // Our own games read ?lang= to show their in-game text in the visitor's language.
-  const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}${props.sdk ? `&lang=${locale}` : ''}`;
+  // Our own games, and the imported ones we localised (2048, A Dark Room, Star Battle, Trap the Cat), read ?lang=
+  // to show their in-game text in the visitor's language; other games ignore it.
+  const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}&lang=${locale}`;
   /**
    * Real fullscreen where the browser allows it on an element (desktop, Android, iPad with the webkit prefix).
    * iPhone Safari only allows fullscreen for videos, so there (or when the request is refused) the player fills
