@@ -101,7 +101,8 @@ new Game({
         drawButton(ctx, undoBtn, palette.panel2);
         ruleBtn.label = t('rule', { v: blocked ? t('on') : t('off') });
         drawButton(ctx, ruleBtn, blocked ? '#9F1239' : palette.panel2);
-        text(ctx, mode === 'cpu' ? t('vsCpu') : t('twoP'), PAD, 122, 16, palette.muted, 'left');
+        const hint = !started && !s.moves.length ? t('help') : mode === 'cpu' ? t('vsCpu') : t('twoP');
+        text(ctx, hint, PAD, 122, 15, palette.muted, 'left');
 
         ctx.fillStyle = '#F5E9D3'; roundRect(ctx, PAD - 4, BY - 4, BOARD + 8, BOARD + 8, 10); ctx.fill();
         ctx.strokeStyle = 'rgba(30,41,59,0.35)'; ctx.lineWidth = 1;
@@ -130,7 +131,6 @@ new Game({
           ctx.strokeStyle = palette.warn; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, CELL - 2, CELL - 2);
         }
         drawButton(ctx, newBtn, palette.primary);
-        if (!started && !s.moves.length) text(ctx, t('help'), W / 2, H - 22, 15, palette.muted);
         if (ended && s.winner) {
           const title = status();
           const sub = mode === 'cpu' && s.winner === 1 ? (isBest ? t('newBest', { score: finalScore }) : t('scoreN', { score: finalScore })) : t('again');
