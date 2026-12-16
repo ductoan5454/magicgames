@@ -1,0 +1,27 @@
+{
+  "title": "Potion Pour – Xếp màu",
+  "shortDescription": "Game xếp màu nước: rót thuốc phép giữa các bình cho tới khi mỗi bình chỉ còn một màu. Hàng trăm màn chơi, màn nào cũng giải được.",
+  "description": "Potion Pour là game xếp màu nước (water sort) nhẹ nhàng, thư giãn. Mỗi bình chứa tối đa bốn lớp thuốc phép nhiều màu lẫn lộn. Chạm vào một bình để nhấc lên, rồi chạm vào bình khác để rót: các lớp trên cùng sẽ chảy sang nếu bình kia còn trống hoặc lớp trên cùng cùng màu, và chỉ rót được lượng vừa đủ chỗ. Xếp mỗi màu vào riêng một bình để qua màn. Mỗi màn có sẵn hai bình rỗng, và càng chơi càng có thêm màu, từ 3 màu lên tới 11 màu. Màn nào cũng được xáo mới và được kiểm tra bằng thuật toán giải trước khi đến tay bạn, nên luôn giải được. Bạn có thể hoàn tác, chơi lại màn hoặc xin gợi ý nước rót tiếp theo. Mỗi màu còn có ký hiệu riêng, thân thiện với người mù màu.",
+  "howToPlay": [
+    "Chạm vào một bình để nhấc lên, rồi chạm vào bình muốn rót vào.",
+    "Chỉ rót được vào bình rỗng hoặc lên lớp cùng màu, và chỉ rót lượng vừa đủ chỗ.",
+    "Làm đầy mỗi bình bằng bốn lớp cùng một màu để qua màn.",
+    "Dùng Hoàn tác, Chơi lại hoặc Gợi ý khi bị bí."
+  ],
+  "controls": {
+    "mouse": "Bấm vào một bình, rồi bấm vào bình muốn rót",
+    "touch": "Chạm vào một bình, rồi chạm vào bình muốn rót",
+    "keyboard": "Trái/Phải chọn bình, Space để nhấc và rót, U hoàn tác, R chơi lại, H gợi ý, P tạm dừng"
+  },
+  "tips": [
+    "Giữ một bình rỗng càng lâu càng tốt: đó là công cụ hữu ích nhất của bạn.",
+    "Ưu tiên rót lên lớp cùng màu trước khi dùng đến bình rỗng.",
+    "Càng ít lượt rót mỗi màn thì điểm càng cao; mỗi lần gợi ý bị trừ vài điểm."
+  ],
+  "features": [
+    "Màn chơi vô tận từ 3 đến 11 màu",
+    "Màn nào cũng được kiểm tra là giải được",
+    "Hoàn tác, chơi lại và gợi ý",
+    "Ký hiệu riêng cho người mù màu"
+  ]
+}
