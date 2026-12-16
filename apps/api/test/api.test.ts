@@ -4,6 +4,8 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { createApp } from '../src/bootstrap';
@@ -79,7 +81,12 @@ describe('health & catalog', () => {
 
   it('filters by category and returns category counts', async () => {
     const r = await http.get('/v1/games?category=arcade');
-    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(['comet-courier', 'glow-serpent', 'nebula-defender', 'spell-breaker', 'wisp-glide']);
+    // Expected list comes from the Originals' own game.json files, so adding a game does not break this test.
+    const src = join(__dirname, '../../../games/originals/src');
+    const arcade = readdirSync(src).map((d) => JSON.parse(readFileSync(join(src, d, 'game.json'), 'utf8')) as { slug: string; categories: string[] })
+      .filter((g) => g.categories.includes('arcade')).map((g) => g.slug).sort();
+    expect(arcade.length).toBeGreaterThanOrEqual(5);
+    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(arcade);
     const cats = await http.get('/v1/categories');
     expect(cats.body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBeGreaterThanOrEqual(3);
     expect(cats.body.find((c: { slug: string }) => c.slug === 'horror').gameCount).toBe(0);
