@@ -1,0 +1,40 @@
+{
+  "slug": "gem-lines",
+  "title": "Gem Lines",
+  "version": "1.0.0",
+  "shortDescription": "Move gems across a 9×9 board to line up five or more of one colour. Every move without a line brings three new gems.",
+  "description": "Gem Lines is a relaxing but tricky strategy puzzle on a 9×9 board. Pick up a gem and choose an empty cell: the gem travels there only if a free path connects the two cells, moving up, down, left or right around the other gems. Line up five or more gems of the same colour in a row, column or diagonal and they vanish for points, and longer lines are worth much more. Every move that does not complete a line brings three new gems onto the board, and you can always see which three colours are coming next. The game ends when the board is full, so plan ahead, keep open lanes and build several lines at once. One undo per move lets you take back a slip. Each colour also has its own symbol, so the game is easy to read for colour-blind players.",
+  "howToPlay": [
+    "Tap a gem to pick it up, then tap an empty cell to move it there.",
+    "A gem can only move if there is a free path to the target cell.",
+    "Line up 5 or more of one colour (also diagonally) to clear them and score.",
+    "Moves that clear nothing add three new gems. The game ends when the board is full."
+  ],
+  "controls": {
+    "mouse": "Click a gem, then click an empty cell",
+    "touch": "Tap a gem, then tap an empty cell",
+    "keyboard": "Arrow keys move the cursor, Space picks up and places, U undoes, N starts a new game, P pauses"
+  },
+  "tips": [
+    "Keep the middle of the board open so gems can travel.",
+    "Check the next three colours before you move.",
+    "Build two lines that share a gem: one move can clear both for a big bonus."
+  ],
+  "features": [
+    "Classic 9×9 board with seven gem colours",
+    "Path finding shows only legal moves",
+    "Preview of the next three gems and one-step undo",
+    "Colour-blind friendly symbols"
+  ],
+  "categories": ["puzzle", "brain-games", "classic-games", "strategy"],
+  "tags": ["lines", "five in a row", "gems", "colour"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#3B82F6",
+  "motif": "gemlines",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
