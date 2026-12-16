@@ -59,7 +59,7 @@
   "zip": "a-dark-room.zip",
   "slug": "a-dark-room",
   "title": "A Dark Room",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "thumbnail": "img/adr.png",
   "shortDescription": "A minimalist text adventure: light a fire, gather a village, and slowly uncover a much larger story in the dark.",
   "description": "A Dark Room is an open-source minimalist text adventure by Doublespeak Games. It starts with a single choice in a cold, dark room: light the fire. From there the game grows step by step, from gathering wood and building huts to managing villagers, trading, crafting and finally exploring a dangerous world map. The story unfolds through short lines of text, so pay attention to what changes. Progress is saved automatically in your browser. This copy is hosted by Magic Games under the Mozilla Public License 2.0, with small technical changes so it runs in our secure player; the modified source is included in the game files.",

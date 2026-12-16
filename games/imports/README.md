@@ -12,7 +12,7 @@ docker compose run --rm -v "$PWD/games/imports:/imports:ro" api node dist/script
 | Slug | Source | License | Changes by Magic Games |
 |---|---|---|---|
 | 2048 | gabrielecirulli/2048 | MIT (font Apache-2.0) | footer note; v1.0.1: fits the player frame (js/fit.js, style/fit.css) and Vietnamese text via ?lang=vi |
-| a-dark-room | doublespeakgames/adarkroom | MPL-2.0 | strict-CSP fixes, see NOTICE.txt |
+| a-dark-room | doublespeakgames/adarkroom | MPL-2.0 | strict-CSP fixes; 1.4.1 drops the app-store and share buttons; see NOTICE.txt |
 | astray | wwwtyro/Astray | Unlicense | cover image |
 | tower-builder | iamkun/tower_game | MIT | new title image; logo, share, WeChat, analytics and bundled font removed; inline script moved to boot.js |
 | trap-the-cat | ganlvtech/phaser-catch-the-cat | MIT (Phaser MIT) | English/Vietnamese text, rebuilt with esbuild, responsive board |
