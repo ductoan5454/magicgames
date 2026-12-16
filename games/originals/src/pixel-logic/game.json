@@ -1,0 +1,31 @@
+{
+  "slug": "pixel-logic",
+  "title": "Pixel Logic",
+  "version": "1.0.0",
+  "shortDescription": "Picture logic puzzles: use the number clues to fill the right squares and reveal a hidden pixel picture.",
+  "description": "Pixel Logic is a picture logic puzzle, also known as a nonogram or griddler. Each row and column has numbers that tell you how many filled squares it contains and in which groups, in order. Use pure logic to work out which squares to fill and which to mark empty, and a little pixel picture appears: a heart, a cat, a boat, a lantern and many more. Puzzles start at 5×5 to learn the rules and grow to 10×10, then continue with endless bonus puzzles. Every puzzle can be solved without guessing. A wrong fill is marked for you and counted, so finishing with no mistakes is the real challenge. Drag to fill or cross out several squares at once.",
+  "howToPlay": [
+    "The numbers next to a row (or above a column) are the lengths of its groups of filled squares, in order, with at least one empty square between groups.",
+    "Choose Fill and tap or drag to fill squares; choose Cross (or right-click) to mark squares you know are empty.",
+    "A clue turns light green when its line matches.",
+    "Fill every square of the picture to finish the puzzle."
+  ],
+  "controls": { "touch": "Tap or drag; switch between Fill and Cross", "mouse": "Left button fills, right button crosses; drag to paint" },
+  "tips": [
+    "Start with big numbers: a 7 in a line of 10 always fills the middle 4 squares.",
+    "A 0 means the whole line is empty.",
+    "Cross out squares as soon as you are sure; it makes the next steps easier."
+  ],
+  "features": ["16 hand-drawn pictures plus endless bonus puzzles", "Always solvable by logic, no guessing", "Drag to paint, right-click to cross", "Saved progress"],
+  "categories": ["puzzle", "brain-games", "number-games"],
+  "tags": ["nonogram", "picross", "griddler", "logic", "pixel art"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "pixellogic",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
