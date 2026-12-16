@@ -1,0 +1,31 @@
+{
+  "slug": "pocket-bakery",
+  "title": "Pocket Bakery",
+  "version": "1.0.0",
+  "shortDescription": "Tap the giant cookie, hire helpers and grow a tiny bakery into a bakery on the moon, even while you're away.",
+  "description": "Pocket Bakery is a cosy idle clicker. Tap the giant cookie to bake, then spend your cookies on helpers who bake for you: an apprentice, a stand mixer, a brick oven, a corner café, cookie trucks, a whole factory, a bakery in the sky and finally one on the moon. Upgrades multiply what each helper makes and how much every tap is worth. Close the game and your helpers keep baking at half speed for up to eight hours, ready to collect when you come back. When you have baked a million cookies you can open a new shop: you start over, but earn stars that make all baking faster forever. Progress saves automatically.",
+  "howToPlay": [
+    "Tap the big cookie to bake cookies.",
+    "Buy helpers in the Helpers tab; each one bakes cookies every second.",
+    "Buy upgrades to multiply taps, single helpers or everything.",
+    "After a million cookies, open a new shop for stars that boost all baking by 10% each."
+  ],
+  "controls": { "touch": "Tap the cookie and the shop items; drag the list to scroll", "mouse": "Click the cookie and the shop items; drag the list to scroll" },
+  "tips": [
+    "Early on, tap a lot and buy apprentices.",
+    "Upgrades are usually the best deal as soon as they appear.",
+    "Come back after a few hours: the shop keeps baking while you are away."
+  ],
+  "features": ["Eight helpers from apprentice to moon bakery", "Twelve upgrades", "Offline baking for up to 8 hours", "New shops and permanent star bonuses", "Automatic saving"],
+  "categories": ["simulation", "casual", "management"],
+  "tags": ["idle", "clicker", "incremental", "bakery", "cookies"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EA580C",
+  "motif": "bakery",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
