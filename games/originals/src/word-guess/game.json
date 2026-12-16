@@ -1,0 +1,40 @@
+{
+  "slug": "word-guess",
+  "title": "Word Guess",
+  "version": "1.0.0",
+  "shortDescription": "Find the hidden five-letter word in six tries. Coloured tiles show which letters are right, misplaced or missing.",
+  "description": "Word Guess is a daily word puzzle in English and Vietnamese. Type any five letters and press Enter: each tile turns teal when the letter is in the right spot, amber when the word contains it somewhere else, and slate when it is not in the word at all. Use those clues to narrow it down and find the hidden word within six guesses. A new daily word appears every day, the same for every player, and your winning streak grows each day you solve it. Want more? Practice mode gives you a fresh word as often as you like. Switch the word language at any time: Vietnamese words are single syllables written without tone marks, such as nguoi for người. The on-screen keyboard keeps track of the letters you have tried.",
+  "howToPlay": [
+    "Type a five-letter word and press Enter.",
+    "Teal means the letter is in the right place, amber means it is in the word but elsewhere, slate means it is not in the word.",
+    "Use the clues to find the word in six guesses or fewer.",
+    "Play the daily word to build a streak, or practise with unlimited words."
+  ],
+  "controls": {
+    "keyboard": "Type letters, Backspace deletes, Enter submits",
+    "touch": "Tap the on-screen keyboard",
+    "mouse": "Click the on-screen keyboard"
+  },
+  "tips": [
+    "Start with a word that has several common vowels and consonants.",
+    "A letter can appear twice: an amber tile does not rule out a second copy.",
+    "In Vietnamese mode, think of common syllables like thanh, nguoi or truong."
+  ],
+  "features": [
+    "Daily word and unlimited practice",
+    "English and Vietnamese word lists",
+    "Winning streak and total score",
+    "Keyboard that remembers tried letters"
+  ],
+  "categories": ["word-games", "puzzle", "brain-games", "educational"],
+  "tags": ["word", "daily", "vocabulary", "guess"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0891B2",
+  "motif": "wordguess",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
