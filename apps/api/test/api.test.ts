@@ -79,7 +79,7 @@ describe('health & catalog', () => {
 
   it('filters by category and returns category counts', async () => {
     const r = await http.get('/v1/games?category=arcade');
-    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(['glow-serpent', 'nebula-defender', 'spell-breaker', 'wisp-glide']);
+    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(['comet-courier', 'glow-serpent', 'nebula-defender', 'spell-breaker', 'wisp-glide']);
     const cats = await http.get('/v1/categories');
     expect(cats.body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBeGreaterThanOrEqual(3);
     expect(cats.body.find((c: { slug: string }) => c.slug === 'horror').gameCount).toBe(0);
