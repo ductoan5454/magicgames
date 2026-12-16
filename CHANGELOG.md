@@ -5,6 +5,7 @@
 - New table `game_translations` (migration `20261216120000_game_translations`); the seed loads `game.vi.json`.
 - API: `?locale=vi` / `X-MG-Locale: vi` return translated text; game detail has `contentLocale` and `locales`.
 - Visitors who prefer Vietnamese are redirected to `/vi/` URLs; crawlers are never redirected.
+- New Original: Comet Courier, three-lane endless runner with always-passable rows, jumps and stars.
 - New Original: Potion Pour, colour-sort puzzle with solver-checked levels (3 to 11 colours), undo, restart and hints.
 - New Original: Caro Five (Cờ Caro), five in a row on 15×15 against the computer (Easy, Normal, Hard) or 2 players, optional blocked-ends rule, undo.
 

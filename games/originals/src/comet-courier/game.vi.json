@@ -1,0 +1,28 @@
+{
+  "title": "Comet Courier – Chạy vô tận",
+  "shortDescription": "Game chạy vô tận 3 làn trong không gian: đổi làn, nhảy qua rào thấp, né tường cao và nhặt sao khi tốc độ ngày càng tăng.",
+  "description": "Comet Courier là game chạy vô tận (endless runner) 3 làn trên đường đua neon giữa vũ trụ. Sao chổi của bạn tự lao về phía trước; nhiệm vụ của bạn là đổi giữa làn trái, giữa, phải và nhảy đúng lúc. Tường tím cao phải tránh bằng cách đổi làn, còn rào đỏ thấp thì nhảy qua được. Mỗi hàng chướng ngại luôn chừa ít nhất một làn trống và được đặt đủ xa để kịp phản xạ, nhưng càng đi xa đường càng nhanh. Nhặt những ngôi sao vàng trên đường. Điểm của bạn là số mét đã chạy cộng 10 điểm cho mỗi ngôi sao, kỷ lục được lưu trên thiết bị.",
+  "howToPlay": [
+    "Vuốt trái/phải, bấm phím mũi tên, hoặc chạm vào nửa trái/phải màn hình để đổi làn.",
+    "Vuốt lên, bấm Lên hoặc Space, hoặc chạm vào giữa màn hình để nhảy.",
+    "Nhảy qua rào đỏ thấp; đổi làn để tránh tường tím cao.",
+    "Nhặt sao để được 10 điểm mỗi ngôi. Va vào chướng ngại là kết thúc lượt chạy."
+  ],
+  "controls": {
+    "keyboard": "Trái/Phải hoặc A/D để đổi làn, Lên, W hoặc Space để nhảy, P tạm dừng",
+    "touch": "Vuốt trái/phải để đổi làn, vuốt lên để nhảy; hoặc chạm hai bên và giữa màn hình",
+    "mouse": "Bấm vào một phần ba bên trái/phải để đổi làn, phần giữa để nhảy",
+    "gamepad": "D-pad hoặc cần trái để đổi làn, nút A để nhảy"
+  },
+  "tips": [
+    "Nhìn trước hai hàng: làn trống thường đổi bên liên tục.",
+    "Có thể đổi làn khi đang nhảy để đáp xuống làn an toàn hơn.",
+    "Sao thường nằm ở làn trống."
+  ],
+  "features": [
+    "Đường chạy vô tận, tốc độ tăng dần",
+    "Hàng chướng ngại luôn có lối đi",
+    "Đổi làn và nhảy",
+    "Điều khiển bằng vuốt, chạm, bàn phím và tay cầm"
+  ]
+}
