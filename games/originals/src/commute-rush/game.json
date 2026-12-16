@@ -1,0 +1,31 @@
+{
+  "slug": "commute-rush",
+  "title": "Commute Rush",
+  "version": "1.0.0",
+  "shortDescription": "Clear the jammed parking lot and get every commuter home: tap vehicles out to the bays, riders hop on their color, full vehicles depart.",
+  "description": "Commute Rush is a colorful traffic puzzle about rush hour. The parking lot is packed with cars and buses, each pointing one way, and a long line of commuters waits on the platform. Tap a vehicle and it drives straight out, as long as nothing is in its way, and parks in one of four bays. Commuters at the front of the line board the first bay vehicle that matches their color, and as soon as a vehicle is full it drives off and frees its bay. If all four bays fill up with vehicles nobody at the front wants, the platform jams and you have to try again. Look ahead at the line, free the right vehicles in the right order, and keep the bays moving. Levels grow from small lots with three colors to big lots with six colors and mixed lines, and every level is built so it can be solved.",
+  "howToPlay": [
+    "Tap a vehicle to drive it out in the direction its arrow points. It only moves if the way is clear.",
+    "It parks in a free bay at the top. Commuters at the front of the line board vehicles of their color.",
+    "Full vehicles leave and free their bay. Get everyone on board to clear the level.",
+    "If all four bays are full and the next commuter cannot board, the level is lost."
+  ],
+  "controls": { "touch": "Tap vehicles", "mouse": "Click vehicles" },
+  "tips": [
+    "Check the next few commuters before choosing which vehicle to send.",
+    "Keep one bay free whenever you can: it saves you when the line changes color.",
+    "Big buses take six riders and can hold a bay for a long time."
+  ],
+  "features": ["Tap-to-drive traffic puzzle with a rider twist", "Every level can be solved", "Cars and buses, up to six colors", "Short levels, perfect for phones"],
+  "categories": ["puzzle", "parking", "casual"],
+  "tags": ["bus", "parking jam", "color sort", "traffic", "puzzle"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#3B82F6",
+  "motif": "commute",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
