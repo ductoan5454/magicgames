@@ -1,0 +1,31 @@
+{
+  "slug": "putt-party",
+  "title": "Putt Party",
+  "version": "1.0.0",
+  "shortDescription": "Nine holes of top-down mini golf with bank shots, bumpers, sand traps and ponds. Can you finish under par?",
+  "description": "Putt Party is a relaxed top-down mini golf course with nine hand-made holes. Drag back from the ball to set the direction and power, then let go and watch it roll. Bank shots off the wooden walls, bounce off round bumpers, slow down in sand traps and keep out of the ponds, which cost a penalty stroke and put you back where you hit from. Hit the cup too hard and the ball lips out, so judge your speed. Every hole has a par, and each one has been checked to be possible in par or better, with some secret hole-in-one lines for the bold. Your total is shown on the scorecard, and the best round is saved.",
+  "howToPlay": [
+    "Press anywhere and drag backwards from the ball; the coloured arrow shows direction and power.",
+    "Let go to putt. Walls and bumpers bounce the ball.",
+    "Sand slows the ball; water costs one stroke and returns the ball to where you hit from.",
+    "Sink the ball in as few strokes as possible. After 10 strokes the ball is picked up."
+  ],
+  "controls": { "touch": "Drag back and release", "mouse": "Click, drag back and release" },
+  "tips": [
+    "Bank shots off a wall are often shorter than going around.",
+    "A gentle putt that just reaches the cup always drops in.",
+    "Look for hole-in-one lines: every hole has at least one route that saves strokes."
+  ],
+  "features": ["Nine hand-made holes", "Walls, bumpers, sand and water", "Par and scorecard", "Simple one-finger aiming"],
+  "categories": ["sports", "casual", "physics"],
+  "tags": ["golf", "mini golf", "putt", "physics", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "golf",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
