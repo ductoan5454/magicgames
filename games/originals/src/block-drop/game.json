@@ -1,0 +1,40 @@
+{
+  "slug": "block-drop",
+  "title": "Block Drop",
+  "version": "1.0.0",
+  "shortDescription": "Rotate and drop falling gem blocks to fill complete rows. Clear lines, chain combos and survive as the pace speeds up.",
+  "description": "Block Drop is a fast falling-block puzzle with a glowing gem look. Shapes made of four gems fall into a 10×20 well; move and rotate each one before it lands so it fits the stack below. Fill a row from wall to wall and it clears, everything above drops down and you score points: clearing several rows with one piece is worth far more than clearing them one by one, and clearing rows with piece after piece builds a combo. Every ten lines the level goes up and the shapes fall faster. A ghost outline shows exactly where the current piece will land, the next three shapes are always on show, and you can put one shape on hold to save it for the perfect gap. The game ends when the stack reaches the top. Play with the keyboard, a gamepad, swipes or the large on-screen buttons.",
+  "howToPlay": [
+    "Move the falling shape left and right and rotate it to fit the stack.",
+    "Fill a whole row to clear it; clearing several rows at once scores more.",
+    "Drop instantly with Space or the ⤓ button, or slide down faster with ▼.",
+    "Put a shape on hold to swap it in later. The game ends when the blocks reach the top."
+  ],
+  "controls": {
+    "keyboard": "Left/Right move, Up or X rotates, Z rotates back, Down drops faster, Space drops, C or Shift holds, P pauses",
+    "touch": "Swipe left/right to move, swipe down to drop, swipe up to hold, or use the buttons under the board",
+    "mouse": "Click the buttons under the board"
+  },
+  "tips": [
+    "Keep the stack low and flat, and leave one column open for the long bar.",
+    "Watch the ghost outline: it shows where the piece will land.",
+    "Use hold to save the long bar for a four-row clear."
+  ],
+  "features": [
+    "Ghost piece, three-piece preview and hold",
+    "Combos and multi-line bonuses",
+    "Speed rises every ten lines",
+    "Keyboard, gamepad, swipe and on-screen buttons"
+  ],
+  "categories": ["puzzle", "classic-games", "arcade", "brain-games"],
+  "tags": ["falling blocks", "block puzzle", "lines", "retro"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22D3EE",
+  "motif": "blocks",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
