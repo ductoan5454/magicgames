@@ -43,13 +43,18 @@ export function generate(level: number, lang: 'en' | 'vi', seed = level * 40503 
       }
       if (!placed) { ok = false; break; }
     }
-    if (!ok && attempt < 50) continue;
+    if (!ok && attempt < 200) continue;
     // Fill the gaps with letters from the theme so the decoys look plausible.
     const letters = theme.words.join('');
-    for (const row of grid) for (let i = 0; i < size; i++) if (!row[i]) row[i] = letters[randInt(rng, letters.length)]!;
+    const gaps: Array<[number, number]> = [];
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!grid[y]![x]) gaps.push([x, y]);
     const h: Hunt = { size, grid, words, theme: theme.name, level };
-    // Every word must appear exactly once, so a selection always maps to one answer.
-    if (words.every((w) => occurrences(h, w.word) === 1) || attempt >= 50) return h;
+    // Every word must appear exactly once, so a selection always maps to one answer: re-roll the filler until it does.
+    for (let f = 0; f < 40; f++) {
+      for (const [x, y] of gaps) grid[y]![x] = letters[randInt(rng, letters.length)]!;
+      if (words.every((w) => occurrences(h, w.word) === 1)) return h;
+    }
+    if (attempt >= 200) return h;
   }
 }
 
