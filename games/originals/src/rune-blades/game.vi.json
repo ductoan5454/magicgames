@@ -1,0 +1,18 @@
+{
+  "title": "Rune Blades – Phóng dao",
+  "shortDescription": "Phóng dao phép vào chiếc khiên cổ ngữ đang xoay. Canh thời điểm từng lần phóng, ăn ngọc và đừng bao giờ chạm vào dao khác.",
+  "description": "Rune Blades là game canh thời điểm chơi bằng một chạm. Một chiếc khiên khắc cổ ngữ xoay tròn phía trên màn hình và bạn lần lượt phóng từng con dao phép vào đó. Dao cắm ở đâu sẽ nằm yên ở đó, nên khiên ngày càng kín và khoảng trống an toàn ngày càng hẹp. Phóng trúng con dao đã cắm sẵn thì dao bật ra và bạn thua. Cắm hết số dao thì khiên vỡ tan và chiếc khiên tiếp theo xuất hiện. Mỗi khiên có nhịp xoay riêng: có khiên xoay đều, có khiên đổi chiều, có khiên lúc nhanh lúc chậm, có khiên dừng lại một nhịp rồi quay ngược. Cứ năm màn lại có một Khiên Hộ Vệ xoay khó đoán. Phóng trúng ngọc xanh trên vành khiên để được điểm thưởng; số ngọc được lưu lại sau mỗi lượt. Dễ chơi, khó giỏi, rất hợp để chơi nhanh trên điện thoại hay máy tính.",
+  "howToPlay": [
+    "Chạm, bấm chuột hoặc nhấn Space/Enter để phóng dao.",
+    "Dao cắm vào điểm thấp nhất của khiên rồi xoay theo khiên.",
+    "Nếu dao của bạn trúng con dao đã cắm sẵn, lượt chơi kết thúc.",
+    "Cắm hết số dao để phá khiên và qua màn; phóng trúng ngọc để được điểm thưởng."
+  ],
+  "controls": { "touch": "Chạm để phóng", "mouse": "Bấm chuột để phóng", "keyboard": "Space hoặc Enter để phóng" },
+  "tips": [
+    "Quan sát nhịp xoay của khiên một chút trước lần phóng đầu tiên.",
+    "Phóng ngay sau khi một con dao vừa đi qua đáy khiên: đó là lúc khoảng trống rộng nhất.",
+    "Với khiên đổi chiều, hãy chờ khiên quay lại; khoảng trống bạn cần thường sẽ trở về."
+  ],
+  "features": ["Lối chơi canh thời điểm một chạm", "Năm kiểu xoay thay đổi liên tục", "Khiên Hộ Vệ mỗi năm màn", "Sưu tầm ngọc, lưu qua các lượt"]
+}
