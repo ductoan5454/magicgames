@@ -1,0 +1,26 @@
+{
+  "title": "Cờ Tướng",
+  "shortDescription": "Chơi cờ tướng online miễn phí với máy ở 3 mức độ hoặc hai người trên cùng một thiết bị, đầy đủ luật chơi.",
+  "description": "Cờ tướng là trò chơi chiến thuật kinh điển với tướng, sĩ, tượng, xe, pháo, mã và tốt, rất được yêu thích ở Việt Nam. Bạn cầm quân đỏ ở phía dưới bàn cờ 9×10 có dòng sông chia đôi. Mỗi quân có cách đi riêng: xe đi thẳng bao xa cũng được, mã đi chữ L nhưng bị cản chân, pháo ăn quân phải nhảy qua đúng một quân làm ngòi, tượng không được qua sông, sĩ và tướng chỉ ở trong cung, tốt qua sông thì được đi ngang. Hai tướng không được đối mặt trên cùng một cột trống (lộ mặt tướng). Chiếu bí tướng đối phương để thắng; trong cờ tướng, bên hết nước đi cũng bị thua. Chạm vào quân để xem các nước đi hợp lệ, đấu với máy ở ba mức độ hoặc chơi hai người trên cùng màn hình, và có thể đi lại khi lỡ tay.",
+  "howToPlay": [
+    "Chạm vào một quân đỏ: chấm xanh là nước đi được, chấm đỏ là nước ăn quân.",
+    "Chạm vào chấm để đi. Quân đỏ đi trước, sau đó máy hoặc bạn của bạn cầm quân đen.",
+    "Tấn công tướng đối phương; khi bị chiếu sẽ có cảnh báo.",
+    "Thắng khi chiếu bí, hoặc khi đối phương không còn nước đi hợp lệ."
+  ],
+  "controls": {
+    "mouse": "Bấm vào quân, rồi bấm vào điểm được đánh dấu",
+    "touch": "Chạm vào quân, rồi chạm vào điểm được đánh dấu"
+  },
+  "tips": [
+    "Ra xe sớm: xe là quân mạnh nhất.",
+    "Pháo cần ngòi để ăn quân nên mạnh nhất khi bàn cờ còn nhiều quân.",
+    "Giữ sĩ và tượng gần tướng để phòng thủ."
+  ],
+  "features": [
+    "Đầy đủ luật cờ tướng, kể cả luật lộ mặt tướng",
+    "Đấu với máy ở 3 mức độ",
+    "Hai người chơi trên một thiết bị",
+    "Gợi ý nước đi, cảnh báo chiếu tướng và đi lại"
+  ]
+}
