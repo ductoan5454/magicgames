@@ -1,0 +1,31 @@
+{
+  "slug": "traffic-out",
+  "title": "Traffic Out",
+  "version": "1.0.0",
+  "shortDescription": "Clear a jammed parking lot: tap each car to drive it out, but cars only go where their arrow points.",
+  "description": "Traffic Out is a tidy logic puzzle about a parking lot in total gridlock. Every car has an arrow and can only drive straight that way. Tap a car whose road is clear and it zooms off the lot; tap one that is blocked and it just bumps and honks. Work out the right order to empty the whole lot with as few bumps as possible to earn three stars. Lots start small and grow to 8×8 with long trucks and crowded lanes. Every level is built so that it can always be cleared, a hint button highlights a car that can leave, and your progress and stars are saved so you can play a few levels at a time.",
+  "howToPlay": [
+    "Tap a car to drive it out in the direction of its arrow.",
+    "A car can only leave if nothing is in its way; blocked cars bump and count as a mistake.",
+    "Clear every car to finish the level. No bumps gives three stars.",
+    "Stuck? Press Hint to highlight a car that can leave."
+  ],
+  "controls": { "touch": "Tap a car", "mouse": "Click a car", "keyboard": "R restarts the level, Space goes to the next one" },
+  "tips": [
+    "Start with cars near the edge pointing outwards.",
+    "Follow each arrow with your eyes before tapping.",
+    "Long trucks often block several cars at once: free their road first."
+  ],
+  "features": ["Endless levels from 5×5 to 8×8", "Always solvable, generated per level", "Three-star rating and saved progress", "Hints when you need them"],
+  "categories": ["puzzle", "brain-games", "casual"],
+  "tags": ["parking", "traffic", "logic", "cars", "jam"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#3B82F6",
+  "motif": "traffic",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
