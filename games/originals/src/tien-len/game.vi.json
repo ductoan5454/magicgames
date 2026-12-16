@@ -1,0 +1,26 @@
+{
+  "title": "Tiến Lên Miền Nam",
+  "shortDescription": "Game bài tiến lên miền Nam miễn phí: đánh hết 13 lá trước ba người chơi máy. Chơi cho vui, không cá cược.",
+  "description": "Tiến lên miền Nam là game bài được yêu thích nhất Việt Nam: nhanh, nhiều chiến thuật mà dễ học. Bốn người chơi, mỗi người 13 lá, ai cầm 3 bích sẽ đánh trước và phải đánh lá đó. Đến lượt, bạn chặn bài trên bàn bằng bộ cùng loại nhưng lớn hơn: rác (1 lá), đôi, sám cô, tứ quý, sảnh từ 3 lá liên tiếp trở lên, hoặc đôi thông từ 3 đôi liên tiếp trở lên. Heo (lá 2) là lớn nhất và có luật chặt riêng: 3 đôi thông chặt được 1 heo, tứ quý và 4 đôi thông chặt được cả đôi heo. Không muốn hoặc không chặn được thì bỏ lượt, nhưng sẽ phải chờ tới vòng sau. Khi mọi người đều bỏ, người đánh cuối cùng được đánh tự do. Ai hết bài trước là về nhất. Chơi bao nhiêu ván cũng được với ba người chơi máy, điểm được cộng dồn. Đây là game giải trí miễn phí, không dùng tiền và không cá cược.",
+  "howToPlay": [
+    "Chạm vào các lá để chọn, rồi bấm Đánh; bấm Bỏ lượt để bỏ qua.",
+    "Chặn bài trên bàn bằng bộ cùng loại, cùng số lá nhưng lớn hơn.",
+    "Các bộ: rác, đôi, sám cô, tứ quý, sảnh (từ 3 lá, không có heo), đôi thông (từ 3 đôi).",
+    "Đánh hết bài trước để về nhất. Heo là lá lớn nhất; tứ quý và đôi thông chặt được heo."
+  ],
+  "controls": {
+    "mouse": "Bấm vào lá để chọn, rồi bấm Đánh hoặc Bỏ lượt",
+    "touch": "Chạm vào lá để chọn, rồi chạm Đánh hoặc Bỏ lượt"
+  },
+  "tips": [
+    "Gom rác thành sảnh để đánh được nhiều lá một lúc.",
+    "Giữ heo hoặc hàng để giành lại quyền đánh cuối ván.",
+    "Để ý số bài còn lại của đối thủ trước khi bỏ lượt."
+  ],
+  "features": [
+    "Luật tiến lên miền Nam, có chặt heo",
+    "Ba người chơi máy",
+    "Điểm cộng dồn qua nhiều ván",
+    "Không tiền, không cá cược: chỉ để giải trí"
+  ]
+}
