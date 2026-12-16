@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import type { ReactNode } from 'react';
 
 export function Section({ title, href, linkLabel, children, id }: { title: string; href?: string; linkLabel?: string; children: ReactNode; id?: string }) {

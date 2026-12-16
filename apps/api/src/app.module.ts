@@ -22,6 +22,7 @@ import { AuditService } from './common/audit.service';
 import { ImportsController } from './imports/imports.controller';
 import { ImportsService } from './imports/imports.service';
 import { CsrfMiddleware } from './common/http';
+import { LocaleMiddleware } from './common/locale';
 import { timingSafeEqual } from 'node:crypto';
 
 function safeEqual(a: string, b: string): boolean {
@@ -48,7 +49,7 @@ export function buildAppModule(cfg: AppConfig) {
   })
   class AppModule implements NestModule {
     configure(consumer: MiddlewareConsumer) {
-      consumer.apply(CsrfMiddleware, AuthMiddleware).forRoutes('*path');
+      consumer.apply(LocaleMiddleware, CsrfMiddleware, AuthMiddleware).forRoutes('*path');
     }
   }
   return AppModule;

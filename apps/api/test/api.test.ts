@@ -96,6 +96,30 @@ describe('health & catalog', () => {
   });
 });
 
+describe('translated content', () => {
+  it('serves Vietnamese text for ?locale=vi or X-MG-Locale and English otherwise', async () => {
+    const en = await http.get('/v1/games/glow-serpent').expect(200);
+    expect(en.body.contentLocale).toBe('en');
+    expect(en.body.locales).toEqual(['en', 'vi']);
+    const vi = await http.get('/v1/games/glow-serpent?locale=vi').expect(200);
+    expect(vi.body.contentLocale).toBe('vi');
+    expect(vi.body.shortDescription).not.toBe(en.body.shortDescription);
+    expect(vi.body.howToPlay.length).toBeGreaterThan(0);
+    expect(vi.body.title).toBe(en.body.title);
+    const list = await http.get('/v1/games?limit=60').set('X-MG-Locale', 'vi').expect(200);
+    const card = list.body.items.find((g: { slug: string }) => g.slug === 'glow-serpent');
+    expect(card.shortDescription).toBe(vi.body.shortDescription);
+    const unknown = await http.get('/v1/games/glow-serpent?locale=xx').expect(200);
+    expect(unknown.body.contentLocale).toBe('en');
+  });
+  it('lists language versions and thumbnails in the sitemap data', async () => {
+    const r = await http.get('/v1/seo/sitemap').expect(200);
+    const g = r.body.games.find((x: { slug: string }) => x.slug === 'glow-serpent');
+    expect(g.locales).toContain('vi');
+    expect(g.imageUrl).toMatch(/^https?:\/\/.+\/g\//);
+  });
+});
+
 describe('search', () => {
   it('finds games with typos and partial words', async () => {
     expect((await http.get('/v1/search?q=serpnt')).body.items[0].slug).toBe('glow-serpent');

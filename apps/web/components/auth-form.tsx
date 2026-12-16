@@ -1,10 +1,11 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { api } from '@/lib/client-api';
 import { guest } from '@/lib/guest-store';
 import { useApp } from './providers';
+import { localePath } from '@/lib/i18n';
 
 const ERRORS: Record<string, string> = {
   invalid_credentials: 'Incorrect email or password.', email_taken: 'An account with this email already exists.',
@@ -13,7 +14,7 @@ const ERRORS: Record<string, string> = {
 };
 
 export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
-  const { t, refreshSession } = useApp();
+  const { t, refreshSession, locale } = useApp();
   const router = useRouter();
   const next = useSearchParams().get('next');
   const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
@@ -25,7 +26,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     // Merge device (guest) favorites & history into the account, then clear them locally.
     await api('/v1/me/merge-guest', { method: 'POST', body: { favorites: guest.favorites(), recent: guest.recent() } }).then(() => guest.clear()).catch(() => undefined);
     await refreshSession();
-    router.push(safeNext); router.refresh();
+    router.push(localePath(locale, safeNext)); router.refresh();
   }
   const showError = (err: unknown) => {
     const code = (err as Error).message;

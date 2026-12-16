@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Game bài xếp kinh điển: xây bốn chồng nền theo chất từ Át đến K bằng các cột xếp xen kẽ màu.",
+  "description": "Rune Solitaire là phiên bản của trò xếp bài Klondike (solitaire) truyền thống, chơi với bộ bài khắc rune. Bảy cột bài giấu các lá úp; xếp chúng theo thứ tự giảm dần và xen kẽ màu, lật mở các lá úp, rồi đưa toàn bộ lá bài lên bốn chồng nền từ Át đến K. Chọn Rút 1 để chơi nhẹ nhàng hoặc Rút 3 để thử thách hơn. Chạm vào lá bài để đưa nó tới vị trí tốt nhất, kéo để chọn chính xác chỗ đặt, và hoàn tác thoải mái. Khi mọi lá đã lật mở, trò chơi tự hoàn thành.",
+  "howToPlay": [
+    "Xây mỗi chồng nền theo chất, từ Át lên đến K.",
+    "Trên các cột, đặt một lá lên lá lớn hơn một bậc và khác màu.",
+    "Chỉ lá K (hoặc dãy bắt đầu bằng K) mới được đặt vào cột trống.",
+    "Chạm vào cỗ bài để rút; khi hết, chạm lần nữa để lật lại chồng bài đã rút.",
+    "Đưa cả 52 lá lên chồng nền để chiến thắng."
+  ],
+  "controls": {
+    "mouse": "Bấm vào lá để tự di chuyển hoặc kéo nó tới chồng bài; bấm cỗ bài để rút",
+    "touch": "Chạm vào lá để tự di chuyển, hoặc kéo nó tới chồng bài; chạm cỗ bài để rút",
+    "keyboard": "Phím mũi tên di chuyển, Space nhấc/đặt, A tự di chuyển, D rút bài, U hoàn tác, N chia lại, P tạm dừng"
+  },
+  "tips": [
+    "Lật các lá úp càng sớm càng tốt: mỗi lần lật được điểm và mở thêm lựa chọn.",
+    "Giữ cột trống cho tới khi có sẵn lá K để đặt vào.",
+    "Đừng vội đưa lá lên chồng nền nếu vẫn cần nó để đỡ các lá nhỏ hơn."
+  ],
+  "features": [
+    "Chế độ Rút 1 và Rút 3",
+    "Chạm để di chuyển, kéo thả và chơi bằng bàn phím",
+    "Hoàn tác không giới hạn (50 nước gần nhất)",
+    "Tự động hoàn thành khi ván đã giải xong"
+  ]
+}

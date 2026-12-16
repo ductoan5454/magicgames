@@ -19,7 +19,7 @@ describe('translations', () => {
   it('English and Vietnamese are complete; other locales cover every public key', () => {
     const keys = Object.keys(en) as MessageKey[];
     expect(Object.keys(DICTS.vi).sort()).toEqual([...keys].sort());
-    const pub = keys.filter((k) => !/^(admin|imp|mfa)\./.test(k));
+    const pub = keys.filter((k) => !/^(admin|imp|mfa|seo)\./.test(k));
     for (const l of LOCALES) for (const k of pub) expect(DICTS[l][k], `${l}:${k}`).toBeTruthy();
     expect(Object.keys(LOCALE_NAMES).sort()).toEqual([...LOCALES].sort());
   });

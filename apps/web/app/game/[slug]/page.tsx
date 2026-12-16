@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { apiGet, apiGetOrNull } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
+import { ogLocale, seoAlternates } from '@/lib/seo';
 import { getT } from '@/lib/i18n-server';
 import { LOCALE_TAGS } from '@/lib/i18n';
 import { JsonLd } from '@/lib/jsonld';
@@ -28,30 +29,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const g = await load(slug);
   if (!g) return { title: 'Game not found', robots: { index: false } };
-  const title = `${g.title} – Play Free Online`;
+  const { t, locale } = await getT();
+  const title = t('seo.gameTitle', { title: g.title });
+  const alternates = seoAlternates(`/game/${g.slug}`, locale, g.locales ?? ['en']);
   return {
     title, description: g.shortDescription,
-    alternates: { canonical: `/game/${g.slug}` },
-    openGraph: { title, description: g.shortDescription, url: `/game/${g.slug}`, type: 'website', images: g.thumbnailUrl ? [{ url: g.thumbnailUrl, width: 480, height: 320, alt: g.title }] : [] },
+    alternates,
+    openGraph: { ...ogLocale(locale), title, description: g.shortDescription, url: alternates.canonical ?? `/game/${g.slug}`, type: 'website', images: g.thumbnailUrl ? [{ url: g.thumbnailUrl, width: 480, height: 320, alt: g.title }] : [] },
     twitter: { card: 'summary_large_image', title, description: g.shortDescription },
   };
 }
 
-const CONTROL_LABEL: Record<string, string> = { keyboard: 'Keyboard', mouse: 'Mouse', touch: 'Touch', gamepad: 'Gamepad' };
+const CONTROL_LABEL: Record<string, Record<string, string>> = {
+  en: { keyboard: 'Keyboard', mouse: 'Mouse', touch: 'Touch', gamepad: 'Gamepad' },
+  vi: { keyboard: 'Bàn phím', mouse: 'Chuột', touch: 'Cảm ứng', gamepad: 'Tay cầm' },
+};
 
 export default async function GamePage({ params }: Props) {
   const { slug } = await params;
   const g = await load(slug);
   if (!g || !g.playUrl) notFound();
-  const { t, locale } = await getT();
+  const { t, locale, lp } = await getT();
   const env = serverEnv();
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const related = await apiGet<GameCard[]>(`/v1/games/${g.slug}/related`, 300).catch(() => []);
   const primary = g.categories.find((c) => c.isPrimary) ?? g.categories[0];
-  const url = `${env.siteUrl}/game/${g.slug}`;
+  const url = `${env.siteUrl}${lp(`/game/${g.slug}`)}`;
   // Structured data reflects real data only: AggregateRating is emitted only when real ratings exist.
   const videoGame: Record<string, unknown> = {
-    '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url, description: g.shortDescription,
+    '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url, description: g.shortDescription, inLanguage: g.contentLocale ?? 'en',
     image: g.thumbnailUrl ?? undefined, genre: g.categories.map((c) => c.name), gamePlatform: ['Web browser'],
     applicationCategory: 'Game', operatingSystem: 'Any', playMode: g.multiplayer ? 'MultiPlayer' : 'SinglePlayer',
     author: g.developer ? { '@type': 'Organization', name: g.developer.name } : undefined,
@@ -62,8 +68,8 @@ export default async function GamePage({ params }: Props) {
   if (g.rating && g.rating.count > 0) videoGame.aggregateRating = { '@type': 'AggregateRating', ratingValue: g.rating.average, ratingCount: g.rating.count, bestRating: 5, worstRating: 1 };
   const breadcrumb = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: env.siteUrl },
-      ...(primary ? [{ '@type': 'ListItem', position: 2, name: primary.name, item: `${env.siteUrl}/category/${primary.slug}` }] : []),
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: `${env.siteUrl}${lp('/')}` },
+      ...(primary ? [{ '@type': 'ListItem', position: 2, name: categoryName(locale, primary.name), item: `${env.siteUrl}${lp(`/category/${primary.slug}`)}` }] : []),
       { '@type': 'ListItem', position: primary ? 3 : 2, name: g.title, item: url },
     ],
   };
@@ -98,7 +104,7 @@ export default async function GamePage({ params }: Props) {
           <h2>{t('game.howToPlay')}</h2>
           <ol>{g.howToPlay.map((s, i) => <li key={i}>{s}</li>)}</ol>
           <h2>{t('game.controls')}</h2>
-          <ul>{Object.entries(g.controls).map(([k, v]) => <li key={k}><strong>{CONTROL_LABEL[k] ?? k}:</strong> {v}</li>)}</ul>
+          <ul>{Object.entries(g.controls).map(([k, v]) => <li key={k}><strong>{(CONTROL_LABEL[locale] ?? CONTROL_LABEL.en!)[k] ?? CONTROL_LABEL.en![k] ?? k}:</strong> {v}</li>)}</ul>
           {g.tips.length > 0 && <><h2>{t('game.tips')}</h2><ul>{g.tips.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
           {g.features.length > 0 && <><h2>{t('game.features')}</h2><ul>{g.features.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
         </div>

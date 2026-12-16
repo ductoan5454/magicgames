@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { apiGet } from '@/lib/api';
 import { getT } from '@/lib/i18n-server';
 import type { Category, GameCard } from '@/lib/types';

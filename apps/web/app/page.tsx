@@ -1,4 +1,6 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { seoAlternates, ogLocale } from '@/lib/seo';
+import Link from '@/components/local-link';
 import { headers } from 'next/headers';
 import { apiGet } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
@@ -11,8 +13,13 @@ import { ContinuePlaying } from '@/components/continue-playing';
 import { IconPlay } from '@/components/icons';
 import { categoryName } from '@/lib/category-names';
 
-export default async function HomePage() {
+export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
+  return { title: { absolute: t('seo.siteTitle') }, description: t('seo.siteDescription'), alternates: seoAlternates('/', locale), openGraph: ogLocale(locale) };
+}
+
+export default async function HomePage() {
+  const { t, locale, lp } = await getT();
   const env = serverEnv();
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const home = await apiGet<HomeData>('/v1/games/home', 60);
@@ -21,8 +28,8 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd nonce={nonce} data={[
-        { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Magic Games', url: env.siteUrl,
-          potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
+        { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Magic Games', url: `${env.siteUrl}${lp('/')}`, inLanguage: locale,
+          potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}${lp('/search')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
         { '@context': 'https://schema.org', '@type': 'Organization', name: 'Magic Games', url: env.siteUrl, logo: `${env.siteUrl}/icon.svg`, slogan: 'Play Beyond Imagination' },
       ]} />
       <h1 className="sr-only">Magic Games – {t('home.hero')}</h1>

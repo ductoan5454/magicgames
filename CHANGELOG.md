@@ -1,4 +1,11 @@
 # Changelog
+## Unreleased – SEO: Vietnamese pages
+- Vietnamese URLs (`/vi/…`) with translated game content for all 14 Originals, Vietnamese titles and descriptions, self-canonicals and hreflang (en, vi, x-default); ADR 0008.
+- Sitemap lists both language versions with hreflang alternates and game thumbnails (image sitemap).
+- New table `game_translations` (migration `20261216120000_game_translations`); the seed loads `game.vi.json`.
+- API: `?locale=vi` / `X-MG-Locale: vi` return translated text; game detail has `contentLocale` and `locales`.
+- Visitors who prefer Vietnamese are redirected to `/vi/` URLs; crawlers are never redirected.
+
 ## Unreleased – Phase 3 (part 2)
 - Interface in 12 languages (English, Vietnamese, Chinese, Japanese, Korean, Thai, Indonesian, Spanish, Portuguese, French, German, Russian); admin screens fall back to English except Vietnamese. First visits follow the browser's Accept-Language; the 90 base category names are translated.
 - Dark-first redesign: dark is the default theme, display font (Exo 2, OFL), blurred-art hero, glowing cards, gradient buttons, category chip strip, starfield thumbnails.

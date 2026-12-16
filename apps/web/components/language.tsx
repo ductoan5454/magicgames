@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { LOCALE_COOKIE, LOCALE_NAMES, LOCALE_TAGS, LOCALES, type Locale } from '@/lib/i18n';
+import { LOCALE_COOKIE, LOCALE_NAMES, LOCALE_TAGS, LOCALES, localePath, splitLocalePath, type Locale } from '@/lib/i18n';
 import { IconGlobe } from './icons';
 import { useApp } from './providers';
 
@@ -19,7 +19,10 @@ export function LanguageSwitcher() {
   const choose = (l: Locale) => {
     document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
     setOpen(false);
-    start(() => router.refresh());
+    // Vietnamese has its own URLs (/vi/…); every other language uses the unprefixed URL with the cookie.
+    const { path } = splitLocalePath(window.location.pathname);
+    const target = localePath(l, path) + window.location.search;
+    start(() => { if (target !== window.location.pathname + window.location.search) router.push(target); router.refresh(); });
   };
   return (
     <div className="relative" ref={ref}>

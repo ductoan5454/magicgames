@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "test": "node --test test/*.test.cjs && vitest run test/i18n.test.ts"
+    "test": "node --test test/*.test.cjs && vitest run test/i18n.test.ts test/locale-urls.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/exo-2": "^5.3.1",

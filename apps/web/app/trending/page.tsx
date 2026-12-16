@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import { apiGet } from '@/lib/api';
 import { getT } from '@/lib/i18n-server';
+import { ogLocale, seoAlternates } from '@/lib/seo';
 import type { HomeData } from '@/lib/types';
 import { GameGrid } from '@/components/game-card';
 
-export const metadata: Metadata = { title: 'Trending Games', description: 'Games with the most plays on Magic Games over the last 7 days.', alternates: { canonical: '/trending' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, locale } = await getT();
+  return { title: t('nav.trending'), description: t('seo.trendingDescription'), alternates: seoAlternates('/trending', locale), openGraph: ogLocale(locale) };
+}
 
 export default async function TrendingPage() {
   const { t } = await getT();
