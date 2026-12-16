@@ -12,6 +12,8 @@
 - New Original: Comet Courier, three-lane endless runner with always-passable rows, jumps and stars.
 - New Original: Potion Pour, colour-sort puzzle with solver-checked levels (3 to 11 colours), undo, restart and hints.
 - New Original: Caro Five (Cờ Caro), five in a row on 15×15 against the computer (Easy, Normal, Hard) or 2 players, optional blocked-ends rule, undo.
+- New Originals in popular overseas genres (own designs, every level or deal checked by tests): Wobble Wheels (hill-climb physics), Cosmic Drop (merge-drop), Traffic Out (car escape), Word Hunt (themed word search), Hoop Flick (basketball), Hex Stack (hexagon sort), Pixel Logic (nonograms), Tile Trio (triple tile match), Arrow Duel (archery vs AI), Pocket Bakery (idle clicker), Hop Across (road and river crossing), Putt Party (9-hole mini golf), Rune Blades (blade throwing), Moonlit Vigil (survivors-style action), Mahjong Garden (mahjong solitaire), Ink Territory (.io land grab), Commute Rush (parking escape with riders), Crowd Gates (math-gate crowd runner), Checkers Duel (8×8 draughts).
+- A Dark Room 1.4.1 without the app-store and share buttons.
 
 ## Unreleased – Phase 3 (part 2)
 - Interface in 12 languages (English, Vietnamese, Chinese, Japanese, Korean, Thai, Indonesian, Spanish, Portuguese, French, German, Russian); admin screens fall back to English except Vietnamese. First visits follow the browser's Accept-Language; the 90 base category names are translated.
