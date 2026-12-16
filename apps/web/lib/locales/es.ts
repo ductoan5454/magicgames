@@ -15,7 +15,7 @@ const es: LocaleDict = {
   'home.new': 'Novedades', 'home.continue': 'Seguir jugando', 'home.originals': 'Originales de Magic Games', 'home.mobile': 'Los mejores para móvil',
   'home.categories': 'Categorías populares', 'home.recommended': 'Recomendados para ti', 'home.seeAll': 'Ver todo', 'home.hero': 'Juega más allá de la imaginación',
   'home.heroSub': 'Juegos gratis en el navegador, al instante. Sin descargas ni cuenta.', 'home.playNow': 'Jugar ahora',
-  'game.play': 'Jugar ahora', 'game.loading': 'Cargando juego…', 'game.fullscreen': 'Pantalla completa', 'game.theater': 'Modo cine', 'game.exitTheater': 'Salir del modo cine',
+  'game.play': 'Jugar ahora', 'game.loading': 'Cargando juego…', 'game.fullscreen': 'Pantalla completa', 'game.exitFullscreen': 'Salir de pantalla completa', 'game.theater': 'Modo cine', 'game.exitTheater': 'Salir del modo cine',
   'game.pause': 'Pausa', 'game.resume': 'Continuar', 'game.restart': 'Reiniciar', 'game.mute': 'Silenciar', 'game.unmute': 'Activar sonido', 'game.volume': 'Volumen',
   'game.favorite': 'Añadir a favoritos', 'game.unfavorite': 'Quitar de favoritos', 'game.share': 'Compartir', 'game.copied': 'Enlace copiado',
   'game.report': 'Informar de un problema', 'game.howToPlay': 'Cómo jugar', 'game.controls': 'Controles', 'game.tips': 'Consejos y estrategias',

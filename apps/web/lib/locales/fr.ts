@@ -15,7 +15,7 @@ const fr: LocaleDict = {
   'home.new': 'Nouveautés', 'home.continue': 'Reprendre', 'home.originals': 'Créations Magic Games', 'home.mobile': 'Meilleurs jeux mobiles',
   'home.categories': 'Catégories populaires', 'home.recommended': 'Recommandés pour vous', 'home.seeAll': 'Tout voir', 'home.hero': 'Jouez au-delà de l’imagination',
   'home.heroSub': 'Des jeux gratuits dans le navigateur, tout de suite. Sans téléchargement ni compte.', 'home.playNow': 'Jouer',
-  'game.play': 'Jouer', 'game.loading': 'Chargement du jeu…', 'game.fullscreen': 'Plein écran', 'game.theater': 'Mode cinéma', 'game.exitTheater': 'Quitter le mode cinéma',
+  'game.play': 'Jouer', 'game.loading': 'Chargement du jeu…', 'game.fullscreen': 'Plein écran', 'game.exitFullscreen': 'Quitter le plein écran', 'game.theater': 'Mode cinéma', 'game.exitTheater': 'Quitter le mode cinéma',
   'game.pause': 'Pause', 'game.resume': 'Reprendre', 'game.restart': 'Recommencer', 'game.mute': 'Couper le son', 'game.unmute': 'Activer le son', 'game.volume': 'Volume',
   'game.favorite': 'Ajouter aux favoris', 'game.unfavorite': 'Retirer des favoris', 'game.share': 'Partager', 'game.copied': 'Lien copié',
   'game.report': 'Signaler un problème', 'game.howToPlay': 'Comment jouer', 'game.controls': 'Commandes', 'game.tips': 'Astuces et stratégies',

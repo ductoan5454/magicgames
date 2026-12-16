@@ -15,7 +15,7 @@ const th: LocaleDict = {
   'home.new': 'มาใหม่', 'home.continue': 'เล่นต่อ', 'home.originals': 'เกมออริจินัลของ Magic Games', 'home.mobile': 'เกมมือถือยอดนิยม',
   'home.categories': 'หมวดหมู่ยอดนิยม', 'home.recommended': 'แนะนำสำหรับคุณ', 'home.seeAll': 'ดูทั้งหมด', 'home.hero': 'เล่นเหนือจินตนาการ',
   'home.heroSub': 'เกมบนเบราว์เซอร์ฟรี เล่นได้ทันที ไม่ต้องดาวน์โหลด ไม่ต้องมีบัญชี', 'home.playNow': 'เล่นเลย',
-  'game.play': 'เล่นเลย', 'game.loading': 'กำลังโหลดเกม…', 'game.fullscreen': 'เต็มจอ', 'game.theater': 'โหมดโรงภาพยนตร์', 'game.exitTheater': 'ออกจากโหมดโรงภาพยนตร์',
+  'game.play': 'เล่นเลย', 'game.loading': 'กำลังโหลดเกม…', 'game.fullscreen': 'เต็มจอ', 'game.exitFullscreen': 'ออกจากเต็มจอ', 'game.theater': 'โหมดโรงภาพยนตร์', 'game.exitTheater': 'ออกจากโหมดโรงภาพยนตร์',
   'game.pause': 'หยุดชั่วคราว', 'game.resume': 'เล่นต่อ', 'game.restart': 'เริ่มใหม่', 'game.mute': 'ปิดเสียง', 'game.unmute': 'เปิดเสียง', 'game.volume': 'ระดับเสียง',
   'game.favorite': 'เพิ่มในรายการโปรด', 'game.unfavorite': 'ลบออกจากรายการโปรด', 'game.share': 'แชร์', 'game.copied': 'คัดลอกลิงก์แล้ว',
   'game.report': 'แจ้งปัญหา', 'game.howToPlay': 'วิธีเล่น', 'game.controls': 'การควบคุม', 'game.tips': 'เคล็ดลับและกลยุทธ์',

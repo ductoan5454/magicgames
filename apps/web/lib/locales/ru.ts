@@ -15,7 +15,7 @@ const ru: LocaleDict = {
   'home.new': 'Новинки', 'home.continue': 'Продолжить игру', 'home.originals': 'Оригинальные игры Magic Games', 'home.mobile': 'Лучшие игры для телефона',
   'home.categories': 'Популярные категории', 'home.recommended': 'Рекомендуем вам', 'home.seeAll': 'Смотреть все', 'home.hero': 'Играй за гранью воображения',
   'home.heroSub': 'Бесплатные браузерные игры сразу. Без скачивания и регистрации.', 'home.playNow': 'Играть',
-  'game.play': 'Играть', 'game.loading': 'Загрузка игры…', 'game.fullscreen': 'Во весь экран', 'game.theater': 'Режим кинотеатра', 'game.exitTheater': 'Выйти из режима кинотеатра',
+  'game.play': 'Играть', 'game.loading': 'Загрузка игры…', 'game.fullscreen': 'Во весь экран', 'game.exitFullscreen': 'Выйти из полноэкранного режима', 'game.theater': 'Режим кинотеатра', 'game.exitTheater': 'Выйти из режима кинотеатра',
   'game.pause': 'Пауза', 'game.resume': 'Продолжить', 'game.restart': 'Заново', 'game.mute': 'Без звука', 'game.unmute': 'Включить звук', 'game.volume': 'Громкость',
   'game.favorite': 'В избранное', 'game.unfavorite': 'Убрать из избранного', 'game.share': 'Поделиться', 'game.copied': 'Ссылка скопирована',
   'game.report': 'Сообщить о проблеме', 'game.howToPlay': 'Как играть', 'game.controls': 'Управление', 'game.tips': 'Советы и стратегии',

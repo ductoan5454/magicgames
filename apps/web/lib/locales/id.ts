@@ -15,7 +15,7 @@ const id: LocaleDict = {
   'home.new': 'Rilis baru', 'home.continue': 'Lanjutkan bermain', 'home.originals': 'Game orisinal Magic Games', 'home.mobile': 'Game ponsel teratas',
   'home.categories': 'Kategori populer', 'home.recommended': 'Rekomendasi untukmu', 'home.seeAll': 'Lihat semua', 'home.hero': 'Bermain melampaui imajinasi',
   'home.heroSub': 'Game browser gratis, langsung main. Tanpa unduhan, tanpa akun.', 'home.playNow': 'Main sekarang',
-  'game.play': 'Main sekarang', 'game.loading': 'Memuat game…', 'game.fullscreen': 'Layar penuh', 'game.theater': 'Mode teater', 'game.exitTheater': 'Keluar mode teater',
+  'game.play': 'Main sekarang', 'game.loading': 'Memuat game…', 'game.fullscreen': 'Layar penuh', 'game.exitFullscreen': 'Keluar layar penuh', 'game.theater': 'Mode teater', 'game.exitTheater': 'Keluar mode teater',
   'game.pause': 'Jeda', 'game.resume': 'Lanjutkan', 'game.restart': 'Mulai ulang', 'game.mute': 'Bisukan', 'game.unmute': 'Bunyikan', 'game.volume': 'Volume',
   'game.favorite': 'Tambah ke favorit', 'game.unfavorite': 'Hapus dari favorit', 'game.share': 'Bagikan', 'game.copied': 'Tautan disalin',
   'game.report': 'Laporkan masalah', 'game.howToPlay': 'Cara bermain', 'game.controls': 'Kontrol', 'game.tips': 'Tips & strategi',
