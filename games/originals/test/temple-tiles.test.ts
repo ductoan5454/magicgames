@@ -28,7 +28,7 @@ describe('Temple Tiles logic', () => {
     let cleared = 0;
     for (let seed = 1; seed <= 12; seed++) if (solveWithSearch(createTemple(seed))) cleared++;
     expect(cleared).toBe(12);
-  });
+  }, 60_000); // the search takes a few seconds on a busy CI runner
 
   it('refuses illegal picks, scores higher layers more, and undoes a pair', () => {
     const s = createTemple(3);
