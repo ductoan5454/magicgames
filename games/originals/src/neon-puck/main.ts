@@ -3,8 +3,8 @@ import { B, GOAL, L, MAL, MID, PUCK, R, T, WIN, newMatch, step, type State } fro
 
 const W = 600, H = 1000;
 const t = createI18n({
-  en: { title: 'Neon Puck', sub: 'Air hockey: first to 7 wins', drag: 'Drag your mallet to hit the puck', you: 'You', cpu: 'CPU', win: 'You win!', lose: 'CPU wins', menu: 'Menu', goal: 'GOAL!' },
-  vi: { title: 'Neon Puck', sub: 'Khúc côn cầu trên bàn: ai đạt 7 bàn trước thắng', drag: 'Kéo chày để đánh đĩa', you: 'Bạn', cpu: 'Máy', win: 'Bạn thắng!', lose: 'Máy thắng', menu: 'Menu', goal: 'VÀO!' },
+  en: { replay: 'Play again', title: 'Neon Puck', sub: 'Air hockey: first to 7 wins', drag: 'Drag your mallet to hit the puck', you: 'You', cpu: 'CPU', win: 'You win!', lose: 'CPU wins', menu: 'Menu', goal: 'GOAL!' },
+  vi: { replay: 'Chơi lại', title: 'Neon Puck', sub: 'Khúc côn cầu trên bàn: ai đạt 7 bàn trước thắng', drag: 'Kéo chày để đánh đĩa', you: 'Bạn', cpu: 'Máy', win: 'Bạn thắng!', lose: 'Máy thắng', menu: 'Menu', goal: 'VÀO!' },
 });
 const LV = ['easy', 'medium', 'hard'] as const;
 const LV_COL = ['#10B981', '#3B82F6', '#EF4444'];
@@ -16,7 +16,7 @@ new Game({
     let s: State | null = null, endT = 0, flash = 0, flashWho = 0, reported = false;
     const keys = new Set<string>();
     const lvBtns = LV.map((k, i) => ({ x: 120, y: 470 + i * 110, w: 360, h: 84, label: t(k) }));
-    const againBtn = { x: 120, y: 560, w: 360, h: 80, label: t('again') }, menuBtn = { x: 120, y: 660, w: 360, h: 70, label: t('menu') };
+    const againBtn = { x: 120, y: 560, w: 360, h: 80, label: t('replay') }, menuBtn = { x: 120, y: 660, w: 360, h: 70, label: t('menu') };
     const wins = () => (game.getData<number[]>('wins') ?? [0, 0, 0]);
     const start = (lv: number) => { s = newMatch(lv); endT = 0; reported = false; game.sdk.gameStart(); };
     return {

@@ -3,8 +3,8 @@ import { aiAct, canPlay, deal, draw, ends, legal, newMatch, pass, play, type Sid
 
 const W = 600, H = 1000;
 const t = createI18n({
-  en: { title: 'Domino Duel', sub: 'Classic draw dominoes, first to 100', you: 'You', cpu: 'CPU', bone: 'Boneyard {n}', yourTurn: 'Your turn: tap a tile', cpuTurn: 'CPU is thinking…', draw: 'Draw', pass: 'Pass', left: '◀ Left end', right: 'Right end ▶', roundWin: 'You win the round +{n}', roundLose: 'CPU wins the round +{n}', tapGo: 'Tap to deal the next round', matchWin: 'You win the match!', matchLose: 'CPU wins the match', menu: 'Menu', noMove: 'No tile fits: draw from the boneyard', noMovePass: 'No tile fits and the boneyard is empty: pass' },
-  vi: { title: 'Domino Duel', sub: 'Domino bốc cổ điển, ai tới 100 điểm trước thắng', you: 'Bạn', cpu: 'Máy', bone: 'Còn {n} quân', yourTurn: 'Lượt bạn: chạm một quân', cpuTurn: 'Máy đang nghĩ…', draw: 'Bốc', pass: 'Bỏ lượt', left: '◀ Đầu trái', right: 'Đầu phải ▶', roundWin: 'Bạn thắng ván +{n}', roundLose: 'Máy thắng ván +{n}', tapGo: 'Chạm để chia ván mới', matchWin: 'Bạn thắng trận!', matchLose: 'Máy thắng trận', menu: 'Menu', noMove: 'Không quân nào hợp: hãy bốc thêm', noMovePass: 'Không quân nào hợp và hết quân để bốc: bỏ lượt' },
+  en: { replay: 'Play again', title: 'Domino Duel', sub: 'Classic draw dominoes, first to 100', you: 'You', cpu: 'CPU', bone: 'Boneyard {n}', yourTurn: 'Your turn: tap a tile', cpuTurn: 'CPU is thinking…', draw: 'Draw', pass: 'Pass', left: '◀ Left end', right: 'Right end ▶', roundWin: 'You win the round +{n}', roundLose: 'CPU wins the round +{n}', tapGo: 'Tap to deal the next round', matchWin: 'You win the match!', matchLose: 'CPU wins the match', menu: 'Menu', noMove: 'No tile fits: draw from the boneyard', noMovePass: 'No tile fits and the boneyard is empty: pass' },
+  vi: { replay: 'Chơi lại', title: 'Domino Duel', sub: 'Domino bốc cổ điển, ai tới 100 điểm trước thắng', you: 'Bạn', cpu: 'Máy', bone: 'Còn {n} quân', yourTurn: 'Lượt bạn: chạm một quân', cpuTurn: 'Máy đang nghĩ…', draw: 'Bốc', pass: 'Bỏ lượt', left: '◀ Đầu trái', right: 'Đầu phải ▶', roundWin: 'Bạn thắng ván +{n}', roundLose: 'Máy thắng ván +{n}', tapGo: 'Chạm để chia ván mới', matchWin: 'Bạn thắng trận!', matchLose: 'Máy thắng trận', menu: 'Menu', noMove: 'Không quân nào hợp: hãy bốc thêm', noMovePass: 'Không quân nào hợp và hết quân để bốc: bỏ lượt' },
 });
 const LV = ['easy', 'medium', 'hard'] as const, LV_COL = ['#10B981', '#3B82F6', '#EF4444'];
 const PIPS: Record<number, [number, number][]> = {
@@ -37,7 +37,7 @@ new Game({
     const lvBtns = LV.map((k, i) => ({ x: 120, y: 470 + i * 110, w: 360, h: 84, label: t(k) }));
     const drawBtn = { x: 160, y: 920, w: 130, h: 60, label: t('draw') }, passBtn = { x: 310, y: 920, w: 130, h: 60, label: t('pass') };
     const leftBtn = { x: 40, y: 920, w: 250, h: 60, label: t('left') }, rightBtn = { x: 310, y: 920, w: 250, h: 60, label: t('right') };
-    const againBtn = { x: 120, y: 560, w: 360, h: 80, label: t('again') }, menuBtn = { x: 120, y: 660, w: 360, h: 70, label: t('menu') };
+    const againBtn = { x: 120, y: 560, w: 360, h: 80, label: t('replay') }, menuBtn = { x: 120, y: 660, w: 360, h: 70, label: t('menu') };
     let handRects: { x: number; y: number; w: number; h: number; i: number }[] = [];
     const start = (lv: number) => { s = newMatch(rng, lv); aiT = 0; sel = -1; endT = 0; reported = false; game.sdk.gameStart(); };
     const sound = () => { if (!s) return; for (const e of s.log) { if (e === 'play') game.sound.tone(300, 50, 'square', 0.05); else if (e === 'draw') game.sound.tone(500, 40, 'triangle', 0.04); else if (e === 'round') game.sound.chord(s.roundWinner === 0 ? [523, 659, 784] : [330, 262], 260); } s.log = []; };
