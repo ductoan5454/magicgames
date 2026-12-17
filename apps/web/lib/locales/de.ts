@@ -15,7 +15,7 @@ const de: LocaleDict = {
   'home.new': 'Neuerscheinungen', 'home.continue': 'Weiterspielen', 'home.originals': 'Magic Games Originals', 'home.mobile': 'Top-Spiele fürs Handy',
   'home.categories': 'Beliebte Kategorien', 'home.recommended': 'Für dich empfohlen', 'home.seeAll': 'Alle ansehen', 'home.hero': 'Spiel jenseits der Fantasie',
   'home.heroSub': 'Kostenlose Browserspiele, sofort. Kein Download, kein Konto nötig.', 'home.playNow': 'Jetzt spielen',
-  'game.play': 'Jetzt spielen', 'game.loading': 'Spiel wird geladen…', 'game.fullscreen': 'Vollbild', 'game.theater': 'Kinomodus', 'game.exitTheater': 'Kinomodus beenden',
+  'game.play': 'Jetzt spielen', 'game.loading': 'Spiel wird geladen…', 'game.fullscreen': 'Vollbild', 'game.exitFullscreen': 'Vollbild beenden', 'game.theater': 'Kinomodus', 'game.exitTheater': 'Kinomodus beenden',
   'game.pause': 'Pause', 'game.resume': 'Fortsetzen', 'game.restart': 'Neu starten', 'game.mute': 'Stumm', 'game.unmute': 'Ton an', 'game.volume': 'Lautstärke',
   'game.favorite': 'Zu Favoriten hinzufügen', 'game.unfavorite': 'Aus Favoriten entfernen', 'game.share': 'Teilen', 'game.copied': 'Link kopiert',
   'game.report': 'Problem melden', 'game.howToPlay': 'So wird gespielt', 'game.controls': 'Steuerung', 'game.tips': 'Tipps & Strategien',

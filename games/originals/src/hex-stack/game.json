@@ -1,0 +1,31 @@
+{
+  "slug": "hex-stack",
+  "title": "Hex Stack",
+  "version": "1.0.0",
+  "shortDescription": "Place stacks of coloured hex tiles on a honeycomb; matching colours pour together and ten of a kind clear away.",
+  "description": "Hex Stack is a satisfying colour-sorting puzzle on a honeycomb board. Each turn you get three stacks of hexagon tiles in bands of colour. Place one on an empty cell and watch the tiles move: when neighbouring stacks have the same colour on top, those tiles pour together onto one stack. Collect ten or more of a colour on top of a stack and they pop away for points, often uncovering new colours that pour again in a chain reaction. Clearing tiles unlocks new colours up to seven, so the board slowly gets busier. Plan where each stack lands, set up combos and keep cells free: when the board is full, the game is over.",
+  "howToPlay": [
+    "Tap one of the three stacks at the bottom to pick it.",
+    "Tap an empty cell to place it.",
+    "Neighbouring stacks with the same top colour pour together; 10 of a colour on top clear away.",
+    "The game ends when every cell is filled."
+  ],
+  "controls": { "touch": "Tap a stack, then a cell", "mouse": "Click a stack, then a cell" },
+  "tips": [
+    "Group each colour in its own corner of the board.",
+    "Place mixed stacks where their top colour matches a neighbour.",
+    "Chains score more: a clear that uncovers a matching colour pays again."
+  ],
+  "features": ["Honeycomb board with 37 cells", "Pouring tiles and chain reactions", "Seven colours to unlock", "Relaxing, no timer"],
+  "categories": ["puzzle", "casual", "brain-games"],
+  "tags": ["hexa", "sort", "stack", "colour", "merge"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#A855F7",
+  "motif": "hexstack",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

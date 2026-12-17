@@ -15,7 +15,7 @@ const ja: LocaleDict = {
   'home.new': '新着', 'home.continue': '続きから遊ぶ', 'home.originals': 'Magic Games オリジナル', 'home.mobile': 'スマホで人気',
   'home.categories': '人気カテゴリー', 'home.recommended': 'あなたへのおすすめ', 'home.seeAll': 'すべて見る', 'home.hero': '想像を超えて遊ぼう',
   'home.heroSub': '無料のブラウザゲームをすぐに。ダウンロードもアカウントも不要です。', 'home.playNow': '今すぐ遊ぶ',
-  'game.play': '今すぐ遊ぶ', 'game.loading': '読み込み中…', 'game.fullscreen': '全画面', 'game.theater': 'シアターモード', 'game.exitTheater': 'シアターモードを終了',
+  'game.play': '今すぐ遊ぶ', 'game.loading': '読み込み中…', 'game.fullscreen': '全画面', 'game.exitFullscreen': '全画面を終了', 'game.theater': 'シアターモード', 'game.exitTheater': 'シアターモードを終了',
   'game.pause': '一時停止', 'game.resume': '再開', 'game.restart': 'やり直す', 'game.mute': 'ミュート', 'game.unmute': 'ミュート解除', 'game.volume': '音量',
   'game.favorite': 'お気に入りに追加', 'game.unfavorite': 'お気に入りから削除', 'game.share': '共有', 'game.copied': 'リンクをコピーしました',
   'game.report': '問題を報告', 'game.howToPlay': '遊び方', 'game.controls': '操作方法', 'game.tips': 'コツと攻略',

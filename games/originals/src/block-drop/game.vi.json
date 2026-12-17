@@ -1,0 +1,27 @@
+{
+  "title": "Khối Rơi – Xếp gạch",
+  "shortDescription": "Game xếp gạch: xoay và thả các khối đá quý đang rơi để lấp kín từng hàng. Xóa hàng, nối combo và trụ vững khi tốc độ tăng dần.",
+  "description": "Khối Rơi là game xếp gạch (xếp hình) tốc độ cao với giao diện đá quý lấp lánh. Các khối gồm bốn viên đá rơi xuống giếng rộng 10 ô, cao 20 ô; hãy di chuyển và xoay từng khối trước khi chạm đáy để khớp với phần đã xếp. Lấp kín một hàng từ tường bên này sang tường bên kia thì hàng đó biến mất, mọi thứ phía trên rơi xuống và bạn được cộng điểm. Xóa nhiều hàng cùng lúc bằng một khối được nhiều điểm hơn hẳn xóa từng hàng, còn xóa hàng liên tiếp với nhiều khối sẽ tạo combo. Cứ mỗi 10 hàng lại lên cấp và khối rơi nhanh hơn. Bóng mờ cho biết chính xác chỗ khối sẽ rơi xuống, ba khối tiếp theo luôn hiện sẵn và bạn có thể giữ lại một khối để dành cho khe hợp nhất. Trò chơi kết thúc khi gạch chồng lên tới đỉnh. Chơi bằng bàn phím, tay cầm, vuốt màn hình hoặc các nút lớn trên màn hình.",
+  "howToPlay": [
+    "Di chuyển khối đang rơi sang trái, phải và xoay để khớp với phần đã xếp.",
+    "Lấp kín cả hàng để xóa hàng; xóa nhiều hàng một lúc được nhiều điểm hơn.",
+    "Thả ngay bằng phím Space hoặc nút ⤓, hoặc cho rơi nhanh hơn bằng ▼.",
+    "Giữ một khối để đổi ra dùng sau. Gạch chạm đỉnh là thua."
+  ],
+  "controls": {
+    "keyboard": "Trái/Phải di chuyển, Lên hoặc X để xoay, Z xoay ngược, Xuống rơi nhanh, Space thả, C hoặc Shift để giữ, P tạm dừng",
+    "touch": "Vuốt trái/phải để di chuyển, vuốt xuống để thả, vuốt lên để giữ, hoặc dùng các nút dưới bàn chơi",
+    "mouse": "Bấm các nút dưới bàn chơi"
+  },
+  "tips": [
+    "Giữ phần gạch thấp và phẳng, chừa một cột trống cho thanh dài.",
+    "Nhìn bóng mờ để biết khối sẽ rơi vào đâu.",
+    "Dùng nút Giữ để để dành thanh dài cho một lần xóa 4 hàng."
+  ],
+  "features": [
+    "Bóng mờ, xem trước 3 khối và giữ khối",
+    "Combo và thưởng xóa nhiều hàng",
+    "Tốc độ tăng sau mỗi 10 hàng",
+    "Bàn phím, tay cầm, vuốt và nút trên màn hình"
+  ]
+}

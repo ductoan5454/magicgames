@@ -1,0 +1,31 @@
+{
+  "slug": "rune-blades",
+  "title": "Rune Blades",
+  "version": "1.0.0",
+  "shortDescription": "Throw enchanted blades into a spinning rune shield. Time every throw, grab the gems, and never hit another blade.",
+  "description": "Rune Blades is a one-tap timing game. A rune shield spins at the top of the screen and you throw enchanted blades into it, one at a time. Every blade stays where it lands, so the shield fills up and the safe gaps get smaller. Hit a blade that is already there and it bounces off: the run is over. Land all your blades and the shield shatters into pieces, opening the way to the next one. Shields change their rhythm as you go: some spin steadily, some reverse, some speed up and slow down, and some stop for a heartbeat before turning back. Every fifth shield is a Guardian with a wild, unpredictable spin. Hit the cyan gems on the rim for bonus points; gems are saved between runs. Easy to learn, hard to master, and perfect for quick sessions on any phone or computer.",
+  "howToPlay": [
+    "Tap, click, or press Space or Enter to throw a blade.",
+    "Blades land at the bottom of the shield and stay stuck there as it spins.",
+    "If your blade hits one that is already stuck, the run ends.",
+    "Use all your blades to break the shield and move on; hit gems for bonus points."
+  ],
+  "controls": { "touch": "Tap to throw", "mouse": "Click to throw", "keyboard": "Space or Enter to throw" },
+  "tips": [
+    "Watch the shield's rhythm for a moment before your first throw.",
+    "Throw right after a stuck blade passes the bottom: that gives you the widest gap.",
+    "On reversing shields, wait for the turn; the gap you need often comes back."
+  ],
+  "features": ["One-tap timing gameplay", "Five spin rhythms that keep changing", "Guardian shield every five levels", "Collectible gems saved between runs"],
+  "categories": ["arcade", "hyper-casual", "casual"],
+  "tags": ["knife", "throwing", "timing", "one touch", "hyper casual"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#8B5CF6",
+  "motif": "blades",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

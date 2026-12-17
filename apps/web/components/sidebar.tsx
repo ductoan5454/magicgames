@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { IconClock, IconFlame, IconGrid, IconHeart, IconHome, IconSparkles, IconStar, IconTrophy, IconWand, IconX } from './icons';

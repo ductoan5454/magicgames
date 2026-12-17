@@ -31,7 +31,7 @@ const en = {
   'home.new': 'New Releases', 'home.continue': 'Continue Playing', 'home.originals': 'Magic Games Originals', 'home.mobile': 'Top Mobile Games',
   'home.categories': 'Popular Categories', 'home.recommended': 'Recommended For You', 'home.seeAll': 'See all', 'home.hero': 'Play Beyond Imagination',
   'home.heroSub': 'Free browser games, instantly. No downloads, no account required.', 'home.playNow': 'Play now',
-  'game.play': 'Play now', 'game.loading': 'Loading game…', 'game.fullscreen': 'Fullscreen', 'game.theater': 'Theater mode', 'game.exitTheater': 'Exit theater',
+  'game.play': 'Play now', 'game.loading': 'Loading game…', 'game.fullscreen': 'Fullscreen', 'game.exitFullscreen': 'Exit fullscreen', 'game.theater': 'Theater mode', 'game.exitTheater': 'Exit theater',
   'game.pause': 'Pause', 'game.resume': 'Resume', 'game.restart': 'Restart', 'game.mute': 'Mute', 'game.unmute': 'Unmute', 'game.volume': 'Volume',
   'game.favorite': 'Add to favorites', 'game.unfavorite': 'Remove from favorites', 'game.share': 'Share', 'game.copied': 'Link copied',
   'game.report': 'Report a problem', 'game.howToPlay': 'How to play', 'game.controls': 'Controls', 'game.tips': 'Tips & strategies',
@@ -92,12 +92,17 @@ const en = {
   'footer.copyright': 'Copyright & Takedown', 'footer.rights': 'All rights reserved.',
   'error.title': 'Something went wrong', 'error.retry': 'Try again', 'notFound.title': 'Page not found', 'notFound.body': 'The page you are looking for does not exist or was moved.',
   'notFound.home': 'Back to home',
+  'seo.siteTitle': 'Magic Games – Free Online Games, Play Instantly', 'seo.siteDescription': 'Play free online browser games instantly on Magic Games: puzzle, arcade, card and brain games. No downloads, no account required.',
+  'seo.gameTitle': '{title} – Play Free Online', 'seo.categoryTitle': '{name} – Play Free Online', 'seo.categoryDescription': 'Play {n} free {name} online on Magic Games. No downloads, no account required.',
+  'seo.listDescription': '{name} on Magic Games – free online browser games, no download.', 'seo.categoriesTitle': 'All Game Categories', 'seo.categoriesDescription': 'Browse free online games by category on Magic Games.',
+  'seo.trendingDescription': 'Games with the most plays on Magic Games over the last 7 days.',
 } as const;
 
 export type MessageKey = keyof typeof en;
 type Dict = Record<MessageKey, string>;
 /** Keys every public locale must translate (admin, import and MFA screens may fall back to English). */
-export type PublicKey = Exclude<MessageKey, `admin.${string}` | `imp.${string}` | `mfa.${string}`>;
+/** `seo.*` keys are only needed by locales that have their own indexable URLs (see PATH_LOCALES). */
+export type PublicKey = Exclude<MessageKey, `admin.${string}` | `imp.${string}` | `mfa.${string}` | `seo.${string}`>;
 export type LocaleDict = Record<PublicKey, string> & Partial<Record<MessageKey, string>>;
 
 const vi: Dict = {
@@ -115,7 +120,7 @@ const vi: Dict = {
   'home.new': 'Mới phát hành', 'home.continue': 'Tiếp tục chơi', 'home.originals': 'Game độc quyền Magic Games', 'home.mobile': 'Game di động hàng đầu',
   'home.categories': 'Danh mục phổ biến', 'home.recommended': 'Gợi ý cho bạn', 'home.seeAll': 'Xem tất cả', 'home.hero': 'Play Beyond Imagination',
   'home.heroSub': 'Game trình duyệt miễn phí, chơi ngay. Không cần tải, không cần tài khoản.', 'home.playNow': 'Chơi ngay',
-  'game.play': 'Chơi ngay', 'game.loading': 'Đang tải game…', 'game.fullscreen': 'Toàn màn hình', 'game.theater': 'Chế độ rạp', 'game.exitTheater': 'Thoát chế độ rạp',
+  'game.play': 'Chơi ngay', 'game.loading': 'Đang tải game…', 'game.fullscreen': 'Toàn màn hình', 'game.exitFullscreen': 'Thoát toàn màn hình', 'game.theater': 'Chế độ rạp', 'game.exitTheater': 'Thoát chế độ rạp',
   'game.pause': 'Tạm dừng', 'game.resume': 'Tiếp tục', 'game.restart': 'Chơi lại', 'game.mute': 'Tắt tiếng', 'game.unmute': 'Bật tiếng', 'game.volume': 'Âm lượng',
   'game.favorite': 'Thêm vào yêu thích', 'game.unfavorite': 'Bỏ yêu thích', 'game.share': 'Chia sẻ', 'game.copied': 'Đã sao chép liên kết',
   'game.report': 'Báo lỗi', 'game.howToPlay': 'Cách chơi', 'game.controls': 'Điều khiển', 'game.tips': 'Mẹo & chiến thuật',
@@ -176,6 +181,10 @@ const vi: Dict = {
   'footer.copyright': 'Bản quyền & gỡ bỏ', 'footer.rights': 'Bảo lưu mọi quyền.',
   'error.title': 'Đã xảy ra lỗi', 'error.retry': 'Thử lại', 'notFound.title': 'Không tìm thấy trang', 'notFound.body': 'Trang bạn tìm không tồn tại hoặc đã được chuyển.',
   'notFound.home': 'Về trang chủ',
+  'seo.siteTitle': 'Magic Games – Chơi game online miễn phí, không cần tải', 'seo.siteDescription': 'Chơi game online miễn phí ngay trên trình duyệt tại Magic Games: game giải đố, game trí tuệ, game bài, game arcade. Không cần tải, không cần tài khoản.',
+  'seo.gameTitle': '{title} – Chơi game online miễn phí', 'seo.categoryTitle': '{name} – Chơi miễn phí trên trình duyệt', 'seo.categoryDescription': 'Chơi {n} {name} online miễn phí tại Magic Games. Không cần tải, không cần tài khoản.',
+  'seo.listDescription': '{name} tại Magic Games – game online miễn phí trên trình duyệt, không cần tải.', 'seo.categoriesTitle': 'Tất cả thể loại game', 'seo.categoriesDescription': 'Khám phá game online miễn phí theo từng thể loại tại Magic Games.',
+  'seo.trendingDescription': 'Những game được chơi nhiều nhất tại Magic Games trong 7 ngày qua.',
 };
 
 export const DICTS: Record<Locale, Partial<Dict>> = { en, vi, zh, ja, ko, th, id, es, pt, fr, de, ru };
@@ -204,4 +213,34 @@ export function translate(locale: Locale, key: MessageKey, vars?: Record<string,
   let s: string = DICTS[locale][key] ?? en[key];
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
+}
+
+/**
+ * Locales with their own indexable URLs (`/vi/game/slug`, ADR 0008): translated game content exists for them.
+ * English stays canonical and unprefixed; other interface languages switch only the chrome via the cookie.
+ */
+export const PATH_LOCALES = ['vi'] as const;
+export type PathLocale = (typeof PATH_LOCALES)[number];
+/** Request header set by the proxy: the URL's language ('vi' for /vi/…, 'en' for other public URLs). */
+export const PATH_LOCALE_HEADER = 'x-mg-path-locale';
+export const OG_LOCALES: Partial<Record<Locale, string>> = { en: 'en_US', vi: 'vi_VN' };
+
+export function isPathLocale(x: unknown): x is PathLocale { return typeof x === 'string' && (PATH_LOCALES as readonly string[]).includes(x); }
+
+/** Paths that never get a language prefix (staff screens, API proxy, framework assets). */
+const UNPREFIXED = /^\/(api|admin|_next)(\/|$)/;
+
+/** Splits `/vi/game/x` into { locale: 'vi', path: '/game/x' }; unprefixed paths return locale null. */
+export function splitLocalePath(pathname: string): { locale: PathLocale | null; path: string } {
+  const m = /^\/([a-z]{2})(\/.*)?$/.exec(pathname);
+  if (m && isPathLocale(m[1])) return { locale: m[1], path: m[2] || '/' };
+  return { locale: null, path: pathname };
+}
+
+/** The URL of `path` in `locale`: prefixed for path locales, unchanged otherwise. Query and hash are kept. */
+export function localePath(locale: Locale, path: string): string {
+  if (!isPathLocale(locale) || !path.startsWith('/') || path.startsWith('//')) return path;
+  const pathname = path.split(/[?#]/)[0]!;
+  if (UNPREFIXED.test(pathname) || splitLocalePath(pathname).locale) return path;
+  return pathname === '/' ? `/${locale}${path.slice(1)}` : `/${locale}${path}`;
 }

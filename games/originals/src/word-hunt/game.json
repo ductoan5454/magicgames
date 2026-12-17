@@ -1,0 +1,31 @@
+{
+  "slug": "word-hunt",
+  "title": "Word Hunt",
+  "version": "1.0.0",
+  "shortDescription": "Find hidden words in a grid of letters: drag across rows, columns and diagonals, one themed puzzle after another.",
+  "description": "Word Hunt is a calm, classic word search with a new themed puzzle every level. Each grid hides a list of words about one topic, such as animals, fruit, space, music or the ocean. Drag your finger or mouse across the letters to circle a word: it can run across, down, diagonally and, in later levels, even backwards. Found words light up in colour and are crossed off the list. The grids start small with only straight words and grow to 12×12 with words in all eight directions. Your level is saved, there is a timer if you like a challenge, and the Vietnamese version has its own themes with words written without tone marks.",
+  "howToPlay": [
+    "Look at the word list under the grid.",
+    "Press on the first letter of a word and drag to its last letter, then let go.",
+    "Words can go across, down, diagonally and, from level 7, backwards.",
+    "Find every word to finish the puzzle."
+  ],
+  "controls": { "touch": "Drag across the letters", "mouse": "Click and drag across the letters" },
+  "tips": [
+    "Look for rare letters like Q, Z, X or K first.",
+    "Scan for the first two letters of a word together.",
+    "Long words are easier to spot than short ones."
+  ],
+  "features": ["Endless themed puzzles", "Grids from 8×8 to 12×12", "English and Vietnamese word lists", "Saved progress and a timer"],
+  "categories": ["word-games", "puzzle", "brain-games"],
+  "tags": ["word search", "words", "letters", "vocabulary", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EA580C",
+  "motif": "wordhunt",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Lantern Swing – Đu dây đèn lồng",
+  "shortDescription": "Game đu dây một chạm: giữ để móc vào đèn lồng gần nhất, thả đúng lúc để bay thật xa.",
+  "description": "Lantern Swing là game vật lý một nút bấm, đưa một đốm sáng nhỏ bay qua bầu trời lễ hội. Giữ bất kỳ đâu để phóng sợi dây phát sáng móc vào đèn lồng gần nhất, đu người dưới đèn rồi thả ra đúng lúc để lao về phía trước. Hãy móc vào chiếc đèn tiếp theo trước khi rơi xuống lớp sương hồng bên dưới. Đường nét đứt luôn cho biết dây sẽ móc vào đèn nào, và mỗi lần đu bạn lại được tiếp thêm chút tốc độ, nên thả đúng thời điểm sẽ bay vút lên cao. Nhặt ngọc xanh dọc đường để được thêm điểm. Càng đi xa, đèn lồng càng thưa và treo ở độ cao khó hơn. Học trong vài giây nhưng khó thành thạo, rất hợp để chơi nhanh trên điện thoại hoặc máy tính.",
+  "howToPlay": [
+    "Giữ màn hình, chuột hoặc phím Space để móc vào đèn lồng được đánh dấu.",
+    "Đu về phía trước và thả ra khi đang đi lên để bay.",
+    "Móc vào đèn tiếp theo trước khi rơi xuống lớp sương.",
+    "Điểm là số mét đã bay cộng 25 điểm cho mỗi viên ngọc."
+  ],
+  "controls": {
+    "touch": "Giữ để móc dây, thả để bay",
+    "mouse": "Giữ chuột để móc dây, thả để bay",
+    "keyboard": "Giữ Space hoặc phím Lên để móc dây, thả để bay"
+  },
+  "tips": [
+    "Thả ngay sau điểm thấp nhất của cú đu để bay xa nhất.",
+    "Thả sớm quá sẽ bay thấp; muộn quá sẽ mất đà.",
+    "Chỉ nhặt ngọc khi an toàn: quãng đường đáng giá hơn."
+  ],
+  "features": [
+    "Vật lý đu dây một chạm",
+    "Đường đèn lồng vô tận, càng lúc càng khó",
+    "Ngọc thưởng thêm điểm",
+    "Chơi bằng cảm ứng, chuột, bàn phím và tay cầm"
+  ]
+}

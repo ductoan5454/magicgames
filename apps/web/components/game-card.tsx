@@ -1,6 +1,6 @@
 'use client';
 import type React from 'react';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import type { GameCard as Card } from '@/lib/types';
 import { formatCount } from '@/lib/format';
 import { FavoriteButton } from './favorite-button';

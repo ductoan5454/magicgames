@@ -15,7 +15,7 @@ const zh: LocaleDict = {
   'home.new': '最新上线', 'home.continue': '继续游戏', 'home.originals': 'Magic Games 原创', 'home.mobile': '手机热门游戏',
   'home.categories': '热门分类', 'home.recommended': '为你推荐', 'home.seeAll': '查看全部', 'home.hero': '畅玩无限想象',
   'home.heroSub': '免费网页游戏，即点即玩。无需下载，无需账号。', 'home.playNow': '立即开玩',
-  'game.play': '立即开玩', 'game.loading': '游戏加载中…', 'game.fullscreen': '全屏', 'game.theater': '影院模式', 'game.exitTheater': '退出影院模式',
+  'game.play': '立即开玩', 'game.loading': '游戏加载中…', 'game.fullscreen': '全屏', 'game.exitFullscreen': '退出全屏', 'game.theater': '影院模式', 'game.exitTheater': '退出影院模式',
   'game.pause': '暂停', 'game.resume': '继续', 'game.restart': '重新开始', 'game.mute': '静音', 'game.unmute': '取消静音', 'game.volume': '音量',
   'game.favorite': '加入收藏', 'game.unfavorite': '取消收藏', 'game.share': '分享', 'game.copied': '链接已复制',
   'game.report': '报告问题', 'game.howToPlay': '玩法', 'game.controls': '操作方式', 'game.tips': '技巧与策略',

@@ -1,0 +1,31 @@
+{
+  "slug": "sky-hopper",
+  "title": "Sky Hopper",
+  "version": "1.0.0",
+  "shortDescription": "Bounce higher and higher into the sky: steer a springy sprout from platform to platform, ride springs, dodge birds and don't fall.",
+  "description": "Sky Hopper is an endless jumping game for quick sessions. Your little sprout bounces on its own; all you do is steer it left and right to land on the next platform above. Green platforms are solid, blue ones slide back and forth, brown ones crumble the moment you touch them, and red springs launch you far up into the clouds. Fly off one side of the screen and you come back on the other. Higher up, purple birds patrol the sky: jump on them from above to bounce off, but hit one on the way up and you're done. The sky slowly turns to dusk and then to night as you climb. Miss a platform and fall off the bottom of the screen, and the run ends. How many metres can you climb?",
+  "howToPlay": [
+    "Hold the left or right half of the screen, or use the arrow keys / A and D, to steer.",
+    "The sprout bounces automatically on every platform it lands on.",
+    "Brown platforms crumble, blue ones move, red springs launch you high.",
+    "Land on birds from above to bounce off them. Don't hit them on the way up, and don't fall."
+  ],
+  "controls": { "touch": "Hold left or right side", "keyboard": "Arrow keys or A / D" },
+  "tips": [
+    "Use the screen wrap: going out one side is often the shortest way to the next platform.",
+    "Never trust brown platforms; look for the solid one nearby.",
+    "Start steering early while you are still rising."
+  ],
+  "features": ["Endless vertical jumping, one-thumb controls", "Moving, crumbling and spring platforms", "Birds to dodge or stomp", "Sky that changes from day to night as you climb"],
+  "categories": ["arcade", "casual", "endless-runner"],
+  "tags": ["jump", "doodle", "platform", "endless", "sky"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F97316",
+  "motif": "skyhop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

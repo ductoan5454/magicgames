@@ -1,0 +1,27 @@
+{
+  "title": "Trickster Tower – Tháp Lừa",
+  "shortDescription": "Game đi cảnh tinh quái, phòng nào cũng lừa bạn: sàn giả, cửa biết chạy, khối đá rơi và cả cửa biết cắn.",
+  "description": "Trickster Tower (Tháp Lừa) là game đi cảnh ngắn và lém lỉnh gồm mười hai căn phòng. Phòng nào nhìn cũng dễ: đi tới cửa là xong. Nhưng tòa tháp đầy mánh khóe. Sàn nhà sụp ngay khi bạn tin nó, cánh cửa bỏ chạy khi bạn tới gần, khối đá rơi từ trần, nhũ băng chờ bạn đi qua, gai nhọn bật lên từ hư không và có một cánh cửa hoàn toàn không phải cửa. Bạn sẽ ngã rất nhiều lần, và đó chính là niềm vui: mỗi lần ngã là một bài học, và lần thử tiếp theo bắt đầu ngay lập tức. Hãy đọc tấm biển (không phải lúc nào cũng thật thà), dụ bẫy kích hoạt và tìm đường lên đỉnh. Tiến độ được lưu sau mỗi phòng, và điểm cuối cùng thưởng cho ai leo hết tháp với ít lần ngã. Chơi được bằng bàn phím, nút cảm ứng và tay cầm.",
+  "howToPlay": [
+    "Di chuyển bằng phím mũi tên hoặc A và D; nhảy bằng Space, phím Lên hoặc W. Trên điện thoại dùng các nút trên màn hình.",
+    "Tới được cánh cửa trong mỗi phòng để leo lên phòng tiếp theo.",
+    "Mọi thứ không như vẻ ngoài: khi bị bẫy, hãy nhớ cách nó xảy ra và thử cách khác.",
+    "Nhấn R để chơi lại phòng nếu bị kẹt."
+  ],
+  "controls": {
+    "touch": "Nút trái phải để di chuyển, nút nhảy để nhảy",
+    "mouse": "Bấm chuột để nhảy (dùng bàn phím để di chuyển)",
+    "keyboard": "Phím mũi tên hoặc A/D để đi, Space/Lên/W để nhảy, R để chơi lại phòng"
+  },
+  "tips": [
+    "Đi chậm lại rồi lùi ra để khối đá và nhũ băng rơi xuống trước khi bạn đi qua.",
+    "Thấy sàn nào đáng ngờ thì nhảy qua.",
+    "Giữ nút nhảy lâu để nhảy cao, bấm nhanh để nhảy thấp."
+  ],
+  "features": [
+    "Mười hai phòng bẫy thiết kế thủ công, đều đã được kiểm chứng là qua được",
+    "Chơi lại tức thì và lưu tiến độ",
+    "Đếm số lần ngã và tính điểm cả chặng leo",
+    "Điều khiển bằng bàn phím, cảm ứng và tay cầm"
+  ]
+}

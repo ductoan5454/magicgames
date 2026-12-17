@@ -1,0 +1,31 @@
+{
+  "slug": "ink-territory",
+  "title": "Ink Territory",
+  "version": "1.0.0",
+  "shortDescription": "Paint the map with your ink: leave your land, draw a loop and come home to claim it. Cut rival trails, guard your own, and own half the map.",
+  "description": "Ink Territory is a fast land-grab game in the style of the popular .io arena games, played offline against six ink blob rivals. You start with a small square of land. Step outside it and you leave an ink trail behind you; come back to your land and everything inside the loop becomes yours. The catch: while you are outside, your trail is your weak spot. If any rival touches it, you are out, and if you cross your own trail you are out too. The same rules apply to the rivals, so cut through their trails to knock them off the map and take back the space. Big loops grab more land but take longer; small safe loops add up. Reach half of the whole map to win. Swipe on a phone or use the arrow keys or WASD on a computer.",
+  "howToPlay": [
+    "Swipe, or use the arrow keys / WASD, to turn. You keep moving forward.",
+    "Leave your land to draw a trail, then come back to fill the loop with your color.",
+    "Touching a rival's trail knocks them out. If anyone touches your trail, or you cross it yourself, you are out.",
+    "Own 50% of the map to win."
+  ],
+  "controls": { "touch": "Swipe to turn", "keyboard": "Arrow keys or WASD" },
+  "tips": [
+    "Make long, thin loops along the edge of your land: quick to close and hard to cut.",
+    "Watch the minimap in the corner to find empty space.",
+    "Rivals run home when you get close to their trail. Chase them to push them back."
+  ],
+  "features": ["Classic .io land-grab gameplay, playable offline", "Six rival ink blobs with their own tactics", "Live leaderboard and minimap", "Quick rounds with a clear goal"],
+  "categories": ["io-games", "arcade", "strategy"],
+  "tags": ["io", "territory", "paper", "land grab", "snake"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F43F5E",
+  "motif": "territory",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

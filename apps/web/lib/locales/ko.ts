@@ -15,7 +15,7 @@ const ko: LocaleDict = {
   'home.new': '신작', 'home.continue': '이어서 하기', 'home.originals': 'Magic Games 오리지널', 'home.mobile': '모바일 인기 게임',
   'home.categories': '인기 카테고리', 'home.recommended': '추천 게임', 'home.seeAll': '전체 보기', 'home.hero': '상상 그 이상의 플레이',
   'home.heroSub': '무료 브라우저 게임을 바로. 다운로드도 계정도 필요 없습니다.', 'home.playNow': '지금 플레이',
-  'game.play': '지금 플레이', 'game.loading': '게임 불러오는 중…', 'game.fullscreen': '전체 화면', 'game.theater': '극장 모드', 'game.exitTheater': '극장 모드 종료',
+  'game.play': '지금 플레이', 'game.loading': '게임 불러오는 중…', 'game.fullscreen': '전체 화면', 'game.exitFullscreen': '전체 화면 종료', 'game.theater': '극장 모드', 'game.exitTheater': '극장 모드 종료',
   'game.pause': '일시정지', 'game.resume': '계속', 'game.restart': '다시 시작', 'game.mute': '음소거', 'game.unmute': '음소거 해제', 'game.volume': '볼륨',
   'game.favorite': '즐겨찾기에 추가', 'game.unfavorite': '즐겨찾기에서 제거', 'game.share': '공유', 'game.copied': '링크가 복사되었습니다',
   'game.report': '문제 신고', 'game.howToPlay': '플레이 방법', 'game.controls': '조작법', 'game.tips': '팁과 공략',

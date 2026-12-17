@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import './globals.css';
 import { AppProviders } from '@/components/providers';
 import { Shell } from '@/components/shell';
@@ -9,18 +9,20 @@ import { themeInitScript } from '@/components/theme';
 import { apiGet } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
 import { getT } from '@/lib/i18n-server';
+import { ogLocale } from '@/lib/seo';
 import { LOCALE_TAGS } from '@/lib/i18n';
 import type { Category } from '@/lib/types';
 
 export async function generateMetadata(): Promise<Metadata> {
   const env = serverEnv();
+  const { t, locale } = await getT();
   return {
     metadataBase: new URL(env.siteUrl),
-    title: { default: 'Magic Games – Play Beyond Imagination', template: '%s | Magic Games' },
-    description: 'Play free online browser games instantly on Magic Games. No downloads, no account required.',
+    title: { default: t('seo.siteTitle'), template: '%s | Magic Games' },
+    description: t('seo.siteDescription'),
     applicationName: 'Magic Games',
     robots: env.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
-    openGraph: { siteName: 'Magic Games', type: 'website', locale: 'en_US' },
+    openGraph: { siteName: 'Magic Games', type: 'website', ...ogLocale(locale) },
     twitter: { card: 'summary_large_image' },
     icons: { icon: '/icon.svg' },
   };
