@@ -1,0 +1,31 @@
+{
+  "slug": "free-cells",
+  "title": "Free Cells Solitaire",
+  "version": "1.0.0",
+  "shortDescription": "The classic open-deck patience: all 52 cards face up, four free cells and four foundations. Every deal is checked to be winnable.",
+  "description": "Free Cells Solitaire is a clean, fast version of the much-loved open patience game. All 52 cards are dealt face up into eight columns, so it is pure skill: there is no luck once the cards are down. Build down each column in alternating colours, park cards in the four free cells while you dig, and send every suit home to the foundations from Ace to King. Ordered runs move together when you have enough free cells and empty columns to carry them. Tap a card to send it to its best spot, or drag it where you want; safe cards fly home automatically. Every deal is checked by a solver before you see it, so every game can be won, and a hint is always one tap away.",
+  "howToPlay": [
+    "Move cards onto a card one rank higher of the opposite colour.",
+    "Use the four free cells to hold single cards. Any card can go into an empty column.",
+    "Runs move together if you have enough free cells and empty columns.",
+    "Move all cards to the foundations, Ace to King by suit, to win."
+  ],
+  "controls": { "touch": "Tap or drag cards", "keyboard": "Mouse: click or drag" },
+  "tips": [
+    "Keep free cells empty for as long as you can.",
+    "Free the Aces and Twos early.",
+    "An empty column is worth more than a free cell: it doubles how many cards you can move."
+  ],
+  "features": ["Every deal is solvable", "Tap-to-move, drag and drop and auto-play", "Unlimited undo and solver hints", "Moves, time and best score"],
+  "categories": ["solitaire", "card-games", "classic-games"],
+  "tags": ["freecell", "solitaire", "patience", "cards", "free cell"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#15803D",
+  "motif": "freecell",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
