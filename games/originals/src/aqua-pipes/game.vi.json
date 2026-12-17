@@ -1,0 +1,18 @@
+{
+  "title": "Aqua Pipes – Xoay ống dẫn nước",
+  "shortDescription": "Giải đố xoay ống: xoay các đoạn ống để nước từ máy bơm chảy tới mọi luống hoa trên bảng.",
+  "description": "Aqua Pipes là trò giải đố nối ống nước thư giãn. Một máy bơm nằm giữa khu vườn dạng lưới, xung quanh là những đoạn ống bị xoay lộn xộn. Chạm vào đoạn ống nào để xoay nó một phần tư vòng. Ống nào nối với máy bơm sẽ đầy nước xanh chảy róc rách, và mỗi luống hoa ở cuối đường ống sẽ nở rộ khi nước tới. Hãy xoay các đoạn ống cho tới khi cả mạng ống được nối liền và mọi bông hoa đều được tưới. Mỗi bảng được tạo thành một mạng liền mạch nên luôn có lời giải, kèm số lượt xoay chuẩn nếu bạn thích thử thách. Bảng lớn dần từ 4×4 tới 9×9, và nút gợi ý sẽ khóa một đoạn ống đúng vị trí khi bạn bí.",
+  "howToPlay": [
+    "Chạm vào đoạn ống để xoay 90 độ.",
+    "Nối ống về máy bơm ở giữa; ống được nối sẽ đầy nước.",
+    "Tưới tới mọi luống hoa để qua màn.",
+    "Dùng Gợi ý để khóa một đoạn ống đúng vị trí."
+  ],
+  "controls": { "touch": "Chạm vào ống", "mouse": "Nhấp vào ống" },
+  "tips": [
+    "Bắt đầu từ mép và góc: ống ở đó có ít hướng có thể hơn.",
+    "Luống hoa chỉ có một lối vào; nó phải quay về phía một ô bên cạnh.",
+    "Ống thẳng chỉ có hai vị trí khác nhau."
+  ],
+  "features": ["Bảng tự tạo luôn giải được", "Bảng từ 4×4 tới 9×9", "Hiệu ứng nước chảy", "Gợi ý và điểm chuẩn"]
+}

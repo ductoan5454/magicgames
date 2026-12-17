@@ -32,11 +32,11 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 Nothing running. Waiting for the owner to approve the candidate open-source games (GAME-IMPORT-GUIDE). Next: category/tag CRUD, Import Center hardening.
 
 ## Not done / Pending
-Role management UI (owner decided: single admin for now) · category/tag CRUD · bulk import (JSON/CSV/XML/provider APIs), ClamAV + headless health check · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP) · Google OAuth (credentials).
+Role management UI (owner decided: single admin for now) · category/tag CRUD · bulk import (JSON/CSV/XML/provider APIs), ClamAV + headless health check · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP).
 
 ## Blocked (needs owner)
 - Production server access, domains (site + separate game host), TLS.
-- SMTP provider, Google OAuth credentials, legal review, ad accounts.
+- SMTP provider, Google / Facebook / Zalo app credentials and a domain (social sign-in is built, docs/SOCIAL-LOGIN.md), legal review, ad accounts.
 
 ## Known issues
 - API image 771 MB (Prisma CLI) – slim it.

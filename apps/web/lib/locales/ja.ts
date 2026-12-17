@@ -11,6 +11,7 @@ const ja: LocaleDict = {
   'auth.signIn': 'ログイン', 'auth.signUp': 'アカウント作成', 'auth.signOut': 'ログアウト', 'auth.account': 'アカウント', 'auth.email': 'メールアドレス',
   'auth.password': 'パスワード', 'auth.displayName': '表示名', 'auth.noAccount': 'はじめての方', 'auth.haveAccount': 'アカウントをお持ちの方',
   'auth.passwordHint': '10文字以上。', 'auth.guestNote': 'アカウントなしで遊べます。ログインするとお気に入りと履歴を端末間で同期できます。',
+  'oauth.continue': '{p}で続ける', 'oauth.or': 'または', 'oauth.failed': 'そのアカウントでログインできませんでした。もう一度お試しください。', 'oauth.emailInUse': 'このメールアドレスのアカウントは既にあります。パスワードでログインしてください。', 'oauth.cancelled': 'ログインがキャンセルされました。',
   'home.gotd': '今日のゲーム', 'home.featured': 'おすすめゲーム', 'home.trending': 'いま話題', 'home.mostPlayed': 'よく遊ばれている',
   'home.new': '新着', 'home.continue': '続きから遊ぶ', 'home.originals': 'Magic Games オリジナル', 'home.mobile': 'スマホで人気',
   'home.categories': '人気カテゴリー', 'home.recommended': 'あなたへのおすすめ', 'home.seeAll': 'すべて見る', 'home.hero': '想像を超えて遊ぼう',

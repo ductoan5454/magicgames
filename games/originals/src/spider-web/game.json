@@ -1,0 +1,31 @@
+{
+  "slug": "spider-web",
+  "title": "Spider Web Solitaire",
+  "version": "1.0.0",
+  "shortDescription": "Two-deck spider solitaire with 1, 2 or 4 suits: build long runs from King down to Ace and clear all eight from the table.",
+  "description": "Spider Web Solitaire is a relaxing two-deck patience game. Ten columns are dealt with only the top card face up. Move cards onto a card one rank higher, of any suit, and stack runs of the same suit so you can move them together. When you complete a full run from King down to Ace in one suit, it is lifted off the table and stored. Stuck? Tap the stock to deal one new card onto every column, as long as no column is empty. Clear all eight runs to win. Pick one suit for a gentle game, two for a challenge, or four for the real expert test. Tap a card to send it to the best spot automatically, or drag it where you want. Undo and hints are always free.",
+  "howToPlay": [
+    "Move a card onto any card exactly one rank higher. Same-suit runs move together.",
+    "Any card or run can go into an empty column.",
+    "Complete a King-to-Ace run of one suit to remove it from the table.",
+    "Tap the stock to deal a new row when you run out of moves. Clear all 8 runs to win."
+  ],
+  "controls": { "touch": "Tap or drag cards", "keyboard": "Mouse: click or drag" },
+  "tips": [
+    "Turn over face-down cards as early as you can.",
+    "Prefer moves that keep runs in the same suit.",
+    "Fill every empty column before dealing; empty columns are your most powerful tool."
+  ],
+  "features": ["1, 2 and 4 suit difficulty", "Tap-to-move and drag and drop", "Unlimited undo and hints", "Score and best time saved"],
+  "categories": ["card-games", "solitaire", "casual"],
+  "tags": ["spider", "solitaire", "patience", "cards", "klondike"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0EA5E9",
+  "motif": "spider",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

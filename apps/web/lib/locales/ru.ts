@@ -11,6 +11,7 @@ const ru: LocaleDict = {
   'auth.signIn': 'Войти', 'auth.signUp': 'Создать аккаунт', 'auth.signOut': 'Выйти', 'auth.account': 'Аккаунт', 'auth.email': 'Эл. почта',
   'auth.password': 'Пароль', 'auth.displayName': 'Имя в игре', 'auth.noAccount': 'Впервые здесь?', 'auth.haveAccount': 'Уже есть аккаунт?',
   'auth.passwordHint': 'Не меньше 10 символов.', 'auth.guestNote': 'Играть можно без аккаунта. Войдите, чтобы синхронизировать избранное и историю между устройствами.',
+  'oauth.continue': 'Продолжить через {p}', 'oauth.or': 'или', 'oauth.failed': 'Не удалось войти через этот аккаунт. Попробуйте ещё раз.', 'oauth.emailInUse': 'Для этого e-mail уже есть аккаунт. Войдите с паролем.', 'oauth.cancelled': 'Вход отменён.',
   'home.gotd': 'Игра дня', 'home.featured': 'Избранное редакции', 'home.trending': 'Сейчас в тренде', 'home.mostPlayed': 'Самые популярные',
   'home.new': 'Новинки', 'home.continue': 'Продолжить игру', 'home.originals': 'Оригинальные игры Magic Games', 'home.mobile': 'Лучшие игры для телефона',
   'home.categories': 'Популярные категории', 'home.recommended': 'Рекомендуем вам', 'home.seeAll': 'Смотреть все', 'home.hero': 'Играй за гранью воображения',

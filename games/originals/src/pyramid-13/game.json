@@ -1,0 +1,31 @@
+{
+  "slug": "pyramid-13",
+  "title": "Pyramid 13 Solitaire",
+  "version": "1.0.0",
+  "shortDescription": "Pyramid solitaire: clear a pyramid of 28 cards by pairing uncovered cards that add up to 13. Every deal can be solved.",
+  "description": "Pyramid 13 is a quick, satisfying solitaire. Twenty-eight cards are dealt face up in a pyramid. A card is free when no cards overlap it from the row below. Tap two free cards that add up to 13 to remove them: Ace and Queen, 2 and Jack, 3 and 10, and so on. Kings count as 13 on their own and disappear with a single tap. When you run out of pairs, draw from the stock; the stock card and the top of the waste pile can pair with pyramid cards and with each other. You may go through the stock three times. Clear the whole pyramid to win. Every deal is checked by a solver before you see it, so there is always a way through, and Undo lets you rethink any move.",
+  "howToPlay": [
+    "Tap two free cards that add up to 13 (A=1, J=11, Q=12, K=13).",
+    "Kings are removed with a single tap.",
+    "Draw from the stock; the stock card and the waste top can be paired too.",
+    "Clear every card of the pyramid to win. The stock can be used three times."
+  ],
+  "controls": { "touch": "Tap cards and buttons", "mouse": "Click cards and buttons" },
+  "tips": [
+    "Free the cards near the top of the pyramid early: they unlock the most.",
+    "Before pairing from the pyramid, check whether the waste could take that card instead.",
+    "Count how many of each rank are still buried before you use up the stock."
+  ],
+  "features": ["Every deal is solvable", "Unlimited undo", "Three passes through the stock", "Score bonus for a fast clear"],
+  "categories": ["solitaire", "card-games", "casual"],
+  "tags": ["pyramid", "solitaire", "cards", "13", "patience", "classic"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#15803D",
+  "motif": "pyramid13",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Hue Hop – Nhảy qua vòng màu",
+  "shortDescription": "Game nảy màu một chạm: đưa quả bóng phát sáng nảy lên qua vòng xoay, thanh trượt và chữ thập quay, nhưng chỉ được đi qua phần cùng màu với bóng.",
+  "description": "Hue Hop là game một chạm đơn giản mà gây nghiện. Mỗi lần chạm, quả bóng phát sáng nảy lên; ngừng chạm là bóng rơi. Những vòng xoay, thanh màu trượt ngang, chữ thập quay và vòng đôi chắn đường đi lên, và bóng chỉ đi qua được phần có cùng màu với nó. Chạm vào màu khác là bóng vỡ tan. Hãy đợi đúng màu xoay tới rồi chạm để lách qua. Nhặt ngôi sao để ghi điểm, và để ý những bánh xe màu: chúng đổi bóng sang màu mới, nên chướng ngại phía trên bỗng cần một cách vượt khác. Càng lên cao mọi thứ càng quay nhanh. Bạn nhặt được bao nhiêu ngôi sao?",
+  "howToPlay": [
+    "Chạm (hoặc nhấn Space) để bóng nảy lên. Ngừng chạm thì bóng rơi.",
+    "Chỉ đi qua phần chướng ngại có cùng màu với bóng.",
+    "Nhặt ngôi sao để ghi điểm. Bánh xe màu sẽ đổi màu bóng.",
+    "Chạm vào màu khác, hoặc rơi khỏi đáy màn hình, là kết thúc lượt."
+  ],
+  "controls": { "touch": "Chạm để nảy", "keyboard": "Space hoặc Enter" },
+  "tips": [
+    "Chạm nhẹ để lơ lửng ngay dưới chướng ngại trong lúc chờ đúng màu.",
+    "Đếm nhịp quay của vòng trước khi lao qua.",
+    "Sau bánh xe màu đừng chạm quá vội: chướng ngại tiếp theo có thể cần nhịp khác."
+  ],
+  "features": ["Điều khiển một chạm", "Vòng xoay, thanh màu, chữ thập và vòng đôi", "Bánh xe đổi màu", "Leo vô tận, ngày càng nhanh"]
+}

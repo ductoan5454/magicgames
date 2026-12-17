@@ -11,6 +11,7 @@ const th: LocaleDict = {
   'auth.signIn': 'เข้าสู่ระบบ', 'auth.signUp': 'สร้างบัญชี', 'auth.signOut': 'ออกจากระบบ', 'auth.account': 'บัญชี', 'auth.email': 'อีเมล',
   'auth.password': 'รหัสผ่าน', 'auth.displayName': 'ชื่อที่แสดง', 'auth.noAccount': 'มาครั้งแรก?', 'auth.haveAccount': 'มีบัญชีอยู่แล้ว?',
   'auth.passwordHint': 'อย่างน้อย 10 ตัวอักษร', 'auth.guestNote': 'เล่นได้โดยไม่ต้องมีบัญชี เข้าสู่ระบบเพื่อซิงก์รายการโปรดและประวัติข้ามอุปกรณ์',
+  'oauth.continue': 'ดำเนินการต่อด้วย {p}', 'oauth.or': 'หรือ', 'oauth.failed': 'เข้าสู่ระบบด้วยบัญชีนั้นไม่สำเร็จ โปรดลองอีกครั้ง', 'oauth.emailInUse': 'อีเมลนี้มีบัญชีอยู่แล้ว โปรดเข้าสู่ระบบด้วยรหัสผ่าน', 'oauth.cancelled': 'ยกเลิกการเข้าสู่ระบบแล้ว',
   'home.gotd': 'เกมประจำวัน', 'home.featured': 'เกมแนะนำ', 'home.trending': 'มาแรงตอนนี้', 'home.mostPlayed': 'เล่นมากที่สุด',
   'home.new': 'มาใหม่', 'home.continue': 'เล่นต่อ', 'home.originals': 'เกมออริจินัลของ Magic Games', 'home.mobile': 'เกมมือถือยอดนิยม',
   'home.categories': 'หมวดหมู่ยอดนิยม', 'home.recommended': 'แนะนำสำหรับคุณ', 'home.seeAll': 'ดูทั้งหมด', 'home.hero': 'เล่นเหนือจินตนาการ',

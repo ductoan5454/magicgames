@@ -1,0 +1,18 @@
+{
+  "title": "Vines & Ladders – Cờ cầu thang",
+  "shortDescription": "Đua xúc xắc cho cả gia đình trên bàn 100 ô: leo cầu thang, trượt xuống dây leo và về ô 100 trước tiên.",
+  "description": "Vines & Ladders là trò đua xúc xắc vui nhộn cho cả nhà. Gieo xúc xắc và đi quân của bạn dọc bàn cờ 100 ô uốn lượn. Dừng ở chân cầu thang là leo thẳng lên; dừng ở bông hoa đỏ trên đầu dây leo là trượt tuốt xuống dưới. Gieo được 6 thì được gieo tiếp. Phải gieo đúng số để vào ô 100: gieo dư sẽ bị bật ngược lại. Đua với một hoặc ba người máy, hoặc chuyền điện thoại cho 2 hay 4 người chơi trên cùng một máy. Quân to, hiệu ứng nảy vui mắt và ván chơi nhanh, rất hợp cho cả trẻ em và người lớn.",
+  "howToPlay": [
+    "Chạm Gieo (hoặc nhấn Space) để gieo xúc xắc và đi quân.",
+    "Dừng ở chân cầu thang thì leo lên.",
+    "Dừng ở bông hoa đỏ của dây leo thì trượt xuống.",
+    "Ra 6 được gieo thêm. Vào đúng ô 100 là thắng."
+  ],
+  "controls": { "touch": "Chạm Gieo", "mouse": "Nhấp Gieo", "keyboard": "Space hoặc Enter" },
+  "tips": [
+    "Hoàn toàn may rủi, nên hãy reo hò thật to mỗi lần gặp cầu thang.",
+    "Gần về đích, cẩn thận những dây leo dài ở hàng 90.",
+    "Chơi bốn người là vui nhất."
+  ],
+  "features": ["Chơi với 1 hoặc 3 người máy", "2 hoặc 4 người trên một máy", "Hiệu ứng đi quân, leo thang, trượt dây", "Phải gieo đúng số để về đích"]
+}

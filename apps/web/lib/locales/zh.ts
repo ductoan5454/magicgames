@@ -11,6 +11,7 @@ const zh: LocaleDict = {
   'auth.signIn': '登录', 'auth.signUp': '创建账号', 'auth.signOut': '退出登录', 'auth.account': '账号', 'auth.email': '电子邮箱',
   'auth.password': '密码', 'auth.displayName': '昵称', 'auth.noAccount': '第一次来？', 'auth.haveAccount': '已有账号？',
   'auth.passwordHint': '至少 10 个字符。', 'auth.guestNote': '无需账号即可游玩。登录后可在多台设备间同步收藏和历史记录。',
+  'oauth.continue': '使用 {p} 继续', 'oauth.or': '或', 'oauth.failed': '无法使用该账号登录，请重试。', 'oauth.emailInUse': '该邮箱已有账号，请使用密码登录。', 'oauth.cancelled': '已取消登录。',
   'home.gotd': '今日游戏', 'home.featured': '精选游戏', 'home.trending': '当前热门', 'home.mostPlayed': '最多人玩',
   'home.new': '最新上线', 'home.continue': '继续游戏', 'home.originals': 'Magic Games 原创', 'home.mobile': '手机热门游戏',
   'home.categories': '热门分类', 'home.recommended': '为你推荐', 'home.seeAll': '查看全部', 'home.hero': '畅玩无限想象',
