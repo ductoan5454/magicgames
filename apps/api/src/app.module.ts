@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import type { AppConfig } from './config';
 import { CoreModule } from './prisma/prisma.module';
 import { AuthService } from './auth/auth.service';
+import { OAuthService } from './auth/oauth.service';
 import { MfaService } from './auth/mfa.service';
 import { AuthController } from './auth/auth.controller';
 import { AuthMiddleware } from './auth/auth.middleware';
@@ -44,7 +45,7 @@ export function buildAppModule(cfg: AppConfig) {
     controllers: [HealthController, AuthController, GamesController, CategoriesController, SearchController, MeController, AdminController, SeoController, ScoresController, ImportsController],
     providers: [
       { provide: APP_GUARD, useClass: ThrottlerGuard },
-      AuthService, MfaService, GamesService, SearchService, AuditService, ScoresService, ImportsService,
+      AuthService, MfaService, OAuthService, GamesService, SearchService, AuditService, ScoresService, ImportsService,
     ],
   })
   class AppModule implements NestModule {

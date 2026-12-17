@@ -8,7 +8,8 @@ import { isPathLocale, LOCALE_COOKIE } from '@/lib/i18n';
  * API origin directly. Only /v1/* is forwarded; hop-by-hop and unexpected headers are dropped.
  */
 const FORWARD_REQ = ['content-type', 'cookie', 'x-mg-csrf', 'origin', 'accept', 'user-agent', 'x-request-id'];
-const FORWARD_RES = ['content-type', 'set-cookie', 'x-request-id', 'retry-after', 'cache-control'];
+// location: the OAuth start and callback answer with redirects (to the provider, then back to /login).
+const FORWARD_RES = ['content-type', 'set-cookie', 'x-request-id', 'retry-after', 'cache-control', 'location'];
 const MAX_BODY = 64 * 1024;
 
 async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {

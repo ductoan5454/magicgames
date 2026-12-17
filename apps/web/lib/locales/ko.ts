@@ -11,6 +11,7 @@ const ko: LocaleDict = {
   'auth.signIn': '로그인', 'auth.signUp': '계정 만들기', 'auth.signOut': '로그아웃', 'auth.account': '계정', 'auth.email': '이메일',
   'auth.password': '비밀번호', 'auth.displayName': '닉네임', 'auth.noAccount': '처음이신가요?', 'auth.haveAccount': '이미 계정이 있으신가요?',
   'auth.passwordHint': '10자 이상.', 'auth.guestNote': '계정 없이도 플레이할 수 있습니다. 로그인하면 즐겨찾기와 기록이 기기 간에 동기화됩니다.',
+  'oauth.continue': '{p}(으)로 계속하기', 'oauth.or': '또는', 'oauth.failed': '해당 계정으로 로그인하지 못했습니다. 다시 시도해 주세요.', 'oauth.emailInUse': '이 이메일로 된 계정이 이미 있습니다. 비밀번호로 로그인해 주세요.', 'oauth.cancelled': '로그인이 취소되었습니다.',
   'home.gotd': '오늘의 게임', 'home.featured': '추천 게임', 'home.trending': '지금 인기', 'home.mostPlayed': '가장 많이 플레이',
   'home.new': '신작', 'home.continue': '이어서 하기', 'home.originals': 'Magic Games 오리지널', 'home.mobile': '모바일 인기 게임',
   'home.categories': '인기 카테고리', 'home.recommended': '추천 게임', 'home.seeAll': '전체 보기', 'home.hero': '상상 그 이상의 플레이',

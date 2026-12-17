@@ -54,6 +54,7 @@ model User {
   recent       RecentlyPlayed[]
   ratings      Rating[]
   scores       Score[]
+  oauthAccounts OAuthAccount[]
 
   @@map("users")
 }
@@ -480,4 +481,20 @@ model MfaRecoveryCode {
 
   @@unique([userId, codeHash])
   @@map("mfa_recovery_codes")
+}
+
+/// A sign-in identity at an external provider (Google, Facebook, Zalo) linked to a user.
+model OAuthAccount {
+  id             String   @id @default(uuid()) @db.Uuid
+  provider       String   @db.VarChar(20)
+  providerUserId String   @db.VarChar(255)
+  userId         String   @db.Uuid
+  email          String?  @db.VarChar(254)
+  createdAt      DateTime @default(now())
+  lastLoginAt    DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("oauth_accounts")
 }

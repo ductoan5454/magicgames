@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased – SEO: Vietnamese pages
+- Sign in with Google, Facebook or Zalo (OAuth 2.0 with PKCE and signed state); a button shows only for providers configured in `.env`. New table `oauth_accounts` (migration `20261217100000_oauth_accounts`). See docs/SOCIAL-LOGIN.md.
 - Vietnamese URLs (`/vi/…`) with translated game content for all 14 Originals, Vietnamese titles and descriptions, self-canonicals and hreflang (en, vi, x-default); ADR 0008.
 - Sitemap lists both language versions with hreflang alternates and game thumbnails (image sitemap).
 - New table `game_translations` (migration `20261216120000_game_translations`); the seed loads `game.vi.json`.

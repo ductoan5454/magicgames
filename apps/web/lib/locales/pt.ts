@@ -11,6 +11,7 @@ const pt: LocaleDict = {
   'auth.signIn': 'Entrar', 'auth.signUp': 'Criar conta', 'auth.signOut': 'Sair', 'auth.account': 'Conta', 'auth.email': 'E-mail',
   'auth.password': 'Senha', 'auth.displayName': 'Nome de exibição', 'auth.noAccount': 'Primeira vez aqui?', 'auth.haveAccount': 'Já tem uma conta?',
   'auth.passwordHint': 'Pelo menos 10 caracteres.', 'auth.guestNote': 'Não precisa de conta para jogar. Entre para sincronizar favoritos e histórico entre dispositivos.',
+  'oauth.continue': 'Continuar com {p}', 'oauth.or': 'ou', 'oauth.failed': 'Não foi possível entrar com essa conta. Tente novamente.', 'oauth.emailInUse': 'Este e-mail já tem uma conta. Entre com sua senha.', 'oauth.cancelled': 'Login cancelado.',
   'home.gotd': 'Jogo do dia', 'home.featured': 'Jogos em destaque', 'home.trending': 'Em alta agora', 'home.mostPlayed': 'Mais jogados',
   'home.new': 'Lançamentos', 'home.continue': 'Continuar jogando', 'home.originals': 'Originais Magic Games', 'home.mobile': 'Melhores para celular',
   'home.categories': 'Categorias populares', 'home.recommended': 'Recomendados para você', 'home.seeAll': 'Ver tudo', 'home.hero': 'Jogue além da imaginação',

@@ -11,6 +11,7 @@ const id: LocaleDict = {
   'auth.signIn': 'Masuk', 'auth.signUp': 'Buat akun', 'auth.signOut': 'Keluar', 'auth.account': 'Akun', 'auth.email': 'Email',
   'auth.password': 'Kata sandi', 'auth.displayName': 'Nama tampilan', 'auth.noAccount': 'Baru di sini?', 'auth.haveAccount': 'Sudah punya akun?',
   'auth.passwordHint': 'Minimal 10 karakter.', 'auth.guestNote': 'Tidak perlu akun untuk bermain. Masuk untuk menyinkronkan favorit dan riwayat di semua perangkat.',
+  'oauth.continue': 'Lanjutkan dengan {p}', 'oauth.or': 'atau', 'oauth.failed': 'Gagal masuk dengan akun itu. Silakan coba lagi.', 'oauth.emailInUse': 'Email ini sudah punya akun. Masuk dengan kata sandi Anda.', 'oauth.cancelled': 'Masuk dibatalkan.',
   'home.gotd': 'Game hari ini', 'home.featured': 'Game pilihan', 'home.trending': 'Sedang tren', 'home.mostPlayed': 'Paling banyak dimainkan',
   'home.new': 'Rilis baru', 'home.continue': 'Lanjutkan bermain', 'home.originals': 'Game orisinal Magic Games', 'home.mobile': 'Game ponsel teratas',
   'home.categories': 'Kategori populer', 'home.recommended': 'Rekomendasi untukmu', 'home.seeAll': 'Lihat semua', 'home.hero': 'Bermain melampaui imajinasi',

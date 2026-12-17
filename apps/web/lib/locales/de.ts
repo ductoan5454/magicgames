@@ -11,6 +11,7 @@ const de: LocaleDict = {
   'auth.signIn': 'Anmelden', 'auth.signUp': 'Konto erstellen', 'auth.signOut': 'Abmelden', 'auth.account': 'Konto', 'auth.email': 'E-Mail',
   'auth.password': 'Passwort', 'auth.displayName': 'Anzeigename', 'auth.noAccount': 'Neu hier?', 'auth.haveAccount': 'Schon ein Konto?',
   'auth.passwordHint': 'Mindestens 10 Zeichen.', 'auth.guestNote': 'Zum Spielen brauchst du kein Konto. Melde dich an, um Favoriten und Verlauf geräteübergreifend zu synchronisieren.',
+  'oauth.continue': 'Weiter mit {p}', 'oauth.or': 'oder', 'oauth.failed': 'Die Anmeldung mit diesem Konto hat nicht geklappt. Bitte versuche es erneut.', 'oauth.emailInUse': 'Für diese E-Mail gibt es schon ein Konto. Melde dich mit deinem Passwort an.', 'oauth.cancelled': 'Anmeldung abgebrochen.',
   'home.gotd': 'Spiel des Tages', 'home.featured': 'Empfohlene Spiele', 'home.trending': 'Gerade im Trend', 'home.mostPlayed': 'Meistgespielt',
   'home.new': 'Neuerscheinungen', 'home.continue': 'Weiterspielen', 'home.originals': 'Magic Games Originals', 'home.mobile': 'Top-Spiele fürs Handy',
   'home.categories': 'Beliebte Kategorien', 'home.recommended': 'Für dich empfohlen', 'home.seeAll': 'Alle ansehen', 'home.hero': 'Spiel jenseits der Fantasie',
