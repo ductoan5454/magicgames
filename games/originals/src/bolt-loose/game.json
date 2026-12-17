@@ -17,7 +17,7 @@
     "Use the tray for bolts whose box is next in line, not for random colours."
   ],
   "features": ["Endless generated levels, always solvable", "Plates that fall and reveal new bolts", "Two toolboxes and a five-slot tray", "Progress saved between visits"],
-  "categories": ["puzzle", "casual", "brain"],
+  "categories": ["puzzle", "casual", "brain-games"],
   "tags": ["screw", "bolt", "nuts", "sort", "puzzle", "relaxing"],
   "orientation": "portrait",
   "mobileFriendly": true,
