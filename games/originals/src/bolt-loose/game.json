@@ -1,0 +1,31 @@
+{
+  "slug": "bolt-loose",
+  "title": "Bolt Loose Screw Puzzle",
+  "version": "1.0.0",
+  "shortDescription": "Screw-sorting puzzle: unscrew coloured bolts from stacked plates into matching toolboxes, let the plates drop, and don't overfill the tray.",
+  "description": "Bolt Loose is a relaxing but sneaky screw puzzle. Coloured plates are piled on a board and pinned with bolts. Tap a bolt to unscrew it: it flies into the toolbox of the same colour, or waits in the small tray if no matching box is open. When a toolbox collects three bolts it closes and the next one slides in, and any waiting bolts of that colour jump in by themselves. Once a plate has lost all its bolts it falls away and uncovers what was underneath. Bolts hidden under another plate can't be touched until that plate is gone, so plan your order and keep the tray from filling up. Every level is generated so it can be solved, and each new level adds more plates and colours.",
+  "howToPlay": [
+    "Tap a bolt that isn't covered by a higher plate to unscrew it.",
+    "Bolts go to the open toolbox of the same colour, otherwise to the tray.",
+    "A toolbox with three bolts closes and the next one arrives.",
+    "Clear every bolt to win; if the tray's five spaces fill up, you lose."
+  ],
+  "controls": { "touch": "Tap a bolt", "mouse": "Click a bolt" },
+  "tips": [
+    "Look at the colours of the two open toolboxes before you tap.",
+    "Free the top plates first: falling plates reveal more bolts.",
+    "Use the tray for bolts whose box is next in line, not for random colours."
+  ],
+  "features": ["Endless generated levels, always solvable", "Plates that fall and reveal new bolts", "Two toolboxes and a five-slot tray", "Progress saved between visits"],
+  "categories": ["puzzle", "casual", "brain"],
+  "tags": ["screw", "bolt", "nuts", "sort", "puzzle", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F97316",
+  "motif": "boltloose",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
