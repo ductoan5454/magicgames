@@ -1,0 +1,31 @@
+{
+  "slug": "double-out-darts",
+  "title": "Double Out Darts 501",
+  "version": "1.0.0",
+  "shortDescription": "Pub-style 501 darts against the computer: aim for the treble 20, count down from 501 and check out on a double.",
+  "description": "Double Out Darts brings the classic 501 pub game to your screen. Both players start on 501 and take turns throwing three darts. Every dart's score comes off your total: singles, doubles on the outer ring, trebles on the inner ring, 25 for the outer bull and 50 for the bullseye. To win the leg you must land exactly on zero with a double (or the bullseye). Go below zero, leave yourself on one, or finish on a single and it's a bust: the whole turn's score is cancelled. Press and hold to aim, drag to adjust, and let go to throw, but your hand sways slightly, so wait for the steady moment. The game suggests a target for your checkout. Beat an easy, medium or hard computer opponent in a best-of-three-legs match.",
+  "howToPlay": [
+    "Press and hold to aim, drag to move the crosshair, release to throw.",
+    "Each turn is three darts; scores count down from 501.",
+    "Finish exactly on zero with a double or the bullseye.",
+    "Going below zero, leaving 1 or finishing on a single is a bust. First to two legs wins."
+  ],
+  "controls": { "touch": "Hold, drag and release", "mouse": "Hold, drag and release" },
+  "tips": [
+    "Treble 20 is worth 60: aim there while you have plenty of points.",
+    "Leave yourself an even number under 40 so one double can finish.",
+    "Hold for about a second before releasing: that's when your hand is steadiest."
+  ],
+  "features": ["Full 501 double-out rules", "Three computer opponents", "Checkout suggestions", "Best of three legs"],
+  "categories": ["sports", "classic-games", "casual"],
+  "tags": ["darts", "501", "pub", "bullseye", "aim", "sports"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#DC2626",
+  "motif": "doubledarts",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
