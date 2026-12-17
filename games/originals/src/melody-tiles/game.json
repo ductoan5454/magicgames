@@ -24,7 +24,7 @@
   "ageRating": "everyone",
   "featured": true,
   "accent": "#7C3AED",
-  "motif": "tiles",
+  "motif": "pianotiles",
   "developer": "magic-games-studio",
   "engine": "canvas",
   "multiplayer": false
