@@ -1,0 +1,31 @@
+{
+  "slug": "melody-tiles",
+  "title": "Melody Tiles Piano",
+  "version": "1.0.0",
+  "shortDescription": "Tap the falling black tiles in order to play famous classical and folk melodies note by note. Miss one, or touch white, and the song stops.",
+  "description": "Melody Tiles is a quick-fingered music game. Dark tiles scroll down four lanes and every tile you tap plays the next note of the tune, so if you keep up, you are playing the whole melody yourself. Choose from six well-loved public-domain tunes: Twinkle Twinkle, Ode to Joy, When the Saints, Greensleeves, a Canon theme and the Für Elise theme. Long notes come as tall tiles, and the rhythm follows the real music. Tap only the dark tiles, in order: touch an empty white space or let a tile slip past and the song is over. Finish a song and it starts again, faster, as an encore. Your best score is saved for every tune.",
+  "howToPlay": [
+    "Pick a tune and tap the first tile marked START.",
+    "Keep tapping the dark tiles in order as they scroll down. Each one plays a note.",
+    "Don't tap the white spaces and don't let a dark tile pass the bottom.",
+    "Finish the tune for a faster encore. On a keyboard use D, F, J and K."
+  ],
+  "controls": { "touch": "Tap the lanes", "keyboard": "D F J K or 1 2 3 4" },
+  "tips": [
+    "Watch one tile ahead, not the one you are tapping.",
+    "Use two thumbs: one for the left lanes, one for the right.",
+    "Hum along: knowing the tune makes the rhythm easier."
+  ],
+  "features": ["Six public-domain melodies", "Every tap plays a real note", "Faster encores after each song", "Best score for each tune"],
+  "categories": ["music", "rhythm", "casual"],
+  "tags": ["piano", "tiles", "music", "rhythm", "songs"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#7C3AED",
+  "motif": "tiles",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
