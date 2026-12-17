@@ -1,0 +1,31 @@
+{
+  "slug": "strike-lane",
+  "title": "Strike Lane Bowling",
+  "version": "1.0.0",
+  "shortDescription": "Ten-pin bowling with swipe controls: line up, swipe to roll, curve your swipe to hook into the pocket and chase strikes over a full ten-frame game.",
+  "description": "Strike Lane is a ten-pin bowling game for quick, satisfying sessions. Slide along the approach to line up your ball, then swipe up to bowl: a faster swipe rolls the ball harder, swiping slightly sideways changes its angle, and a curved swipe puts spin on the ball so it hooks late in the lane, just like a real bowler's curve. Pins scatter with real physics, bounce off the side boards and knock each other down, so a good pocket hit can turn into a strike even when the ball misses some pins. Play a full ten-frame game with proper scoring, including spares, strikes and the bonus balls in the tenth frame. Chase doubles, turkeys and the perfect 300, and try to beat your best score.",
+  "howToPlay": [
+    "Touch the approach and slide left or right to line up the ball.",
+    "Swipe up to bowl. Faster swipes roll harder.",
+    "Curve your swipe to hook the ball into the pocket between the front pins.",
+    "Ten frames with standard scoring. Strikes and spares earn bonus pins."
+  ],
+  "controls": { "touch": "Slide to aim, swipe up to bowl", "keyboard": "Arrow keys to aim, Space to bowl" },
+  "tips": [
+    "Aim slightly off centre, between the head pin and the next one, for more strikes.",
+    "A little hook makes the pins fly; too much and you'll split them.",
+    "Use the arrows on the lane as a target, not the pins."
+  ],
+  "features": ["Swipe bowling with hook spin", "Pin physics with kickbacks", "Full 10-frame scoring with tenth-frame bonus", "Best score saved"],
+  "categories": ["bowling", "sports", "casual"],
+  "tags": ["bowling", "ten pin", "strike", "sports", "ball"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#1D4ED8",
+  "motif": "bowling",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
