@@ -93,6 +93,7 @@ export class MeController {
         ratings: { select: { value: true, updatedAt: true, game: { select: { slug: true } } } },
         scores: { select: { score: true, createdAt: true, game: { select: { slug: true } } }, orderBy: { createdAt: 'desc' }, take: 1000 },
         sessions: { select: { createdAt: true, lastSeenAt: true, expiresAt: true } },
+        oauthAccounts: { select: { provider: true, email: true, createdAt: true, lastLoginAt: true } },
       },
     });
     return { exportedAt: new Date().toISOString(), user: u };

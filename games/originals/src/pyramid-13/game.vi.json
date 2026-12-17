@@ -1,0 +1,18 @@
+{
+  "title": "Pyramid 13 – Xếp bài kim tự tháp",
+  "shortDescription": "Solitaire kim tự tháp: dọn sạch 28 lá bài bằng cách ghép hai lá không bị đè có tổng bằng 13. Ván nào cũng giải được.",
+  "description": "Pyramid 13 là trò xếp bài solitaire nhanh gọn mà rất cuốn. Hai mươi tám lá bài được chia ngửa thành hình kim tự tháp. Một lá là lá tự do khi không còn lá nào ở hàng dưới đè lên nó. Chạm hai lá tự do có tổng bằng 13 để bỏ chúng đi: A với Q, 2 với J, 3 với 10, v.v. Lá K tính là 13 nên chỉ cần chạm một lần là bỏ. Khi hết cặp, hãy rút bài từ nọc; lá trên nọc và lá trên cùng của bài lật đều ghép được với lá trong kim tự tháp và với nhau. Bạn được đi qua nọc ba lần. Dọn hết kim tự tháp là thắng. Mỗi ván đều được máy giải thử trước khi chia, nên luôn có cách thắng, và nút Hoàn tác cho bạn đi lại bất kỳ nước nào.",
+  "howToPlay": [
+    "Chạm hai lá tự do có tổng bằng 13 (A=1, J=11, Q=12, K=13).",
+    "Lá K được bỏ chỉ với một lần chạm.",
+    "Rút bài từ nọc; lá trên nọc và lá trên cùng bài lật cũng ghép được.",
+    "Dọn hết các lá trong kim tự tháp để thắng. Nọc được dùng ba lần."
+  ],
+  "controls": { "touch": "Chạm vào bài và nút", "mouse": "Nhấp vào bài và nút" },
+  "tips": [
+    "Giải phóng các lá gần đỉnh sớm: chúng mở khóa nhiều lá nhất.",
+    "Trước khi ghép trong kim tự tháp, xem bài lật có thể ghép lá đó thay không.",
+    "Đếm xem còn bao nhiêu lá mỗi loại đang bị đè trước khi dùng hết nọc."
+  ],
+  "features": ["Ván nào cũng giải được", "Hoàn tác không giới hạn", "Ba lần đi qua nọc", "Thưởng điểm khi dọn nhanh"]
+}

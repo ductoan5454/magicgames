@@ -1,0 +1,18 @@
+{
+  "title": "Word Hunt – Tìm từ ẩn",
+  "shortDescription": "Tìm các từ ẩn trong bảng chữ cái: kéo theo hàng ngang, hàng dọc và đường chéo, mỗi màn một chủ đề.",
+  "description": "Word Hunt (Tìm từ ẩn) là trò tìm chữ cổ điển, nhẹ nhàng, mỗi màn là một câu đố theo chủ đề mới. Mỗi bảng giấu một danh sách từ về một chủ đề như con vật, trái cây, món ăn, thiên nhiên hay nghề nghiệp. Kéo ngón tay hoặc chuột qua các chữ cái để khoanh một từ: từ có thể nằm ngang, dọc, chéo và ở các màn sau còn viết ngược. Từ tìm được sẽ sáng màu và bị gạch khỏi danh sách. Bảng lúc đầu nhỏ và chỉ có từ thẳng, rồi lớn dần tới 12×12 với từ theo cả tám hướng. Màn chơi được lưu lại, có đồng hồ nếu bạn thích thử thách, và bản tiếng Việt có chủ đề riêng với từ viết liền không dấu (ví dụ DUAHAU là dưa hấu).",
+  "howToPlay": [
+    "Xem danh sách từ ở dưới bảng.",
+    "Nhấn vào chữ cái đầu của từ rồi kéo tới chữ cái cuối, sau đó thả tay.",
+    "Từ có thể nằm ngang, dọc, chéo và từ màn 7 có thể viết ngược.",
+    "Tìm hết các từ để hoàn thành câu đố."
+  ],
+  "controls": { "touch": "Kéo qua các chữ cái", "mouse": "Bấm và kéo qua các chữ cái" },
+  "tips": [
+    "Tìm các chữ hiếm như Q, Z, X hoặc K trước.",
+    "Tìm hai chữ cái đầu của từ đứng cạnh nhau.",
+    "Từ dài dễ nhận ra hơn từ ngắn."
+  ],
+  "features": ["Câu đố theo chủ đề vô tận", "Bảng từ 8×8 tới 12×12", "Danh sách từ tiếng Anh và tiếng Việt", "Lưu tiến độ và có đồng hồ"]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "wobble-wheels",
+  "title": "Wobble Wheels",
+  "version": "1.0.0",
+  "shortDescription": "Drive a bouncy little car over endless hills: balance the gas and brake, grab fuel and coins, and don't land on your head.",
+  "description": "Wobble Wheels is a physics driving game about a tiny car with springy wheels and a driver whose head never stops wobbling. Hold the gas to climb, ease off before the crest, and use the brake to stop yourself tipping backwards. In the air the same two buttons tilt the car, so you can line up a smooth landing or even pull off a full flip for bonus points. The hills are gentle at first and grow steeper and wilder the further you go, while fuel cans get further apart. Collect coins, keep the tank topped up, and see how many metres you can travel before you run dry or land head first. Every run uses a fresh track, so no two drives are the same.",
+  "howToPlay": [
+    "Hold Right / D (or the right side of the screen) to accelerate.",
+    "Hold Left / A (or the left side of the screen) to brake and reverse.",
+    "In the air, gas tilts the nose up and brake tilts it down: land on both wheels.",
+    "Pick up fuel cans before the tank runs dry. If the driver's head touches the ground, the run is over."
+  ],
+  "controls": {
+    "touch": "Hold the right side for gas, the left side to brake",
+    "mouse": "Hold the button on the right half for gas, on the left half to brake",
+    "keyboard": "Right/D or Up/W for gas, Left/A or Down/S to brake"
+  },
+  "tips": [
+    "Let go of the gas near the top of a steep hill so the car does not flip backwards.",
+    "Tap the brake in the air if the nose points too high.",
+    "A full flip is worth 50 points, but only if you land it."
+  ],
+  "features": [
+    "Springy car physics with a wobbling driver",
+    "Endless, ever-steeper random hills",
+    "Fuel, coins and flip bonuses",
+    "Keyboard, touch and gamepad controls"
+  ],
+  "categories": ["racing", "physics", "casual"],
+  "tags": ["driving", "hill", "car", "physics", "endless"],
+  "orientation": "landscape",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F97316",
+  "motif": "wobble",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

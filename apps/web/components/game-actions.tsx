@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { api } from '@/lib/client-api';
 import { FavoriteButton } from './favorite-button';

@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import type { AppConfig } from './config';
 import { CoreModule } from './prisma/prisma.module';
 import { AuthService } from './auth/auth.service';
+import { OAuthService } from './auth/oauth.service';
 import { MfaService } from './auth/mfa.service';
 import { AuthController } from './auth/auth.controller';
 import { AuthMiddleware } from './auth/auth.middleware';
@@ -22,6 +23,7 @@ import { AuditService } from './common/audit.service';
 import { ImportsController } from './imports/imports.controller';
 import { ImportsService } from './imports/imports.service';
 import { CsrfMiddleware } from './common/http';
+import { LocaleMiddleware } from './common/locale';
 import { timingSafeEqual } from 'node:crypto';
 
 function safeEqual(a: string, b: string): boolean {
@@ -43,12 +45,12 @@ export function buildAppModule(cfg: AppConfig) {
     controllers: [HealthController, AuthController, GamesController, CategoriesController, SearchController, MeController, AdminController, SeoController, ScoresController, ImportsController],
     providers: [
       { provide: APP_GUARD, useClass: ThrottlerGuard },
-      AuthService, MfaService, GamesService, SearchService, AuditService, ScoresService, ImportsService,
+      AuthService, MfaService, OAuthService, GamesService, SearchService, AuditService, ScoresService, ImportsService,
     ],
   })
   class AppModule implements NestModule {
     configure(consumer: MiddlewareConsumer) {
-      consumer.apply(CsrfMiddleware, AuthMiddleware).forRoutes('*path');
+      consumer.apply(LocaleMiddleware, CsrfMiddleware, AuthMiddleware).forRoutes('*path');
     }
   }
   return AppModule;

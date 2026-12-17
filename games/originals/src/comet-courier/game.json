@@ -1,0 +1,41 @@
+{
+  "slug": "comet-courier",
+  "title": "Comet Courier",
+  "version": "1.0.0",
+  "shortDescription": "Race a glowing comet down a three-lane space track: switch lanes, jump low barriers, dodge tall walls and grab stars as the speed climbs.",
+  "description": "Comet Courier is an endless three-lane runner set on a neon track through space. Your comet speeds forward on its own; you switch between the left, middle and right lanes and jump. Tall violet walls must be avoided by changing lane, while low red barriers can be jumped. Every row of obstacles always leaves at least one lane open, and rows are spaced so there is always time to react, but the track gets faster the further you go. Collect golden stars along the way. Your score is the distance you travel in metres plus 10 points for every star, and your best run is saved on your device.",
+  "howToPlay": [
+    "Swipe left or right, press the arrow keys, or tap the left or right side of the screen to change lane.",
+    "Swipe up, press Up or Space, or tap the middle of the screen to jump.",
+    "Jump over low red barriers; go around tall violet walls.",
+    "Collect stars for 10 points each. The run ends when you hit an obstacle."
+  ],
+  "controls": {
+    "keyboard": "Left/Right or A/D change lane, Up, W or Space jumps, P pauses",
+    "touch": "Swipe left/right to change lane, swipe up to jump; or tap the sides and middle",
+    "mouse": "Click the left or right third to change lane, the middle to jump",
+    "gamepad": "D-pad or left stick changes lane, A jumps"
+  },
+  "tips": [
+    "Look two rows ahead: the open lane often switches sides.",
+    "You can change lane in mid-air to land in a safer lane.",
+    "Stars sit in the open lane more often than not."
+  ],
+  "features": [
+    "Endless track that speeds up",
+    "Always-passable obstacle rows",
+    "Lane switching and jumping",
+    "Swipe, tap, keyboard and gamepad controls"
+  ],
+  "categories": ["arcade", "casual", "hyper-casual", "endless-runner", "space"],
+  "tags": ["runner", "endless", "lanes", "space"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22D3EE",
+  "motif": "runner",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

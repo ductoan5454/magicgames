@@ -1,0 +1,31 @@
+{
+  "slug": "deep-lure",
+  "title": "Deep Lure Fishing",
+  "version": "1.0.0",
+  "shortDescription": "Drop your lure into the deep, dodge fish on the way down, then reel up and hook everything you pass. Sell the catch and upgrade to reach rarer fish.",
+  "description": "Deep Lure is a relaxing but tricky fishing game. Cast your line from the little boat and steer the lure as it sinks: every fish you bump on the way down makes the line reel back early, so weave through the shoals to go as deep as you can. Once the line runs out, the lure turns around and climbs fast, and now you want to touch as many fish as possible to hook them, while avoiding the jellyfish, whose sting makes a fish slip away. Back at the boat your catch is sold for coins. Spend them on a longer line to reach deeper water, a bigger hook to carry more fish, and a lure shield that shrugs off bumps. The deeper you go, the rarer the fish: minnows and perch near the surface, snappers and tuna in the blue, anglerfish, glowing eels and the legendary golden koi in the dark depths. Your progress is saved between visits.",
+  "howToPlay": [
+    "Tap Cast the line. Drag left and right (or use the arrow keys) to steer the lure.",
+    "On the way down, dodge the fish: a bump reels the lure back up early.",
+    "On the way up, touch fish to hook them. Avoid jellyfish.",
+    "Sell your catch and upgrade the line, the hook and the shield to fish deeper."
+  ],
+  "controls": { "touch": "Drag left and right", "keyboard": "Arrow keys or A / D" },
+  "tips": [
+    "A longer line is worth more than anything early on: deeper fish are worth far more.",
+    "Look ahead while sinking and move early; the lure speeds up as it goes.",
+    "The shield lets you plough through a few fish, which is great for deep runs."
+  ],
+  "features": ["Dodge-down, catch-up fishing", "8 kinds of sea life from the surface to the abyss", "Three upgrade paths with saved progress", "Calm music-box sounds, one-thumb controls"],
+  "categories": ["fishing", "casual", "idle"],
+  "tags": ["fishing", "fish", "ocean", "upgrade", "deep sea"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0EA5E9",
+  "motif": "fishing",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

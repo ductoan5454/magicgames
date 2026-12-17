@@ -1,5 +1,6 @@
 'use client';
-import Link from 'next/link';
+import type React from 'react';
+import Link from '@/components/local-link';
 import type { GameCard as Card } from '@/lib/types';
 import { formatCount } from '@/lib/format';
 import { FavoriteButton } from './favorite-button';
@@ -9,25 +10,27 @@ import { useApp } from './providers';
 export function GameCard({ game, trending = false, priority = false }: { game: Card; trending?: boolean; priority?: boolean }) {
   const { t, locale } = useApp();
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-primary" data-testid="game-card">
+    <article className="group relative overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-[color:var(--glow)] hover:shadow-[0_14px_40px_-14px_var(--glow)] focus-within:ring-2 focus-within:ring-primary"
+      style={{ '--glow': game.accentColor ?? '#7C3AED' } as React.CSSProperties} data-testid="game-card">
       <Link href={`/game/${game.slug}`} className="block outline-none" aria-label={game.title}>
         <div className="relative aspect-[3/2] w-full overflow-hidden" style={{ background: game.accentColor ?? '#1E1B4B' }}>
           {game.thumbnailUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={game.thumbnailUrl} alt="" width={480} height={320} loading={priority ? 'eager' : 'lazy'} decoding="async"
-              className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
           )}
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent opacity-70 transition group-hover:opacity-100" aria-hidden />
           <div className="absolute left-2 top-2 flex flex-wrap gap-1">
             {game.isNew && <span className="badge bg-success text-black">{t('game.new')}</span>}
             {trending && <span className="badge bg-orange-500 text-black">{t('game.trending')}</span>}
             {game.isOriginal && <span className="badge bg-primary text-white">{t('game.original')}</span>}
           </div>
-          <span className="absolute inset-0 hidden items-center justify-center bg-black/35 group-hover:flex" aria-hidden>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-accent shadow-lg"><IconPlay size={22} /></span>
+          <span className="absolute inset-0 flex items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden>
+            <span className="flex h-14 w-14 scale-75 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[#C026D3] text-white shadow-[0_0_32px_rgb(192_38_211/0.7)] transition duration-300 group-hover:scale-100"><IconPlay size={24} /></span>
           </span>
         </div>
         <div className="p-3 pr-10">
-          <h3 className="truncate text-sm font-semibold">{game.title}</h3>
+          <h3 className="truncate text-[15px] font-bold">{game.title}</h3>
           <div className="mt-1 flex items-center gap-2 text-xs text-muted">
             {game.rating ? (
               <span className="flex items-center gap-0.5" aria-label={`${game.rating.average} / 5 (${game.rating.count})`}><IconStar size={12} filled className="text-amber-400" />{game.rating.average.toFixed(1)}</span>

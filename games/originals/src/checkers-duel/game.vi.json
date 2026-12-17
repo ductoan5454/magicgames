@@ -1,0 +1,18 @@
+{
+  "title": "Checkers Duel – Cờ đam",
+  "shortDescription": "Cờ đam (checkers) 8x8 cổ điển đấu với máy ba cấp độ hoặc với bạn bè: bắt buộc ăn quân, ăn liên tiếp và phong vua.",
+  "description": "Checkers Duel là trò cờ đam cổ điển (checkers, draughts) trên bàn cờ 8x8. Di chuyển quân đỏ chéo về phía trước, nhảy qua quân đối thủ để ăn, và ăn liên tiếp nhiều quân trong một lượt. Ăn quân là bắt buộc, nên hãy tính trước và giăng bẫy. Đưa quân tới hàng cuối bên kia để phong vua, quân vua đi được cả tiến lẫn lùi. Chơi với máy ở mức Dễ, Thường hoặc Khó, hoặc chơi hai người trên cùng một thiết bị. Quân có thể đi hoặc bắt buộc phải đi đều được đánh dấu, có nút hoàn tác và nước đi gần nhất luôn được tô sáng, nên người mới chơi cũng dễ làm quen.",
+  "howToPlay": [
+    "Chạm vào một quân của bạn, rồi chạm vào ô được đánh dấu để di chuyển.",
+    "Quân đi chéo một ô về phía trước. Nhảy qua quân đối thủ để ăn quân đó.",
+    "Nếu có thể ăn quân thì bắt buộc phải ăn, và tiếp tục nhảy khi còn ăn được.",
+    "Tới hàng cuối để thành vua, vua đi được cả hai chiều. Ăn hết hoặc chặn hết quân đối thủ để thắng."
+  ],
+  "controls": { "touch": "Chạm quân, rồi chạm ô muốn đi", "mouse": "Bấm quân, rồi bấm ô muốn đi" },
+  "tips": [
+    "Giữ hàng quân cuối càng lâu càng tốt: nó ngăn đối thủ phong vua.",
+    "Quân ở giữa bàn mạnh hơn quân ở mép.",
+    "Dùng luật bắt buộc ăn quân để dụ đối thủ vào thế bị ăn đôi."
+  ],
+  "features": ["Luật 8x8 chuẩn, bắt buộc ăn và ăn liên tiếp", "Chơi với máy ba cấp độ", "Chế độ hai người trên một máy", "Hoàn tác và đánh dấu nước đi"]
+}

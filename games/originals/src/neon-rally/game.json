@@ -1,0 +1,31 @@
+{
+  "slug": "neon-rally",
+  "title": "Neon Rally Racing",
+  "version": "1.0.0",
+  "shortDescription": "Top-down neon circuit racing: hold left or right to steer, slide through the bends and beat three rival cars over three laps on three tracks.",
+  "description": "Neon Rally is a fast top-down racing game with simple one-thumb steering. Your car accelerates by itself; hold the left or right side of the screen to steer. The camera turns with you, so left is always left. Take the racing line through the bends: run wide onto the dark verge and you slow right down, clip the barrier and you lose even more. Three rival cars race you over three laps, bumping and jostling for position, and they get sharper on each circuit: the flowing Harbor Loop, the twisting Canyon Run and the tight Skyline Circuit. The minimap shows where everyone is, and your best lap times are saved for each track. Can you take first place on all three?",
+  "howToPlay": [
+    "Pick a circuit. Your car accelerates by itself after the countdown.",
+    "Hold the left or right side of the screen (or use the arrow keys) to steer.",
+    "Stay on the road: the verge and barriers slow you down.",
+    "Finish three laps ahead of the three rival cars."
+  ],
+  "controls": { "touch": "Hold left or right side", "keyboard": "Arrow keys or A / D" },
+  "tips": [
+    "Start turning a little before the bend, not in it.",
+    "Short taps steer more smoothly than long holds on fast straights.",
+    "Rivals bump back: pass them on the inside of a bend."
+  ],
+  "features": ["One-thumb steering with a turning camera", "3 neon circuits, 3 laps each", "3 rival cars that improve each track", "Minimap and saved best times"],
+  "categories": ["racing", "car", "arcade"],
+  "tags": ["racing", "cars", "drift", "neon", "top down"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#DB2777",
+  "motif": "rally",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

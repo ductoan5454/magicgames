@@ -1,0 +1,39 @@
+{
+  "slug": "co-tuong",
+  "title": "Xiangqi (Chinese Chess)",
+  "version": "1.0.0",
+  "shortDescription": "Play Xiangqi, the classic Chinese chess also loved in Vietnam as Cờ tướng, against the computer or a friend.",
+  "description": "Xiangqi, called Cờ tướng in Vietnam, is the classic strategy board game of generals, chariots, horses and cannons. You command the red army at the bottom of a 9×10 board with a river across the middle. Each piece moves its own way: chariots slide along lines, horses jump but can be blocked at the leg, cannons capture by leaping over exactly one piece, elephants stay on their side of the river, advisors and the general never leave the palace, and soldiers gain sideways moves once they cross the river. The two generals may never face each other on an open file. Put the enemy general in checkmate to win; in Xiangqi a player with no legal move also loses. Tap a piece to see where it can go, play the computer at three levels or a friend on the same screen, and take back moves with Undo.",
+  "howToPlay": [
+    "Tap one of your red pieces: green dots show where it can move, red dots show captures.",
+    "Tap a dot to move there. Red moves first, then the computer or your friend plays black.",
+    "Attack the enemy general; a warning appears when a general is in check.",
+    "Win by checkmate, or when your opponent has no legal move left."
+  ],
+  "controls": {
+    "mouse": "Click a piece, then a highlighted point",
+    "touch": "Tap a piece, then a highlighted point"
+  },
+  "tips": [
+    "Get your chariots into play early: they are the strongest pieces.",
+    "A cannon needs a screen to capture, so it is strongest while the board is still full.",
+    "Keep advisors and elephants near your general for defence."
+  ],
+  "features": [
+    "Full Xiangqi rules, including the flying-general rule",
+    "Computer opponent at three levels",
+    "Two players on one device",
+    "Move hints, check warning and undo"
+  ],
+  "categories": ["board-games", "chess", "strategy", "classic-games", "two-player"],
+  "tags": ["xiangqi", "chinese chess", "co tuong", "strategy"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#B91C1C",
+  "motif": "xiangqi",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

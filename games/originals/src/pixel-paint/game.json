@@ -1,0 +1,31 @@
+{
+  "slug": "pixel-paint",
+  "title": "Pixel Paint Color by Number",
+  "version": "1.0.0",
+  "shortDescription": "Relaxing colour-by-number: pick a colour and paint the numbered squares to reveal a cheerful pixel picture.",
+  "description": "Pixel Paint is a calm colour-by-number game. Choose one of the pixel pictures, then pick a colour from the palette at the bottom: every square with that colour's number lights up. Tap the squares, or drag your finger across them, to fill them in. Each colour shows how many squares are still left, and a tick appears when it is finished. A wrong colour simply flashes red, so there is no pressure at all. Finish every square and the whole picture is revealed and saved in your gallery. A heart, a little house, a rocket, a goldfish, a sunflower and a pine tree are waiting to be painted.",
+  "howToPlay": [
+    "Pick a picture from the gallery.",
+    "Choose a colour from the palette; its squares are highlighted.",
+    "Tap or drag across squares with that number to paint them.",
+    "Paint every square to complete the picture."
+  ],
+  "controls": { "touch": "Tap or drag", "mouse": "Click or drag" },
+  "tips": [
+    "Drag across long rows to paint quickly.",
+    "Finish the colour with the most squares first.",
+    "Completed pictures are kept in your gallery."
+  ],
+  "features": ["Six original pixel pictures", "Tap or drag to paint", "Remaining-square counters", "Gallery of finished pictures"],
+  "categories": ["casual", "family", "puzzle"],
+  "tags": ["coloring", "color by number", "pixel art", "relaxing", "kids", "paint"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#7C3AED",
+  "motif": "pixelpaint",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

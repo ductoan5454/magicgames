@@ -1,0 +1,27 @@
+{
+  "title": "Bắt Chữ – Đuổi hình bắt chữ",
+  "shortDescription": "Nhìn hình đoán chữ: ghép ý nghĩa các hình lại để tìm từ hoặc câu thành ngữ, rồi xếp chữ cái cho đúng.",
+  "description": "Bắt Chữ là trò đuổi hình bắt chữ vui nhộn, mỗi câu đố là một bức tranh đố nhỏ. Hai hoặc ba hình được đặt cạnh nhau: hãy ghép ý nghĩa của chúng để tìm ra từ, cụm từ hoặc câu thành ngữ quen thuộc, rồi xếp đáp án bằng các ô chữ cái bên dưới. Chữ cái lần lượt rơi vào các ô đáp án, chạm vào ô để trả chữ lại. Khi điền đủ, đáp án chuyển xanh nếu đúng, hoặc chuyển đỏ để bạn thử lại. Bí quá thì dùng gợi ý để mở một chữ đúng (bị trừ ít điểm) hoặc bỏ qua sang câu khác. Có bộ câu đố tiếng Việt gồm từ ngữ đời thường và thành ngữ, tục ngữ viết không dấu, và bộ câu đố tiếng Anh với các từ ghép như sunflower, starfish. Tiến độ và điểm được lưu trên máy của bạn.",
+  "howToPlay": [
+    "Nhìn các hình và nghĩ xem ghép lại chúng có nghĩa gì.",
+    "Chạm vào ô chữ cái để điền đáp án; chạm vào ô đáp án để bỏ chữ.",
+    "Điền đúng toàn bộ để giải câu đố và sang câu tiếp theo.",
+    "Dùng gợi ý để mở một chữ (trừ 20 điểm) hoặc bỏ qua câu đố."
+  ],
+  "controls": {
+    "mouse": "Bấm vào ô chữ cái và ô đáp án",
+    "touch": "Chạm vào ô chữ cái và ô đáp án",
+    "keyboard": "Gõ chữ cái, Backspace để xóa, Enter để sang câu tiếp"
+  },
+  "tips": [
+    "Đọc các hình từ trái sang phải như một câu.",
+    "Đếm số ô: khoảng trống cho biết đáp án có mấy từ.",
+    "Đáp án tiếng Việt được viết không dấu."
+  ],
+  "features": [
+    "Hơn 50 câu đố bằng hình",
+    "Bộ câu đố tiếng Việt và tiếng Anh",
+    "Gợi ý và bỏ qua",
+    "Lưu tiến độ trên thiết bị"
+  ]
+}

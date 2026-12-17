@@ -1,13 +1,15 @@
 import { revalidateTag } from 'next/cache';
 import type { NextRequest } from 'next/server';
 import { serverEnv } from '@/lib/env';
+import { isPathLocale, LOCALE_COOKIE } from '@/lib/i18n';
 
 /**
  * Same-origin proxy to the API so the session cookie is first-party and the browser never talks to the
  * API origin directly. Only /v1/* is forwarded; hop-by-hop and unexpected headers are dropped.
  */
 const FORWARD_REQ = ['content-type', 'cookie', 'x-mg-csrf', 'origin', 'accept', 'user-agent', 'x-request-id'];
-const FORWARD_RES = ['content-type', 'set-cookie', 'x-request-id', 'retry-after', 'cache-control'];
+// location: the OAuth start and callback answer with redirects (to the provider, then back to /login).
+const FORWARD_RES = ['content-type', 'set-cookie', 'x-request-id', 'retry-after', 'cache-control', 'location'];
 const MAX_BODY = 64 * 1024;
 
 async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
@@ -17,6 +19,9 @@ async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[]
   url.search = req.nextUrl.search;
   const headers = new Headers();
   for (const h of FORWARD_REQ) { const v = req.headers.get(h); if (v) headers.set(h, v); }
+  // Browser-side lists (search, favorites, recent) use the visitor's content language.
+  const locale = req.cookies.get(LOCALE_COOKIE)?.value;
+  if (isPathLocale(locale)) headers.set('x-mg-locale', locale);
   // The reverse proxy (nginx) appends the real client IP as the LAST X-Forwarded-For entry; earlier entries
   // are client-controlled. Forward only that one so the API (TRUST_PROXY=true, 1 hop) rate-limits per client.
   const last = req.headers.get('x-forwarded-for')?.split(',').pop()?.trim();

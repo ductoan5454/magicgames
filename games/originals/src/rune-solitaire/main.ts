@@ -1,8 +1,14 @@
-import { Game, palette, text, overlay, roundRect, drawButton, hit, type Scene, type Button } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, drawButton, hit, type Scene, type Button } from '@magic-games/game-engine';
 import {
   autoFinishStep, autoTarget, canAutoFinish, canMove, clone, deal, drawFromStock, finalScore, move, pickUp,
   type Card, type Loc, type SolitaireState,
 } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"timeMoves": "{t}s · {n} moves", "solvedIn": "Solved in {n}s!", "deal": "tap to deal again", "help": "Tap a card to move it · drag to choose · tap the deck to draw", "new": "New"},
+  vi: {"timeMoves": "{t} giây · {n} lượt", "solvedIn": "Giải xong trong {n} giây!", "deal": "chạm để chia ván mới", "help": "Chạm lá bài để di chuyển · kéo để chọn chỗ · chạm bộ bài để rút", "new": "Ván mới"},
+});
 
 const W = 720, H = 1000, PAD = 12, CW = 92, CH = 128, TOP = 72, TAB_Y = 222;
 const GAP = (W - PAD * 2 - CW * 7) / 6;
@@ -26,8 +32,8 @@ new Game({
     let press: { loc: Loc | null; x: number; y: number; dragging: boolean } | null = null;
     let drag = { x: 0, y: 0, dx: 0, dy: 0 };
 
-    const newBtn: Button = { x: PAD, y: 14, w: 96, h: 40, label: 'New' };
-    const undoBtn: Button = { x: PAD + 104, y: 14, w: 96, h: 40, label: 'Undo' };
+    const newBtn: Button = { x: PAD, y: 14, w: 96, h: 40, label: tr('new') };
+    const undoBtn: Button = { x: PAD + 104, y: 14, w: 96, h: 40, label: tr('undo') };
     const drawBtn: Button = { x: PAD + 208, y: 14, w: 120, h: 40, label: '' };
 
     const reset = () => {
@@ -234,8 +240,8 @@ new Game({
         drawButton(ctx, newBtn, palette.panel2);
         drawButton(ctx, undoBtn, history.length ? palette.panel2 : palette.panel);
         drawButton(ctx, { ...drawBtn, label: `Draw ${draw}` }, started ? palette.panel : palette.primary);
-        text(ctx, `Score ${s.score}`, W - PAD, 26, 20, palette.text, 'right', 700);
-        text(ctx, `${Math.floor(time)}s · ${s.moves} moves`, W - PAD, 50, 15, palette.muted, 'right');
+        text(ctx, tr('scoreN', { score: s.score }), W - PAD, 26, 20, palette.text, 'right', 700);
+        text(ctx, tr('timeMoves', { t: Math.floor(time), n: s.moves }), W - PAD, 50, 15, palette.muted, 'right');
 
         // Stock
         if (s.stock.length) drawCard(ctx, { suit: 0, rank: 1, up: false }, colX(0), TOP);
@@ -272,8 +278,8 @@ new Game({
           const cards = pickUp(s, press.loc) ?? [];
           cards.forEach((c, k) => drawCard(ctx, c, drag.x - drag.dx, drag.y - drag.dy + k * 34, true));
         }
-        if (s.won) overlay(ctx, W, H, `Solved in ${Math.floor(time)}s!`, `Score ${finalScore(s, time)} · tap to deal again`);
-        else if (!started) text(ctx, 'Tap a card to move it · drag to choose · tap the deck to draw', W / 2, H - 16, 15, palette.muted);
+        if (s.won) overlay(ctx, W, H, tr('solvedIn', { n: Math.floor(time) }), `${tr('scoreN', { score: finalScore(s, time) })} · ${tr('deal')}`);
+        else if (!started) text(ctx, tr('help'), W / 2, H - 16, 15, palette.muted);
       },
     };
   },

@@ -1,0 +1,18 @@
+{
+  "title": "Four Drop – Nối bốn quân",
+  "shortDescription": "Trò nối bốn kinh điển: thả đĩa đỏ, vàng vào khung và nối bốn quân thẳng hàng trước đối thủ. Chơi với máy hoặc với bạn bè.",
+  "description": "Four Drop là trò chiến thuật nối bốn quân kinh điển. Hai bên lần lượt thả đĩa vào khung bảy cột; đĩa rơi xuống ô trống thấp nhất. Xếp bốn đĩa cùng màu theo hàng ngang, hàng dọc hoặc đường chéo là thắng, và nhớ chặn đối thủ trước khi họ làm được điều đó. Chơi với máy ở mức dễ, vừa hoặc khó (máy khó tính trước sáu nước), hoặc chuyền điện thoại để thách đấu bạn bè ở chế độ hai người. Ván đấu nhanh, luật đơn giản nhưng chiến thuật sâu bất ngờ.",
+  "howToPlay": [
+    "Chạm vào một cột (hoặc dùng phím mũi tên và phím xuống) để thả đĩa.",
+    "Đĩa rơi xuống ô trống thấp nhất của cột đó.",
+    "Nối bốn đĩa của bạn theo hàng ngang, dọc hoặc chéo để thắng.",
+    "Nếu khung đầy mà không ai nối được bốn, ván hòa."
+  ],
+  "controls": { "touch": "Chạm vào cột", "mouse": "Nhấp vào cột", "keyboard": "Trái / Phải để chọn, phím xuống hoặc Space để thả" },
+  "tips": [
+    "Cột giữa là cột mạnh nhất: hãy bắt đầu ở đó.",
+    "Tạo hai thế đe dọa cùng lúc để đối thủ chỉ chặn được một.",
+    "Để ý ô phía trên đĩa bạn vừa thả có giúp đối thủ hay không."
+  ],
+  "features": ["Ba mức độ máy", "Chế độ hai người trên một máy", "Hiệu ứng thả đĩa mượt", "Tô sáng hàng thắng"]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "temple-tiles",
+  "title": "Temple Tiles",
+  "version": "1.0.0",
+  "shortDescription": "Clear a four-level temple of stacked stone tiles by matching free pairs of glyphs. Every deal is guaranteed to be solvable.",
+  "description": "Temple Tiles is a calm pair-matching puzzle played on a stacked temple of 68 stone tiles across four levels: a wide floor, a hall, a shrine and a small altar on top. Pick two free tiles that carry the same glyph to lift them away. A tile is free when nothing lies on top of it and its left or right side is open, so the order you clear things in matters: opening the right row early unlocks the pairs you need later. Every deal is built backwards from a finished game, so a full clear is always possible. Stuck? Ask for a hint, undo your last pair, or reshuffle the remaining tiles up to three times; reshuffles are dealt the same way, so they stay solvable too. Clear the temple quickly for a time bonus. All 17 glyphs have their own shape as well as a colour.",
+  "howToPlay": [
+    "Tap or click a free tile, then another free tile with the same glyph.",
+    "A tile is free when no tile lies on it and its left or right side is open. Dimmed tiles are not free.",
+    "Clear all 68 tiles to win. The faster you clear the temple, the bigger the time bonus.",
+    "Use Hint to light up a matching pair, Undo to take back a pair, and Shuffle when you are stuck (three per game)."
+  ],
+  "controls": {
+    "mouse": "Click two free matching tiles; click the buttons for hint, undo and shuffle",
+    "touch": "Tap two free matching tiles; tap the buttons for hint, undo and shuffle",
+    "keyboard": "H for a hint, Z to undo, R to shuffle, P to pause"
+  },
+  "tips": [
+    "Clear tiles that free the most other tiles first, usually the ends of long rows and the top levels.",
+    "When three or four copies of a glyph are free, think about which pair opens more of the board.",
+    "Hints cost a few points; undo is free."
+  ],
+  "features": [
+    "68 tiles on four stacked levels",
+    "Every deal and reshuffle is solvable",
+    "Hint, undo and three reshuffles per game",
+    "17 glyphs with distinct shapes for colour-blind players"
+  ],
+  "categories": ["mahjong", "puzzle", "brain-games"],
+  "tags": ["tile matching", "pairs", "solitaire", "relaxing"],
+  "orientation": "landscape",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#F59E0B",
+  "motif": "temple",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

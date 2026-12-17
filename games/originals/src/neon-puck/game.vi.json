@@ -1,0 +1,18 @@
+{
+  "title": "Neon Puck – Khúc côn cầu bàn",
+  "shortDescription": "Khúc côn cầu trên bàn phát sáng đấu với máy: kéo chày, đánh đĩa dội tường và ghi đủ bảy bàn trước.",
+  "description": "Neon Puck là game khúc côn cầu trên bàn (air hockey) tốc độ cao, phát sáng neon, chơi ngay trên trình duyệt và điện thoại. Kéo chày quanh nửa bàn của bạn và đánh đĩa về phía khung thành của máy. Đĩa trượt và dội lại từ thành bàn, nên những cú đánh dội tường và góc hiểm là vũ khí tốt nhất. Có ba đối thủ máy: dễ để khởi động, trung bình phòng thủ chắc, và khó phản xạ nhanh, hay sút vào góc. Ai ghi đủ bảy bàn trước sẽ thắng trận, và mỗi trận thắng đều được ghi lại ở menu. Trận ngắn, điều khiển đơn giản, tiếng đĩa va chạm rất đã tai.",
+  "howToPlay": [
+    "Chọn độ khó, rồi kéo chày (hoặc dùng phím mũi tên) trong nửa bàn của bạn.",
+    "Đánh đĩa vào khung thành của máy ở phía trên.",
+    "Giữ khung thành của bạn ở phía dưới; đĩa dội lại từ hai thành bên.",
+    "Ai ghi đủ bảy bàn trước thì thắng."
+  ],
+  "controls": { "touch": "Kéo chày", "mouse": "Di chuột để điều khiển chày", "keyboard": "Phím mũi tên hoặc WASD" },
+  "tips": [
+    "Cú đánh dội thành bên rất khó để máy đoán.",
+    "Khi không tấn công, hãy đứng giữa đĩa và khung thành của mình.",
+    "Đánh khi chày đang di chuyển: chày càng nhanh, cú đánh càng mạnh."
+  ],
+  "features": ["Ba đối thủ máy", "Vật lý đĩa mượt, dội tường chân thực", "Trận đấu chạm bảy bàn", "Đếm số trận thắng từng độ khó"]
+}

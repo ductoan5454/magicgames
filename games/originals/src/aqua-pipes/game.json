@@ -1,0 +1,31 @@
+{
+  "slug": "aqua-pipes",
+  "title": "Aqua Pipes Water Puzzle",
+  "version": "1.0.0",
+  "shortDescription": "Pipe-rotating puzzle: turn the pipe pieces so water from the pump reaches every flower bed on the board.",
+  "description": "Aqua Pipes is a relaxing connect-the-pipes puzzle. A water pump sits in the middle of a garden grid, surrounded by scrambled pipe pieces. Tap any piece to turn it a quarter turn. Pipes that are joined to the pump fill with flowing blue water, and every flower bed at the end of a pipe blooms once the water reaches it. Turn the pieces until the whole network is connected and every flower is watered. Each board is built as a single connected network, so it always has a solution, and there is a par number of turns if you like a challenge. Boards grow from 4×4 to 9×9 as you progress, and a hint button locks one correct piece when you get stuck.",
+  "howToPlay": [
+    "Tap a pipe piece to rotate it 90 degrees.",
+    "Connect pipes to the pump in the centre; connected pipes fill with water.",
+    "Water every flower bed to finish the level.",
+    "Use Hint to lock one piece in the right position."
+  ],
+  "controls": { "touch": "Tap a piece", "mouse": "Click a piece" },
+  "tips": [
+    "Start at the edges and corners: their pieces have fewer possible directions.",
+    "A flower bed has exactly one opening; it must point toward a neighbour.",
+    "Straight pipes only have two different positions."
+  ],
+  "features": ["Always-solvable generated boards", "Boards from 4×4 up to 9×9", "Flowing water animation", "Hints and par score"],
+  "categories": ["puzzle", "brain-games", "casual"],
+  "tags": ["pipes", "water", "connect", "rotate", "puzzle", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0EA5E9",
+  "motif": "aquapipes",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

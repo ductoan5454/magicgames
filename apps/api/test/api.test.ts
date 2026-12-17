@@ -4,6 +4,8 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { createApp } from '../src/bootstrap';
@@ -79,7 +81,12 @@ describe('health & catalog', () => {
 
   it('filters by category and returns category counts', async () => {
     const r = await http.get('/v1/games?category=arcade');
-    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(['glow-serpent', 'spell-breaker', 'wisp-glide']);
+    // Expected list comes from the Originals' own game.json files, so adding a game does not break this test.
+    const src = join(__dirname, '../../../games/originals/src');
+    const arcade = readdirSync(src).map((d) => JSON.parse(readFileSync(join(src, d, 'game.json'), 'utf8')) as { slug: string; categories: string[] })
+      .filter((g) => g.categories.includes('arcade')).map((g) => g.slug).sort();
+    expect(arcade.length).toBeGreaterThanOrEqual(5);
+    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(arcade);
     const cats = await http.get('/v1/categories');
     expect(cats.body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBeGreaterThanOrEqual(3);
     expect(cats.body.find((c: { slug: string }) => c.slug === 'horror').gameCount).toBe(0);
@@ -93,6 +100,30 @@ describe('health & catalog', () => {
     expect(r.body.mostPlayed).toEqual([]);
     expect(r.body.originals.length).toBeGreaterThanOrEqual(5);
     expect(r.body.gameOfTheDay).not.toBeNull();
+  });
+});
+
+describe('translated content', () => {
+  it('serves Vietnamese text for ?locale=vi or X-MG-Locale and English otherwise', async () => {
+    const en = await http.get('/v1/games/glow-serpent').expect(200);
+    expect(en.body.contentLocale).toBe('en');
+    expect(en.body.locales).toEqual(['en', 'vi']);
+    const vi = await http.get('/v1/games/glow-serpent?locale=vi').expect(200);
+    expect(vi.body.contentLocale).toBe('vi');
+    expect(vi.body.shortDescription).not.toBe(en.body.shortDescription);
+    expect(vi.body.howToPlay.length).toBeGreaterThan(0);
+    expect(vi.body.title).toBe(en.body.title);
+    const list = await http.get('/v1/games?limit=60').set('X-MG-Locale', 'vi').expect(200);
+    const card = list.body.items.find((g: { slug: string }) => g.slug === 'glow-serpent');
+    expect(card.shortDescription).toBe(vi.body.shortDescription);
+    const unknown = await http.get('/v1/games/glow-serpent?locale=xx').expect(200);
+    expect(unknown.body.contentLocale).toBe('en');
+  });
+  it('lists language versions and thumbnails in the sitemap data', async () => {
+    const r = await http.get('/v1/seo/sitemap').expect(200);
+    const g = r.body.games.find((x: { slug: string }) => x.slug === 'glow-serpent');
+    expect(g.locales).toContain('vi');
+    expect(g.imageUrl).toMatch(/^https?:\/\/.+\/g\//);
   });
 });
 

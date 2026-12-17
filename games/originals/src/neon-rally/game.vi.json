@@ -1,0 +1,18 @@
+{
+  "title": "Neon Rally – Đua xe neon",
+  "shortDescription": "Đua xe góc nhìn từ trên xuống: giữ trái hoặc phải để lái, trượt qua khúc cua và vượt ba xe đối thủ sau ba vòng trên ba đường đua.",
+  "description": "Neon Rally là game đua xe tốc độ nhìn từ trên xuống với cách lái một ngón rất đơn giản. Xe tự tăng tốc; bạn chỉ cần giữ bên trái hoặc bên phải màn hình để lái. Camera xoay theo xe nên bên trái luôn là bên trái. Hãy chạy đúng quỹ đạo qua các khúc cua: lấn ra lề tối là xe chậm hẳn, va vào rào chắn còn mất tốc độ nhiều hơn. Ba xe đối thủ đua cùng bạn trong ba vòng, chen lấn giành vị trí, và mỗi đường đua lại giỏi hơn: Vòng cảng biển uốn lượn, Đường hẻm núi ngoằn ngoèo và Đường đua thành phố đầy khúc cua gắt. Bản đồ nhỏ cho biết vị trí mọi xe, còn thời gian tốt nhất của bạn được lưu cho từng đường đua. Bạn có giành hạng nhất ở cả ba?",
+  "howToPlay": [
+    "Chọn đường đua. Xe tự tăng tốc sau khi đếm ngược.",
+    "Giữ bên trái hoặc phải màn hình (hoặc dùng phím mũi tên) để lái.",
+    "Bám đường: lề và rào chắn làm xe chậm lại.",
+    "Về đích sau ba vòng, trước ba xe đối thủ."
+  ],
+  "controls": { "touch": "Giữ bên trái hoặc phải", "keyboard": "Phím mũi tên hoặc A / D" },
+  "tips": [
+    "Bắt đầu đánh lái trước khúc cua một chút, đừng đợi vào cua.",
+    "Chạm ngắn giúp lái mượt hơn giữ lâu trên đoạn thẳng tốc độ cao.",
+    "Xe đối thủ biết chen lại: hãy vượt ở phía trong khúc cua."
+  ],
+  "features": ["Lái một ngón, camera xoay theo xe", "3 đường đua neon, mỗi đường 3 vòng", "3 xe đối thủ giỏi dần theo từng đường", "Bản đồ nhỏ và lưu thời gian tốt nhất"]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "mahjong-garden",
+  "title": "Mahjong Garden",
+  "version": "1.0.0",
+  "shortDescription": "Relaxing mahjong solitaire: match pairs of free tiles and clear five hand-built garden layouts. Every deal can be solved.",
+  "description": "Mahjong Garden is a calm take on classic mahjong solitaire, the tile-matching game played around the world. Tiles are stacked in layers to form a garden shape. Pick two matching tiles that are free, meaning nothing sits on top of them and their left or right side is open, and they are cleared from the board. Clear every tile to finish the garden and move on to the next one: Meadow, Bridge, Fortress, Lotus and Stairs, each with more layers and more tiles to plan around. Tiles show dots, bamboo bars, numbers and little garden symbols like the sun, the moon, fish, lanterns and blossoms, all drawn large enough to read on a phone. Every deal is built so it can be fully cleared, and if you get stuck you can undo, ask for a hint or shuffle the remaining tiles into a new solvable order. Your level and best score are saved.",
+  "howToPlay": [
+    "Tap a free tile, then tap another free tile with the same picture to clear both.",
+    "A tile is free when no tile lies on top of it and its left or right side is open. Blocked tiles look slightly darker.",
+    "Clear all tiles to finish the garden.",
+    "Use Hint to show a pair, Undo to take back a move and Shuffle when no pairs are left."
+  ],
+  "controls": { "touch": "Tap tiles", "mouse": "Click tiles" },
+  "tips": [
+    "Clear tiles from the tall stacks first: they hide the most tiles underneath.",
+    "When all four tiles of a picture are free, clear them in either order.",
+    "If two pairs share a picture, pick the one that frees more tiles."
+  ],
+  "features": ["Five hand-built layered layouts", "Every deal can be cleared", "Hint, undo and shuffle", "Large, clear tiles made for phones"],
+  "categories": ["mahjong", "puzzle", "board-games", "brain-games"],
+  "tags": ["mahjong", "solitaire", "tiles", "matching", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "mahjong",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

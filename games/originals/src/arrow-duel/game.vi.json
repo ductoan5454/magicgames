@@ -1,0 +1,18 @@
+{
+  "title": "Arrow Duel – Đấu cung",
+  "shortDescription": "Đấu cung theo lượt: giương cung, tính gió và khoảng cách, bắn trúng đầu trước khi đối thủ kịp làm vậy.",
+  "description": "Arrow Duel là trận đấu cung theo lượt trên những cột đá. Kéo ngược để giương cung: hướng kéo quyết định góc bắn, độ dài quyết định lực, và một đoạn chấm ngắn cho thấy mũi tên rời cung thế nào. Phần còn lại tùy bạn, vì trọng lực và gió làm cong mọi đường bay. Trúng người mất 25 máu, trúng đầu mất 50. Rồi tới lượt đối thủ ngắm bắn lại. Thắng một trận, đối thủ tiếp theo đứng xa hơn, nhiều máu hơn, gió mạnh hơn và tay vững hơn. Bạn hạ được bao nhiêu đối thủ liên tiếp? Những mũi tên trượt vẫn cắm lại trên sân, giúp bạn rút kinh nghiệm cho phát sau.",
+  "howToPlay": [
+    "Tới lượt bạn, nhấn và kéo ngược (ra xa đối thủ) để giương cung.",
+    "Kéo xa hơn để bắn mạnh hơn; góc bắn theo hướng kéo. Thả tay để bắn.",
+    "Xem mũi tên chỉ gió ở trên: gió đẩy mũi tên lệch khi bay.",
+    "Trúng đầu mất 50 máu, trúng người mất 25. Hạ máu đối thủ về 0 để thắng."
+  ],
+  "controls": { "touch": "Kéo ngược rồi thả", "mouse": "Bấm, kéo ngược rồi thả" },
+  "tips": [
+    "Mũi tên trượt vẫn nằm trên sân: dùng chúng để chỉnh phát bắn sau.",
+    "Khi ngược gió, ngắm cao hơn và kéo mạnh hơn một chút.",
+    "Ở xa, cú bắn vồng cao ít bị ảnh hưởng bởi sai số nhỏ khi ngắm."
+  ],
+  "features": ["Đấu cung theo lượt có gió", "Bắn trúng đầu và thanh máu", "Đối thủ mạnh dần qua từng vòng", "Điều khiển bằng một ngón tay"]
+}

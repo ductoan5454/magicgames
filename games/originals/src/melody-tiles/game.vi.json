@@ -1,0 +1,18 @@
+{
+  "title": "Melody Tiles – Chạm phím piano",
+  "shortDescription": "Chạm lần lượt các phím đen đang rơi để chơi từng nốt của những giai điệu cổ điển và dân ca nổi tiếng. Trượt một phím hoặc chạm vào ô trắng là bài nhạc dừng.",
+  "description": "Melody Tiles là game âm nhạc đòi hỏi ngón tay nhanh nhẹn. Các phím đen trôi xuống trên bốn làn, và mỗi phím bạn chạm sẽ phát nốt tiếp theo của bài nhạc, nên nếu theo kịp, chính bạn đang chơi cả giai điệu. Chọn một trong sáu bài nhạc quen thuộc không còn bản quyền: Twinkle Twinkle, Ode to Joy (Khúc hoan ca), When the Saints, Greensleeves, giai điệu Canon và chủ đề Für Elise. Nốt dài sẽ là phím cao hơn, và nhịp điệu theo đúng bản nhạc. Chỉ chạm vào phím đen, theo đúng thứ tự: chạm vào khoảng trắng hoặc để phím trôi qua là bài nhạc kết thúc. Hoàn thành bài nhạc, nó sẽ chơi lại nhanh hơn. Điểm cao nhất được lưu cho từng bài.",
+  "howToPlay": [
+    "Chọn bài nhạc và chạm vào phím đầu tiên có chữ BẮT ĐẦU.",
+    "Tiếp tục chạm các phím đen theo thứ tự khi chúng trôi xuống. Mỗi phím phát một nốt.",
+    "Đừng chạm vào ô trắng và đừng để phím đen trôi qua đáy màn hình.",
+    "Hoàn thành bài nhạc để chơi tiếp nhanh hơn. Trên bàn phím dùng D, F, J và K."
+  ],
+  "controls": { "touch": "Chạm vào các làn", "keyboard": "D F J K hoặc 1 2 3 4" },
+  "tips": [
+    "Nhìn trước một phím, đừng chỉ nhìn phím đang chạm.",
+    "Dùng hai ngón cái: một cho làn trái, một cho làn phải.",
+    "Ngân nga theo: thuộc giai điệu sẽ dễ bắt nhịp hơn."
+  ],
+  "features": ["Sáu giai điệu không bản quyền", "Mỗi lần chạm phát một nốt thật", "Chơi lại nhanh hơn sau mỗi bài", "Điểm cao nhất cho từng bài"]
+}

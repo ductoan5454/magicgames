@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Lật mở cánh đồng pha lê mà không chạm vào bẫy mana ẩn, dùng các con số gợi ý để suy luận vị trí bẫy.",
+  "description": "Mana Sweeper là game suy luận logic kiểu dò mìn. Mỗi ô đã lật cho biết có bao nhiêu trong tám ô xung quanh đang giấu bẫy mana. Dựa vào các con số đó để tìm ra ô an toàn và cắm cờ lên ô có bẫy. Lần lật đầu tiên luôn an toàn và mở ra cả một vùng. Có ba độ khó: Apprentice (9×9, 10 bẫy), Adept (12×12, 24 bẫy) và Master (16×14, 44 bẫy). Lật hết mọi ô an toàn để thắng; giải càng nhanh điểm càng cao.",
+  "howToPlay": [
+    "Chạm hoặc bấm vào một ô để lật. Ô đầu tiên luôn an toàn.",
+    "Con số cho biết có bao nhiêu bẫy chạm vào ô đó.",
+    "Nhấn giữ, bấm chuột phải hoặc bấm F để cắm cờ lên ô nghi có bẫy (hoặc bật chế độ Cờ).",
+    "Chạm vào một số đã được cắm đủ cờ để mở các ô còn lại xung quanh.",
+    "Lật hết mọi ô an toàn để chiến thắng."
+  ],
+  "controls": {
+    "mouse": "Chuột trái để lật, chuột phải để cắm cờ",
+    "touch": "Chạm để lật, nhấn giữ để cắm cờ, hoặc dùng chế độ Cờ",
+    "keyboard": "Phím mũi tên di chuyển, Space để lật, F cắm cờ, P tạm dừng"
+  },
+  "tips": [
+    "Bắt đầu từ các góc của vùng đã mở, nơi con số ràng buộc ít ô nhất.",
+    "Số 1 chỉ chạm một ô chưa lật nghĩa là ô đó có bẫy.",
+    "Dùng thao tác mở nhanh trên các số đã đủ cờ để dọn vùng thật nhanh."
+  ],
+  "features": [
+    "Lần lật đầu luôn an toàn",
+    "Ba mức độ khó",
+    "Mở nhanh và chế độ Cờ cho màn hình cảm ứng",
+    "Hỗ trợ chuột, cảm ứng và bàn phím"
+  ]
+}

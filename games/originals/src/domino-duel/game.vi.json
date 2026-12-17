@@ -1,0 +1,18 @@
+{
+  "title": "Domino Duel – Cờ domino cổ điển",
+  "shortDescription": "Domino bốc cổ điển đấu với máy: nối quân khớp đầu, bốc thêm khi bí và đua tới 100 điểm.",
+  "description": "Domino Duel là trò domino bốc cổ điển với bộ quân đầy đủ từ 0 tới 6. Bạn và máy mỗi bên được bảy quân. Lần lượt đặt một quân có số trùng với một trong hai đầu đang mở của dãy. Không đi được? Bốc thêm quân cho tới khi đi được, chỉ bỏ lượt khi đã hết quân để bốc. Ai hết quân trước sẽ được cộng toàn bộ số chấm còn lại trên tay đối thủ. Nếu ván bị chặn, bên ít chấm hơn thắng ván. Ai đạt 100 điểm trước thì thắng trận. Có ba mức đối thủ dễ, vừa và khó: máy khó tính toán đầu dãy rất kỹ và xả quân nặng đúng lúc.",
+  "howToPlay": [
+    "Chạm vào quân đang sáng để đặt vào đầu khớp số của dãy.",
+    "Nếu quân hợp cả hai đầu, hãy chọn đầu trái hoặc đầu phải.",
+    "Không quân nào hợp? Bốc thêm; chỉ bỏ lượt khi đã hết quân bốc.",
+    "Hết quân trước để ăn điểm chấm của đối thủ. Tới 100 điểm là thắng."
+  ],
+  "controls": { "touch": "Chạm vào quân và nút", "mouse": "Nhấp vào quân và nút" },
+  "tips": [
+    "Đánh quân nặng sớm để không bị tính điểm khi thua ván.",
+    "Giữ đầu dãy ở những số bạn có nhiều quân.",
+    "Để ý máy còn bao nhiêu quân trước khi chặn một đầu."
+  ],
+  "features": ["Bộ domino đầy đủ 0–6", "Ba mức đối thủ máy", "Bốc quân và ván bị chặn", "Trận đấu tới 100 điểm"]
+}

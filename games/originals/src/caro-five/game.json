@@ -1,0 +1,41 @@
+{
+  "slug": "caro-five",
+  "title": "Caro Five",
+  "version": "1.0.0",
+  "shortDescription": "Classic five-in-a-row on a 15×15 board: play the computer at three levels or a friend on the same device.",
+  "description": "Caro Five is the classic five-in-a-row board game, also known as Caro or Gomoku, played on a 15×15 grid. X moves first, then the players take turns placing one stone each. The first to line up five stones horizontally, vertically or diagonally wins. With the popular house rule switched on, a line of exactly five that the opponent has closed at both ends does not count, so you need an open end or a longer line. Play against the computer at Easy, Normal or Hard, or pass the device to a friend for a two-player match. Undo takes back your last move, and wins against the computer are scored by level and by how quickly you win.",
+  "howToPlay": [
+    "Tap or click an empty cell to place your stone. X always moves first.",
+    "Line up five stones in a row, column or diagonal to win.",
+    "With the blocked-ends rule on, a five closed by the opponent at both ends does not win.",
+    "Block the opponent's open threes and fours before they become five.",
+    "Choose Easy, Normal or Hard against the computer, or 2 players on one device."
+  ],
+  "controls": {
+    "mouse": "Click a cell to place a stone; click the buttons for mode, rule and undo",
+    "touch": "Tap a cell to place a stone",
+    "keyboard": "Arrow keys move the cursor, Space places a stone, U undoes, N starts a new game, P pauses"
+  },
+  "tips": [
+    "An open three (both ends empty) forces a reply: use it to take the initiative.",
+    "Two threats at once, such as a four and an open three, cannot both be blocked.",
+    "Play near the centre early; stones near the edge have fewer winning lines."
+  ],
+  "features": [
+    "Computer opponent at three levels",
+    "Two players on one device",
+    "Optional blocked-ends rule",
+    "Undo, win highlight and keyboard play"
+  ],
+  "categories": ["board-games", "strategy", "brain-games", "classic-games"],
+  "tags": ["caro", "gomoku", "five in a row", "two player"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F43F5E",
+  "motif": "caro",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

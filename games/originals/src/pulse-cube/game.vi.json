@@ -1,0 +1,18 @@
+{
+  "title": "Pulse Cube – Khối vuông vượt chông",
+  "shortDescription": "Game chạy vượt chướng ngại theo nhịp: khối vuông tự lao về phía trước, chạm để nhảy qua chông, nhảy lên khối và dùng bệ bật để về đích.",
+  "description": "Pulse Cube là game chạy một nút bấm tốc độ cao với phong cách neon. Khối vuông nhỏ tự lao sang phải, việc của bạn chỉ là nhảy. Chạm để nhảy qua chông, đáp lên các khối và leo cầu thang, để những bệ bật màu vàng phóng bạn qua cả hàng chông dài. Giữ ngón tay thì khối vuông tự nhảy tiếp mỗi khi chạm đất, rất hợp để leo cầu thang dài. Chạm vào chông hoặc đâm vào cạnh một khối là vỡ tung, rồi lập tức thử lại, bộ đếm số lần thử tăng lên. Thanh tiến độ cho biết bạn đã đi được bao xa, và phần trăm tốt nhất của mỗi màn được lưu lại. Màn sau luôn dài hơn và khó hơn màn trước. Bạn có chạm được vạch đích caro không?",
+  "howToPlay": [
+    "Chạm (hoặc nhấn Space / mũi tên lên) để nhảy. Giữ để tự nhảy tiếp khi chạm đất.",
+    "Nhảy qua chông; chạm vào chông là hỏng lượt.",
+    "Đáp lên mặt trên của khối; đâm vào cạnh khối là hỏng lượt.",
+    "Bệ vàng phóng bạn lên cao. Tới vạch đích là qua màn."
+  ],
+  "controls": { "touch": "Chạm hoặc giữ", "keyboard": "Space, Enter hoặc mũi tên lên" },
+  "tips": [
+    "Nhảy sớm một chút trước hàng chông để đáp ngay sau nó.",
+    "Với nhóm nhiều chông, hãy nhảy sao cho đỉnh cú nhảy nằm giữa nhóm.",
+    "Giữ tay để nảy lên cầu thang mà không hụt bậc nào."
+  ],
+  "features": ["Điều khiển một nút", "Màn chơi tự tạo, dài và khó dần", "Thử lại tức thì, có đếm số lần", "Lưu tiến độ tốt nhất của từng màn"]
+}

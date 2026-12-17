@@ -1,0 +1,18 @@
+{
+  "title": "Putt Party – Golf mini",
+  "shortDescription": "Chín lỗ golf mini nhìn từ trên xuống với cú đánh dội tường, nấm nảy, bẫy cát và hồ nước. Bạn có về dưới par không?",
+  "description": "Putt Party là sân golf mini nhìn từ trên xuống, thư giãn với chín lỗ được thiết kế thủ công. Kéo ngược từ quả bóng để chọn hướng và lực, thả tay và xem bóng lăn. Đánh dội vào thành gỗ, bật khỏi các nấm tròn, chậm lại trong bẫy cát và tránh xa hồ nước, nơi bạn bị phạt một gậy và phải đánh lại từ chỗ cũ. Đánh vào lỗ quá mạnh thì bóng sẽ văng ra, nên hãy canh lực. Mỗi lỗ có số par, và lỗ nào cũng đã được kiểm chứng là đạt được par hoặc tốt hơn, có cả những đường một gậy vào lỗ bí mật cho người dám thử. Tổng số gậy hiện trên bảng điểm và vòng chơi tốt nhất được lưu lại.",
+  "howToPlay": [
+    "Nhấn ở bất kỳ đâu và kéo ngược từ quả bóng; mũi tên màu cho biết hướng và lực.",
+    "Thả tay để đánh. Thành gỗ và nấm tròn làm bóng nảy lại.",
+    "Cát làm bóng chậm lại; nước phạt một gậy và đưa bóng về chỗ vừa đánh.",
+    "Đưa bóng vào lỗ với ít gậy nhất. Sau 10 gậy bóng sẽ được nhặt lên."
+  ],
+  "controls": { "touch": "Kéo ngược rồi thả", "mouse": "Bấm, kéo ngược rồi thả" },
+  "tips": [
+    "Đánh dội vào thành thường ngắn hơn đi vòng.",
+    "Cú đánh nhẹ vừa tới lỗ luôn lọt vào.",
+    "Tìm đường một gậy: lỗ nào cũng có ít nhất một đường giúp tiết kiệm gậy."
+  ],
+  "features": ["Chín lỗ thiết kế thủ công", "Thành gỗ, nấm nảy, cát và nước", "Par và bảng điểm", "Ngắm bắn đơn giản bằng một ngón tay"]
+}

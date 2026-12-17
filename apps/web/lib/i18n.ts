@@ -1,5 +1,19 @@
-/** UI-chrome translations. Game content is authored in English; translated content is Phase 8 (see ROADMAP). */
-export const LOCALES = ['en', 'vi'] as const;
+/**
+ * UI-chrome translations. English and Vietnamese are complete (admin included); the other locales cover every
+ * public screen and fall back to English for admin, MFA and import screens. Game content is authored in English.
+ */
+import zh from './locales/zh';
+import ja from './locales/ja';
+import ko from './locales/ko';
+import th from './locales/th';
+import id from './locales/id';
+import es from './locales/es';
+import pt from './locales/pt';
+import fr from './locales/fr';
+import de from './locales/de';
+import ru from './locales/ru';
+
+export const LOCALES = ['en', 'vi', 'zh', 'ja', 'ko', 'th', 'id', 'es', 'pt', 'fr', 'de', 'ru'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const LOCALE_COOKIE = 'mg_locale';
 
@@ -13,11 +27,12 @@ const en = {
   'auth.signIn': 'Sign in', 'auth.signUp': 'Create account', 'auth.signOut': 'Sign out', 'auth.account': 'Account', 'auth.email': 'Email',
   'auth.password': 'Password', 'auth.displayName': 'Display name', 'auth.noAccount': 'New here?', 'auth.haveAccount': 'Already have an account?',
   'auth.passwordHint': 'At least 10 characters.', 'auth.guestNote': 'No account needed to play. Sign in to sync favorites and history across devices.',
+  'oauth.continue': 'Continue with {p}', 'oauth.or': 'or', 'oauth.failed': 'Sign-in with that account did not work. Please try again.', 'oauth.emailInUse': 'This email already has an account. Sign in with your password, then you can use this button next time.', 'oauth.cancelled': 'Sign-in was cancelled.',
   'home.gotd': 'Game of the Day', 'home.featured': 'Featured Games', 'home.trending': 'Trending Now', 'home.mostPlayed': 'Most Played',
   'home.new': 'New Releases', 'home.continue': 'Continue Playing', 'home.originals': 'Magic Games Originals', 'home.mobile': 'Top Mobile Games',
   'home.categories': 'Popular Categories', 'home.recommended': 'Recommended For You', 'home.seeAll': 'See all', 'home.hero': 'Play Beyond Imagination',
   'home.heroSub': 'Free browser games, instantly. No downloads, no account required.', 'home.playNow': 'Play now',
-  'game.play': 'Play now', 'game.loading': 'Loading game…', 'game.fullscreen': 'Fullscreen', 'game.theater': 'Theater mode', 'game.exitTheater': 'Exit theater',
+  'game.play': 'Play now', 'game.loading': 'Loading game…', 'game.fullscreen': 'Fullscreen', 'game.exitFullscreen': 'Exit fullscreen', 'game.theater': 'Theater mode', 'game.exitTheater': 'Exit theater',
   'game.pause': 'Pause', 'game.resume': 'Resume', 'game.restart': 'Restart', 'game.mute': 'Mute', 'game.unmute': 'Unmute', 'game.volume': 'Volume',
   'game.favorite': 'Add to favorites', 'game.unfavorite': 'Remove from favorites', 'game.share': 'Share', 'game.copied': 'Link copied',
   'game.report': 'Report a problem', 'game.howToPlay': 'How to play', 'game.controls': 'Controls', 'game.tips': 'Tips & strategies',
@@ -71,17 +86,25 @@ const en = {
   'fav.title': 'Favorites', 'fav.empty': 'No favorites yet. Tap the heart on any game to save it here.',
   'recent.title': 'Recently Played', 'recent.empty': 'Games you play will show up here.', 'recent.clear': 'Clear history',
   'list.loadMore': 'Load more', 'list.empty': 'No games here yet.', 'list.sort': 'Sort', 'sort.newest': 'Newest', 'sort.popular': 'Most played',
-  'sort.rating': 'Top rated', 'sort.title': 'A–Z', 'cat.games': '{n} games', 'cat.title': 'All categories', 'cat.empty': 'Categories without games are hidden.',
+  'sort.rating': 'Top rated', 'sort.title': 'A–Z', 'cat.games': '{n} games', 'cat.title': 'All categories', 'cat.empty': 'Categories without games are hidden.', 'cat.heading': '{name} Games',
   'account.title': 'Your account', 'account.export': 'Download my data', 'account.delete': 'Delete my account',
   'account.deleteConfirm': 'Type DELETE to permanently remove your account and data.', 'account.privacy': 'Privacy',
   'footer.about': 'About', 'footer.privacy': 'Privacy Policy', 'footer.terms': 'Terms of Service', 'footer.cookies': 'Cookie Policy',
   'footer.copyright': 'Copyright & Takedown', 'footer.rights': 'All rights reserved.',
   'error.title': 'Something went wrong', 'error.retry': 'Try again', 'notFound.title': 'Page not found', 'notFound.body': 'The page you are looking for does not exist or was moved.',
   'notFound.home': 'Back to home',
+  'seo.siteTitle': 'Magic Games – Free Online Games, Play Instantly', 'seo.siteDescription': 'Play free online browser games instantly on Magic Games: puzzle, arcade, card and brain games. No downloads, no account required.',
+  'seo.gameTitle': '{title} – Play Free Online', 'seo.categoryTitle': '{name} – Play Free Online', 'seo.categoryDescription': 'Play {n} free {name} online on Magic Games. No downloads, no account required.',
+  'seo.listDescription': '{name} on Magic Games – free online browser games, no download.', 'seo.categoriesTitle': 'All Game Categories', 'seo.categoriesDescription': 'Browse free online games by category on Magic Games.',
+  'seo.trendingDescription': 'Games with the most plays on Magic Games over the last 7 days.',
 } as const;
 
 export type MessageKey = keyof typeof en;
 type Dict = Record<MessageKey, string>;
+/** Keys every public locale must translate (admin, import and MFA screens may fall back to English). */
+/** `seo.*` keys are only needed by locales that have their own indexable URLs (see PATH_LOCALES). */
+export type PublicKey = Exclude<MessageKey, `admin.${string}` | `imp.${string}` | `mfa.${string}` | `seo.${string}`>;
+export type LocaleDict = Record<PublicKey, string> & Partial<Record<MessageKey, string>>;
 
 const vi: Dict = {
   ...en,
@@ -94,11 +117,12 @@ const vi: Dict = {
   'auth.signIn': 'Đăng nhập', 'auth.signUp': 'Tạo tài khoản', 'auth.signOut': 'Đăng xuất', 'auth.account': 'Tài khoản', 'auth.email': 'Email',
   'auth.password': 'Mật khẩu', 'auth.displayName': 'Tên hiển thị', 'auth.noAccount': 'Chưa có tài khoản?', 'auth.haveAccount': 'Đã có tài khoản?',
   'auth.passwordHint': 'Ít nhất 10 ký tự.', 'auth.guestNote': 'Không cần tài khoản để chơi. Đăng nhập để đồng bộ yêu thích và lịch sử giữa các thiết bị.',
+  'oauth.continue': 'Tiếp tục với {p}', 'oauth.or': 'hoặc', 'oauth.failed': 'Không đăng nhập được bằng tài khoản này. Vui lòng thử lại.', 'oauth.emailInUse': 'Email này đã có tài khoản. Hãy đăng nhập bằng mật khẩu trước.', 'oauth.cancelled': 'Bạn đã hủy đăng nhập.',
   'home.gotd': 'Game của ngày', 'home.featured': 'Game nổi bật', 'home.trending': 'Đang thịnh hành', 'home.mostPlayed': 'Chơi nhiều nhất',
   'home.new': 'Mới phát hành', 'home.continue': 'Tiếp tục chơi', 'home.originals': 'Game độc quyền Magic Games', 'home.mobile': 'Game di động hàng đầu',
   'home.categories': 'Danh mục phổ biến', 'home.recommended': 'Gợi ý cho bạn', 'home.seeAll': 'Xem tất cả', 'home.hero': 'Play Beyond Imagination',
   'home.heroSub': 'Game trình duyệt miễn phí, chơi ngay. Không cần tải, không cần tài khoản.', 'home.playNow': 'Chơi ngay',
-  'game.play': 'Chơi ngay', 'game.loading': 'Đang tải game…', 'game.fullscreen': 'Toàn màn hình', 'game.theater': 'Chế độ rạp', 'game.exitTheater': 'Thoát chế độ rạp',
+  'game.play': 'Chơi ngay', 'game.loading': 'Đang tải game…', 'game.fullscreen': 'Toàn màn hình', 'game.exitFullscreen': 'Thoát toàn màn hình', 'game.theater': 'Chế độ rạp', 'game.exitTheater': 'Thoát chế độ rạp',
   'game.pause': 'Tạm dừng', 'game.resume': 'Tiếp tục', 'game.restart': 'Chơi lại', 'game.mute': 'Tắt tiếng', 'game.unmute': 'Bật tiếng', 'game.volume': 'Âm lượng',
   'game.favorite': 'Thêm vào yêu thích', 'game.unfavorite': 'Bỏ yêu thích', 'game.share': 'Chia sẻ', 'game.copied': 'Đã sao chép liên kết',
   'game.report': 'Báo lỗi', 'game.howToPlay': 'Cách chơi', 'game.controls': 'Điều khiển', 'game.tips': 'Mẹo & chiến thuật',
@@ -152,19 +176,73 @@ const vi: Dict = {
   'fav.title': 'Yêu thích', 'fav.empty': 'Chưa có game yêu thích. Nhấn biểu tượng trái tim trên game để lưu tại đây.',
   'recent.title': 'Chơi gần đây', 'recent.empty': 'Các game bạn chơi sẽ hiển thị ở đây.', 'recent.clear': 'Xóa lịch sử',
   'list.loadMore': 'Xem thêm', 'list.empty': 'Chưa có game nào.', 'list.sort': 'Sắp xếp', 'sort.newest': 'Mới nhất', 'sort.popular': 'Chơi nhiều',
-  'sort.rating': 'Đánh giá cao', 'sort.title': 'A–Z', 'cat.games': '{n} game', 'cat.title': 'Tất cả danh mục', 'cat.empty': 'Danh mục chưa có game được ẩn.',
+  'sort.rating': 'Đánh giá cao', 'sort.title': 'A–Z', 'cat.games': '{n} game', 'cat.title': 'Tất cả danh mục', 'cat.empty': 'Danh mục chưa có game được ẩn.', 'cat.heading': 'Game {name}',
   'account.title': 'Tài khoản của bạn', 'account.export': 'Tải xuống dữ liệu của tôi', 'account.delete': 'Xóa tài khoản',
   'account.deleteConfirm': 'Nhập DELETE để xóa vĩnh viễn tài khoản và dữ liệu.', 'account.privacy': 'Quyền riêng tư',
   'footer.about': 'Giới thiệu', 'footer.privacy': 'Chính sách bảo mật', 'footer.terms': 'Điều khoản sử dụng', 'footer.cookies': 'Chính sách cookie',
   'footer.copyright': 'Bản quyền & gỡ bỏ', 'footer.rights': 'Bảo lưu mọi quyền.',
   'error.title': 'Đã xảy ra lỗi', 'error.retry': 'Thử lại', 'notFound.title': 'Không tìm thấy trang', 'notFound.body': 'Trang bạn tìm không tồn tại hoặc đã được chuyển.',
   'notFound.home': 'Về trang chủ',
+  'seo.siteTitle': 'Magic Games – Chơi game online miễn phí, không cần tải', 'seo.siteDescription': 'Chơi game online miễn phí ngay trên trình duyệt tại Magic Games: game giải đố, game trí tuệ, game bài, game arcade. Không cần tải, không cần tài khoản.',
+  'seo.gameTitle': '{title} – Chơi game online miễn phí', 'seo.categoryTitle': '{name} – Chơi miễn phí trên trình duyệt', 'seo.categoryDescription': 'Chơi {n} {name} online miễn phí tại Magic Games. Không cần tải, không cần tài khoản.',
+  'seo.listDescription': '{name} tại Magic Games – game online miễn phí trên trình duyệt, không cần tải.', 'seo.categoriesTitle': 'Tất cả thể loại game', 'seo.categoriesDescription': 'Khám phá game online miễn phí theo từng thể loại tại Magic Games.',
+  'seo.trendingDescription': 'Những game được chơi nhiều nhất tại Magic Games trong 7 ngày qua.',
 };
 
-export const DICTS: Record<Locale, Dict> = { en, vi };
+export const DICTS: Record<Locale, Partial<Dict>> = { en, vi, zh, ja, ko, th, id, es, pt, fr, de, ru };
+/** Each language's own name, shown in the language menu. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: 'English', vi: 'Tiếng Việt', zh: '简体中文', ja: '日本語', ko: '한국어', th: 'ไทย', id: 'Bahasa Indonesia',
+  es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский',
+};
+/** BCP 47 tags for <html lang> and Intl formatting. */
+export const LOCALE_TAGS: Record<Locale, string> = {
+  en: 'en', vi: 'vi', zh: 'zh-Hans', ja: 'ja', ko: 'ko', th: 'th', id: 'id', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de', ru: 'ru',
+};
+/** Picks the best supported locale from an Accept-Language header (q-values honoured, region ignored). */
+export function negotiateLocale(header: string | null | undefined): Locale {
+  if (!header) return 'en';
+  const prefs = header.split(',').map((part, i) => {
+    const [tag = '', ...params] = part.trim().toLowerCase().split(';');
+    const q = Number(params.find((p) => p.trim().startsWith('q='))?.split('=')[1] ?? 1);
+    return { lang: tag.split('-')[0] ?? '', q: Number.isFinite(q) ? q : 0, i };
+  }).filter((p) => p.lang && p.q > 0).sort((a, b) => b.q - a.q || a.i - b.i);
+  for (const p of prefs) if (isLocale(p.lang)) return p.lang;
+  return 'en';
+}
 export function isLocale(x: unknown): x is Locale { return typeof x === 'string' && (LOCALES as readonly string[]).includes(x); }
 export function translate(locale: Locale, key: MessageKey, vars?: Record<string, string | number>): string {
   let s: string = DICTS[locale][key] ?? en[key];
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
+}
+
+/**
+ * Locales with their own indexable URLs (`/vi/game/slug`, ADR 0008): translated game content exists for them.
+ * English stays canonical and unprefixed; other interface languages switch only the chrome via the cookie.
+ */
+export const PATH_LOCALES = ['vi'] as const;
+export type PathLocale = (typeof PATH_LOCALES)[number];
+/** Request header set by the proxy: the URL's language ('vi' for /vi/…, 'en' for other public URLs). */
+export const PATH_LOCALE_HEADER = 'x-mg-path-locale';
+export const OG_LOCALES: Partial<Record<Locale, string>> = { en: 'en_US', vi: 'vi_VN' };
+
+export function isPathLocale(x: unknown): x is PathLocale { return typeof x === 'string' && (PATH_LOCALES as readonly string[]).includes(x); }
+
+/** Paths that never get a language prefix (staff screens, API proxy, framework assets). */
+const UNPREFIXED = /^\/(api|admin|_next)(\/|$)/;
+
+/** Splits `/vi/game/x` into { locale: 'vi', path: '/game/x' }; unprefixed paths return locale null. */
+export function splitLocalePath(pathname: string): { locale: PathLocale | null; path: string } {
+  const m = /^\/([a-z]{2})(\/.*)?$/.exec(pathname);
+  if (m && isPathLocale(m[1])) return { locale: m[1], path: m[2] || '/' };
+  return { locale: null, path: pathname };
+}
+
+/** The URL of `path` in `locale`: prefixed for path locales, unchanged otherwise. Query and hash are kept. */
+export function localePath(locale: Locale, path: string): string {
+  if (!isPathLocale(locale) || !path.startsWith('/') || path.startsWith('//')) return path;
+  const pathname = path.split(/[?#]/)[0]!;
+  if (UNPREFIXED.test(pathname) || splitLocalePath(pathname).locale) return path;
+  return pathname === '/' ? `/${locale}${path.slice(1)}` : `/${locale}${path}`;
 }

@@ -1,0 +1,18 @@
+{
+  "title": "Spider Web – Xếp bài nhện",
+  "shortDescription": "Xếp bài nhện hai bộ với 1, 2 hoặc 4 chất: xếp dãy từ K xuống A và dọn sạch cả tám dãy khỏi bàn.",
+  "description": "Spider Web Solitaire là trò xếp bài hai bộ thư giãn. Mười cột được chia ra, chỉ lá trên cùng được lật ngửa. Đặt một lá lên lá lớn hơn đúng một bậc, chất nào cũng được, và xếp các dãy cùng chất để có thể di chuyển cả dãy. Khi bạn hoàn thành một dãy đủ từ K xuống A cùng chất, dãy đó được nhấc khỏi bàn. Hết nước đi? Chạm vào chồng bài để chia thêm mỗi cột một lá, miễn là không có cột trống. Dọn hết tám dãy là thắng. Chọn 1 chất để chơi nhẹ nhàng, 2 chất để thử thách, hoặc 4 chất cho cao thủ. Chạm vào lá bài để tự chuyển tới chỗ tốt nhất, hoặc kéo thả tùy ý. Hoàn tác và gợi ý luôn miễn phí.",
+  "howToPlay": [
+    "Đặt một lá lên lá lớn hơn đúng một bậc. Dãy cùng chất di chuyển được cùng nhau.",
+    "Lá hoặc dãy nào cũng đặt được vào cột trống.",
+    "Hoàn thành dãy K đến A cùng chất để dọn nó khỏi bàn.",
+    "Chạm vào chồng bài để chia thêm một hàng khi hết nước. Dọn đủ 8 dãy là thắng."
+  ],
+  "controls": { "touch": "Chạm hoặc kéo lá bài", "keyboard": "Chuột: bấm hoặc kéo" },
+  "tips": [
+    "Lật các lá úp càng sớm càng tốt.",
+    "Ưu tiên nước đi giữ các dãy cùng chất.",
+    "Lấp đầy cột trống trước khi chia bài; cột trống là vũ khí mạnh nhất."
+  ],
+  "features": ["Độ khó 1, 2 và 4 chất", "Chạm để chuyển và kéo thả", "Hoàn tác và gợi ý không giới hạn", "Lưu điểm và thời gian tốt nhất"]
+}

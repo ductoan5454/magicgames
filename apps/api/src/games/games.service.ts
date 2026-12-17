@@ -3,6 +3,7 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { APP_CONFIG, type AppConfig } from '../config';
 import { cardSelect, publicWhere, toCard, type GameCard } from './presenter';
+import { pickTranslation } from '../common/locale';
 import type { Prisma } from '../generated/prisma/client';
 
 export type SortKey = 'newest' | 'popular' | 'rating' | 'title';
@@ -55,19 +56,25 @@ export class GamesService {
         categories: { select: { isPrimary: true, category: { select: { slug: true, name: true } } }, orderBy: { isPrimary: 'desc' } },
         tags: { select: { tag: { select: { slug: true, name: true } } } },
         sourceUrl: true, sdkIntegrated: true,
+        translations: { select: { locale: true, title: true, shortDescription: true, description: true, howToPlay: true, controls: true, tips: true, features: true } },
         license: { select: { attribution: true, copyrightOwner: true, spdx: true, assetSpdx: true } },
       },
     });
     if (!g) throw new NotFoundException({ error: 'game_not_found' });
     const v = g.versions[0];
+    const tr = pickTranslation(g.translations);
     return {
       ...toCard(g, this.cfg.GAME_HOST_URL),
       id: g.id,
-      description: g.description,
-      howToPlay: g.howToPlay,
-      controls: g.controls as Record<string, string>,
-      tips: g.tips,
-      features: g.features,
+      /** Language of the text fields below: a translation when one exists for the requested locale, else English. */
+      contentLocale: tr ? tr.locale : 'en',
+      /** Locales with translated content (for hreflang); English is always available. */
+      locales: ['en', ...g.translations.map((t) => t.locale)],
+      description: tr?.description ?? g.description,
+      howToPlay: tr?.howToPlay.length ? tr.howToPlay : g.howToPlay,
+      controls: { ...(g.controls as Record<string, string>), ...((tr?.controls ?? {}) as Record<string, string>) },
+      tips: tr?.tips.length ? tr.tips : g.tips,
+      features: tr?.features.length ? tr.features : g.features,
       engine: g.engine,
       ageRating: g.ageRating,
       orientation: g.orientation,

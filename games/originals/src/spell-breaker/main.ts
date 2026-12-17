@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
 import { BALL_R, createBreaker, H, launch, PADDLE_H, PADDLE_Y, setPaddle, update, W, type BreakerState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"aim": "Move to aim · tap / Space to cast", "launch": "Tap or press Space to launch", "lvDone": "Level {n} cleared!", "cont": "Tap to continue", "tapAgain": "Tap to play again"},
+  vi: {"aim": "Di chuyển để ngắm · chạm / Space để phóng", "launch": "Chạm hoặc nhấn Space để phóng", "lvDone": "Qua màn {n}!", "cont": "Chạm để tiếp tục", "tapAgain": "Chạm để chơi lại"},
+});
+
 
 const HP_COLORS = ['', '#8B5CF6', '#06B6D4', '#F59E0B'];
 
@@ -41,8 +48,8 @@ new Game({
         }
       },
       render(ctx) {
-        text(ctx, `Score ${s.score}`, 14, 28, 20, palette.text, 'left');
-        text(ctx, `Level ${s.level}`, W / 2, 28, 20, palette.muted);
+        text(ctx, tr('scoreN', { score: s.score }), 14, 28, 20, palette.text, 'left');
+        text(ctx, tr('level', { n: s.level }), W / 2, 28, 20, palette.muted);
         for (let i = 0; i < s.lives; i++) { ctx.fillStyle = palette.secondary; ctx.beginPath(); ctx.arc(W - 20 - i * 22, 28, 7, 0, Math.PI * 2); ctx.fill(); }
         for (const b of s.bricks) {
           if (b.hp <= 0) continue;
@@ -55,10 +62,10 @@ new Game({
         ctx.fillStyle = g; roundRect(ctx, s.paddleX - s.paddleW / 2, PADDLE_Y, s.paddleW, PADDLE_H, 6); ctx.fill();
         ctx.shadowColor = '#FDE68A'; ctx.shadowBlur = 12; ctx.fillStyle = '#FEF3C7';
         ctx.beginPath(); ctx.arc(s.ball.x, s.ball.y, BALL_R, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-        if (s.status === 'ready' && !started) overlay(ctx, W, H, 'Spell Breaker', 'Move to aim · tap / Space to cast');
-        else if (s.status === 'ready') text(ctx, 'Tap or press Space to launch', W / 2, H / 2 + 80, 16, palette.muted);
-        if (s.status === 'levelClear') overlay(ctx, W, H, `Level ${s.level} cleared!`, 'Tap to continue');
-        if (s.status === 'over') overlay(ctx, W, H, `Game over · ${s.score}`, 'Tap to play again');
+        if (s.status === 'ready' && !started) overlay(ctx, W, H, 'Spell Breaker', tr('aim'));
+        else if (s.status === 'ready') text(ctx, tr('launch'), W / 2, H / 2 + 80, 16, palette.muted);
+        if (s.status === 'levelClear') overlay(ctx, W, H, tr('lvDone', { n: s.level }), tr('cont'));
+        if (s.status === 'over') overlay(ctx, W, H, `${tr('gameOver')} · ${s.score}`, tr('tapAgain'));
       },
     };
   },

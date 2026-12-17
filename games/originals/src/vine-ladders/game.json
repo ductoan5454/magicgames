@@ -1,0 +1,31 @@
+{
+  "slug": "vine-ladders",
+  "title": "Vines & Ladders Dice Game",
+  "version": "1.0.0",
+  "shortDescription": "Family dice race on a 100-square board: climb the ladders, slide down the tangled vines and be first to reach square 100.",
+  "description": "Vines & Ladders is a cheerful dice race for the whole family. Roll the die and hop your token along the winding 100-square board. Land at the foot of a ladder and you climb straight up; land on the red flower at the top of a vine and you slide all the way down it. Roll a six and you get another turn. You need the exact number to land on square 100: roll too high and you bounce back. Race against one or three computer players, or pass the phone around for two or four players on the same device. Big pieces, bouncy animations and quick games make it perfect for kids and grown-ups alike.",
+  "howToPlay": [
+    "Tap Roll (or press Space) to roll the die and move your token.",
+    "Landing on the foot of a ladder takes you up it.",
+    "Landing on the red flower of a vine slides you down it.",
+    "A six gives you another roll. Land exactly on 100 to win."
+  ],
+  "controls": { "touch": "Tap Roll", "mouse": "Click Roll", "keyboard": "Space or Enter" },
+  "tips": [
+    "It's all luck, so cheer loudly for every ladder.",
+    "Near the end, watch out for the long vines in the 90s.",
+    "Play with four players for the most chaos."
+  ],
+  "features": ["Play against 1 or 3 computer players", "2 or 4 players on one device", "Animated moves, ladders and vines", "Exact-roll finish with bounce back"],
+  "categories": ["board-games", "family", "two-player"],
+  "tags": ["dice", "ladders", "board game", "kids", "family", "race"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "vineladders",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

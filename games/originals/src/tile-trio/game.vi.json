@@ -1,0 +1,18 @@
+{
+  "title": "Tile Trio – Ghép ba ô",
+  "shortDescription": "Chạm các ô không bị che để đưa vào khay bảy chỗ: ba ô giống nhau biến mất, nhưng khay đầy là thua.",
+  "description": "Tile Trio là game ghép ô xếp tầng dễ chơi nhưng khó dừng. Các ô hình trái cây, bông hoa và con vật nhỏ được chồng thành nhiều tầng. Chạm vào ô không bị ô nào che, nó sẽ rơi xuống khay ở dưới. Có ba ô cùng loại trong khay là chúng biến mất. Khay chỉ có bảy chỗ nên mỗi lần chọn đều quan trọng: hãy lấy ô giúp hoàn thành bộ ba, mở các ô bị che bên dưới và tránh làm đầy khay bằng ô lẻ. Càng lên màn càng nhiều ô, nhiều loại và chồng cao hơn. Màn nào cũng được chia để có thể thắng, và bạn có ba lần hoàn tác cùng gợi ý mỗi khi bí.",
+  "howToPlay": [
+    "Chạm vào ô không bị ô khác che để đưa nó vào khay.",
+    "Ba ô giống nhau trong khay sẽ biến mất.",
+    "Dọn hết các ô để thắng; khay đầy bảy ô là thua.",
+    "Dùng Hoàn tác (3 lần mỗi màn) để trả ô vừa chọn về, hoặc Gợi ý để được chỉ ô nên chọn."
+  ],
+  "controls": { "touch": "Chạm vào ô", "mouse": "Bấm vào ô" },
+  "tips": [
+    "Trước khi chạm, xem bạn với tới được bao nhiêu ô cùng loại.",
+    "Mở các chồng cao sớm: chúng giấu những ô bạn sẽ cần.",
+    "Cố giữ ít nhất ba chỗ trống trong khay."
+  ],
+  "features": ["Màn nào cũng thắng được", "Chiến thuật khay bảy chỗ", "Hoàn tác và gợi ý", "Lưu tiến độ"]
+}

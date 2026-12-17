@@ -1,0 +1,31 @@
+{
+  "slug": "neon-puck",
+  "title": "Neon Puck Air Hockey",
+  "version": "1.0.0",
+  "shortDescription": "Glowing air hockey against the computer: drag your mallet, bank the puck off the walls and be first to seven goals.",
+  "description": "Neon Puck is fast, glowing air hockey for your browser and phone. Drag your mallet around your half of the table and smash the puck toward the computer's goal. The puck glides and rebounds off the walls, so bank shots and quick angles are your best weapons. Three computer opponents wait for you: an easy one for warming up, a medium one that defends well, and a hard one that reacts fast and aims for the corners. The first to seven goals wins the match, and every win is counted on the menu. Short rounds, simple controls and plenty of satisfying clacks.",
+  "howToPlay": [
+    "Pick a difficulty, then drag your mallet (or use the arrow keys) in your half of the table.",
+    "Hit the puck into the computer's goal at the top.",
+    "Guard your own goal at the bottom; the puck bounces off the side walls.",
+    "First to seven goals wins the match."
+  ],
+  "controls": { "touch": "Drag the mallet", "mouse": "Move the mallet with the mouse", "keyboard": "Arrow keys or WASD" },
+  "tips": [
+    "Bank shots off the side walls are hard for the computer to read.",
+    "Stay between the puck and your goal when you are not attacking.",
+    "Hit the puck while your mallet is moving: a moving mallet gives a much harder shot."
+  ],
+  "features": ["Three computer opponents", "Smooth puck physics with wall rebounds", "First-to-seven matches", "Win counter for each difficulty"],
+  "categories": ["sports", "arcade", "casual"],
+  "tags": ["air hockey", "hockey", "puck", "neon", "table", "sports"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22D3EE",
+  "motif": "neonpuck",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

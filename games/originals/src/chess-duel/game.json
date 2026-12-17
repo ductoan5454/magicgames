@@ -1,0 +1,39 @@
+{
+  "slug": "chess-duel",
+  "title": "Chess Duel",
+  "version": "1.0.0",
+  "shortDescription": "Play chess against the computer at three levels or with a friend: full rules, move hints, undo and check warnings.",
+  "description": "Chess Duel is classic chess in your browser with no sign-up and no download. You play white against a computer opponent at three levels, from a relaxed Easy to a Hard level that looks several moves ahead, or pass the device to a friend for a two-player game. Every official rule is included: castling on both sides, en passant captures, pawn promotion to a queen, check, checkmate, stalemate and the common draw rules. Tap a piece to see every legal square it can reach, with captures ringed, and the last move stays highlighted so you never lose track. Made a mistake? Undo takes back your move and the computer's reply. It is a great way to learn chess, practise openings or enjoy a quick game during a break.",
+  "howToPlay": [
+    "Tap one of your white pieces to see where it can move.",
+    "Tap a highlighted square to move there; ringed squares are captures.",
+    "Give check and checkmate the enemy king to win.",
+    "Use Undo to take back a move, or switch to 2 players to play a friend."
+  ],
+  "controls": {
+    "mouse": "Click a piece, then a highlighted square",
+    "touch": "Tap a piece, then a highlighted square"
+  },
+  "tips": [
+    "Control the centre with pawns and knights early on.",
+    "Castle early to keep your king safe.",
+    "Before every move, check which of your pieces are attacked."
+  ],
+  "features": [
+    "Full chess rules: castling, en passant, promotion",
+    "Computer opponent at three levels",
+    "Two players on one device",
+    "Legal-move hints, last-move highlight and undo"
+  ],
+  "categories": ["chess", "board-games", "strategy", "classic-games", "two-player"],
+  "tags": ["chess", "checkmate", "board game", "strategy"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#B58863",
+  "motif": "chess",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -54,6 +54,7 @@ model User {
   recent       RecentlyPlayed[]
   ratings      Rating[]
   scores       Score[]
+  oauthAccounts OAuthAccount[]
 
   @@map("users")
 }
@@ -193,6 +194,7 @@ model Game {
   plays            GamePlay[]
   reports          GameReport[]
   scores           Score[]
+  translations     GameTranslation[]
   /// Generated column (see init migration): weighted tsvector of title/short/description.
   searchVector     Unsupported("tsvector")? @map("search_vector")
 
@@ -207,6 +209,26 @@ model Game {
 }
 
 /// Immutable build versions; exactly one is active. Rollback = activate an older version.
+/// Localized game content (e.g. Vietnamese). English stays on Game; a missing field falls back to English.
+model GameTranslation {
+  id               String   @id @default(uuid()) @db.Uuid
+  gameId           String   @db.Uuid
+  locale           String   @db.VarChar(10)
+  title            String?  @db.VarChar(120)
+  shortDescription String   @db.VarChar(300)
+  description      String
+  howToPlay        String[]
+  controls         Json?
+  tips             String[]
+  features         String[]
+  updatedAt        DateTime @updatedAt
+  game             Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, locale])
+  @@index([locale])
+  @@map("game_translations")
+}
+
 model GameVersion {
   id         String   @id @default(uuid()) @db.Uuid
   gameId     String   @db.Uuid
@@ -459,4 +481,20 @@ model MfaRecoveryCode {
 
   @@unique([userId, codeHash])
   @@map("mfa_recovery_codes")
+}
+
+/// A sign-in identity at an external provider (Google, Facebook, Zalo) linked to a user.
+model OAuthAccount {
+  id             String   @id @default(uuid()) @db.Uuid
+  provider       String   @db.VarChar(20)
+  providerUserId String   @db.VarChar(255)
+  userId         String   @db.Uuid
+  email          String?  @db.VarChar(254)
+  createdAt      DateTime @default(now())
+  lastLoginAt    DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("oauth_accounts")
 }

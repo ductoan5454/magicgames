@@ -1,0 +1,31 @@
+{
+  "slug": "domino-duel",
+  "title": "Domino Duel Classic Dominoes",
+  "version": "1.0.0",
+  "shortDescription": "Classic draw dominoes against the computer: match the open ends, draw from the boneyard when stuck and race to 100 points.",
+  "description": "Domino Duel is the classic draw game of dominoes with a full double-six set. You and the computer each get seven tiles. Take turns laying a tile whose number matches one of the two open ends of the line. Can't play? Draw from the boneyard until you can, and pass only when it is empty. Be the first to play all your tiles and you score every pip left in your opponent's hand. If the game blocks, the lighter hand wins the round. The first player to 100 points takes the match. Choose an easy, medium or hard opponent: the hard one plans its ends carefully and dumps heavy tiles at the right moment.",
+  "howToPlay": [
+    "Tap a highlighted tile to play it on a matching end of the line.",
+    "If it fits both ends, choose the left or the right end.",
+    "No tile fits? Draw from the boneyard; pass only when it is empty.",
+    "Go out first to score your opponent's pips. First to 100 wins."
+  ],
+  "controls": { "touch": "Tap tiles and buttons", "mouse": "Click tiles and buttons" },
+  "tips": [
+    "Play heavy tiles early so they don't count against you.",
+    "Keep the open ends on numbers you hold several of.",
+    "Watch how many tiles the computer has left before you block an end."
+  ],
+  "features": ["Full double-six set", "Three computer opponents", "Boneyard draws and blocked games", "Matches to 100 points"],
+  "categories": ["board-games", "classic-games", "family"],
+  "tags": ["dominoes", "domino", "tiles", "classic", "board game", "draw"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "dominoduel",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

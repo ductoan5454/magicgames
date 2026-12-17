@@ -1,0 +1,27 @@
+{
+  "title": "Đoán Chữ – Đoán từ 5 chữ cái",
+  "shortDescription": "Đoán từ bí ẩn 5 chữ cái trong 6 lượt. Ô màu cho biết chữ nào đúng chỗ, sai chỗ hoặc không có trong từ.",
+  "description": "Đoán Chữ là trò đoán từ mỗi ngày bằng tiếng Việt và tiếng Anh. Gõ 5 chữ cái bất kỳ rồi nhấn Enter: ô chuyển màu xanh ngọc khi chữ đúng vị trí, màu cam khi từ có chữ đó nhưng ở chỗ khác, và màu xám khi từ không có chữ đó. Dựa vào gợi ý để thu hẹp đáp án và tìm ra từ bí ẩn trong 6 lượt. Mỗi ngày có một từ mới, giống nhau cho mọi người chơi, và chuỗi thắng tăng lên mỗi ngày bạn đoán đúng. Muốn chơi thêm? Chế độ Luyện tập cho bạn từ mới bao nhiêu lần cũng được. Có thể đổi ngôn ngữ của từ bất cứ lúc nào: từ tiếng Việt là một âm tiết viết không dấu, ví dụ nguoi là người. Bàn phím trên màn hình ghi nhớ các chữ bạn đã thử.",
+  "howToPlay": [
+    "Gõ một từ 5 chữ cái rồi nhấn Enter.",
+    "Xanh ngọc là đúng chữ đúng chỗ, cam là có chữ nhưng sai chỗ, xám là không có chữ đó.",
+    "Dựa vào gợi ý để tìm ra từ trong tối đa 6 lượt.",
+    "Chơi từ của ngày để giữ chuỗi thắng, hoặc luyện tập không giới hạn."
+  ],
+  "controls": {
+    "keyboard": "Gõ chữ, Backspace để xóa, Enter để đoán",
+    "touch": "Chạm vào bàn phím trên màn hình",
+    "mouse": "Bấm vào bàn phím trên màn hình"
+  },
+  "tips": [
+    "Mở đầu bằng từ có nhiều nguyên âm và phụ âm thông dụng.",
+    "Một chữ có thể xuất hiện hai lần: ô cam không loại trừ chữ thứ hai.",
+    "Ở chế độ tiếng Việt, hãy nghĩ tới các âm tiết quen thuộc như thanh, nguoi, truong."
+  ],
+  "features": [
+    "Từ mỗi ngày và luyện tập không giới hạn",
+    "Bộ từ tiếng Việt và tiếng Anh",
+    "Chuỗi thắng và tổng điểm",
+    "Bàn phím ghi nhớ chữ đã thử"
+  ]
+}

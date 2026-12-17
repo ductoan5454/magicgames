@@ -9,12 +9,17 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client';
 import type { AgeRating, Orientation } from '../generated/prisma/enums';
 import { INITIAL_CATEGORIES, slugify } from './categories';
+import { CONTENT_LOCALES } from '../common/locale';
 
 interface Manifest { slug: string; version: string; entry: string; thumbnail: string; sha256: string; bytes: number }
 interface GameJson {
   slug: string; title: string; version: string; shortDescription: string; description: string; howToPlay: string[];
   controls: Record<string, string>; tips: string[]; features: string[]; categories: string[]; tags: string[];
   orientation: string; mobileFriendly: boolean; ageRating: string; featured: boolean; accent: string; multiplayer: boolean;
+}
+
+interface TranslationJson {
+  title?: string; shortDescription: string; description: string; howToPlay?: string[]; controls?: Record<string, string>; tips?: string[]; features?: string[];
 }
 
 const repoRoot = resolve(process.env.REPO_ROOT ?? join(__dirname, '../../../..'));
@@ -70,6 +75,17 @@ async function main() {
         const cat = await db.category.findUnique({ where: { slug: cs } });
         if (!cat) throw new Error(`Unknown category ${cs} in ${g.slug}`);
         await db.gameCategory.create({ data: { gameId: game.id, categoryId: cat.id, isPrimary: idx === 0 } });
+      }
+      // Translated content written from the same gameplay: games/originals/src/<game>/game.<locale>.json
+      for (const locale of CONTENT_LOCALES) {
+        const raw = await readFile(join(srcDir, dir, `game.${locale}.json`), 'utf8').catch(() => null);
+        if (!raw) continue;
+        const tr: TranslationJson = JSON.parse(raw);
+        const content = {
+          title: tr.title ?? null, shortDescription: tr.shortDescription, description: tr.description, howToPlay: tr.howToPlay ?? [],
+          controls: tr.controls ?? undefined, tips: tr.tips ?? [], features: tr.features ?? [],
+        };
+        await db.gameTranslation.upsert({ where: { gameId_locale: { gameId: game.id, locale } }, update: content, create: { ...content, gameId: game.id, locale } });
       }
       await db.gameTag.deleteMany({ where: { gameId: game.id } });
       for (const t of g.tags) {

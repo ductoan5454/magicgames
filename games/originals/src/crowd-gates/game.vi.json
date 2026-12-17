@@ -1,0 +1,18 @@
+{
+  "title": "Crowd Gates – Đám đông qua cổng",
+  "shortDescription": "Dẫn đám đông chạy lên đường: chọn cổng toán có lợi nhất, né lưỡi cưa, đánh bại đội quân đối thủ và chiếm pháo đài cuối đường.",
+  "description": "Crowd Gates là game chạy nhanh nơi con số quyết định tất cả. Bạn bắt đầu chỉ với một người chạy trên đường, và cứ vài bước lại gặp một cặp cổng. Mỗi cổng làm một phép toán với đám đông: cộng, trừ, nhân hoặc chia. Trượt sang trái hoặc phải để chọn cổng có lợi hơn, và nhìn đám đông lớn dần từ một người thành cả đạo quân xanh. Các đội quân đỏ chặn đường và đánh một đổi một với đám đông của bạn, còn lưỡi cưa xoay sẽ cắt mất một phần tư nếu bạn chạy vào. Cuối mỗi màn là một pháo đài có lính gác: đến nơi với số người nhiều hơn lính gác là chiếm được. Màn nào cũng được tạo để chọn đúng là thắng, và các màn dài hơn, khó hơn dần. Chơi bằng một ngón tay trên điện thoại hoặc phím mũi tên trên máy tính.",
+  "howToPlay": [
+    "Kéo sang trái, phải (hoặc phím mũi tên / A và D) để điều khiển đám đông.",
+    "Chạy qua cổng có phép toán lợi hơn: + và × làm đám đông đông lên, − và ÷ làm ít đi.",
+    "Đội quân đỏ đánh một đổi một với đám đông của bạn. Hãy lách qua lưỡi cưa đang xoay.",
+    "Đến pháo đài với số người nhiều hơn lính gác để thắng màn."
+  ],
+  "controls": { "touch": "Kéo trái và phải", "mouse": "Bấm và kéo", "keyboard": "Phím mũi tên hoặc A / D" },
+  "tips": [
+    "×2 không phải lúc nào cũng hơn +: khi đám đông còn ít, cộng số lớn có thể lợi hơn.",
+    "Nhìn trước cặp cổng tiếp theo; bạn cần chút thời gian để băng qua đường.",
+    "Lưỡi cưa lắc qua lại. Bám sát mép đường bên kia để đi qua an toàn."
+  ],
+  "features": ["Đám đông lớn dần tới hàng trăm người", "Cổng toán, đội quân đối thủ và lưỡi cưa", "Trận chiếm pháo đài cuối mỗi màn", "Chọn đúng là thắng ở mọi màn"]
+}
