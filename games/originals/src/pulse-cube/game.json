@@ -1,0 +1,31 @@
+{
+  "slug": "pulse-cube",
+  "title": "Pulse Cube Dash",
+  "version": "1.0.0",
+  "shortDescription": "Rhythm-style platform runner: your cube dashes forward on its own; tap to jump over spikes, hop up blocks and ride jump pads to the finish.",
+  "description": "Pulse Cube is a fast, neon one-button runner. Your little cube dashes to the right on its own, and all you do is jump. Tap to hop over spikes, land on blocks and climb stairs, and let the yellow jump pads launch you over long spike rows. Hold your finger down and the cube keeps jumping every time it lands, which is perfect for long staircases. Touch a spike or crash into the side of a block and you burst into pieces, then instantly try again, with the attempt counter ticking up. The progress bar shows how far you got, and your best percentage for each level is saved. Every level is longer and tighter than the last. Can you reach the checkered finish line?",
+  "howToPlay": [
+    "Tap (or press Space / Up) to jump. Hold to keep jumping on landing.",
+    "Jump over spikes; touching one ends the attempt.",
+    "Land on top of blocks; hitting a block's side ends the attempt.",
+    "Yellow pads launch you high. Reach the finish line to clear the level."
+  ],
+  "controls": { "touch": "Tap or hold", "keyboard": "Space, Enter or Up arrow" },
+  "tips": [
+    "Jump a little before a spike row so you land just after it.",
+    "Over a group of spikes, jump so the top of your jump is over the middle.",
+    "Hold to bounce up staircases without missing a step."
+  ],
+  "features": ["One-button controls", "Generated levels that get longer and harder", "Instant retry with attempt counter", "Best progress saved for every level"],
+  "categories": ["platformer", "arcade", "hyper-casual"],
+  "tags": ["dash", "cube", "jump", "rhythm", "runner", "spikes"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#FDE047",
+  "motif": "pulsecube",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
