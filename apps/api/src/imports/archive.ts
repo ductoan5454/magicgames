@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import yauzl, { type Entry, type ZipFile } from 'yauzl';
 import { LICENSE_FILE } from './licenses';
+import { META_FILE, suggestMetadata, type SuggestedMetadata } from './suggest';
 
 /** File types a game package may contain. Anything else (executables, server scripts, archives...) is refused. */
 export const ALLOWED_EXTENSIONS = new Set([
@@ -31,6 +32,8 @@ export interface ArchiveReport {
   externalHosts: string[];
   /** The package uses the Magic Games SDK protocol (ready/pause/score messages). */
   usesSdk: boolean;
+  /** Values for the import form read from the package (title, description, license...), for the admin to review. */
+  suggested?: SuggestedMetadata;
 }
 
 const ext = (p: string) => { const m = /\.([A-Za-z0-9]+)$/.exec(p); return m ? m[1]!.toLowerCase() : ''; };
@@ -70,6 +73,7 @@ export async function inspectArchive(buf: Buffer, entryPath: string, limits: Arc
   const hosts = new Set<string>();
   let total = 0, count = 0, ignored = 0, inline = false, evalUse = false, usesSdk = false;
   const scans: Array<{ path: string; text: string }> = [];
+  const metaTexts: Array<{ path: string; text: string }> = [];
   try {
     await walk(buf, async (z, e) => {
       const name = e.fileName;
@@ -91,6 +95,7 @@ export async function inspectArchive(buf: Buffer, entryPath: string, limits: Arc
       }
       files.push({ path: name, size: e.uncompressedSize });
       if (TEXT_SCAN.has(x) && e.uncompressedSize <= 8_000_000) scans.push({ path: name, text: (await readEntry(z, e, 8_000_000)).toString('utf8') });
+      else if (segs.length <= 3 && META_FILE.test(segs.slice(-2).join('/')) && e.uncompressedSize <= 256_000) metaTexts.push({ path: name, text: (await readEntry(z, e, 256_000)).toString('utf8') });
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : '';
@@ -128,7 +133,12 @@ export async function inspectArchive(buf: Buffer, entryPath: string, limits: Arc
     .map((f) => rel(f.path))
     .filter((p) => LICENSE_FILE.test(p))
     .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-  return { ok: errors.length === 0, errors, warnings, files: files.map((f) => ({ path: rel(f.path), size: f.size })), stripPrefix, totalBytes: total, licenseFiles, externalHosts: [...hosts], usesSdk };
+  const relFiles = files.map((f) => ({ path: rel(f.path), size: f.size }));
+  let suggested: SuggestedMetadata | undefined;
+  try {
+    suggested = files.length ? suggestMetadata([...metaTexts, ...scans].map((t) => ({ path: rel(t.path), text: t.text })), relFiles, entryPath) : undefined;
+  } catch { suggested = undefined; } // suggestions are a convenience: never fail the upload because of them
+  return { ok: errors.length === 0, errors, warnings, files: relFiles, stripPrefix, totalBytes: total, licenseFiles, externalHosts: [...hosts], usesSdk, suggested };
 }
 
 /** Extracts the files a successful inspection accepted into `dest` (which must be a fresh directory). */
