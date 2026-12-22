@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import Link from '@/components/local-link';
 import { apiGet } from '@/lib/api';
 import { getT } from '@/lib/i18n-server';
-import { ogLocale, seoAlternates } from '@/lib/seo';
+import { seoAlternates, socialMeta } from '@/lib/seo';
 import type { Category } from '@/lib/types';
 import { categoryName } from '@/lib/category-names';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t('seo.categoriesTitle'), description: t('seo.categoriesDescription'), alternates: seoAlternates('/categories', locale), openGraph: ogLocale(locale) };
+  const title = t('seo.categoriesTitle');
+  const description = t('seo.categoriesDescription');
+  return { title, description, alternates: seoAlternates('/categories', locale), ...socialMeta({ locale, title, description, url: seoAlternates('/categories', locale).canonical }) };
 }
 
 export default async function CategoriesPage() {
@@ -17,7 +19,7 @@ export default async function CategoriesPage() {
   return (
     <>
       <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('cat.title')}</h1>
-      <p className="mb-5 text-sm text-muted">{t('cat.empty')}</p>
+      <p className="mb-5 text-sm text-muted">{t('seo.categoriesDescription')}</p>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {cats.map((c) => (
           <li key={c.slug}>

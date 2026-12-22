@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { seoAlternates, ogLocale } from '@/lib/seo';
+import { seoAlternates, socialMeta } from '@/lib/seo';
 import Link from '@/components/local-link';
 import { headers } from 'next/headers';
 import { apiGet } from '@/lib/api';
@@ -15,7 +15,7 @@ import { categoryName } from '@/lib/category-names';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: { absolute: t('seo.siteTitle') }, description: t('seo.siteDescription'), alternates: seoAlternates('/', locale), openGraph: ogLocale(locale) };
+  return { title: { absolute: t('seo.siteTitle') }, description: t('seo.siteDescription'), alternates: seoAlternates('/', locale), ...socialMeta({ locale, title: t('seo.siteTitle'), description: t('seo.siteDescription'), url: seoAlternates('/', locale).canonical }) };
 }
 
 export default async function HomePage() {
@@ -30,7 +30,7 @@ export default async function HomePage() {
       <JsonLd nonce={nonce} data={[
         { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Magic Games', url: `${env.siteUrl}${lp('/')}`, inLanguage: locale,
           potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}${lp('/search')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
-        { '@context': 'https://schema.org', '@type': 'Organization', name: 'Magic Games', url: env.siteUrl, logo: `${env.siteUrl}/icon.svg`, slogan: 'Play Beyond Imagination' },
+        { '@context': 'https://schema.org', '@type': 'Organization', name: 'Magic Games', url: env.siteUrl, logo: `${env.siteUrl}/icon-512.png`, slogan: 'Play Beyond Imagination' },
       ]} />
       <h1 className="sr-only">Magic Games – {t('home.hero')}</h1>
       {gotd && (
@@ -80,6 +80,15 @@ export default async function HomePage() {
       {home.newReleases.length > 0 && <Section title={t('home.new')} href="/new" linkLabel={t('home.seeAll')}><GameGrid games={home.newReleases} trendingSlugs={trendingSlugs} /></Section>}
       {home.originals.length > 0 && <Section title={t('home.originals')} href="/originals" linkLabel={t('home.seeAll')}><GameGrid games={home.originals} trendingSlugs={trendingSlugs} /></Section>}
       {home.topMobile.length > 0 && <Section title={t('home.mobile')}><GameGrid games={home.topMobile} trendingSlugs={trendingSlugs} /></Section>}
+      <section aria-labelledby="about-site" className="prose-mg max-w-4xl rounded-3xl border border-line bg-surface/60 p-5 sm:p-8">
+        <h2 id="about-site" className="!mt-0">{t('seo.homeTitle')}</h2>
+        <p>{t('seo.homeIntro')}</p>
+        <p>{t('seo.homePick')}</p>
+        <h2>{t('seo.faqTitle')}</h2>
+        {([['seo.faq1q', 'seo.faq1a'], ['seo.faq2q', 'seo.faq2a'], ['seo.faq3q', 'seo.faq3a']] as const).map(([q, a]) => (
+          <div key={q}><h3 className="font-semibold text-fg">{t(q)}</h3><p>{t(a)}</p></div>
+        ))}
+      </section>
     </>
   );
 }

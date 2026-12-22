@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased – SEO launch pass for the real domain
+- PNG share images for the site and every game, snippet-sized titles and descriptions, written introductions for 23 categories (English and Vietnamese), category structured data, home page text and FAQ, icons and web manifest, `www` redirect, optional Search Console/Bing tokens (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`).
+- Categories with fewer than 3 games are `noindex,follow` and out of the sitemap; Popular, New, Originals and About are in it.
+- Listing pages keep the staging `noindex` when `ALLOW_INDEXING=false`. Domain steps: docs/SEO-STRATEGY.md.
 ## Unreleased – SEO: Vietnamese pages
 - Import Center fills the game form from the uploaded ZIP (title, slug, version, descriptions, how to play, controls, tags, categories, orientation, author, source, licenses, copyright holder, credit, thumbnail), read from `magic-games.json`, `package.json`, the start page, README and license files. Filled fields are outlined for review; packages with several licenses are flagged.
 - Sign in with Google, Facebook or Zalo (OAuth 2.0 with PKCE and signed state); a button shows only for providers configured in `.env`. New table `oauth_accounts` (migration `20261217100000_oauth_accounts`). See docs/SOCIAL-LOGIN.md.

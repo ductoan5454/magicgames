@@ -124,6 +124,8 @@ describe('translated content', () => {
     const g = r.body.games.find((x: { slug: string }) => x.slug === 'glow-serpent');
     expect(g.locales).toContain('vi');
     expect(g.imageUrl).toMatch(/^https?:\/\/.+\/g\//);
+    const listed = (await http.get('/v1/categories')).body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount;
+    expect(r.body.categories.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBe(listed);
   });
 });
 

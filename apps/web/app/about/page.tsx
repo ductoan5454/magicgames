@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal';
-export const metadata: Metadata = { title: 'About Magic Games', alternates: { canonical: '/about' } };
+export const metadata: Metadata = { title: { absolute: 'About Magic Games' }, description: 'Who makes Magic Games, where the games come from and how they run safely in your browser.', alternates: { canonical: '/about' } };
 export default function About() {
   return (
     <LegalPage title="About Magic Games" updated="2026-12-11">

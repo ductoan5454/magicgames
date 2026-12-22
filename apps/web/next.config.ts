@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   output: 'standalone',
+  // Fonts for the generated share images are read at runtime (app/og).
+  outputFileTracingIncludes: { '/og/\\[locale\\]/\\[file\\]': ['./assets/og/*'] },
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@magic-games/game-sdk'],

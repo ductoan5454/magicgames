@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { apiGet } from '@/lib/api';
 import { getT } from '@/lib/i18n-server';
-import { ogLocale, seoAlternates } from '@/lib/seo';
+import { seoAlternates, socialMeta } from '@/lib/seo';
 import type { GameCard, Paged } from '@/lib/types';
 import { Listing, parseListParams } from '@/components/listing';
 
@@ -11,7 +11,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { isDefault } = parseListParams(await searchParams, 'popular');
   const { t, locale } = await getT();
   const title = t('nav.popular');
-  return { title, description: t('seo.listDescription', { name: title }), alternates: seoAlternates('/popular', locale), openGraph: ogLocale(locale), robots: isDefault ? undefined : { index: false, follow: true } };
+  const description = t('seo.listDescription', { name: title });
+  return { title, description, alternates: seoAlternates('/popular', locale), ...socialMeta({ locale, title, description, url: seoAlternates('/popular', locale).canonical }), ...(isDefault ? {} : { robots: { index: false, follow: true } }) };
 }
 
 export default async function Page({ searchParams }: Props) {

@@ -5,6 +5,11 @@ export function serverEnv() {
     siteUrl,
     apiInternalUrl: (process.env.API_INTERNAL_URL ?? 'http://localhost:4000').replace(/\/$/, ''),
     gameHostUrl: (process.env.GAME_HOST_URL ?? 'http://localhost:4100').replace(/\/$/, ''),
+    /** Same files as gameHostUrl, reachable from this server without leaving the internal network. */
+    gameHostInternalUrl: (process.env.GAME_HOST_INTERNAL_URL || process.env.GAME_HOST_URL || 'http://localhost:4100').replace(/\/$/, ''),
+    /** Ownership tokens from Google Search Console and Bing Webmaster Tools (optional meta tags). */
+    googleVerification: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    bingVerification: process.env.BING_SITE_VERIFICATION || undefined,
     /** Search engines may index only when explicitly enabled (avoid indexing staging). */
     allowIndexing: process.env.ALLOW_INDEXING === 'true',
     /** Sent only on server-side API calls (never exposed to the browser). */
