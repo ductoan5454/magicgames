@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased – SEO: Vietnamese pages
+- Import Center fills the game form from the uploaded ZIP (title, slug, version, descriptions, how to play, controls, tags, categories, orientation, author, source, licenses, copyright holder, credit, thumbnail), read from `magic-games.json`, `package.json`, the start page, README and license files. Filled fields are outlined for review; packages with several licenses are flagged.
 - Sign in with Google, Facebook or Zalo (OAuth 2.0 with PKCE and signed state); a button shows only for providers configured in `.env`. New table `oauth_accounts` (migration `20261217100000_oauth_accounts`). See docs/SOCIAL-LOGIN.md.
 - Vietnamese URLs (`/vi/…`) with translated game content for all 14 Originals, Vietnamese titles and descriptions, self-canonicals and hreflang (en, vi, x-default); ADR 0008.
 - Sitemap lists both language versions with hreflang alternates and game thumbnails (image sitemap).
