@@ -101,6 +101,13 @@ const en = {
   'seo.gameTitle': '{title} – Play Free Online', 'seo.categoryTitle': '{name} – Play Free Online', 'seo.categoryDescription': 'Play {n} free {name} online on Magic Games. No downloads, no account required.',
   'seo.listDescription': '{name} on Magic Games – free online browser games, no download.', 'seo.categoriesTitle': 'All Game Categories', 'seo.categoriesDescription': 'Browse free online games by category on Magic Games.',
   'seo.trendingDescription': 'Games with the most plays on Magic Games over the last 7 days.',
+  'seo.gameSuffix': 'Play free in your browser, no download.', 'seo.shareTagline': 'Play free in your browser',
+  'seo.homeTitle': 'Free online games, no download', 'seo.homeIntro': 'Magic Games is a free game site that works in any modern browser, on a computer, tablet or phone. Pick a game, press Play and it starts: nothing to install and no account needed. The catalogue mixes games made by our own studio with open-source games whose licences we have checked.',
+  'seo.homePick': 'Not sure where to start? Try the puzzle and brain games for a quiet break, arcade and action games for quick rounds, or board and two-player games to challenge someone on the same screen.',
+  'seo.faqTitle': 'Frequently asked questions',
+  'seo.faq1q': 'Are the games really free?', 'seo.faq1a': 'Yes. Every game on Magic Games can be played free of charge.',
+  'seo.faq2q': 'Do I need to download or sign up?', 'seo.faq2a': 'No. Games run directly in the browser. A free account is only needed to rate games and save scores to the leaderboards.',
+  'seo.faq3q': 'Can I play on my phone?', 'seo.faq3a': 'Yes, most games support touch. Look for the mobile badge on the game card.',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -195,6 +202,13 @@ const vi: Dict = {
   'seo.gameTitle': '{title} – Chơi game online miễn phí', 'seo.categoryTitle': '{name} – Chơi miễn phí trên trình duyệt', 'seo.categoryDescription': 'Chơi {n} {name} online miễn phí tại Magic Games. Không cần tải, không cần tài khoản.',
   'seo.listDescription': '{name} tại Magic Games – game online miễn phí trên trình duyệt, không cần tải.', 'seo.categoriesTitle': 'Tất cả thể loại game', 'seo.categoriesDescription': 'Khám phá game online miễn phí theo từng thể loại tại Magic Games.',
   'seo.trendingDescription': 'Những game được chơi nhiều nhất tại Magic Games trong 7 ngày qua.',
+  'seo.gameSuffix': 'Chơi miễn phí trên trình duyệt, không cần tải.', 'seo.shareTagline': 'Chơi miễn phí ngay trên trình duyệt',
+  'seo.homeTitle': 'Game online miễn phí, không cần tải', 'seo.homeIntro': 'Magic Games là trang chơi game miễn phí chạy trên mọi trình duyệt hiện đại, dùng được trên máy tính, máy tính bảng và điện thoại. Chọn game, bấm Chơi là vào ngay, không phải cài đặt và không cần tài khoản. Kho game gồm các game do Magic Games tự làm và những game mã nguồn mở đã được kiểm tra giấy phép.',
+  'seo.homePick': 'Chưa biết chơi gì? Hãy thử game giải đố và rèn trí não khi muốn thư giãn, game arcade và hành động khi cần vài ván nhanh, hoặc game cờ và game hai người để thách đấu bạn bè trên cùng một màn hình.',
+  'seo.faqTitle': 'Câu hỏi thường gặp',
+  'seo.faq1q': 'Chơi game ở đây có mất phí không?', 'seo.faq1a': 'Không. Mọi game trên Magic Games đều chơi miễn phí.',
+  'seo.faq2q': 'Có cần tải về hay đăng ký không?', 'seo.faq2a': 'Không. Game chạy trực tiếp trên trình duyệt. Bạn chỉ cần tài khoản miễn phí khi muốn đánh giá game và lưu điểm lên bảng xếp hạng.',
+  'seo.faq3q': 'Có chơi được trên điện thoại không?', 'seo.faq3a': 'Có, phần lớn game hỗ trợ cảm ứng. Bạn tìm nhãn di động trên thẻ game nhé.',
 };
 
 export const DICTS: Record<Locale, Partial<Dict>> = { en, vi, zh, ja, ko, th, id, es, pt, fr, de, ru };

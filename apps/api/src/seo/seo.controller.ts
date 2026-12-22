@@ -15,7 +15,7 @@ export class SeoController {
       this.db.game.findMany({ where: publicWhere(), select: { slug: true, title: true, updatedAt: true, versions: { where: { isActive: true }, select: { thumbPath: true }, take: 1 }, translations: { select: { locale: true, updatedAt: true } } }, orderBy: { slug: 'asc' }, take: 50_000 }),
       this.db.category.findMany({
         where: { isHidden: false, games: { some: { game: publicWhere() } } },
-        select: { slug: true, games: { where: { game: publicWhere() }, select: { game: { select: { updatedAt: true } } }, orderBy: { game: { updatedAt: 'desc' } }, take: 1 } },
+        select: { slug: true, _count: { select: { games: { where: { game: publicWhere() } } } }, games: { where: { game: publicWhere() }, select: { game: { select: { updatedAt: true } } }, orderBy: { game: { updatedAt: 'desc' } }, take: 1 } },
         orderBy: { slug: 'asc' },
       }),
     ]);
@@ -25,7 +25,7 @@ export class SeoController {
         const thumb = g.versions[0]?.thumbPath;
         return { slug: g.slug, title: g.title, lastModified: latest, locales: ['en', ...g.translations.map((t) => t.locale)], imageUrl: thumb ? `${this.cfg.GAME_HOST_URL}/g/${thumb}` : null };
       }),
-      categories: categories.map((c) => ({ slug: c.slug, lastModified: c.games[0]?.game.updatedAt ?? null })),
+      categories: categories.map((c) => ({ slug: c.slug, gameCount: c._count.games, lastModified: c.games[0]?.game.updatedAt ?? null })),
     };
   }
 }

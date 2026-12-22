@@ -3,5 +3,13 @@
 - **Implemented:** SSR HTML; per-page title/description; canonical; Open Graph/Twitter; JSON-LD WebSite (+SearchAction), Organization, VideoGame (AggregateRating only when real ratings exist), BreadcrumbList; sitemap with only published + licensed games and non-empty categories; robots (staging fully disallowed unless `ALLOW_INDEXING=true`); real 404 for unknown games; `noindex,follow` for search results, sort variants and pagination; empty categories noindexed and excluded.
 - **Quality gate (publishing):** verified license, active build, description ≥ 200 chars, short description ≥ 50, how-to-play present, ≥ 1 category, no open broken reports. Content must describe the real gameplay (Originals' content is written from the actual game rules).
 - **Vietnamese (ADR 0008):** `/vi/` URLs with translated game content, Vietnamese titles/descriptions, hreflang en/vi/x-default, bilingual sitemap with image entries.
-- **Not done:** redirect manager (301/410), image sitemap, Search Console API (no simulated numbers will be shown before it is connected), internal-link suggestions, broken-link crawler, CWV RUM.
+- **Launch pass (2026-12-22):** generated PNG share images (`/og/<en|vi>/<slug>.png`, 1200×630), titles kept within ~60 characters and descriptions within 160, written introductions for 23 categories in English and Vietnamese (`apps/web/lib/category-copy.ts`; an admin's description wins), BreadcrumbList + ItemList on categories, `VideoGame` co-typed with `WebApplication`, home page text and FAQ, favicon/touch icons/manifest, `www` → site address (308), optional Search Console/Bing meta tokens.
+- **Thin categories:** fewer than 3 games → `noindex,follow` and left out of the sitemap (`MIN_INDEXABLE_CATEGORY_GAMES`); they join automatically when they grow.
+- **Not done:** redirect manager (301/410), Search Console API (no simulated numbers will be shown before it is connected), internal-link suggestions, broken-link crawler, CWV RUM.
 - **Never:** cloaking, doorway pages, keyword stuffing, fake reviews/ratings, mass low-quality AI pages, empty tag/filter pages.
+
+## Going live on a domain
+1. Give the games their own hostname (e.g. `play.<domain>`) with a valid certificate. Serving them from an IP address or an unproxied port breaks thumbnails and games for visitors whose browser does not trust that certificate.
+2. In `.env`: `SITE_URL=https://<domain>`, `GAME_HOST_URL=https://play.<domain>`, `COOKIE_SECURE=true`, `ALLOW_INDEXING=true`, then restart the stack. `SITE_URL` also drives the API's allowed origin: while it holds another address, sign-in, ratings and play counts fail with `origin_not_allowed`.
+3. Check: `/robots.txt` shows `Allow: /` and the sitemap; the page source has the domain in `canonical` and no `noindex`; sign-in works; a game starts.
+4. Verify the domain in Google Search Console (DNS record, or `GOOGLE_SITE_VERIFICATION`) and submit `https://<domain>/sitemap.xml`; do the same in Bing Webmaster Tools.

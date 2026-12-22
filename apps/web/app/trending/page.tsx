@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { apiGet } from '@/lib/api';
 import { getT } from '@/lib/i18n-server';
-import { ogLocale, seoAlternates } from '@/lib/seo';
+import { seoAlternates, socialMeta } from '@/lib/seo';
 import type { HomeData } from '@/lib/types';
 import { GameGrid } from '@/components/game-card';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getT();
-  return { title: t('nav.trending'), description: t('seo.trendingDescription'), alternates: seoAlternates('/trending', locale), openGraph: ogLocale(locale) };
+  const title = t('nav.trending');
+  const description = t('seo.trendingDescription');
+  return { title, description, alternates: seoAlternates('/trending', locale), ...socialMeta({ locale, title, description, url: seoAlternates('/trending', locale).canonical }) };
 }
 
 export default async function TrendingPage() {
@@ -16,7 +18,7 @@ export default async function TrendingPage() {
   return (
     <>
       <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('nav.trending')}</h1>
-      <p className="mb-5 text-sm text-muted">Based on real plays in the last 7 days.</p>
+      <p className="mb-5 text-sm text-muted">{t('seo.trendingDescription')}</p>
       {home.trending.length ? <GameGrid games={home.trending} trendingSlugs={home.trending.map((g) => g.slug)} /> : <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">{t('list.empty')}</p>}
     </>
   );

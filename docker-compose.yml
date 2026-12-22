@@ -89,7 +89,11 @@ services:
       API_INTERNAL_URL: http://api:4000
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN}
       GAME_HOST_URL: ${GAME_HOST_URL:-http://localhost:4100}
+      # Share images read game thumbnails directly from the game-host container.
+      GAME_HOST_INTERNAL_URL: http://game-host:4100
       ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
+      GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+      BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}
       # Server processes in this container (Node cluster); keep WEB_WORKERS <= WEB_CPUS.

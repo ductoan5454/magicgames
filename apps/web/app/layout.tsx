@@ -9,7 +9,7 @@ import { themeInitScript } from '@/components/theme';
 import { apiGet } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
 import { getT } from '@/lib/i18n-server';
-import { ogLocale } from '@/lib/seo';
+import { SITE_NAME, socialMeta } from '@/lib/seo';
 import { LOCALE_TAGS } from '@/lib/i18n';
 import type { Category } from '@/lib/types';
 
@@ -20,11 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(env.siteUrl),
     title: { default: t('seo.siteTitle'), template: '%s | Magic Games' },
     description: t('seo.siteDescription'),
-    applicationName: 'Magic Games',
+    applicationName: SITE_NAME,
     robots: env.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
-    openGraph: { siteName: 'Magic Games', type: 'website', ...ogLocale(locale) },
+    openGraph: { ...socialMeta({ locale, title: t('seo.siteTitle'), description: t('seo.siteDescription'), url: '/' }).openGraph, title: undefined, description: undefined, url: undefined },
     twitter: { card: 'summary_large_image' },
-    icons: { icon: '/icon.svg' },
+    icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
+    verification: { google: env.googleVerification, other: env.bingVerification ? { 'msvalidate.01': env.bingVerification } : undefined },
   };
 }
 

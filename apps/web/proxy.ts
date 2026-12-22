@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { isPathLocale, LOCALE_COOKIE, localePath, negotiateLocale, PATH_LOCALE_HEADER, splitLocalePath } from './lib/i18n';
+import { wwwRedirect } from './lib/seo';
 
 /** Crawlers and audit tools always get the URL they asked for (no language redirects). */
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|pagespeed|headless/i;
@@ -7,6 +8,8 @@ const NO_PREFIX = /^\/(admin)(\/|$)/;
 
 /** Per-request nonce-based Content Security Policy (docs: app/guides/content-security-policy). */
 export function proxy(request: NextRequest) {
+  const apex = wwwRedirect(process.env.SITE_URL, request.headers.get('host'), request.nextUrl.pathname + request.nextUrl.search);
+  if (apex) return NextResponse.redirect(apex, 308);
   const { pathname, search } = request.nextUrl;
   const { locale: urlLocale, path } = splitLocalePath(pathname);
   if (urlLocale && NO_PREFIX.test(path)) return NextResponse.redirect(new URL(path + search, request.url), 308);
@@ -60,5 +63,5 @@ function safeOrigin(u: string): string { try { return new URL(u).origin; } catch
 export const config = {
   // Prefetches must pass through too: /vi/... only exists as a rewrite, so skipping them here made every
   // Vietnamese prefetch a 404 and client-side navigation fell back to full page loads.
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|icon.svg).*)'],
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|icon.svg|og/).*)'],
 };

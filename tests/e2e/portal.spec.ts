@@ -170,7 +170,7 @@ test('SEO: metadata, canonical, structured data, sitemap and 404', async ({ page
   expect(await page.locator('meta[name=description]').getAttribute('content')).toBeTruthy();
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   const parsed = ld.flatMap((s) => JSON.parse(s));
-  const game = parsed.find((x: { '@type': string }) => x['@type'] === 'VideoGame');
+  const game = parsed.find((x: { '@type': string }) => x['@type'].includes('VideoGame'));
   expect(game.name).toBe('Crystal Slide');
   expect(parsed.some((x: { '@type': string }) => x['@type'] === 'BreadcrumbList')).toBe(true);
   if (game.aggregateRating) expect(game.aggregateRating.ratingCount).toBeGreaterThan(0);

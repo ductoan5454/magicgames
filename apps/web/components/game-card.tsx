@@ -16,7 +16,7 @@ export function GameCard({ game, trending = false, priority = false }: { game: C
         <div className="relative aspect-[3/2] w-full overflow-hidden" style={{ background: game.accentColor ?? '#1E1B4B' }}>
           {game.thumbnailUrl && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={game.thumbnailUrl} alt="" width={480} height={320} loading={priority ? 'eager' : 'lazy'} decoding="async"
+            <img src={game.thumbnailUrl} alt={game.title} width={480} height={320} loading={priority ? 'eager' : 'lazy'} decoding="async"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
           )}
           <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent opacity-70 transition group-hover:opacity-100" aria-hidden />

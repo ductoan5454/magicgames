@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { apiGet, apiGetOrNull } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
-import { ogLocale, seoAlternates } from '@/lib/seo';
+import { breadcrumbLd, fitDescription, fitTitle, seoAlternates, socialMeta } from '@/lib/seo';
 import { getT } from '@/lib/i18n-server';
 import { LOCALE_TAGS } from '@/lib/i18n';
 import { JsonLd } from '@/lib/jsonld';
@@ -31,12 +31,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!g) return { title: 'Game not found', robots: { index: false } };
   const { t, locale } = await getT();
   const title = t('seo.gameTitle', { title: g.title });
+  const description = fitDescription(g.shortDescription, t('seo.gameSuffix'));
   const alternates = seoAlternates(`/game/${g.slug}`, locale, g.locales ?? ['en']);
   return {
-    title, description: g.shortDescription,
+    title: { absolute: fitTitle([title, g.title]) }, description,
     alternates,
-    openGraph: { ...ogLocale(locale), title, description: g.shortDescription, url: alternates.canonical ?? `/game/${g.slug}`, type: 'website', images: g.thumbnailUrl ? [{ url: g.thumbnailUrl, width: 480, height: 320, alt: g.title }] : [] },
-    twitter: { card: 'summary_large_image', title, description: g.shortDescription },
+    ...socialMeta({ locale, title, description, url: alternates.canonical, slug: g.slug, alt: g.title }),
   };
 }
 
@@ -57,22 +57,20 @@ export default async function GamePage({ params }: Props) {
   const url = `${env.siteUrl}${lp(`/game/${g.slug}`)}`;
   // Structured data reflects real data only: AggregateRating is emitted only when real ratings exist.
   const videoGame: Record<string, unknown> = {
-    '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url, description: g.shortDescription, inLanguage: g.contentLocale ?? 'en',
+    '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'], name: g.title, url, description: g.shortDescription, inLanguage: g.contentLocale ?? 'en',
     image: g.thumbnailUrl ?? undefined, genre: g.categories.map((c) => c.name), gamePlatform: ['Web browser'],
-    applicationCategory: 'Game', operatingSystem: 'Any', playMode: g.multiplayer ? 'MultiPlayer' : 'SinglePlayer',
+    applicationCategory: 'GameApplication', operatingSystem: 'Any', playMode: g.multiplayer ? 'MultiPlayer' : 'SinglePlayer',
     author: g.developer ? { '@type': 'Organization', name: g.developer.name } : undefined,
     publisher: { '@type': 'Organization', name: 'Magic Games' },
     datePublished: g.publishedAt ?? undefined, dateModified: g.updatedAt,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
   };
   if (g.rating && g.rating.count > 0) videoGame.aggregateRating = { '@type': 'AggregateRating', ratingValue: g.rating.average, ratingCount: g.rating.count, bestRating: 5, worstRating: 1 };
-  const breadcrumb = {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: `${env.siteUrl}${lp('/')}` },
-      ...(primary ? [{ '@type': 'ListItem', position: 2, name: categoryName(locale, primary.name), item: `${env.siteUrl}${lp(`/category/${primary.slug}`)}` }] : []),
-      { '@type': 'ListItem', position: primary ? 3 : 2, name: g.title, item: url },
-    ],
-  };
+  const breadcrumb = breadcrumbLd([
+    [t('nav.home'), `${env.siteUrl}${lp('/')}`],
+    ...(primary ? [[categoryName(locale, primary.name), `${env.siteUrl}${lp(`/category/${primary.slug}`)}`] as const] : []),
+    [g.title, url],
+  ]);
 
   return (
     <article>
