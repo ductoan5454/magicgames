@@ -127,7 +127,7 @@ for (const slug of (await readdir(srcDir)).sort()) {
   await mkdir(dest, { recursive: true });
   const res = await build({
     entryPoints: [join(srcDir, slug, 'main.ts')], bundle: true, minify: true, format: 'iife', target: ['es2020'],
-    write: false, legalComments: 'none', logLevel: 'warning',
+    write: false, legalComments: 'eof', logLevel: 'warning',
   });
   const js = res.outputFiles[0].contents;
   await writeFile(join(dest, 'game.js'), js);

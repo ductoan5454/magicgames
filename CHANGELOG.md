@@ -15,6 +15,7 @@
 - `import-games` adds a new build of an imported game when metadata.json names a new version (2048 1.0.1 fits the player frame and speaks Vietnamese).
 - Fix: Vietnamese pages are now prefetched and navigated client-side (prefetches skipped the proxy and got 404); every game frame gets `?lang=`, so A Dark Room, 2048, Star Battle and Trap the Cat follow the site language.
 - New Originals: Block Drop, Gem Lines, Pair Link, Word Guess, Mandarin Squares (Ô Ăn Quan), Xiangqi (Cờ Tướng), Chess Duel, Tien Len, Picture Words, Crown of Choices, Lantern Swing, Trickster Tower (12 trick rooms, every room checked by a solver).
+- 12 new Originals: Frost Sled, Sky Drift, Neon Tumble, Mini Mart 3D (first WebGL games, built with three.js), Tic Tac Glow (3×3 and super 9×9), Burrow Maze, Hue Clash, Comet Pinball, Shelf Sort, Mole Patch, Spot Five, Style Studio. Game canvas can fill the whole frame (`fluid`), and a `cover.jpg` in a game's folder becomes its thumbnail.
 - New Original: Comet Courier, three-lane endless runner with always-passable rows, jumps and stars.
 - New Original: Potion Pour, colour-sort puzzle with solver-checked levels (3 to 11 colours), undo, restart and hints.
 - New Original: Caro Five (Cờ Caro), five in a row on 15×15 against the computer (Easy, Normal, Hard) or 2 players, optional blocked-ends rule, undo.

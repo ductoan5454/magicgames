@@ -1,0 +1,27 @@
+{
+  "title": "Comet Pinball – Bắn bi sao chổi",
+  "shortDescription": "Bàn pinball kinh điển giữa các vì sao: bắn bóng, gạt cần, hạ hết bia và nhân điểm liên tục.",
+  "description": "Comet Pinball là bàn pinball đầy đủ ngay trên trình duyệt. Kéo lò xo, bắn bóng lên đường phóng rồi giữ bóng bằng hai cần gạt. Các trụ tròn đá bóng văng khắp nơi, hai má bàn hất bóng qua lại và một dãy bia đang chờ bạn hạ. Trúng hết bia sẽ được thưởng lớn và tăng hệ số nhân điểm. Bạn có ba quả bóng, và những giây đầu của mỗi quả được bảo vệ: bóng rơi ngay thì được trả lại.",
+  "howToPlay": [
+    "Giữ rồi thả ra để bắn bóng.",
+    "Chạm nửa trái, nửa phải màn hình hoặc nhấn phím mũi tên để gạt cần.",
+    "Trúng hết bia để tăng hệ số nhân.",
+    "Mất cả ba quả bóng là kết thúc."
+  ],
+  "controls": {
+    "touch": "Chạm nửa trái hoặc phải, giữ để bắn",
+    "mouse": "Nhấp nửa trái hoặc phải, giữ để bắn",
+    "keyboard": "Phím mũi tên trái / phải, giữ Space để bắn"
+  },
+  "tips": [
+    "Đừng gạt cả hai cần cùng lúc vì sẽ hở ở giữa.",
+    "Giữ cần lên để đỡ bóng rồi mới ngắm.",
+    "Giữ càng lâu bóng bắn càng mạnh."
+  ],
+  "features": [
+    "Vật lý bóng chân thực",
+    "Trụ nảy, má hất và dãy bia",
+    "Hệ số nhân điểm",
+    "Chơi bằng hai ngón cái trên điện thoại"
+  ]
+}
