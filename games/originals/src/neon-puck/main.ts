@@ -1,5 +1,5 @@
-import { Game, createI18n, drawButton, hit, text, type Scene } from '@magic-games/game-engine';
-import { B, GOAL, L, MAL, MID, PUCK, R, T, WIN, newMatch, step, type State } from './logic';
+import { Game, createI18n, drawButton, hit, roundRect, text, type Scene } from '@magic-games/game-engine';
+import { B, CORNER, GOAL, L, MAL, MID, PUCK, R, T, WIN, newMatch, step, type State } from './logic';
 
 const W = 600, H = 1000;
 const t = createI18n({
@@ -56,10 +56,10 @@ new Game({
       render(ctx) {
         ctx.fillStyle = '#060814'; ctx.fillRect(0, 0, W, H);
         // rink
-        ctx.fillStyle = '#0B1328'; ctx.fillRect(L, T, R - L, B - T);
+        ctx.fillStyle = '#0B1328'; roundRect(ctx, L, T, R - L, B - T, CORNER); ctx.fill();
         ctx.lineWidth = 4;
         ctx.shadowBlur = 16;
-        ctx.strokeStyle = '#22D3EE'; ctx.shadowColor = '#22D3EE'; ctx.strokeRect(L, T, R - L, B - T);
+        ctx.strokeStyle = '#22D3EE'; ctx.shadowColor = '#22D3EE'; ctx.stroke();
         ctx.strokeStyle = 'rgba(244,114,182,0.7)'; ctx.shadowColor = '#F472B6';
         ctx.beginPath(); ctx.moveTo(L, MID); ctx.lineTo(R, MID); ctx.stroke();
         ctx.beginPath(); ctx.arc(300, MID, 80, 0, 7); ctx.stroke();

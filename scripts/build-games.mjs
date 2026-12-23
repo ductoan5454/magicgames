@@ -111,12 +111,13 @@ function thumb(m) {
 <text x="20" y="274" font-size="26" font-family="'Exo 2', 'Segoe UI', sans-serif" font-weight="900" fill="#F8FAFC">${esc(m.title)}</text></svg>`;
 }
 
-function html(m) {
+// game.js is cached as immutable, so its URL carries the content hash: a rebuilt game reaches returning players at once.
+function html(m, hash) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>${esc(m.title)} – Magic Games</title>
 <style>html,body{margin:0;height:100%;background:#0B1020}noscript{color:#fff;font-family:sans-serif}</style>
-</head><body><noscript>This game needs JavaScript.</noscript><script src="game.js"></script></body></html>`;
+</head><body><noscript>This game needs JavaScript.</noscript><script src="game.js?v=${hash.slice(0, 12)}"></script></body></html>`;
 }
 
 await rm(outDir, { recursive: true, force: true });
@@ -130,13 +131,13 @@ for (const slug of (await readdir(srcDir)).sort()) {
     write: false, legalComments: 'eof', logLevel: 'warning',
   });
   const js = res.outputFiles[0].contents;
+  const hash = createHash('sha256').update(js).digest('hex');
   await writeFile(join(dest, 'game.js'), js);
-  await writeFile(join(dest, 'index.html'), html(m));
+  await writeFile(join(dest, 'index.html'), html(m, hash));
   // A real gameplay picture (cover.jpg, 720×480) wins over the generated motif.
   const cover = await readFile(join(srcDir, slug, 'cover.jpg')).catch(() => null);
   const thumbName = cover ? 'thumb.jpg' : 'thumb.svg';
   await writeFile(join(dest, thumbName), cover ?? thumb(m));
-  const hash = createHash('sha256').update(js).digest('hex');
   manifest.push({ slug, version: m.version, entry: `${slug}/${m.version}/index.html`, thumbnail: `${slug}/${m.version}/${thumbName}`, sha256: hash, bytes: js.length });
   console.log(`built ${slug}@${m.version} (${(js.length / 1024).toFixed(1)} KiB)`);
 }
