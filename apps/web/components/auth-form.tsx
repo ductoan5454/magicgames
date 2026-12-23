@@ -34,7 +34,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     setError(code === 'invalid_code' ? t('mfa.invalid') : issues?.[0]?.message ?? ERRORS[code] ?? t('error.title'));
   };
 
-  // Coming back from Google / Facebook / Zalo: the API already set the session cookie.
+  // Coming back from Google / Facebook / X / Zalo: the API already set the session cookie.
   const params = useSearchParams();
   useEffect(() => {
     const done = params.get('oauth'), err = params.get('oauth_error');
@@ -117,6 +117,10 @@ const BRAND: Record<string, { name: string; cls: string; icon: React.ReactNode }
   facebook: {
     name: 'Facebook', cls: 'bg-[#1877F2] text-white hover:bg-[#166FE5]',
     icon: (<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>),
+  },
+  x: {
+    name: 'X', cls: 'bg-black text-white border border-white/25 hover:bg-neutral-900',
+    icon: (<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>),
   },
   zalo: {
     name: 'Zalo', cls: 'bg-[#0068FF] text-white hover:bg-[#005AE0]',
