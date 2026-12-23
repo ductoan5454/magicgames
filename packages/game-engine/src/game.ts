@@ -2,6 +2,7 @@ import { MagicGamesSDK, type GameCapabilities } from '@magic-games/game-sdk';
 import { GamepadPoller, keyToDirection, swipeDirection, type Direction, type PointerInfo } from './input';
 import { SoundManager } from './sound';
 import { overlay, palette } from './draw';
+import { createI18n } from './i18n';
 
 export interface Scene {
   update(dt: number): void;
@@ -19,6 +20,8 @@ export interface GameOptions {
   title: string;
   width: number;
   height: number;
+  /** Fill the whole player: width × height becomes the guaranteed safe box and game.width / game.height grow to match the window. */
+  fluid?: boolean;
   capabilities?: Partial<GameCapabilities>;
   createScene(game: Game): Scene;
 }
@@ -33,8 +36,8 @@ interface SaveData { best: number; [k: string]: unknown }
 export class Game {
   readonly sdk: MagicGamesSDK;
   readonly sound = new SoundManager();
-  readonly width: number;
-  readonly height: number;
+  width: number;
+  height: number;
   readonly canvas: HTMLCanvasElement;
   readonly ctx: CanvasRenderingContext2D;
   paused = false;
@@ -48,6 +51,7 @@ export class Game {
   private longTimer: ReturnType<typeof setTimeout> | null = null;
   private longFired = false;
   private save: SaveData;
+  private words = createI18n({});
 
   constructor(private readonly opts: GameOptions) {
     this.width = opts.width;
@@ -154,8 +158,9 @@ export class Game {
   private resize(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const vw = window.innerWidth, vh = window.innerHeight;
-    this.scale = Math.min(vw / this.width, vh / this.height);
-    const cssW = Math.floor(this.width * this.scale), cssH = Math.floor(this.height * this.scale);
+    this.scale = Math.min(vw / this.opts.width, vh / this.opts.height) || 1;
+    if (this.opts.fluid) { this.width = vw / this.scale; this.height = vh / this.scale; }
+    const cssW = Math.floor(this.width * this.scale + 0.01), cssH = Math.floor(this.height * this.scale + 0.01);
     this.offX = Math.floor((vw - cssW) / 2);
     this.offY = Math.floor((vh - cssH) / 2);
     Object.assign(this.canvas.style, { width: `${cssW}px`, height: `${cssH}px`, left: `${this.offX}px`, top: `${this.offY}px` });
@@ -181,7 +186,7 @@ export class Game {
     this.ctx.fillStyle = palette.bg;
     this.ctx.fillRect(0, 0, this.width, this.height);
     this.scene.render(this.ctx);
-    if (this.paused) overlay(this.ctx, this.width, this.height, 'Paused', 'Press P or tap to resume');
+    if (this.paused) overlay(this.ctx, this.width, this.height, this.words('paused'), this.words('resume'));
     requestAnimationFrame(this.frame);
   };
 }

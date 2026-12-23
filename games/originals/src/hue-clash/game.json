@@ -1,0 +1,51 @@
+{
+  "slug": "hue-clash",
+  "title": "Hue Clash Colour Card Game",
+  "version": "1.0.0",
+  "shortDescription": "A lively colour card game against three computer rivals: match the colour, number or symbol and be first to empty your hand.",
+  "description": "Hue Clash is a bright version of the family card game where you match the top card. Play a card with the same colour, number or symbol, and try to be the first with no cards left. Action cards shake things up: skip a player, turn the direction around, make the next player draw two, or play a wild card and choose the colour yourself. You face three computer rivals with their own hands to protect. Winning a round earns the points left in the other hands, and the first player to reach the target wins the match.",
+  "howToPlay": [
+    "Tap a raised card to play it: same colour, number or symbol.",
+    "No card fits? Tap the deck to draw one.",
+    "Wild cards fit on anything, and you choose the new colour.",
+    "Empty your hand first to win the round and collect points."
+  ],
+  "controls": {
+    "touch": "Tap a card or the deck",
+    "mouse": "Click a card or the deck",
+    "keyboard": "Mouse or touch recommended"
+  },
+  "tips": [
+    "Keep a wild card for the end of the round.",
+    "Get rid of high numbers early, they give points to the winner.",
+    "Watch who is down to one card and save an action card for them."
+  ],
+  "features": [
+    "Three computer rivals",
+    "Action and wild cards",
+    "Rounds of a few minutes",
+    "No sign-up, no waiting for players"
+  ],
+  "categories": [
+    "card-games",
+    "family",
+    "casual",
+    "classic-games"
+  ],
+  "tags": [
+    "cards",
+    "colour",
+    "match",
+    "family",
+    "crazy eights"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EAB308",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

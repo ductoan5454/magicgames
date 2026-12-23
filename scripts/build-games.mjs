@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds every Magic Games Original into games/dist/<slug>/<version>/ (index.html, game.js, thumb.svg)
+// Builds every Magic Games Original into games/dist/<slug>/<version>/ (index.html, game.js, thumb.svg or thumb.jpg)
 // plus games/dist/manifest.json. Bundles are content-hashed in the manifest for cache busting/integrity.
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -127,14 +127,17 @@ for (const slug of (await readdir(srcDir)).sort()) {
   await mkdir(dest, { recursive: true });
   const res = await build({
     entryPoints: [join(srcDir, slug, 'main.ts')], bundle: true, minify: true, format: 'iife', target: ['es2020'],
-    write: false, legalComments: 'none', logLevel: 'warning',
+    write: false, legalComments: 'eof', logLevel: 'warning',
   });
   const js = res.outputFiles[0].contents;
   await writeFile(join(dest, 'game.js'), js);
   await writeFile(join(dest, 'index.html'), html(m));
-  await writeFile(join(dest, 'thumb.svg'), thumb(m));
+  // A real gameplay picture (cover.jpg, 720×480) wins over the generated motif.
+  const cover = await readFile(join(srcDir, slug, 'cover.jpg')).catch(() => null);
+  const thumbName = cover ? 'thumb.jpg' : 'thumb.svg';
+  await writeFile(join(dest, thumbName), cover ?? thumb(m));
   const hash = createHash('sha256').update(js).digest('hex');
-  manifest.push({ slug, version: m.version, entry: `${slug}/${m.version}/index.html`, thumbnail: `${slug}/${m.version}/thumb.svg`, sha256: hash, bytes: js.length });
+  manifest.push({ slug, version: m.version, entry: `${slug}/${m.version}/index.html`, thumbnail: `${slug}/${m.version}/${thumbName}`, sha256: hash, bytes: js.length });
   console.log(`built ${slug}@${m.version} (${(js.length / 1024).toFixed(1)} KiB)`);
 }
 await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));

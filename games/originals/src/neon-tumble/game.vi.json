@@ -1,0 +1,27 @@
+{
+  "title": "Neon Tumble – Bóng lăn dốc neon",
+  "shortDescription": "Lái quả bóng phát sáng lao xuống đường dốc neon 3D: bay qua khoảng trống, né khối đỏ và giữ vững tay khi bóng tăng tốc.",
+  "description": "Neon Tumble là bài thử tốc độ thật sự. Quả bóng phát sáng lăn xuống con dốc giữa màn đêm neon và mỗi lúc một nhanh. Lái bóng từ bệ này sang bệ khác, luồn qua các khối đỏ và dùng bệ phóng để bay qua khoảng trống lớn. Ngọc chỉ đường đi an toàn và dùng để mở kiểu bóng mới. Đường dốc được tạo mới ở mỗi lượt và lúc nào cũng có lối đi, nên cứ rơi là lại muốn chơi thêm lần nữa.",
+  "howToPlay": [
+    "Kéo sang trái, phải hoặc dùng phím mũi tên để lái.",
+    "Giữ bóng trên bệ, hai bên mép không có thành chắn.",
+    "Tránh tất cả khối màu đỏ.",
+    "Lăn qua bệ phát sáng để bay qua khoảng trống lớn."
+  ],
+  "controls": {
+    "touch": "Kéo để lái",
+    "mouse": "Kéo để lái",
+    "keyboard": "Phím mũi tên trái / phải hoặc A / D"
+  },
+  "tips": [
+    "Lái sớm và nhẹ tay vì bóng khá nặng.",
+    "Căn thẳng với bệ tiếp theo khi bóng đang bay.",
+    "Không biết đi đâu thì cứ theo ngọc."
+  ],
+  "features": [
+    "Đường dốc 3D tốc độ cao",
+    "Mỗi lượt một đường khác",
+    "Sáu kiểu bóng để mở khoá",
+    "Chơi được bằng một ngón"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Mole Patch – Đập chuột chũi",
+  "shortDescription": "Đập lũ chuột chũi tinh nghịch thò đầu lên trong vườn rau, đập vỡ mũ, săn chuột vàng và chừa gà con ra.",
+  "description": "Mole Patch là sáu mươi giây chạm thật nhanh. Chín cái hang, một chiếc búa và khu vườn đầy chuột chũi tinh nghịch. Đập ngay khi chúng thò lên, con đội mũ phải đập hai lần, và đừng bỏ lỡ chuột vàng: vừa nhiều điểm vừa cộng thêm hai giây. Gà con cũng thò lên nữa nên hãy nhìn kỹ trước khi đập, đập trúng ba lần là kết thúc. Đập liên tục không trượt để có liên hoàn nhân điểm. Bé nhỏ cũng chơi được, còn người lớn thì khó dừng.",
+  "howToPlay": [
+    "Chạm vào chuột chũi khi nó thò lên.",
+    "Con đội mũ phải đập hai lần.",
+    "Chuột vàng cho điểm thưởng và thêm thời gian.",
+    "Đừng đập gà con. Sai ba lần là kết thúc."
+  ],
+  "controls": {
+    "touch": "Chạm vào hang",
+    "mouse": "Nhấp vào hang",
+    "keyboard": "Phím số hoặc bàn phím số 1–9"
+  },
+  "tips": [
+    "Nhìn vào hang giữa để bao quát cả chín hang.",
+    "Đập trượt là mất liên hoàn, nên cần chính xác.",
+    "Trên máy tính, bàn phím số xếp giống vị trí các hang."
+  ],
+  "features": [
+    "Mỗi ván sáu mươi giây",
+    "Liên hoàn nhân điểm",
+    "Chơi được bằng bàn phím số",
+    "Hợp với mọi lứa tuổi"
+  ]
+}

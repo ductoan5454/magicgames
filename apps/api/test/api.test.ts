@@ -80,7 +80,7 @@ describe('health & catalog', () => {
   });
 
   it('filters by category and returns category counts', async () => {
-    const r = await http.get('/v1/games?category=arcade');
+    const r = await http.get('/v1/games?category=arcade&limit=60');
     // Expected list comes from the Originals' own game.json files, so adding a game does not break this test.
     const src = join(__dirname, '../../../games/originals/src');
     const arcade = readdirSync(src).map((d) => JSON.parse(readFileSync(join(src, d, 'game.json'), 'utf8')) as { slug: string; categories: string[] })

@@ -1,0 +1,52 @@
+{
+  "slug": "comet-pinball",
+  "title": "Comet Pinball Space Table",
+  "version": "1.0.0",
+  "shortDescription": "A classic pinball table among the stars: launch the ball, work the flippers, light up every target and multiply your score.",
+  "description": "Comet Pinball is a full pinball table in your browser. Pull back the plunger, send the ball up the lane and keep it in play with two quick flippers. Round bumpers kick the ball around, slings push it from side to side, and a bank of targets waits to be cleared. Hit them all for a big bonus and a higher score multiplier. You have three balls, and the first seconds of each ball are protected: if it drains right away, you get it back.",
+  "howToPlay": [
+    "Hold, then let go to launch the ball.",
+    "Tap the left or right side of the screen, or press the arrow keys, for the flippers.",
+    "Hit every target to raise the multiplier.",
+    "The game ends when all three balls are lost."
+  ],
+  "controls": {
+    "touch": "Tap left or right side, hold to launch",
+    "mouse": "Click left or right side, hold to launch",
+    "keyboard": "Left / Right arrows, hold Space to launch"
+  },
+  "tips": [
+    "Do not flip both sides at once; it opens a gap in the middle.",
+    "Hold a flipper up to catch the ball, then aim.",
+    "A longer hold gives a stronger launch."
+  ],
+  "features": [
+    "Real ball physics",
+    "Bumpers, slings and targets",
+    "Score multiplier",
+    "Two-thumb controls on phones"
+  ],
+  "categories": [
+    "arcade",
+    "classic-games",
+    "physics",
+    "retro-games",
+    "space"
+  ],
+  "tags": [
+    "pinball",
+    "flipper",
+    "space",
+    "retro",
+    "arcade"
+  ],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#6366F1",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

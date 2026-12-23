@@ -22,6 +22,7 @@ const rows: Record<string, string> = {
   youWin: 'You win!|Bạn thắng rồi!|你赢了！|クリア！|승리!|คุณชนะ!|Kamu menang!|¡Has ganado!|Você venceu!|Gagné !|Gewonnen!|Победа!',
   levelClear: 'Level clear!|Qua màn!|过关！|レベルクリア！|레벨 클리어!|ผ่านด่าน!|Level selesai!|¡Nivel superado!|Nível concluído!|Niveau terminé !|Level geschafft!|Уровень пройден!',
   paused: 'Paused|Tạm dừng|已暂停|一時停止中|일시정지|หยุดชั่วคราว|Dijeda|En pausa|Pausado|En pause|Pausiert|Пауза',
+  resume: 'Tap or press P to resume|Chạm hoặc nhấn P để chơi tiếp|点击或按 P 键继续|タップかPキーで再開|탭하거나 P를 눌러 계속|แตะหรือกด P เพื่อเล่นต่อ|Ketuk atau tekan P untuk lanjut|Toca o pulsa P para seguir|Toque ou aperte P para continuar|Touchez ou appuyez sur P pour reprendre|Tippe oder drücke P zum Fortsetzen|Нажмите на экран или P, чтобы продолжить',
   hint: 'Hint|Gợi ý|提示|ヒント|힌트|คำใบ้|Petunjuk|Pista|Dica|Indice|Tipp|Подсказка',
   undo: 'Undo|Hoàn tác|撤销|元に戻す|되돌리기|ย้อนกลับ|Urungkan|Deshacer|Desfazer|Annuler|Rückgängig|Отменить',
   newGame: 'New game|Ván mới|新游戏|新しいゲーム|새 게임|เกมใหม่|Permainan baru|Nueva partida|Novo jogo|Nouvelle partie|Neues Spiel|Новая игра',

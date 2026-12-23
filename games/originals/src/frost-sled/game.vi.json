@@ -1,0 +1,27 @@
+{
+  "title": "Frost Sled – Trượt tuyết 3D",
+  "shortDescription": "Cưỡi xe trượt lao xuống đồi tuyết 3D bất tận: né cây và đá, nhảy qua khúc gỗ, bay từ dốc nhảy và nhặt hộp quà.",
+  "description": "Frost Sled là chuyến trượt tuyết nhanh và vui. Xe trượt của bạn lao xuống ngọn núi tuyết dài vô tận, uốn lượn lên xuống liên tục. Lách qua cây thông, tảng đá và người tuyết, nhảy qua khúc gỗ đổ và lao lên dốc nhảy để bay thật cao. Hộp quà nằm dọc theo đường trượt đẹp nhất, mỗi hộp nhặt được đều cộng dồn để mở màu xe mới. Lướt sát chướng ngại vật sẽ được thưởng điểm. Càng xuống sâu xe càng nhanh, nhưng hàng chướng ngại nào cũng có lối đi, tinh mắt là luôn qua được.",
+  "howToPlay": [
+    "Kéo sang trái, phải hoặc dùng phím mũi tên để lái.",
+    "Vuốt lên, chạm hoặc nhấn Space để nhảy qua khúc gỗ.",
+    "Chạy lên dốc nhảy để bay và nhặt quà trên không.",
+    "Đâm vào cây, đá, người tuyết hoặc khúc gỗ là hết lượt."
+  ],
+  "controls": {
+    "touch": "Kéo để lái, vuốt lên hoặc chạm để nhảy",
+    "mouse": "Kéo để lái, nhấp để nhảy",
+    "keyboard": "Phím mũi tên trái / phải hoặc A / D, Space để nhảy"
+  },
+  "tips": [
+    "Nhìn xa xuống chân đồi, đừng nhìn vào xe.",
+    "Khi đang bay bạn vẫn lái được.",
+    "Lướt sát cây để thêm điểm, nhưng chỉ khi lối tiếp theo trống."
+  ],
+  "features": [
+    "Đồi tuyết 3D mượt mà",
+    "Chơi bằng một ngón tay",
+    "Sáu kiểu xe trượt mở khoá khi chơi",
+    "Mỗi lượt một đường trượt khác"
+  ]
+}
