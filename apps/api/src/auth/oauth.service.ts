@@ -5,11 +5,11 @@ import { APP_CONFIG, type AppConfig } from '../config';
 import { AuthService } from './auth.service';
 
 /**
- * Sign-in with Google, Facebook and Zalo (OAuth 2.0 authorization code flow, PKCE where supported).
+ * Sign-in with Google, Facebook, X and Zalo (OAuth 2.0 authorization code flow, PKCE where supported).
  * The browser only ever sees the provider's consent page and our own redirects; tokens stay on the server.
  */
-export type ProviderId = 'google' | 'facebook' | 'zalo';
-export const PROVIDERS: ProviderId[] = ['google', 'facebook', 'zalo'];
+export type ProviderId = 'google' | 'facebook' | 'x' | 'zalo';
+export const PROVIDERS: ProviderId[] = ['google', 'facebook', 'x', 'zalo'];
 
 export interface Profile { id: string; email: string | null; emailVerified: boolean; name: string | null }
 export class OAuthError extends Error {}
@@ -27,7 +27,12 @@ export class OAuthService {
 
   private creds(p: ProviderId): { id: string; secret: string } | null {
     const c = this.cfg;
-    const [id, secret] = p === 'google' ? [c.GOOGLE_CLIENT_ID, c.GOOGLE_CLIENT_SECRET] : p === 'facebook' ? [c.FACEBOOK_APP_ID, c.FACEBOOK_APP_SECRET] : [c.ZALO_APP_ID, c.ZALO_APP_SECRET];
+    const [id, secret] = {
+      google: [c.GOOGLE_CLIENT_ID, c.GOOGLE_CLIENT_SECRET],
+      facebook: [c.FACEBOOK_APP_ID, c.FACEBOOK_APP_SECRET],
+      x: [c.X_CLIENT_ID, c.X_CLIENT_SECRET],
+      zalo: [c.ZALO_APP_ID, c.ZALO_APP_SECRET],
+    }[p];
     return id && secret ? { id, secret } : null;
   }
   enabled(): ProviderId[] { return PROVIDERS.filter((p) => this.creds(p)); }
@@ -53,6 +58,9 @@ export class OAuthService {
     } else if (p === 'facebook') {
       url = new URL(`https://www.facebook.com/${FB}/dialog/oauth`);
       url.search = new URLSearchParams({ client_id: c.id, redirect_uri: redirect, response_type: 'code', scope: 'public_profile,email', state }).toString();
+    } else if (p === 'x') {
+      url = new URL('https://x.com/i/oauth2/authorize');
+      url.search = new URLSearchParams({ client_id: c.id, redirect_uri: redirect, response_type: 'code', scope: 'users.read tweet.read', state, code_challenge: challenge, code_challenge_method: 'S256' }).toString();
     } else {
       url = new URL('https://oauth.zaloapp.com/v4/permission');
       url.search = new URLSearchParams({ app_id: c.id, redirect_uri: redirect, code_challenge: challenge, state }).toString();
@@ -103,6 +111,17 @@ export class OAuthService {
       if (typeof u.id !== 'string') throw new OAuthError('provider_error');
       // Facebook does not say whether an email is verified, so it is never used to join an existing account.
       return { id: u.id, email: typeof u.email === 'string' ? u.email.toLowerCase() : null, emailVerified: false, name: typeof u.name === 'string' ? u.name : null };
+    }
+    if (p === 'x') {
+      const basic = Buffer.from(`${encodeURIComponent(c.id)}:${encodeURIComponent(c.secret)}`).toString('base64');
+      const tok = await this.json(await fetch('https://api.x.com/2/oauth2/token', {
+        method: 'POST', signal: timeout, headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: `Basic ${basic}` },
+        body: new URLSearchParams({ code, grant_type: 'authorization_code', redirect_uri: redirect, code_verifier: verifier }),
+      }));
+      const { data } = (await this.json(await fetch('https://api.x.com/2/users/me', { signal: timeout, headers: { Authorization: `Bearer ${String(tok.access_token)}` } }))) as { data?: { id?: unknown; name?: unknown } };
+      if (typeof data?.id !== 'string') throw new OAuthError('provider_error');
+      // The email address needs an extra scope and app setting at X, so it is not requested.
+      return { id: data.id, email: null, emailVerified: false, name: typeof data.name === 'string' ? data.name : null };
     }
     const tok = await this.json(await fetch('https://oauth.zaloapp.com/v4/access_token', {
       method: 'POST', signal: timeout, headers: { 'Content-Type': 'application/x-www-form-urlencoded', secret_key: c.secret },

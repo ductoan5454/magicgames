@@ -36,7 +36,7 @@ Role management UI (owner decided: single admin for now) · category/tag CRUD ·
 
 ## Blocked (needs owner)
 - Production server access, domains (site + separate game host), TLS.
-- SMTP provider, Google / Facebook / Zalo app credentials and a domain (social sign-in is built, docs/SOCIAL-LOGIN.md), legal review, ad accounts.
+- SMTP provider, Google / Facebook / X / Zalo app credentials (social sign-in is built, docs/SOCIAL-LOGIN.md), legal review, ad accounts.
 
 ## Known issues
 - API image 771 MB (Prisma CLI) – slim it.

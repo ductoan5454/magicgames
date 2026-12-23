@@ -118,7 +118,7 @@ export class AuthController {
     return r;
   }
 
-  /* ----- Sign-in with Google, Facebook, Zalo ----- */
+  /* ----- Sign-in with Google, Facebook, X, Zalo ----- */
 
   /** Providers that are configured on this server; the website shows a button for each. */
   @Get('oauth/providers')

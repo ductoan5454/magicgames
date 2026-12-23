@@ -1,4 +1,4 @@
-/** Sign-in with Google / Facebook / Zalo, with the providers' HTTP endpoints stubbed. */
+/** Sign-in with Google / Facebook / X, with the providers' HTTP endpoints stubbed. */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -20,7 +20,7 @@ const realFetch = globalThis.fetch;
 beforeAll(async () => {
   const cfg = loadConfig({
     ...process.env, NODE_ENV: 'test', DATABASE_URL: DB, WEB_ORIGINS: SITE, SWAGGER_ENABLED: 'false', MFA_ENCRYPTION_KEY: 'test-only-mfa-key-0123456789abcdef0123',
-    GOOGLE_CLIENT_ID: 'gid', GOOGLE_CLIENT_SECRET: 'gsecret', FACEBOOK_APP_ID: 'fid', FACEBOOK_APP_SECRET: 'fsecret',
+    GOOGLE_CLIENT_ID: 'gid', GOOGLE_CLIENT_SECRET: 'gsecret', FACEBOOK_APP_ID: 'fid', FACEBOOK_APP_SECRET: 'fsecret', X_CLIENT_ID: 'xid', X_CLIENT_SECRET: 'xsecret',
   });
   app = await createApp(cfg, new JsonLogger('error'));
   await app.init();
@@ -37,6 +37,13 @@ beforeAll(async () => {
     if (url.startsWith('https://openidconnect.googleapis.com/')) return ok(profile);
     if (url.startsWith('https://graph.facebook.com/v25.0/oauth/access_token')) return ok({ access_token: 'fat' });
     if (url.startsWith('https://graph.facebook.com/v25.0/me')) return ok(profile);
+    if (url === 'https://api.x.com/2/oauth2/token') {
+      const body = new URLSearchParams(String(init?.body));
+      const auth = new Headers(init?.headers).get('authorization');
+      if (body.get('code') !== 'good' || !body.get('code_verifier') || body.get('redirect_uri') !== `${SITE}/api/v1/auth/oauth/x/callback` || auth !== `Basic ${Buffer.from('xid:xsecret').toString('base64')}`) return new Response('{"error":"invalid_request"}', { status: 400 });
+      return ok({ access_token: 'xat' });
+    }
+    if (url === 'https://api.x.com/2/users/me' && new Headers(init?.headers).get('authorization') === 'Bearer xat') return ok(profile);
     return realFetch(input, init);
   });
 });
@@ -57,7 +64,7 @@ describe('social sign-in', () => {
 
   it('lists only configured providers', async () => {
     const r = await request(app.getHttpServer()).get('/v1/auth/oauth/providers').expect(200);
-    expect(r.body.providers).toEqual(['google', 'facebook']);
+    expect(r.body.providers).toEqual(['google', 'facebook', 'x']);
     await request(app.getHttpServer()).get('/v1/auth/oauth/zalo/start').expect(404);
   });
 
@@ -100,6 +107,19 @@ describe('social sign-in', () => {
     const u = (await agent.get('/v1/auth/session')).body.user;
     expect(u.email).toBe('facebook-fb-77@oauth.invalid');
     expect(u.displayName).toBe('Player fb-77');
+  });
+
+  it('signs in with X using PKCE and a confidential client', async () => {
+    profile = { data: { id: '2244994945', name: 'X Player', username: 'xplayer' } };
+    const { agent, start, location } = await flow('x');
+    expect(start.origin + start.pathname).toBe('https://x.com/i/oauth2/authorize');
+    expect(start.searchParams.get('scope')).toBe('users.read tweet.read');
+    expect(start.searchParams.get('code_challenge_method')).toBe('S256');
+    expect(location).toContain('oauth=ok');
+    expect((await agent.get('/v1/auth/session')).body.user).toMatchObject({ email: 'x-2244994945@oauth.invalid', displayName: 'X Player' });
+    expect((await flow('x', 'bad')).location).toContain('oauth_error=provider_error');
+    profile = { errors: [{ title: 'Forbidden' }] };
+    expect((await flow('x')).location).toContain('oauth_error=provider_error');
   });
 
   it('rejects a forged state, a failed code exchange and a cancelled consent', async () => {

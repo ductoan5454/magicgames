@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Sign in with X
+- X joins Google, Facebook and Zalo as a sign-in provider (`X_CLIENT_ID`, `X_CLIENT_SECRET`). `scripts/set-social-login.sh` saves provider keys on the server without showing the secret. The privacy policy describes social sign-in.
 ## Unreleased – SEO launch pass for the real domain
 - PNG share images for the site and every game, snippet-sized titles and descriptions, written introductions for 23 categories (English and Vietnamese), category structured data, home page text and FAQ, icons and web manifest, `www` redirect, optional Search Console/Bing tokens (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`).
 - Categories with fewer than 3 games are `noindex,follow` and out of the sitemap; Popular, New, Originals and About are in it.

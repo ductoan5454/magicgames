@@ -39,6 +39,8 @@ const EnvSchema = z.object({
   GOOGLE_CLIENT_SECRET: optional,
   FACEBOOK_APP_ID: optional,
   FACEBOOK_APP_SECRET: optional,
+  X_CLIENT_ID: optional,
+  X_CLIENT_SECRET: optional,
   ZALO_APP_ID: optional,
   ZALO_APP_SECRET: optional,
   REQUIRE_STAFF_MFA: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
