@@ -1,0 +1,53 @@
+{
+  "slug": "emberwren",
+  "title": "Emberwren Story RPG Adventure",
+  "version": "1.0.0",
+  "shortDescription": "Carry the last ember through a ten-year winter. Explore, fight or befriend frozen spirits, and choose how the story ends.",
+  "description": "It has been winter for ten years, and the last fire in the village is going out. Then the ember wakes up, and it is a talking fox. Emberwren is a story RPG about Wren, a young lamplighter who walks through the Whisperwood, round Glass Lake and up the Winter Spire to face the Winter Queen. Talk to villagers, find lost memories in the ice and light the old hearths to bring spring back to each land. Battles are turn based with simple timing: tap when the ring closes to hit harder or dodge. You can strike frozen spirits or warm them until they thaw, and the friends you make open a different ending. Three endings, and your progress is saved on your device.",
+  "howToPlay": [
+    "Drag or use the arrow keys to walk. Tap the yellow label or press Space to talk, light or look.",
+    "In battle choose Strike, Warm, Flare or Mend, then tap when the ring closes.",
+    "Tap in time on the red ring to dodge an attack.",
+    "Light the hearth in each land to open the way on."
+  ],
+  "controls": {
+    "touch": "Drag to walk, tap to act",
+    "mouse": "Drag to walk, click to act",
+    "keyboard": "Arrow keys or WASD to walk, Space to act"
+  },
+  "tips": [
+    "Warming takes longer than striking, but a thawing foe hits softer.",
+    "Warm both guardians and a third choice appears at the end.",
+    "Look for glowing shards. Each memory explains the story and adds health."
+  ],
+  "features": [
+    "Four lands that turn from winter to spring",
+    "Turn-based battles with timing",
+    "Fight or befriend every foe",
+    "Three endings, English and Vietnamese"
+  ],
+  "categories": [
+    "rpg",
+    "adventure",
+    "action",
+    "2d-games"
+  ],
+  "tags": [
+    "story",
+    "rpg",
+    "adventure",
+    "turn based",
+    "fox",
+    "winter",
+    "choices"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EA580C",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
