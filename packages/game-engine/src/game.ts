@@ -121,17 +121,17 @@ export class Game {
       if (e.pointerType !== 'mouse') {
         this.longTimer = setTimeout(() => {
           this.longFired = true;
-          this.scene.onPointer?.({ ...p, kind: 'long', button: 0, pointerType: e.pointerType });
+          this.scene.onPointer?.({ ...p, kind: 'long', button: 0, pointerType: e.pointerType, pointerId: e.pointerId });
         }, 450);
       }
-      this.scene.onPointer?.({ ...p, kind: 'down', button: e.button, pointerType: e.pointerType });
+      this.scene.onPointer?.({ ...p, kind: 'down', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
     });
     this.canvas.addEventListener('pointermove', (e) => {
       const p = this.toLogical(e.clientX, e.clientY);
       if (this.pointerStart && Math.hypot(p.x - this.pointerStart.x, p.y - this.pointerStart.y) > 12 && this.longTimer) {
         clearTimeout(this.longTimer); this.longTimer = null;
       }
-      if (!this.paused) this.scene.onPointer?.({ ...p, kind: 'move', button: e.button, pointerType: e.pointerType });
+      if (!this.paused) this.scene.onPointer?.({ ...p, kind: 'move', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
     });
     const up = (e: PointerEvent) => {
       if (this.longTimer) { clearTimeout(this.longTimer); this.longTimer = null; }
@@ -141,10 +141,10 @@ export class Game {
       if (!this.paused && start && !this.longFired) {
         const dir = swipeDirection(p.x - start.x, p.y - start.y, 28);
         if (dir && performance.now() - start.t < 600) this.scene.onDirection?.(dir);
-        this.scene.onPointer?.({ ...p, kind: 'up', button: e.button, pointerType: e.pointerType });
+        this.scene.onPointer?.({ ...p, kind: 'up', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
       }
       // 'release' always follows, even after a long press or a cancel, so hold/drag controls never get stuck.
-      this.scene.onPointer?.({ ...p, kind: 'release', button: e.button, pointerType: e.pointerType });
+      this.scene.onPointer?.({ ...p, kind: 'release', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
     };
     this.canvas.addEventListener('pointerup', up);
     this.canvas.addEventListener('pointercancel', up);

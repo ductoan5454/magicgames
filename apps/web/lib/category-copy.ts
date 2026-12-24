@@ -67,8 +67,8 @@ const COPY: Record<string, { en: string; vi: string }> = {
     vi: 'Nhóm game giải đố lớn nhất trên Magic Games: gộp số kiểu 2048, sudoku, xếp màu nước, xếp khối, xoay ống nước, ghép hình, giải cứu bãi đỗ xe, đố chữ và nhiều game khác. Nhiều game có gợi ý hoặc hoàn tác để bạn không bị kẹt lâu ở một màn.',
   },
   racing: {
-    en: 'Take the wheel in the browser: slide through neon circuits against rival cars, push a futuristic ship to its limits or keep a bouncy car upright over endless hills. Play with the keyboard on a computer or with touch on a phone where supported.',
-    vi: 'Cầm lái ngay trên trình duyệt: ôm cua trên đường đua neon với xe đối thủ, điều khiển phi thuyền tốc độ cao hoặc giữ chiếc xe nhún nhảy không lật trên những ngọn đồi vô tận. Chơi bằng bàn phím trên máy tính, hoặc cảm ứng ở những game có hỗ trợ.',
+    en: 'Take the wheel in the browser: drift 3D karts for nitro, throw snacks at rivals in an item race, slide through neon circuits, push a futuristic ship to its limits or keep a bouncy car upright over endless hills. Play with the keyboard on a computer or with touch on a phone where supported.',
+    vi: 'Cầm lái ngay trên trình duyệt: drift xe kart 3D để tích nitro, đua đạo cụ với đối thủ, ôm cua trên đường đua neon, điều khiển phi thuyền tốc độ cao hoặc giữ chiếc xe nhún nhảy không lật trên những ngọn đồi vô tận. Chơi bằng bàn phím trên máy tính, hoặc cảm ứng ở những game có hỗ trợ.',
   },
   shooting: {
     en: 'Aim carefully or react quickly. Defend your starfighter against waves of raiders, read the wind in an archery duel or hold your breath for a perfect bullseye. No blood and no complicated controls, just good aim.',

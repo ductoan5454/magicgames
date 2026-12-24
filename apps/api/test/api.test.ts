@@ -114,8 +114,10 @@ describe('translated content', () => {
     expect(vi.body.howToPlay.length).toBeGreaterThan(0);
     expect(vi.body.title).toBe(en.body.title);
     const list = await http.get('/v1/games?limit=60').set('X-MG-Locale', 'vi').expect(200);
-    const card = list.body.items.find((g: { slug: string }) => g.slug === 'glow-serpent');
-    expect(card.shortDescription).toBe(vi.body.shortDescription);
+    // Any listed game will do: which ones are on the first page changes as games are added.
+    const card = list.body.items[0], [cardEn, cardVi] = await Promise.all(['en', 'vi'].map(async (l) => (await http.get(`/v1/games/${card.slug}?locale=${l}`).expect(200)).body));
+    expect(card.shortDescription).toBe(cardVi.shortDescription);
+    expect(card.shortDescription).not.toBe(cardEn.shortDescription);
     const unknown = await http.get('/v1/games/glow-serpent?locale=xx').expect(200);
     expect(unknown.body.contentLocale).toBe('en');
   });
