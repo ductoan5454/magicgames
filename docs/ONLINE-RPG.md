@@ -1,0 +1,39 @@
+# Online RPG: Tro Bạc
+
+Closed test only. Do not open it to the public before the G1 licence question is settled (see the plan document).
+
+## Parts
+| Part | Where |
+|---|---|
+| Rules, protocol, browser mirror | `packages/tro-bac` |
+| Server | `apps/realtime` |
+| Browser game (solo `main.ts`, online `online.ts`) | `games/originals/prototypes/tro-bac` |
+| Setup for its own machine | `infrastructure/realtime` |
+
+## Run locally
+```
+pnpm --filter @magic-games/realtime build
+cd apps/realtime
+DATABASE_URL=postgres://… REALTIME_TOKEN_SECRET=$(openssl rand -hex 32) REALTIME_ORIGINS=http://localhost:4200 \
+REALTIME_INVITE_CODE=… PUBLIC_DIR=dist/public node dist/server.mjs
+```
+Tests: `pnpm --filter @magic-games/tro-bac --filter @magic-games/realtime test`. Set `REALTIME_TEST_DATABASE_URL` (name must contain "test") to include PostgreSQL.
+
+## Set up the game machine
+1. Install Docker and nginx. Open only ports 80, 443 and SSH. Point the game's subdomain at the machine.
+2. In `infrastructure/realtime`: `cp .env.example .env`, fill it in, run `./deploy.sh`.
+3. Install `nginx.conf.template` as its first line says, then add HTTPS with certbot.
+4. Add `backup.sh` to cron, copy the dumps to another machine, and run `./restore.sh --verify <file>` once.
+
+Changing the invitation code: edit `.env`, run `./deploy.sh`. Blocking a player: `UPDATE trobac_accounts SET blocked = true WHERE name_key = '…'` (takes effect at the next sign-in or reconnect after leaving).
+
+## Load test
+`node apps/realtime/build.mjs --load`, then run `dist/load.mjs` against a throwaway server and database (it creates accounts; needs `TRUST_PROXY=true`).
+
+Measured 25 Dec 2026 on a 4-core cloud machine, server, database and 300 simulated players together, for 40 s:
+300 of 300 joined, 10 channels, 52% of one core, 150 MB memory, no late steps, answers 0.6 ms median and 18 ms p99, 10 KB/s per player (25 Mbit/s upload in all). Network distance was zero; measure again on the real machine.
+
+## Known gaps
+- No link to Magic Games accounts yet, no password reset, no word filter, reports or mute.
+- Shared progress and parties are lost on restart.
+- One class, five areas, one boss.
