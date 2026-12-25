@@ -1,0 +1,89 @@
+{
+  "o-an-quan": {
+    "anchor": "Ô ăn quan online",
+    "sections": [
+      { "h": "Bàn cờ ô ăn quan gồm những gì?", "p": ["Bàn chơi là một hình chữ nhật chia thành 10 ô vuông, mỗi bên 5 ô, gọi là ô dân. Hai đầu bàn có hai ô hình bán nguyệt gọi là ô quan. Lúc bắt đầu, mỗi ô dân có 5 quân dân, mỗi ô quan có 1 viên quan. Cả bàn có 50 quân dân và 2 quan, tổng cộng 70 điểm."], "list": ["Quân dân: 1 điểm mỗi quân.", "Quan: 10 điểm mỗi viên.", "Mỗi người chỉ được bốc quân ở 5 ô dân bên mình, không được bốc ở ô quan."] },
+      { "h": "Luật rải quân và ăn quân, giải thích từng bước", "steps": ["Chọn một ô dân bên mình còn quân, bốc hết quân trong ô lên tay.", "Chọn hướng trái hoặc phải, rải lần lượt mỗi ô một quân, kể cả ô quan.", "Rải xong mà ô kế tiếp còn quân dân thì bốc hết ô đó lên và rải tiếp theo cùng hướng.", "Nếu ô kế tiếp trống và ô sau nó có quân, bạn ăn toàn bộ quân ở ô sau đó. Cứ một ô trống rồi tới một ô có quân thì được ăn tiếp.", "Nếu ô kế tiếp là ô quan còn quân, hoặc có hai ô trống liền nhau, bạn hết lượt.", "Khi cả hai ô quan đều trống thì hết ván. Quân dân còn lại ở bên nào thuộc về người bên đó, rồi hai người cộng điểm."] },
+      { "h": "Nước đi đầu tiên ăn được quan ngay", "p": ["Với luật trong game này, người đi trước có thể ăn quan ngay ở nước đầu. Hãy bốc ô dân ngoài cùng bên trái và rải sang trái. Quân cuối rơi ở hàng đối diện, bạn bốc tiếp 5 quân ở ô kế bên và rải một vòng về bên mình. Lúc này ô bạn vừa bốc đang trống, và ngay sau nó là ô quan có 1 quan với 1 dân. Bạn ăn cả ô, được 11 điểm.", "Làm đối xứng ở bên phải cũng được: bốc ô ngoài cùng bên phải rồi rải sang phải. Các nước mở đầu còn lại chỉ ăn được 6 điểm."] },
+      { "h": "Chiến thuật thắng ô ăn quan", "list": ["Trước khi bốc, đếm xem quân cuối rơi ở đâu. Bạn muốn ô kế tiếp là ô trống và ô sau nữa có nhiều quân.", "Nhìn cả lượt của đối thủ. Nếu một ô trống nằm ngay trước ô đầy của bạn, hãy rải thêm quân vào ô trống đó.", "Khi đang dẫn điểm, nên tìm cách ăn nốt ô quan còn lại để kết thúc ván sớm.", "Giữ vài quân ở ô dân bên mình. Nếu cả 5 ô trống khi tới lượt, bạn phải lấy 5 quân đã ăn ra rải lại, tức là mất 5 điểm đang cầm."] },
+      { "h": "Mỗi nơi chơi một khác", "p": ["Ô ăn quan được truyền miệng nên mỗi vùng có vài luật riêng. Có nơi không cho ăn quan non, tức là ô quan còn ít quân dân thì chưa được ăn. Trong game này quan nào cũng ăn được. Có nơi cho vay quân khi không đủ 5 quân để rải lại; game này cũng cho vay của đối thủ và tự trả lại khi hết ván."] }
+    ],
+    "related": ["ludo-quest", "caro-five", "co-tuong"]
+  },
+  "caro-five": {
+    "anchor": "Cờ caro online",
+    "sections": [
+      { "h": "Luật cờ caro Việt Nam", "p": ["Hai người lần lượt đánh X và O vào bàn 15×15. Ai có 5 quân liền nhau theo hàng ngang, dọc hoặc chéo trước thì thắng. Người Việt thường chơi thêm luật chặn 2 đầu: đúng 5 quân mà bị đối thủ chặn cả hai đầu thì chưa thắng. Trong game bạn bật hoặc tắt luật này bằng một nút."], "list": ["Đúng 5 quân, còn trống ít nhất một đầu: thắng.", "Đúng 5 quân, bị chặn cả hai đầu: chưa thắng khi bật luật chặn.", "6 quân trở lên liền nhau: vẫn tính thắng.", "Bàn cờ kín mà chưa ai thắng: hoà."] },
+      { "h": "Các thế cờ caro cần nhớ", "list": ["Ba trống: 3 quân liền nhau, hai đầu đều trống. Đối thủ phải chặn ngay, nếu không bạn sẽ có bốn trống.", "Bốn trống: 4 quân liền nhau, hai đầu đều trống. Đối thủ chỉ chặn được một đầu nên bạn gần như chắc thắng.", "Nước đôi 3 và 3: một quân tạo ra hai đường ba trống cùng lúc.", "Nước đôi 4 và 3: một quân tạo ra đường bốn và đường ba trống. Đối thủ phải chặn đường bốn, bạn kéo dài đường ba thành bốn trống."] },
+      { "h": "Cách đánh cờ caro dễ thắng", "steps": ["Đi trước thì đánh vào giữa bàn, nơi có nhiều hướng phát triển nhất.", "Mấy nước đầu nên đặt quân chéo nhau thay vì thẳng hàng. Hình chéo tạo được nhiều đường cùng lúc và khó bị chặn hết.", "Trước mỗi nước, xem đối thủ có ba trống hay bốn quân không. Có thì chặn trước.", "Khi phải chặn, chọn ô vừa chặn vừa nối thêm quân của mình.", "Giữ sẵn một đường bốn chưa dùng. Nó buộc đối thủ phải chặn đúng lúc bạn cần thêm một nhịp."] },
+      { "h": "Luyện cờ caro với máy", "p": ["Bắt đầu ở cấp Dễ để quen nhìn đường ba và đường bốn. Khi thắng đều, chuyển sang Thường rồi Khó. Ở chế độ đấu với máy, nút Đi lại lùi cả nước của bạn và của máy, nên bạn thử lại được chỗ vừa sai. Thua một ván, hãy lùi vài nước và tìm xem mình bỏ sót đường nào."] }
+    ],
+    "related": ["tic-tac-glow", "co-tuong", "o-an-quan"]
+  },
+  "ludo-quest": {
+    "anchor": "Cờ cá ngựa online",
+    "sections": [
+      { "h": "Luật chơi cờ cá ngựa trong game", "steps": ["Mỗi người có 4 quân ở trong chuồng. Gieo được 6 thì được đưa một quân ra ô xuất phát.", "Quân chạy quanh bàn theo số vừa gieo. Đi hết một vòng thì rẽ vào cột màu của mình.", "Dừng đúng ô có quân đối thủ thì đá quân đó về chuồng, trừ khi nó đang đứng ở ô ngôi sao.", "Muốn về đích phải gieo đúng số bước còn lại. Ai đưa đủ 4 quân về đích trước thì thắng."] },
+      { "h": "Khi nào được gieo thêm lượt?", "list": ["Gieo được 6.", "Đá được quân của đối thủ.", "Đưa được một quân về đích.", "Lưu ý: gieo ra 6 ba lần liên tiếp thì mất lượt."] },
+      { "h": "Khác gì với bàn cờ cá ngựa ở nhà?", "p": ["Game này theo luật Ludo quốc tế, gần giống cờ cá ngựa Việt Nam nhưng có vài điểm khác. Nhiều gia đình cho ra quân khi gieo được 1 hoặc 6, còn ở đây chỉ có 6. Bàn cờ giấy ở Việt Nam thường không có ô an toàn, còn ở đây có 8 ô không ai đá được bạn. Cột về đích cũng khác: bạn không phải leo từng bậc 1 đến 6 mà chỉ cần gieo đúng số bước còn lại."] },
+      { "h": "Mẹo chơi cờ cá ngựa nhanh thắng", "list": ["Gieo được 6 lúc đầu thì ưu tiên ra quân. Có hai, ba quân trên đường thì lần gieo nào cũng có nước đi tốt.", "Quân đang đứng trước đối thủ từ 1 đến 6 ô là quân dễ bị đá. Hãy đi quân đó trước, hoặc đưa nó tới ô ngôi sao.", "Đá quân đã đi gần hết vòng lợi hơn nhiều so với đá quân mới ra chuồng.", "Quân vào cột màu của mình là an toàn. Đừng vội đi tiếp quân đó nếu quân khác đang gặp nguy hiểm."] },
+      { "h": "Chơi được mấy người?", "p": ["Mỗi ván có 2, 3 hoặc 4 bên. Bạn chơi một màu, các màu còn lại do máy điều khiển, nên không phải chờ ai mới bắt đầu được."] }
+    ],
+    "related": ["vine-ladders", "o-an-quan", "domino-duel"]
+  },
+  "word-guess": {
+    "anchor": "Đoán từ tiếng Việt mỗi ngày",
+    "sections": [
+      { "h": "Chơi đoán từ tiếng Việt không dấu thế nào?", "p": ["Đáp án là một tiếng có đúng 5 chữ cái khi viết không dấu. Ví dụ “người” thành nguoi, “thành” thành thanh. Vì bỏ dấu nên một đáp án có thể ứng với nhiều tiếng: thanh có thể là thanh, thành hay thạnh. Bạn chỉ cần đúng 5 chữ cái."] },
+      { "h": "Ví dụ đọc màu các ô", "p": ["Giả sử đáp án là nhanh và bạn đoán thang."], "list": ["T màu xám: từ không có chữ t.", "H màu xanh ngọc: chữ thứ hai đúng là h.", "A màu xanh ngọc: chữ thứ ba đúng là a.", "N màu xanh ngọc: chữ thứ tư đúng là n.", "G màu xám: từ không có chữ g. Vậy chữ cuối sau “an” rất có thể là h."] },
+      { "h": "Nên bắt đầu bằng từ nào?", "p": ["Tiếng Việt 5 chữ cái có quy luật khá rõ. Trong bộ từ của game, khoảng ba phần tư số từ có chữ n, hơn một nửa có h và u, và khoảng bốn trên mười từ kết thúc bằng ng. Những từ mở đầu như trung, thang hoặc khung kiểm tra được nhiều chữ hay gặp cùng lúc."] },
+      { "h": "Mẹo thu hẹp đáp án", "list": ["Thử phụ âm đầu ghép trước: th, kh, ch, ng, tr, nh. Phần lớn từ 5 chữ cái mở đầu bằng một trong số này.", "Biết từ kết thúc bằng ng hoặc nh là đã xong hai ô cuối.", "Lượt hai nên dùng từ gồm các chữ chưa thử, đừng vội lặp lại chữ đã có màu xám.", "Game nhận mọi tổ hợp 5 chữ cái, nên khi bí bạn có thể gõ một dãy chữ chỉ để thử."] },
+      { "h": "Từ của ngày và chế độ luyện tập", "p": ["Mỗi ngày mọi người chơi có chung một từ mới, đổi lúc nửa đêm theo giờ trên máy của bạn. Đoán đúng mỗi ngày thì chuỗi thắng tăng lên. Muốn chơi thêm thì chuyển sang Luyện tập, chế độ này không giới hạn số từ và có cả tiếng Anh."] }
+    ],
+    "related": ["picture-words", "word-hunt", "letter-wagons"]
+  },
+  "picture-words": {
+    "anchor": "Nhìn hình đoán chữ",
+    "sections": [
+      { "h": "Nhìn hình đoán chữ là chơi thế nào?", "p": ["Mỗi câu đố có 2 hoặc 3 hình đặt cạnh nhau. Bạn ghép nghĩa các hình để ra một từ, một cụm từ hoặc một câu thành ngữ. Ví dụ hình con ong cạnh hũ mật cho đáp án “mật ong”. Bên dưới là các ô chữ cái, bạn chạm từng chữ để điền vào ô trống."] },
+      { "h": "Bốn kiểu câu đố hay gặp", "list": ["Ghép thẳng: hai hình là hai phần của đáp án, như con gà và quả trứng thành “trứng gà”.", "Cùng một chủ đề: các hình đều gợi tới một dịp, như mặt trăng, bánh nướng và đèn lồng là “trung thu”.", "Nguyên nhân và kết quả: mưa rồi có “cầu vồng”.", "Thành ngữ, tục ngữ: các hình kể lại một câu quen thuộc, như giọt nước, thời gian và hòn đá là “nước chảy đá mòn”."] },
+      { "h": "Cách giải khi bị bí", "steps": ["Đếm ô trống trước. Khoảng cách giữa các ô cho biết đáp án có mấy tiếng và mỗi tiếng mấy chữ.", "Gọi tên từng hình bằng nhiều cách: heo hay lợn, tiền hay xu.", "Đảo thứ tự. Tiếng Việt thường để danh từ chính lên trước, nên hình đứng sau có khi lại đọc trước.", "Nhìn các chữ cái được cho. Có q thì gần như chắc có u, có g và h thì có thể là ng, nh hoặc gh.", "Vẫn bí thì dùng gợi ý để mở một chữ đúng, bị trừ 20 điểm, hoặc bỏ qua và quay lại sau."] },
+      { "h": "Chơi cùng cả nhà hoặc trong lớp", "p": ["Mở game trên máy tính hoặc máy chiếu rồi cho mọi người cùng đoán. Chia hai đội, đội nào nói đúng trước thì được điền đáp án. Trẻ nhỏ học được từ ghép và thành ngữ, người lớn thì ôn lại những câu lâu không dùng. Đáp án viết không dấu, nên sau mỗi câu bạn có thể đố thêm: từ này viết có dấu thế nào?"] },
+      { "h": "Có bộ câu đố tiếng Anh không?", "p": ["Có. Bộ tiếng Anh gồm các từ ghép như sunflower (sun và flower) hay starfish (star và fish), hợp để học từ vựng. Tiến độ và điểm được lưu trên máy của bạn."] }
+    ],
+    "related": ["word-guess", "word-hunt", "spot-five"]
+  },
+  "tower-time": {
+    "anchor": "Bé học xem đồng hồ",
+    "sections": [
+      { "h": "Dạy bé xem đồng hồ kim theo 4 bước", "steps": ["Giờ đúng: kim dài chỉ số 12, bé chỉ cần đọc số mà kim ngắn chỉ vào.", "Giờ rưỡi: kim dài chỉ số 6, kim ngắn nằm giữa hai số. Bé đọc số nhỏ hơn rồi thêm “rưỡi”.", "Mỗi 15 phút: kim dài chỉ số 3 là 15 phút, chỉ số 9 là 45 phút.", "Mỗi 5 phút: đếm 5, 10, 15… theo từng số lớn kim dài đi qua."], "p": ["Game chia bài đúng theo bốn bước này. Bé làm chắc một bước rồi mới sang bước sau."] },
+      { "h": "Bảng đổi số trên đồng hồ ra phút", "table": { "head": ["Kim dài chỉ số", "Số phút", "Ví dụ khi kim ngắn vừa qua số 7"], "rows": [["12", "0", "7 giờ"], ["1", "5", "7 giờ 5 phút"], ["2", "10", "7 giờ 10 phút"], ["3", "15", "7 giờ 15 phút"], ["4", "20", "7 giờ 20 phút"], ["5", "25", "7 giờ 25 phút"], ["6", "30", "7 giờ rưỡi"], ["7", "35", "7 giờ 35 phút"], ["8", "40", "7 giờ 40 phút"], ["9", "45", "7 giờ 45 phút"], ["10", "50", "7 giờ 50 phút"], ["11", "55", "7 giờ 55 phút"]] } },
+      { "h": "Những lỗi bé hay mắc", "list": ["Nhầm hai kim: nhắc bé kim ngắn chỉ giờ, kim dài chỉ phút. Trong game kim giờ màu đỏ, kim phút màu xanh.", "Đọc kim dài chỉ số 3 là “3 phút”: cho bé đếm 5, 10, 15 theo từng số.", "Lúc 7 giờ 55 đọc thành 8 giờ 55 vì kim ngắn đã gần số 8: hỏi bé “kim ngắn đã tới số 8 chưa?”."] },
+      { "h": "Vì sao nên cho bé tự vặn kim?", "p": ["Một nửa số câu trong game bắt bé tự vặn kim tới giờ cho sẵn. Khi kéo kim dài, kim ngắn cũng nhích theo như đồng hồ thật. Nhờ vậy bé tự thấy vì sao lúc giờ rưỡi kim ngắn lại nằm giữa hai số, điều rất khó giải thích bằng lời."] },
+      { "h": "Luyện thêm ở nhà", "list": ["Gắn giờ với việc hằng ngày: 7 giờ ăn sáng, 9 giờ tối đi ngủ.", "Hỏi bé mấy giờ khi đi ngang đồng hồ treo tường.", "Mỗi lần chỉ chơi khoảng 5 đến 10 phút, chơi đều nhiều ngày sẽ nhớ lâu hơn."] }
+    ],
+    "related": ["planet-sums", "market-day", "number-picnic"]
+  },
+  "letter-trace": {
+    "anchor": "Bé tập viết chữ cái tiếng Việt",
+    "sections": [
+      { "h": "Bảng 29 chữ cái tiếng Việt", "p": ["A, Ă, Â, B, C, D, Đ, E, Ê, G, H, I, K, L, M, N, O, Ô, Ơ, P, Q, R, S, T, U, Ư, V, X, Y.", "Bảng chữ cái tiếng Việt không có F, J, W, Z, nhưng có 7 chữ mà tiếng Anh không có: Ă, Â, Đ, Ê, Ô, Ơ, Ư. Trong game, 29 chữ được chia làm ba bài: A đến G, H đến P và Q đến Y."] },
+      { "h": "Thứ tự tập viết cho bé mới bắt đầu", "steps": ["Nét và hình: nét xiên, nét gấp khúc, làn sóng, hình tròn, hình vuông. Đây là các mảnh ghép của mọi chữ cái.", "Số 0 đến 9: ít nét, bé nhanh thấy mình làm được.", "Chữ nét thẳng như I, L, T, H, E.", "Chữ nét cong như C, O, S, G.", "Chữ có dấu phụ như Ă, Â, Đ, Ê, Ô, Ơ, Ư: viết chữ gốc trước, thêm dấu sau."] },
+      { "h": "Vì sao phải viết đúng thứ tự nét?", "p": ["Viết đúng thứ tự giúp tay đi liền mạch, sau này viết nhanh mà chữ vẫn đều. Sửa thói quen viết ngược khó hơn nhiều so với tập đúng từ đầu. Trong game, ngôi sao cho biết điểm đặt tay và mũi tên chỉ hướng đi, nên bé không phải đoán."] },
+      { "h": "Học chữ kèm hình và âm", "p": ["Viết xong nhiều chữ, game hiện hình và một từ bắt đầu bằng chữ đó: B với bò, C với cá, Ê với ếch, G với gà, V với voi. Bố mẹ có thể hỏi thêm: con còn biết từ nào bắt đầu bằng chữ này nữa không?"] },
+      { "h": "Từ màn hình sang giấy", "list": ["Dùng bút cảm ứng trên máy tính bảng nếu có, cảm giác gần với cầm bút hơn ngón tay.", "Sau mỗi chữ tô trên màn hình, cho bé viết lại một lần ra giấy.", "Mỗi buổi vài chữ là đủ. Game không tính giờ nên bé cứ viết chậm.", "Game dạy chữ in hoa. Khi vào lớp 1 bé sẽ học thêm chữ viết thường theo vở ô ly."] }
+    ],
+    "related": ["letter-wagons", "number-picnic", "tower-time"]
+  },
+  "eco-sort": {
+    "anchor": "Game phân loại rác cho bé",
+    "sections": [
+      { "h": "Bảng phân loại rác cho bé", "table": { "head": ["Nhóm rác", "Các món trong game", "Vì sao"], "rows": [["Tái chế", "Chai nhựa, lon nước, báo cũ, hộp các tông, lọ thuỷ tinh, vỏ hộp sữa", "Làm sạch rồi có thể làm thành đồ mới"], ["Thực phẩm", "Vỏ chuối, lõi táo, xương cá, vỏ trứng, rau héo, bánh mì cũ", "Có thể ủ thành phân bón cho cây"], ["Rác khác", "Khăn giấy bẩn, bàn chải cũ, vỏ kẹo, đĩa vỡ", "Khó tái chế và không ủ phân được"], ["Nguy hại", "Pin cũ, bóng đèn hỏng, bình xịt", "Có chất hoặc áp suất gây hại, cần thu gom riêng"]] } },
+      { "h": "Luật Việt Nam chia rác thế nào?", "p": ["Luật Bảo vệ môi trường 2020 chia rác sinh hoạt của gia đình thành ba nhóm: rác có thể tái sử dụng, tái chế; rác thực phẩm; và rác sinh hoạt khác. Game dùng ba nhóm này, rồi tách riêng thùng nguy hại để bé nhớ những món không được tự ý vứt. Mỗi địa phương có hướng dẫn riêng về túi và thùng, nên gia đình hãy xem thông báo nơi mình ở."] },
+      { "h": "Những món dễ nhầm", "list": ["Khăn giấy bẩn: là giấy nhưng không tái chế được, bỏ vào rác khác.", "Đĩa vỡ: đồ sứ không tái chế chung với chai lọ thuỷ tinh. Nhờ người lớn gói lại để không đứt tay.", "Vỏ hộp sữa: tráng sạch, để khô rồi mới bỏ vào thùng tái chế.", "Pin: nhỏ nhưng nguy hại, gom riêng rồi mang tới điểm thu hồi."] },
+      { "h": "Ba mức chơi theo độ tuổi", "list": ["2 thùng: tái chế và thực phẩm, hợp với bé mẫu giáo.", "3 thùng: thêm rác khác, hợp với học sinh đầu tiểu học.", "4 thùng: thêm rác nguy hại, cho bé đã quen."], "p": ["Mỗi lượt có 10 món. Sau mỗi câu đúng, game giải thích ngắn vì sao, và công viên xanh thêm một chút."] },
+      { "h": "Hoạt động tiếp theo ở nhà hoặc ở lớp", "steps": ["Chuẩn bị ba hộp giấy và cho bé tự vẽ nhãn từng nhóm.", "Sau bữa ăn, để bé phân loại rác trên bàn vào ba hộp.", "Mỗi lần bé bỏ đúng, hỏi “vì sao con bỏ vào đây?” để bé nói lại lý do.", "Cuối tuần cùng bé mang chai lọ, giấy báo tới nơi thu mua hoặc điểm tái chế."] }
+    ],
+    "related": ["market-day", "letter-trace", "robot-stars"]
+  }
+}
