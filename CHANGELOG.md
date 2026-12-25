@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Three deep Originals
+- Beaconfall Tactics (turn-based roguelike, 12 nights, exact forecast, 5 trials, daily run), Clockwork Echoes (40 time-rewind puzzles, each solved by an exhaustive search that also gives the true minimum) and Delta Lines (boat network with current and tides, 3 rivers, daily river). English and Vietnamese. Balance was tuned with the players in `bot.ts`; `clockwork-echoes/forge.ts` makes new levels.
 ## Unreleased – Tro Bạc online (closed test)
 - New realtime server `apps/realtime`: accounts by invitation code, saved characters, channels of 30, parties of 4, chat, reconnect; the server decides every result. Rules and protocol in `packages/tro-bac`. Setup for its own machine in `infrastructure/realtime`. ADR 0009, docs/ONLINE-RPG.md. Not part of the Magic Games site or its compose file.
 - `scripts/build-prototype.mjs` bundles a prototype into one HTML file; prototypes are never published by `games:build`.

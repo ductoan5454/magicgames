@@ -1,0 +1,54 @@
+{
+  "slug": "beaconfall-tactics",
+  "title": "Beaconfall Tactics Turn-Based Roguelike",
+  "version": "1.0.0",
+  "shortDescription": "Guard a beacon for twelve nights. Every enemy shows its next blow, so push, hook and twist them until they hit each other.",
+  "description": "Beaconfall Tactics is a turn-based tactics game with no hidden dice. You and a burning beacon stand on a small stone floor while shadows close in from all sides. Before they strike, every enemy shows exactly where its blow will land and how hard. The trick is that an attack belongs to the enemy that makes it: shove a raider one tile and it swings at its own friend, twist an archer and the arrow flies the other way, hook a boar over a pit and it is gone. You have three energy each turn, free undo, and a forecast that tells you the outcome before you commit. After each night you pick one of three rewards from ten skills, their upgrades and six charms, so no two runs play the same. Two bosses wait on nights six and twelve, and five trials raise the stakes for players who have seen the dawn.",
+  "howToPlay": [
+    "Red tiles are hit when you end your turn; the number is the damage.",
+    "Tap a blue-framed tile to walk. Each step costs one energy.",
+    "Tap an enemy to read its plan. Tap it again when you stand next to it to strike and push.",
+    "Pick a skill at the bottom, then tap a gold tile.",
+    "Keep both the hero and the beacon alive for twelve nights."
+  ],
+  "controls": {
+    "touch": "Tap tiles, enemies and skills",
+    "mouse": "Click tiles, enemies and skills",
+    "keyboard": "Arrows or WASD to step and strike, 1-5 for skills, Z to undo, Space to end the turn"
+  },
+  "tips": [
+    "An enemy that hits another enemy saves you a turn of work.",
+    "Pits remove any enemy that can be pushed and give double points.",
+    "Finish within seven turns, before reinforcements arrive."
+  ],
+  "features": [
+    "Open information: an exact forecast before you end a turn",
+    "Ten skills, upgrades and six charms",
+    "Eight enemy types including two bosses",
+    "Five extra trials and a daily run that is the same for everyone",
+    "Runs are saved, continue any time"
+  ],
+  "categories": [
+    "strategy",
+    "rpg",
+    "puzzle",
+    "brain-games"
+  ],
+  "tags": [
+    "tactics",
+    "turn-based",
+    "roguelike",
+    "skills",
+    "boss",
+    "daily"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#FF9A3D",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
