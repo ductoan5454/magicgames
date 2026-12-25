@@ -1,0 +1,29 @@
+{
+  "title": "Cầu Qua Suối – Xây cầu",
+  "shortDescription": "Dựng cầu bằng ván, gỗ, dây và thép rồi xem đoàn xe cùng chú voi có qua được không.",
+  "description": "Cầu Qua Suối cho bạn một con suối, một khoản ngân sách và một đoàn xe muốn sang bờ bên kia. Kéo các thanh từ khớp này sang khớp khác, bấm nút xanh rồi xem cầu có đứng vững không. Mỗi thanh chuyển dần từ xanh sang đỏ khi tải tăng lên, và màu vẫn được giữ lại sau khi thử, nên bạn thấy rõ chỗ nào cần gia cố, chỗ nào chỉ tốn tiền. Gỗ thì rẻ, dây dài nhưng chỉ chịu kéo, còn thép chắc gần gấp ba với giá cao hơn. Có con suối có tảng đá để tựa, có nơi có cột cao để treo cầu, có nơi phải chừa lối cho thuyền đi qua. Tất cả có ba mươi con suối ở ba vùng đất khác nhau. Cây cầu hoạt động giống hệt nhau trên mọi thiết bị, và mốc sao được lấy từ những cây cầu đứng vững thật, nên màn nào cũng đạt được ba sao. Bạn có đưa được chú voi qua suối với ít tiền hơn không?",
+  "howToPlay": [
+    "Chọn Mặt cầu rồi kéo từ mố này sang mố kia để làm đường đi.",
+    "Thêm gỗ, dây hoặc thép thành hình tam giác để đỡ cầu.",
+    "Bấm nút xanh cho đoàn xe chạy thử.",
+    "Nhìn màu: thanh đỏ cần gia cố, thanh xanh có thể đang thừa.",
+    "Càng ít tốn kém càng nhiều sao."
+  ],
+  "controls": {
+    "touch": "Kéo để xây, dùng hai ngón để phóng to và di chuyển",
+    "mouse": "Kéo để xây, nhấp chọn dụng cụ",
+    "keyboard": "1-4 chọn vật liệu, V dời, E gỡ, M đối xứng, Z lùi, Y tiến, phím cách để thử"
+  },
+  "tips": [
+    "Hình tam giác luôn cứng, hình vuông dễ sập.",
+    "Bật đối xứng để dựng hai nửa cầu cùng lúc.",
+    "Dây treo từ cột cao thường rẻ hơn gỗ chống từ dưới."
+  ],
+  "features": [
+    "Ba mươi con suối ở ba vùng đất",
+    "Màu tải trọng hiện ngay trên từng thanh",
+    "Có dây, thép, tảng đá và lối thuyền",
+    "Lùi, dời, đối xứng và cầu mẫu cho mọi màn",
+    "Kính lúp giúp xây dễ trên điện thoại"
+  ]
+}

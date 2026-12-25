@@ -1,0 +1,54 @@
+{
+  "slug": "creekspan",
+  "title": "Creekspan Bridge Builder",
+  "version": "1.0.0",
+  "shortDescription": "Build a bridge from road, wood, rope and steel, then watch carts and an elephant try to cross it.",
+  "description": "Creekspan gives you a gap, a budget and a small parade that wants to reach the other side. Drag beams from joint to joint, then press the green button and see whether your idea holds. Every beam changes from green to red as the load on it grows, and the colours stay after the test, so you can see exactly which part to strengthen and which part only costs money. Wood is cheap, rope is long but can only pull, and steel carries nearly three times as much for a higher price. Some rivers have rocks to lean on, some have tall posts for a hanging bridge, and some have a boat lane that must stay clear. There are thirty rivers in three landscapes. The bridges behave the same way on every device, and the star limits come from bridges that really hold, so three stars are always possible. Can you carry the elephant for less?",
+  "howToPlay": [
+    "Pick Road and drag from anchor to anchor to lay the way across.",
+    "Add wood, rope or steel in triangles to hold it up.",
+    "Press the green button to let the carts try your bridge.",
+    "Look at the colours: red beams need help, green ones may be too much.",
+    "Spend less to earn more stars."
+  ],
+  "controls": {
+    "touch": "Drag to build, two fingers to zoom and move the view",
+    "mouse": "Drag to build, click the tools",
+    "keyboard": "1-4 materials, V move, E erase, M mirror, Z undo, Y redo, Space to test"
+  },
+  "tips": [
+    "Triangles stay stiff, squares fold.",
+    "Use the mirror to build both halves at once.",
+    "Rope from a high post is often cheaper than wood from below."
+  ],
+  "features": [
+    "Thirty rivers in three landscapes",
+    "Live load colours on every beam",
+    "Rope, steel, rocks and boat lanes",
+    "Undo, move, mirror and an example for every river",
+    "Magnifying glass for building on a phone"
+  ],
+  "categories": [
+    "puzzle",
+    "physics",
+    "simulation",
+    "brain-games"
+  ],
+  "tags": [
+    "bridge",
+    "building",
+    "engineering",
+    "construction",
+    "levels",
+    "elephant"
+  ],
+  "accent": "#E8743B",
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}
