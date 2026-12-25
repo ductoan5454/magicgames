@@ -18,7 +18,7 @@
   ],
   "features": ["Endless vertical jumping, one-thumb controls", "Moving, crumbling and spring platforms", "Birds to dodge or stomp", "Sky that changes from day to night as you climb"],
   "categories": ["arcade", "casual", "endless-runner"],
-  "tags": ["jump", "doodle", "platform", "endless", "sky"],
+  "tags": ["jump", "bounce", "platform", "endless", "sky"],
   "orientation": "portrait",
   "mobileFriendly": true,
   "ageRating": "everyone",

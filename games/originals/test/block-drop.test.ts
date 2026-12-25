@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COLS, ROWS, cells, collides, createGame, hardDrop, holdPiece, lock, move, rotate, step } from '../src/block-drop/logic';
+import { COLS, ROWS, cells, collides, createGame, hardDrop, holdPiece, lock, move, rotate, shapeCells, step } from '../src/block-drop/logic';
 
 describe('block-drop', () => {
   it('deals every shape once per bag of seven', () => {
@@ -21,13 +21,19 @@ describe('block-drop', () => {
 
   it('clears a full row and scores it', () => {
     const s = createGame(1);
-    for (let x = 0; x < COLS; x++) s.board[(ROWS - 1) * COLS + x] = x < 6 || x > 9 ? 1 : 0;
-    s.cur = { k: 0, r: 0, x: 6, y: 10 }; // bar lying flat covers columns 6–9
+    for (let x = 0; x < COLS; x++) s.board[(ROWS - 1) * COLS + x] = x < 6 ? 1 : 0;
+    s.cur = { k: 0, r: 0, x: 6, y: 10 }; // rod lying flat covers columns 6–8
     const cleared = hardDrop(s);
     expect(cleared).toBe(1);
     expect(s.lines).toBe(1);
     expect(s.score).toBeGreaterThanOrEqual(100);
     expect(s.board.slice((ROWS - 1) * COLS).every((v) => v === 0)).toBe(true);
+  });
+
+  it('uses our own shapes and well, not the classic four-cell set', () => {
+    const sizes = [0, 1, 2, 3, 4, 5, 6].map((k) => shapeCells(k).length);
+    expect(sizes).not.toContain(4);
+    expect([COLS, ROWS]).not.toEqual([10, 20]);
   });
 
   it('hold swaps once per piece', () => {

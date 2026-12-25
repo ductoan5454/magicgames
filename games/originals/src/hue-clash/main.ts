@@ -6,23 +6,23 @@ const t = createI18n({
   en: { title: 'Hue Clash', how: 'Match the colour, number or symbol', how2: 'Be the first to play all your cards', play: 'Deal', you: 'You', pick: 'Pick a colour', draw: 'Draw', pass: 'Pass', last: 'Last card!', win: 'You win the round!', lose: '{p} wins the round', next: 'Next round', match: 'You won the match!', matchL: '{p} won the match', again: 'New match', your: 'Your turn', to: 'First to {n} points', skip: 'Skipped!', p1: 'Mochi', p2: 'Rex', p3: 'Luna' },
   vi: { title: 'Bài Đổi Màu', how: 'Đánh lá cùng màu, cùng số hoặc cùng ký hiệu', how2: 'Ai hết bài trước là thắng', play: 'Chia bài', you: 'Bạn', pick: 'Chọn màu', draw: 'Rút bài', pass: 'Bỏ lượt', last: 'Còn 1 lá!', win: 'Bạn thắng ván này!', lose: '{p} thắng ván này', next: 'Ván tiếp', match: 'Bạn thắng cả trận!', matchL: '{p} thắng cả trận', again: 'Trận mới', your: 'Lượt của bạn', to: 'Đủ {n} điểm là thắng trận', skip: 'Mất lượt!', p1: 'Mochi', p2: 'Rex', p3: 'Luna' },
 });
-const COL = ['#EF4444', '#F5B301', '#16A34A', '#2563EB', '#1E293B'], DARK = ['#991B1B', '#A16207', '#14532D', '#1E3A8A', '#0F172A'], CW = 92, CH = 136, GOAL = 300;
+const COL = ['#EC4899', '#F97316', '#0D9488', '#7C3AED', '#334155'], DARK = ['#9D174D', '#9A3412', '#134E4A', '#4C1D95', '#0F172A'], CW = 92, CH = 136, GOAL = 300;
 type Ctx = CanvasRenderingContext2D;
 function symbol(ctx: Ctx, c: Card, x: number, y: number, s: number, color: string): void {
   if (typeof c.k === 'number') { text(ctx, String(c.k), x, y + s * 0.04, s, color, 'center', 900); return; }
-  if (c.k === 'plus2' || c.k === 'wild4') { text(ctx, c.k === 'plus2' ? '+2' : '+4', x, y + s * 0.04, s * 0.78, color, 'center', 900); return; }
+  if (c.k === 'plus2' || c.k === 'wild3') { text(ctx, c.k === 'plus2' ? '+2' : '+3', x, y + s * 0.04, s * 0.78, color, 'center', 900); return; }
   ctx.save(); ctx.translate(x, y); ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = s * 0.12; ctx.lineCap = 'round';
   if (c.k === 'skip') { ctx.beginPath(); ctx.arc(0, 0, s * 0.34, 0, 7); ctx.moveTo(-s * 0.22, s * 0.22); ctx.lineTo(s * 0.22, -s * 0.22); ctx.stroke(); } else if (c.k === 'turn') for (const r of [0, Math.PI]) { ctx.save(); ctx.rotate(r); ctx.beginPath(); ctx.arc(0, 0, s * 0.3, -2.7, -0.5); ctx.stroke(); ctx.beginPath(); ctx.moveTo(s * 0.42, -s * 0.24); ctx.lineTo(s * 0.12, -s * 0.12); ctx.lineTo(s * 0.36, s * 0.08); ctx.fill(); ctx.restore(); } else COL.slice(0, 4).forEach((q, i) => { ctx.fillStyle = q; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, s * 0.42, i * Math.PI / 2, (i + 1) * Math.PI / 2); ctx.fill(); });
   ctx.restore();
 }
 function face(ctx: Ctx, c: Card, dim = false): void {
   ctx.fillStyle = 'rgba(0,0,0,0.28)'; roundRect(ctx, -CW / 2 + 2, -CH / 2 + 5, CW, CH, 14); ctx.fill();
-  ctx.fillStyle = '#fff'; roundRect(ctx, -CW / 2, -CH / 2, CW, CH, 14); ctx.fill();
-  const g = ctx.createLinearGradient(0, -CH / 2, 0, CH / 2); g.addColorStop(0, COL[c.c]!); g.addColorStop(1, DARK[c.c]!); ctx.fillStyle = g; roundRect(ctx, -CW / 2 + 6, -CH / 2 + 6, CW - 12, CH - 12, 10); ctx.fill();
+  ctx.fillStyle = '#0F172A'; roundRect(ctx, -CW / 2, -CH / 2, CW, CH, 14); ctx.fill();
+  const g = ctx.createLinearGradient(0, -CH / 2, 0, CH / 2); g.addColorStop(0, COL[c.c]!); g.addColorStop(1, DARK[c.c]!); ctx.fillStyle = g; roundRect(ctx, -CW / 2 + 3, -CH / 2 + 3, CW - 6, CH - 6, 12); ctx.fill();
   // Our own card face: a soft hexagon badge with a dotted trail behind it.
   ctx.fillStyle = 'rgba(255,255,255,0.22)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(CW / 2 - 16, -CH / 2 + 20 + i * 24, 3.5, 0, 7); ctx.arc(-CW / 2 + 16, CH / 2 - 20 - i * 24, 3.5, 0, 7); ctx.fill(); }
   ctx.fillStyle = ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.beginPath(); for (let i = 0; i < 6; i++) ctx.lineTo(Math.cos(i * Math.PI / 3 + Math.PI / 6) * 31, Math.sin(i * Math.PI / 3 + Math.PI / 6) * 36); ctx.closePath(); ctx.stroke(); ctx.fill();
-  if (c.k === 'wild4') { symbol(ctx, { ...c, k: 'wild' }, 0, 0, 74, '#fff'); label(ctx, '+4', 0, 2, 34); } else symbol(ctx, c, 0, 0, c.k === 'wild' ? 74 : 54, c.c === 4 ? '#1E293B' : COL[c.c]!);
+  if (c.k === 'wild3') { symbol(ctx, { ...c, k: 'wild' }, 0, 0, 74, '#fff'); label(ctx, '+3', 0, 2, 34); } else symbol(ctx, c, 0, 0, c.k === 'wild' ? 74 : 54, c.c === 4 ? '#1E293B' : COL[c.c]!);
   symbol(ctx, c, -CW / 2 + 19, -CH / 2 + 22, c.k === 'wild' ? 20 : 22, '#fff'); ctx.save(); ctx.rotate(Math.PI); symbol(ctx, c, -CW / 2 + 19, -CH / 2 + 22, c.k === 'wild' ? 20 : 22, '#fff'); ctx.restore();
   if (dim) { ctx.fillStyle = 'rgba(15,23,42,0.45)'; roundRect(ctx, -CW / 2, -CH / 2, CW, CH, 14); ctx.fill(); }
 }

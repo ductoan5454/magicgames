@@ -31,8 +31,8 @@ const COPY: Record<string, { en: string; vi: string }> = {
     vi: 'Game nhẹ nhàng, mở ra là chơi được ngay: bắn bong bóng, gộp hành tinh, xếp tháp, đưa khách lên xe, ném bowling hay mở tiệm bánh. Game tải nhanh, chơi tốt trên điện thoại và không bắt bạn cài đặt gì.',
   },
   'classic-games': {
-    en: 'The games everybody knows, rebuilt for the browser with clean graphics and touch controls: snake, minesweeper, falling blocks, brick breaker, solitaire, chess, dominoes, sea battle and darts. The rules are the ones you remember.',
-    vi: 'Những trò chơi ai cũng từng biết, làm mới với hình ảnh gọn đẹp và điều khiển cảm ứng: rắn săn mồi, dò mìn, xếp gạch, phá gạch, Solitaire, cờ vua, cờ tướng, bắn tàu, ô ăn quan. Luật chơi vẫn đúng như bạn nhớ.',
+    en: 'The games everybody knows, rebuilt for the browser with clean graphics and touch controls: snake, minesweeper, falling blocks, brick breaker, chess, dominoes, sea battle and darts. The rules are the ones you remember.',
+    vi: 'Những trò chơi ai cũng từng biết, làm mới với hình ảnh gọn đẹp và điều khiển cảm ứng: rắn săn mồi, dò mìn, xếp gạch, phá gạch, cờ vua, cờ tướng, bắn tàu, ô ăn quan. Luật chơi vẫn đúng như bạn nhớ.',
   },
   educational: {
     en: 'Learning that feels like play: count fruit with a rabbit, trace letters, spell words for a train, fly a rocket with mental maths, read a clock, pay at the market, plan a robot’s path and sort waste. Lessons are short, wrong answers can be tried again and there is no timer.',
@@ -44,7 +44,7 @@ const COPY: Record<string, { en: string; vi: string }> = {
   },
   family: {
     en: 'Games that children, parents and grandparents can enjoy together: Ludo, snakes-and-ladders style dice races, jigsaws, memory cards, dominoes, picture words and colouring by number. The rules are simple and the pace is gentle.',
-    vi: 'Game cho cả nhà cùng chơi: cờ cá ngựa, leo thang, ghép hình, lật thẻ trí nhớ, domino, đuổi hình bắt chữ và tô màu theo số. Luật đơn giản, nhịp chơi nhẹ nhàng, hợp với cả trẻ em lẫn người lớn tuổi.',
+    vi: 'Game cho cả nhà cùng chơi: cờ cá ngựa, leo thang, ghép hình, lật thẻ trí nhớ, domino, nhìn hình đoán chữ và tô màu theo số. Luật đơn giản, nhịp chơi nhẹ nhàng, hợp với cả trẻ em lẫn người lớn tuổi.',
   },
   'hyper-casual': {
     en: 'One tap, one goal, one more try. Hyper casual games take a single idea, such as swinging, stacking, colour matching or slicing, and make it surprisingly hard to stop. Perfect for a minute in a queue or on the bus.',
@@ -108,7 +108,7 @@ const COPY: Record<string, { en: string; vi: string }> = {
   },
   'word-games': {
     en: 'Guess the hidden five-letter word, search a letter grid or work out a phrase from pictures. Our word games come with both English and Vietnamese word sets, which makes them a pleasant way to practise a language.',
-    vi: 'Đoán từ bí ẩn trong sáu lượt, tìm từ trong bảng chữ hoặc đuổi hình bắt chữ. Các game chữ có cả bộ từ tiếng Việt và tiếng Anh, vừa chơi vừa ôn vốn từ.',
+    vi: 'Đoán từ bí ẩn trong sáu lượt, tìm từ trong bảng chữ hoặc nhìn hình đoán chữ. Các game chữ có cả bộ từ tiếng Việt và tiếng Anh, vừa chơi vừa ôn vốn từ.',
   },
 };
 

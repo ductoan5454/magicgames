@@ -1,19 +1,20 @@
 import { Game, createI18n, hit, overlay, palette, roundRect, text, type Button, type Direction, type Scene } from '@magic-games/game-engine';
 import { COLS, ROWS, cells, createGame, ghostY, gravity, hardDrop, holdPiece, move, rotate, shapeCells, softDrop, step, type DropState } from './logic';
 
-const W = 600, H = 800, CELL = 30, BX = 24, BY = 92;
+const W = 600, H = 800, CELL = 34, BX = 24, BY = 92;
 const t = createI18n({
-  en: { next: 'Next', hold: 'Hold', lines: 'Lines', help: '← → move · ↑ rotate · Space drop · C hold', helpTouch: 'Swipe or use the buttons below', combo: 'Combo ×{n}', clear: ['', 'Single', 'Double', 'Triple', 'Quad!'].join('|') },
-  vi: { next: 'Tiếp theo', hold: 'Giữ', lines: 'Hàng', help: '← → di chuyển · ↑ xoay · Space thả · C giữ', helpTouch: 'Vuốt hoặc dùng các nút bên dưới', combo: 'Combo ×{n}', clear: ['', '1 hàng', '2 hàng', '3 hàng', '4 hàng!'].join('|') },
+  en: { next: 'Next', hold: 'Hold', lines: 'Lines', help: '← → move · ↑ rotate · Space drop · C hold', helpTouch: 'Swipe or use the buttons below', combo: 'Combo ×{n}', clear: ['', 'Row clear', '2 rows!', '3 rows!'].join('|') },
+  vi: { next: 'Tiếp theo', hold: 'Giữ', lines: 'Hàng', help: '← → di chuyển · ↑ xoay · Space thả · C giữ', helpTouch: 'Vuốt hoặc dùng các nút bên dưới', combo: 'Combo ×{n}', clear: ['', '1 hàng', '2 hàng', '3 hàng!'].join('|') },
 });
 // Gem colours, one per shape.
 const GEMS = ['#22D3EE', '#FACC15', '#C084FC', '#4ADE80', '#F87171', '#60A5FA', '#FB923C'];
 
 function gem(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, c: string, alpha = 1) {
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = c; roundRect(ctx, x + 1, y + 1, s - 2, s - 2, s * 0.18); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.moveTo(x + 3, y + 3); ctx.lineTo(x + s - 3, y + 3); ctx.lineTo(x + s * 0.7, y + s * 0.3); ctx.lineTo(x + s * 0.3, y + s * 0.3); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.moveTo(x + 3, y + s - 3); ctx.lineTo(x + s - 3, y + s - 3); ctx.lineTo(x + s * 0.7, y + s * 0.7); ctx.lineTo(x + s * 0.3, y + s * 0.7); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s * 0.47, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s * 0.47, 0.35, 2.8); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.beginPath(); for (let i = 0; i < 6; i++) ctx.lineTo(x + s / 2 + Math.cos(i * Math.PI / 3) * s * 0.27, y + s / 2 + Math.sin(i * Math.PI / 3) * s * 0.27); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.beginPath(); ctx.arc(x + s * 0.34, y + s * 0.3, s * 0.08, 0, 7); ctx.fill();
   ctx.globalAlpha = 1;
 }
 
@@ -34,7 +35,7 @@ new Game({
       if (cleared) {
         flash = 1; flashText = t('clear').split('|')[cleared] ?? '';
         if (s.combo > 0) flashText += '  ' + t('combo', { n: s.combo });
-        game.sound.chord(cleared >= 4 ? [523, 659, 784, 1046] : [440 + cleared * 60, 660 + cleared * 60], 120);
+        game.sound.chord(cleared >= 3 ? [523, 659, 784, 1046] : [440 + cleared * 60, 660 + cleared * 60], 120);
       } else game.sound.tone(140, 50, 'triangle', 0.08);
       if (s.over && !ended) {
         ended = true; isBest = game.recordScore(s.score); game.sdk.gameOver(s.score);
@@ -123,8 +124,16 @@ new Game({
         for (let y = 1; y < ROWS; y++) { ctx.beginPath(); ctx.moveTo(BX, BY + y * CELL); ctx.lineTo(BX + COLS * CELL, BY + y * CELL); ctx.stroke(); }
         s.board.forEach((v, i) => { if (v) gem(ctx, BX + (i % COLS) * CELL, BY + Math.floor(i / COLS) * CELL, CELL, GEMS[v - 1]!); });
         if (!s.over) {
-          const gy = ghostY(s);
-          cells({ ...s.cur, y: gy }).forEach(([x, y]) => { if (y >= 0) { ctx.strokeStyle = GEMS[s.cur.k]!; ctx.globalAlpha = 0.5; ctx.lineWidth = 2; roundRect(ctx, BX + x * CELL + 3, BY + y * CELL + 3, CELL - 6, CELL - 6, 5); ctx.stroke(); ctx.globalAlpha = 1; } });
+          // Landing beam: soft light from each column of the piece down to where it will rest.
+          const drop = ghostY(s) - s.cur.y, low = new Map<number, number>();
+          cells(s.cur).forEach(([x, y]) => low.set(x, Math.max(low.get(x) ?? -9, y)));
+          low.forEach((y, x) => {
+            const y0 = BY + Math.max(0, y + 1) * CELL, y1 = BY + (y + drop + 1) * CELL;
+            if (y1 <= y0) return;
+            const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(255,255,255,0.02)'); g.addColorStop(1, 'rgba(255,255,255,0.2)');
+            ctx.fillStyle = g; ctx.fillRect(BX + x * CELL + 3, y0, CELL - 6, y1 - y0);
+            ctx.fillStyle = GEMS[s.cur.k]!; ctx.fillRect(BX + x * CELL + 3, y1 - 3, CELL - 6, 3);
+          });
           cells(s.cur).forEach(([x, y]) => { if (y >= 0) gem(ctx, BX + x * CELL, BY + y * CELL, CELL, GEMS[s.cur.k]!); });
         }
         // side panel
