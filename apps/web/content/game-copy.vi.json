@@ -433,6 +433,24 @@
       }
     ]
   },
+  "dewdrop-acre": {
+    "title": "Game nông trại Mảnh Vườn Sương Mai – Trồng cây 4 mùa",
+    "description": "Game nông trại miễn phí chơi theo lượt: trồng 11 loại cây qua bốn mùa, xem dự báo, chăm đất và trả tiền thuê đất. Không đếm giờ, không nạp tiền.",
+    "faq": [
+      {
+        "q": "Có phải chờ cây lớn theo giờ thật không?",
+        "a": "Không. Cây chỉ lớn khi bạn bấm Đi ngủ, nên bạn chơi nhanh hay chậm tuỳ ý và không phải canh giờ quay lại."
+      },
+      {
+        "q": "Vì sao cây của tôi bán được ít xu?",
+        "a": "Thường là do đất bạc màu. Chạm vào cây để xem từng khoản cộng trừ, rồi bón phân hoặc trồng đậu để đất tốt trở lại."
+      },
+      {
+        "q": "Không đủ tiền thuê đất thì có mất hết không?",
+        "a": "Không. Bạn được làm lại mùa vừa rồi từ sáng ngày đầu tiên, với đúng thời tiết cũ để tính cách trồng khác."
+      }
+    ]
+  },
   "domino-duel": {
     "title": "Chơi domino online – Domino Duel với máy",
     "description": "Chơi cờ domino online miễn phí với máy ở 3 mức độ: ghép số trùng ở hai đầu, bốc thêm khi bí, ai đạt 100 điểm trước là thắng.",

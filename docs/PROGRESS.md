@@ -20,6 +20,7 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 - Tro Bạc (online RPG, closed test, 2026-12-25): solo prototype, realtime server, two-browser play, 300 simulated players, Docker stack with backup and restore, all tested in the cloud container. Live since 2026-12-25 beside the site, by invitation, at most 50 players; the home page banner needs `ONLINE_RPG_URL`. See docs/ONLINE-RPG.md.
 - Originality audit (docs/ORIGINALITY.md), `held` flag for games in doubt (8 held), and 3 Originals: Taffy Tides, Mochi Burst, Night Market Link.
 - 3 deep Originals for demanding players: Beaconfall Tactics, Clockwork Echoes, Delta Lines (rules unit-tested, balance simulated, every Clockwork Echoes level played through in a browser).
+- 1 more Original in a genre the site lacked: Dewdrop Acre (turn-based farm, four seasons, 11 crops; three whole years played by real taps in a browser, equal to the rules coin for coin).
 - 2 more Originals in genres the site lacked: Creekspan (bridge building; all 30 rivers have a proven three-star bridge, rebuilt by real drags in a browser) and Alley Eatery (street kitchen, 30 days, star goals from simulated players).
 - Player statistics (`/admin/stats`, 2026-12-25): who is on the site and playing now, accounts, plays, devices and hourly peaks, two-player games apart. Presence lives in the API's memory; only hourly totals are stored (`online_peaks`). Online two-player games with chat are planned, not built: the owner decides from these numbers.
 

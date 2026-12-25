@@ -1,0 +1,54 @@
+{
+  "slug": "dewdrop-acre",
+  "title": "Dewdrop Acre Farm Puzzle",
+  "version": "1.0.0",
+  "shortDescription": "Plan a farm year day by day: plant, water, harvest and earn enough for the land fee each season.",
+  "description": "Dewdrop Acre is a calm farming game for people who like to think. A year has 28 days in four seasons, and every day gives you a handful of energy to plant, water and improve the soil. Nothing happens while you are away and nothing runs on a timer: the day ends when you say good night. Each of the eleven crops has its own character. Beans make tired soil rich again, flowers raise the price of the plants beside them, corn likes company, pumpkins want room, and winter cabbage turns sweeter with every frosty day. The forecast shows rain, heat and frost in advance, one crop is always in demand, and visitors bring gifts such as a sprinkler, a beehive or a glass house. The price of every plant is explained line by line, and you can undo everything until you go to sleep. At the end of each season the land fee is due. If you fall short, you may repeat that season. There are five years of rising difficulty, a farm of the day that is the same for everybody, and a farm that goes on for as long as you can pay.",
+  "howToPlay": [
+    "Choose a seed at the bottom and draw over empty fields to plant it.",
+    "Choose Water and tap a field: it reaches the four neighbours too.",
+    "Tap Good night. Watered plants grow by one day.",
+    "Tap or draw over ripe plants to sell them.",
+    "Keep enough coins for the land fee at the end of every season."
+  ],
+  "controls": {
+    "touch": "Tap a field or draw over several",
+    "mouse": "Click or drag",
+    "keyboard": "1-9 seeds, W water, C compost, X dig, arrows and Space on a field, U undo, Enter to sleep"
+  },
+  "tips": [
+    "Plant in a cross, so that one can of water reaches five plants.",
+    "Every harvest tires the soil. Follow it with beans.",
+    "Look at the forecast before you water: rain does it for free."
+  ],
+  "features": [
+    "Four seasons with eleven crops",
+    "Weather forecast and a crop in demand",
+    "Eight helpful gifts for your farm",
+    "Undo within the day and no timers",
+    "Five difficulty years and a farm of the day"
+  ],
+  "categories": [
+    "simulation",
+    "strategy",
+    "management",
+    "casual"
+  ],
+  "tags": [
+    "farm",
+    "farming",
+    "garden",
+    "turn-based",
+    "relaxing",
+    "planning"
+  ],
+  "accent": "#4FA53A",
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

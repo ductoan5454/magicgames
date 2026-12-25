@@ -1,0 +1,29 @@
+{
+  "title": "Mảnh Vườn Sương Mai – Nông trại",
+  "shortDescription": "Tính từng ngày trong một năm làm vườn: trồng, tưới, thu hoạch và đủ tiền thuê đất mỗi mùa.",
+  "description": "Mảnh Vườn Sương Mai là game nông trại nhẹ nhàng dành cho người thích suy tính. Một năm có 28 ngày chia làm bốn mùa, mỗi ngày bạn có vài phần sức để trồng cây, tưới nước và chăm đất. Không có đồng hồ đếm ngược, không phải canh giờ quay lại: ngày chỉ kết thúc khi bạn bấm Đi ngủ. Mười một loại cây, mỗi loại một tính. Đậu làm đất bạc màu tốt trở lại, hoa giúp cây kề bên bán được giá, ngô thích mọc thành đám, bí đỏ cần chỗ thoáng, còn bắp cải mùa đông càng gặp sương càng ngọt. Dự báo cho biết trước ngày mưa, nắng gắt và sương giá, lúc nào cũng có một loại cây đang đắt hàng, và thỉnh thoảng có khách mang tới vòi phun, tổ ong hay nhà kính. Giá của từng cây được giải thích rõ từng khoản, và bạn có thể lùi lại mọi việc trong ngày. Cuối mỗi mùa phải trả tiền thuê đất, nếu thiếu thì được làm lại mùa đó. Game có năm mức khó tăng dần, một mảnh vườn chung mỗi ngày cho mọi người, và khu vườn còn tiếp tục chừng nào bạn còn trả được tiền thuê.",
+  "howToPlay": [
+    "Chọn hạt giống ở dưới rồi kéo qua các ô trống để trồng.",
+    "Chọn Tưới và chạm vào một ô, bốn ô kề bên cũng được tưới.",
+    "Bấm Đi ngủ. Cây đủ nước sẽ lớn thêm một ngày.",
+    "Chạm hoặc kéo qua cây đã chín để bán.",
+    "Để dành đủ xu trả tiền thuê đất cuối mỗi mùa."
+  ],
+  "controls": {
+    "touch": "Chạm một ô hoặc kéo qua nhiều ô",
+    "mouse": "Nhấp hoặc kéo chuột",
+    "keyboard": "1-9 hạt giống, W tưới, C bón phân, X nhổ, mũi tên và phím cách để làm trên ô, U lùi, Enter đi ngủ"
+  },
+  "tips": [
+    "Trồng thành hình chữ thập để một lần tưới được năm cây.",
+    "Mỗi lần thu hoạch đất lại bạc đi, hãy trồng đậu nối tiếp.",
+    "Xem dự báo trước khi tưới, trời mưa thì khỏi tốn sức."
+  ],
+  "features": [
+    "Bốn mùa với mười một loại cây",
+    "Dự báo thời tiết và cây đang đắt hàng",
+    "Tám món đồ hữu ích cho khu vườn",
+    "Lùi lại được trong ngày, không đếm giờ",
+    "Năm mức khó và mảnh vườn chung mỗi ngày"
+  ]
+}
