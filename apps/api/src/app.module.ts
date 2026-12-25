@@ -19,6 +19,9 @@ import { HealthController } from './health/health.controller';
 import { SeoController } from './seo/seo.controller';
 import { ScoresController } from './scores/scores.controller';
 import { ScoresService } from './scores/scores.service';
+import { PresenceService } from './stats/presence.service';
+import { StatsController } from './stats/stats.controller';
+import { StatsService } from './stats/stats.service';
 import { AuditService } from './common/audit.service';
 import { ImportsController } from './imports/imports.controller';
 import { ImportsService } from './imports/imports.service';
@@ -42,10 +45,10 @@ export function buildAppModule(cfg: AppConfig) {
         return !!cfg.INTERNAL_API_TOKEN && !!token && safeEqual(token, cfg.INTERNAL_API_TOKEN);
       } }),
     ],
-    controllers: [HealthController, AuthController, GamesController, CategoriesController, SearchController, MeController, AdminController, SeoController, ScoresController, ImportsController],
+    controllers: [HealthController, AuthController, GamesController, CategoriesController, SearchController, MeController, AdminController, SeoController, ScoresController, ImportsController, StatsController],
     providers: [
       { provide: APP_GUARD, useClass: ThrottlerGuard },
-      AuthService, MfaService, OAuthService, GamesService, SearchService, AuditService, ScoresService, ImportsService,
+      AuthService, MfaService, OAuthService, GamesService, SearchService, AuditService, ScoresService, ImportsService, PresenceService, StatsService,
     ],
   })
   class AppModule implements NestModule {

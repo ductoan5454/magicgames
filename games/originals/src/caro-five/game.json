@@ -27,7 +27,7 @@
     "Optional blocked-ends rule",
     "Undo, win highlight and keyboard play"
   ],
-  "categories": ["board-games", "strategy", "brain-games", "classic-games"],
+  "categories": ["board-games", "strategy", "brain-games", "classic-games", "two-player"],
   "tags": ["caro", "gomoku", "five in a row", "two player"],
   "orientation": "portrait",
   "mobileFriendly": true,

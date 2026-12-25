@@ -16,6 +16,7 @@ PostgreSQL 16, Prisma 7 (`apps/api/prisma/schema.prisma`, migrations in `apps/ap
 | licenses | license type, owner, proof, permissions (distribution/self-host/ads), territories, expiry, verification | unique gameId; idx expiresAt |
 | favorites, recently_played, ratings | player data | composite PKs; idx (userId, time desc); ratings CHECK 1..5 |
 | game_plays | accepted play starts (dedup 30 min per device) | idx (gameId, startedAt), (clientId, gameId, startedAt) |
+| online_peaks | most devices online at once per UTC hour, for the site, all games, two-player games and each game (totals only) | PK (hour, scope) |
 | game_reports | broken/abuse/copyright reports | idx (status, createdAt) |
 | search_queries_daily | aggregated search analytics (no user ids) | PK (day, query) |
 | audit_logs | who/what/old/new/request id/ip | idx (resource, resourceId), (actorId, createdAt) |

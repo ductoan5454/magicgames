@@ -8,6 +8,7 @@ import type { MessageKey } from '@/lib/i18n';
 /** Each tab is shown only when the session has the permission its API needs. The API enforces it regardless. */
 const TABS: Array<{ href: string; label: MessageKey; perm: string }> = [
   { href: '/admin', label: 'admin.overview', perm: 'games:read_all' },
+  { href: '/admin/stats', label: 'admin.stats', perm: 'games:read_all' },
   { href: '/admin/games', label: 'admin.games', perm: 'games:read_all' },
   { href: '/admin/import', label: 'admin.import', perm: 'games:write' },
   { href: '/admin/reports', label: 'admin.reports', perm: 'reports:read' },
