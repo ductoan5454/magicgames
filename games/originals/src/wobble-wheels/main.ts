@@ -18,7 +18,9 @@ new Game({
     // The driver's head sits on a spring, which is where the wobble comes from.
     let bob = 0, bobV = 0, lastVx = 0;
     const keys = new Set<string>();
-    const hold = { gas: false, brake: false };
+    // Which pedal each finger is on. A finger may slide from one pedal to the other.
+    const feet = new Map<number, 'gas' | 'brake'>();
+    const hold = { get gas() { return [...feet.values()].includes('gas'); }, get brake() { return [...feet.values()].includes('brake'); } };
     let finalScore = 0;
 
     const throttle = () => {
@@ -36,13 +38,14 @@ new Game({
       onKey(code) { keys.add(code); if (mode !== 'play' && (code === 'Space' || code === 'Enter' || code === 'ArrowRight' || code === 'KeyD')) start(); },
       onKeyUp(code) { keys.delete(code); },
       onPointer(p) {
+        const id = p.pointerId ?? 0;
+        if (p.kind === 'release') { feet.delete(id); return; }
         if (p.pointerType !== 'mouse') touchUi = true;
         if (p.kind === 'down') {
           if (mode !== 'play') { start(); }
-          // Left half brakes, right half accelerates (the buttons are just the visible part of each half).
-          if (p.x < W / 2) hold.brake = true; else hold.gas = true;
         }
-        if (p.kind === 'release') { if (p.x < W / 2) hold.brake = false; else hold.gas = false; if (!touchUi) { hold.brake = false; hold.gas = false; } }
+        // Left half brakes, right half accelerates (the buttons are just the visible part of each half).
+        if (p.kind === 'down' || (p.kind === 'move' && feet.has(id))) feet.set(id, p.x < W / 2 ? 'brake' : 'gas');
       },
       update(dt) {
         if (mode === 'play') {

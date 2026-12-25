@@ -26,15 +26,20 @@ new Game({
     const begin = () => { if (phase === 'end' && since < 0.8) return; s = newTable(); phase = 'play'; since = 0; trail.length = 0; game.sdk.gameStart(); game.sound.chord([392, 523, 659], 110); };
     const press = (side: 1 | -1, down: boolean) => { if (phase !== 'play') return; if (s.ball.lane) { if (down) { if (s.ball.vy === 0) s.charging = true; } else release(s); } flip(s, side, down); };
     const say = (m: string) => { msg = m; msgT = 1.6; };
-    // Second finger: the engine follows one pointer, so extra touches are read here to allow both flippers at once.
-    const extra = (e: TouchEvent) => { if (phase !== 'play') return; const L = Array.from(e.touches).some((q) => q.clientX < innerWidth / 2), Rr = Array.from(e.touches).some((q) => q.clientX >= innerWidth / 2); if (!s.ball.lane) { flip(s, 1, L); flip(s, -1, Rr); } };
-    for (const n of ['touchstart', 'touchend', 'touchcancel'] as const) game.canvas.addEventListener(n, extra, { passive: true });
+    // Every finger works the flipper of its side, so both can be up at once.
+    const fingers = new Map<number, 1 | -1>();
     const side = (c: string): 1 | -1 | 0 => c === 'ArrowLeft' || c === 'KeyA' || c === 'KeyZ' ? 1 : c === 'ArrowRight' || c === 'KeyD' || c === 'Slash' ? -1 : 0;
     return {
       onKey(c) { const k = side(c); if (k && !touch.has(c)) { touch.set(c, k); press(k, true); } if ((c === 'Space' || c === 'ArrowDown' || c === 'Enter') && phase === 'play' && s.ball.lane && s.ball.vy === 0 && since > 0.1) s.charging = true; },
       onKeyUp(c) { const k = touch.get(c); if (k) { touch.delete(c); press(k, false); } if (c === 'Space' || c === 'ArrowDown' || c === 'Enter') release(s); },
       onAction() { if (phase !== 'play') begin(); },
-      onPointer(p) { if (phase !== 'play') { if (p.kind === 'down' && btn && hit(btn, p.x, p.y)) begin(); return; } if (p.kind === 'down') { ptr = p.x < game.width / 2 ? 1 : -1; press(ptr, true); } else if (p.kind === 'release' && ptr) { press(ptr, false); ptr = 0; } },
+      onPointer(p) {
+        const id = p.pointerId ?? 0;
+        if (p.kind === 'release') { const k = fingers.get(id); fingers.delete(id); if (k && ![...fingers.values()].includes(k)) press(k, false); return; }
+        if (p.kind !== 'down') return;
+        if (phase !== 'play') { if (btn && hit(btn, p.x, p.y)) begin(); return; }
+        const k = p.x < game.width / 2 ? 1 : -1; fingers.set(id, k); press(k, true);
+      },
       update(dt) {
         clock += dt; since += dt; shake = Math.max(0, shake - dt * 4); msgT = Math.max(0, msgT - dt); sling[0] = Math.max(0, sling[0]! - dt * 6); sling[1] = Math.max(0, sling[1]! - dt * 6);
         for (const l of [pops, bits]) for (let i = l.length - 1; i >= 0; i--) if ((l[i]!.t += dt) > 0.7) l.splice(i, 1); for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; }

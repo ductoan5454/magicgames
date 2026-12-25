@@ -16,6 +16,7 @@ type Phase = 'title' | 'aim' | 'fly' | 'runup' | 'shown' | 'end';
 new Game({
   id: 'penalty-clash', title: 'Penalty Clash', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     let stage = 0, m: Match = newMatch(), phase: Phase = 'title';
@@ -79,7 +80,8 @@ new Game({
           return;
         }
         if (phase === 'aim') {
-          if (p.kind === 'down' && Math.hypot(p.x - BALL0.x, p.y - BALL0.y) < 110) swipe = { pts: [{ x: p.x, y: p.y, t: performance.now() }] };
+          if (p.lost) swipe = null;
+          else if (p.kind === 'down' && Math.hypot(p.x - BALL0.x, p.y - BALL0.y) < 110) swipe = { pts: [{ x: p.x, y: p.y, t: performance.now() }] };
           else if (p.kind === 'move' && swipe) swipe.pts.push({ x: p.x, y: p.y, t: performance.now() });
           else if (p.kind === 'release' && swipe) {
             const pts = swipe.pts, a = pts[0]!, b = { x: p.x, y: p.y, t: performance.now() }; swipe = null;

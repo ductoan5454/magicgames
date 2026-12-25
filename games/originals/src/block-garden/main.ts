@@ -27,6 +27,7 @@ function drawBed(ctx: CanvasRenderingContext2D, x: number, y: number, size: numb
 new Game({
   id: 'block-garden', title: 'Block Garden', width: W, height: H,
   capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     let g: GardenState = createGarden(Date.now() & 0xffffffff);
     let started = false;
@@ -69,7 +70,7 @@ new Game({
 
     return {
       onPointer(p) {
-        // A long press suppresses 'up'; finish an open drag on the 'release' that always follows.
+        // A finger the system took away sends no 'up'; finish an open drag on the 'release' that always follows.
         if (p.kind === 'release') { if (drag) this.onPointer!({ ...p, kind: 'up' }); return; }
         if (g.over) { if (p.kind === 'up') reset(); return; }
         if (p.kind === 'down') {

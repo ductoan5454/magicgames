@@ -21,6 +21,7 @@ function people(ctx: CanvasRenderingContext2D, cx: number, cy: number, n: number
 new Game({
   id: 'crowd-gates', title: 'Crowd Gates', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     let level = game.getData<number>('level') ?? 1;
     let r: Run = makeRun(level, level * 4241 + 7);
@@ -31,10 +32,10 @@ new Game({
 
     return {
       onPointer(p) {
+        if (p.kind === 'release') { dragFrom = null; return; }
         if (r.over) { if (p.kind === 'up' && endT > 0.7) { if (r.won) { level++; game.setData('level', level); } load(); } return; }
         if (p.kind === 'down') { dragFrom = { px: p.x, tx: target }; if (!started) { started = true; game.sdk.gameStart(); } }
-        else if ((p.kind === 'move' || p.kind === 'long') && dragFrom) target = dragFrom.tx + (p.x - dragFrom.px) * 1.3;
-        else if (p.kind === 'up' || p.kind === 'release') dragFrom = null;
+        else if (p.kind === 'move' && dragFrom) target = dragFrom.tx + (p.x - dragFrom.px) * 1.3;
       },
       onKey(c) { keys.add(c); if (!started && !r.over) { started = true; game.sdk.gameStart(); } },
       onKeyUp(c) { keys.delete(c); },

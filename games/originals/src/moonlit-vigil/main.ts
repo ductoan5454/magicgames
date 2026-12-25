@@ -42,6 +42,7 @@ const card = (i: number) => ({ x: 50, y: 250 + i * 150, w: W - 100, h: 130 });
 new Game({
   id: 'moonlit-vigil', title: 'Moonlit Vigil', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     const seed = () => (Date.now() & 0x7fffffff) >>> 0;
     let r: Run = createRun(seed());
@@ -56,11 +57,11 @@ new Game({
 
     return {
       onPointer(p) {
+        if (p.kind === 'release') { joy = null; return; }
         if (r.over) { if (p.kind === 'up' && endT > 0.8) restart(); return; }
         if (r.choices) { if (p.kind === 'down') armed = true; if (p.kind === 'up' && armed) { const n = r.choices.length; for (let i = 0; i < n; i++) { const c = card(i); if (p.x > c.x && p.x < c.x + c.w && p.y > c.y && p.y < c.y + c.h) { pick(i); break; } } } return; }
         if (p.kind === 'down') { joy = { x: p.x, y: p.y, cx: p.x, cy: p.y }; if (!started) { started = true; game.sdk.gameStart(); } }
-        else if ((p.kind === 'move' || p.kind === 'long') && joy) { joy.cx = p.x; joy.cy = p.y; }
-        else if (p.kind === 'release' || p.kind === 'up') joy = null;
+        else if (p.kind === 'move' && joy) { joy.cx = p.x; joy.cy = p.y; }
       },
       onKey(code) {
         if (r.over) { if ((code === 'Space' || code === 'Enter') && endT > 0.8) restart(); return; }

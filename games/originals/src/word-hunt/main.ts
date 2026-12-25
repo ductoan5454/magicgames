@@ -12,6 +12,7 @@ const lang: 'en' | 'vi' = t('next') === 'Câu tiếp theo' ? 'vi' : 'en';
 new Game({
   id: 'word-hunt', title: 'Word Hunt', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let level = Math.max(1, game.getData<number>(`level-${lang}`) ?? 1);
     let h: Hunt = generate(level, lang);

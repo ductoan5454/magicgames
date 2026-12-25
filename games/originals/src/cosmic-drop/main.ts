@@ -19,6 +19,7 @@ const lang = t('next') === 'Tiếp theo' ? 'vi' : 'en';
 new Game({
   id: 'cosmic-drop', title: 'Cosmic Drop', width: W, height: H,
   capabilities: { gamepad: true },
+  singleTouch: true,
   createScene(game): Scene {
     let s: DropState = createDrop((Date.now() & 0x7fffffff) >>> 0);
     let aim = W / 2, started = false, acc = 0, isBest = false, time = 0;

@@ -10,6 +10,7 @@ const t = createI18n({
 new Game({
   id: 'arrow-duel', title: 'Arrow Duel', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     const seed = () => (Date.now() & 0x7fffffff) >>> 0;
     let round = 0, d: Duel = createDuel(round, seed());
@@ -30,6 +31,7 @@ new Game({
       onPointer(p) {
         if (d.over) { if (p.kind === 'up' && wait <= 0) { if (d.winner === 0) newDuel(round + 1); else { newDuel(0); isBest = false; } } return; }
         if (d.turn !== 0 || d.arrow) return;
+        if (p.lost) { drag = null; return; }
         if (p.kind === 'down') drag = { x: p.x, y: p.y, cx: p.x, cy: p.y };
         if ((p.kind === 'move' || p.kind === 'release') && drag) { drag.cx = p.x; drag.cy = p.y; }
         if (p.kind === 'release' && drag) {

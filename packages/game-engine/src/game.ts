@@ -1,5 +1,6 @@
 import { MagicGamesSDK, type GameCapabilities } from '@magic-games/game-sdk';
-import { GamepadPoller, keyToDirection, swipeDirection, type Direction, type PointerInfo } from './input';
+import { GamepadPoller, keyToDirection, type Direction, type PointerInfo } from './input';
+import { PointerTracker, type RawPointer } from './pointers';
 import { SoundManager } from './sound';
 import { overlay, palette } from './draw';
 import { createI18n } from './i18n';
@@ -11,7 +12,7 @@ export interface Scene {
   onAction?(): void;
   onPointer?(p: PointerInfo): void;
   onKey?(code: string): void;
-  /** Key released (for hold-to-act controls). Also called for every held key when the window loses focus. */
+  /** Key released (for hold-to-act controls). Also called for every held key when the game is paused or loses focus. */
   onKeyUp?(code: string): void;
 }
 
@@ -22,6 +23,10 @@ export interface GameOptions {
   height: number;
   /** Fill the whole player: width × height becomes the guaranteed safe box and game.width / game.height grow to match the window. */
   fluid?: boolean;
+  /** For drag, aim and joystick games: while one finger is down, other fingers (a resting palm, a second thumb) are ignored. */
+  singleTouch?: boolean;
+  /** Send 'long' after 450 ms on one spot, instead of 'up' when the finger lifts. Off, a slow tap is still a tap. */
+  longPress?: boolean;
   capabilities?: Partial<GameCapabilities>;
   createScene(game: Game): Scene;
 }
@@ -47,9 +52,8 @@ export class Game {
   private offX = 0;
   private offY = 0;
   private gamepad = new GamepadPoller();
-  private pointerStart: { x: number; y: number; t: number; id: number } | null = null;
-  private longTimer: ReturnType<typeof setTimeout> | null = null;
-  private longFired = false;
+  private readonly pointers: PointerTracker;
+  private readonly heldKeys = new Set<string>();
   private save: SaveData;
   private words = createI18n({});
 
@@ -64,11 +68,12 @@ export class Game {
     this.canvas.setAttribute('aria-label', opts.title);
     this.canvas.tabIndex = 0;
     Object.assign(this.canvas.style, { display: 'block', touchAction: 'none', outline: 'none', position: 'absolute' });
-    document.body.style.cssText = `margin:0;background:${palette.bg};overflow:hidden;height:100vh;width:100vw;user-select:none;-webkit-user-select:none`;
+    document.body.style.cssText = `margin:0;background:${palette.bg};overflow:hidden;height:100vh;width:100vw;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;overscroll-behavior:none`;
     document.body.appendChild(this.canvas);
     const ctx = this.canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D not supported');
     this.ctx = ctx;
+    this.pointers = new PointerTracker({ pointer: (p) => this.scene.onPointer?.(p), swipe: (d) => this.scene.onDirection?.(d) }, opts);
     this.bind();
     this.resize();
     this.scene = opts.createScene(this);
@@ -89,9 +94,16 @@ export class Game {
   getData<T>(key: string): T | undefined { return this.save[key] as T | undefined; }
   setData(key: string, value: unknown): void { this.save[key] = value; this.sdk.saveProgress(this.save); }
 
+  /** Fingers (or a mouse button) held on the game right now. Already lowered when a 'release' arrives. */
+  get touching(): number { return this.pointers.count; }
+
   restart(): void { this.paused = false; this.scene = this.opts.createScene(this); }
-  pause(): void { if (!this.paused) { this.paused = true; this.sdk.gamePause(); } }
+  pause(): void { if (!this.paused) { this.letGo(); this.paused = true; this.sdk.gamePause(); } }
   resume(): void { if (this.paused) { this.paused = false; this.last = performance.now(); this.sdk.gameResume(); } }
+
+  /** Releases every key and finger, so nothing is still "pressed" when the game goes on. */
+  private letGo(): void { this.pointers.endAll(); this.releaseKeys(); }
+  private releaseKeys(): void { const keys = [...this.heldKeys]; this.heldKeys.clear(); for (const c of keys) this.scene.onKeyUp?.(c); }
 
   private bind(): void {
     window.addEventListener('resize', () => this.resize());
@@ -100,59 +112,57 @@ export class Game {
       this.sound.unlock();
       if (e.code === 'KeyP' || e.code === 'Escape') { this.paused ? this.resume() : this.pause(); return; }
       if (this.paused) return;
+      this.heldKeys.add(e.code);
       const dir = keyToDirection(e.code);
       if (dir) this.scene.onDirection?.(dir);
       if (e.code === 'Space' || e.code === 'Enter') this.scene.onAction?.();
       this.scene.onKey?.(e.code);
     });
-    const held = new Set<string>();
-    window.addEventListener('keydown', (e) => held.add(e.code));
-    window.addEventListener('keyup', (e) => { held.delete(e.code); this.scene.onKeyUp?.(e.code); });
-    window.addEventListener('blur', () => { held.forEach((c) => this.scene.onKeyUp?.(c)); held.clear(); });
-    this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-    this.canvas.addEventListener('pointerdown', (e) => {
-      this.canvas.focus();
-      this.sound.unlock();
-      if (this.paused) { this.resume(); return; }
-      const p = this.toLogical(e.clientX, e.clientY);
-      this.pointerStart = { ...p, t: performance.now(), id: e.pointerId };
-      this.longFired = false;
-      if (this.longTimer) clearTimeout(this.longTimer);
-      if (e.pointerType !== 'mouse') {
-        this.longTimer = setTimeout(() => {
-          this.longFired = true;
-          this.scene.onPointer?.({ ...p, kind: 'long', button: 0, pointerType: e.pointerType, pointerId: e.pointerId });
-        }, 450);
-      }
-      this.scene.onPointer?.({ ...p, kind: 'down', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
+    window.addEventListener('keyup', (e) => {
+      this.heldKeys.delete(e.code); this.scene.onKeyUp?.(e.code);
+      // macOS never reports the keyup of a key that was let go while Command was down.
+      if (e.key === 'Meta') this.releaseKeys();
     });
-    this.canvas.addEventListener('pointermove', (e) => {
-      const p = this.toLogical(e.clientX, e.clientY);
-      if (this.pointerStart && Math.hypot(p.x - this.pointerStart.x, p.y - this.pointerStart.y) > 12 && this.longTimer) {
-        clearTimeout(this.longTimer); this.longTimer = null;
-      }
-      if (!this.paused) this.scene.onPointer?.({ ...p, kind: 'move', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
-    });
-    const up = (e: PointerEvent) => {
-      if (this.longTimer) { clearTimeout(this.longTimer); this.longTimer = null; }
-      const start = this.pointerStart;
-      this.pointerStart = null;
-      const p = this.toLogical(e.clientX, e.clientY);
-      if (!this.paused && start && !this.longFired) {
-        const dir = swipeDirection(p.x - start.x, p.y - start.y, 28);
-        if (dir && performance.now() - start.t < 600) this.scene.onDirection?.(dir);
-        this.scene.onPointer?.({ ...p, kind: 'up', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
-      }
-      // 'release' always follows, even after a long press or a cancel, so hold/drag controls never get stuck.
-      this.scene.onPointer?.({ ...p, kind: 'release', button: e.button, pointerType: e.pointerType, pointerId: e.pointerId });
-    };
-    this.canvas.addEventListener('pointerup', up);
-    this.canvas.addEventListener('pointercancel', up);
+    // Touches are left alone here: they report their own end, and a host that takes the focus must not drop a held button.
+    window.addEventListener('blur', () => { this.releaseKeys(); this.pointers.endAll('mouse'); });
+    window.addEventListener('pagehide', () => this.letGo());
+    this.bindPointers();
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.pause(); });
     this.sdk.on('pause', () => this.pause());
     this.sdk.on('resume', () => this.resume());
     this.sdk.on('restart', () => this.restart());
     this.sdk.on('audio', ({ muted, volume }) => { this.sound.muted = muted; this.sound.volume = volume; });
+  }
+
+  private bindPointers(): void {
+    const c = this.canvas;
+    const raw = (e: PointerEvent): RawPointer => ({ ...this.toLogical(e.clientX, e.clientY), id: e.pointerId, type: e.pointerType, button: e.button });
+    c.addEventListener('contextmenu', (e) => e.preventDefault());
+    c.addEventListener('pointerdown', (e) => {
+      c.focus();
+      this.sound.unlock();
+      if (this.paused) { this.resume(); return; }
+      // Keeps the mouse ours until the button is up, even outside the frame. Touches are captured by the browser itself.
+      if (e.pointerType === 'mouse') try { c.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+      this.pointers.down(raw(e));
+    });
+    c.addEventListener('pointermove', (e) => {
+      if (this.paused) return;
+      // A mouse that moves with no button down was let go where we could not see it.
+      if (e.pointerType === 'mouse' && e.buttons === 0) this.pointers.end(e.pointerId);
+      this.pointers.move(raw(e));
+    });
+    c.addEventListener('pointerup', (e) => { this.sound.unlock(); this.pointers.up(raw(e)); });
+    c.addEventListener('pointercancel', (e) => this.pointers.end(e.pointerId));
+    c.addEventListener('lostpointercapture', (e) => this.pointers.end(e.pointerId));
+    // Pointer events drive the games; touch events only say which fingers are really still there. Cancelling them also
+    // stops the iOS gestures that steal a held finger: long-press menu and magnifier, double-tap zoom, text selection.
+    const touch = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault();
+      this.pointers.syncTouches(Array.from(e.touches, (q) => this.toLogical(q.clientX, q.clientY)));
+    };
+    for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const) c.addEventListener(n, touch, { passive: false });
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
   }
 
   private resize(): void {

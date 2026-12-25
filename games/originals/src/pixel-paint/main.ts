@@ -11,6 +11,7 @@ const t = createI18n({
 new Game({
   id: 'pixel-paint', title: 'Pixel Paint', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let s: State | null = null, down = false, flash = new Map<number, number>(), doneT = 0, reported = false;
     const doneList = () => game.getData<number[]>('done') ?? [];
@@ -27,13 +28,13 @@ new Game({
     };
     return {
       onPointer(p) {
+        if (p.kind === 'release') { down = false; return; }
         if (!s) { if (p.kind === 'down') cards.forEach((b, i) => { if (hit(b, p.x, p.y)) { s = newPaint(i); doneT = 0; reported = false; game.sdk.gameStart(); } }); return; }
         if (p.kind === 'down' && hit(backBtn, p.x, p.y)) { s = null; return; }
         if (p.kind === 'down') {
           for (const b of pal()) if (hit(b, p.x, p.y)) { s.color = b.c; game.sound.tone(700, 30, 'sine', 0.03); return; }
           down = true; paintAt(p.x, p.y);
         } else if (p.kind === 'move' && down) paintAt(p.x, p.y);
-        else if (p.kind === 'up' || p.kind === 'release') down = false;
       },
       update(dt) {
         for (const [k, v] of flash) { if (v - dt <= 0) flash.delete(k); else flash.set(k, v - dt); }

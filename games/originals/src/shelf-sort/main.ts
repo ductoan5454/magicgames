@@ -9,6 +9,7 @@ const t = createI18n({
 });
 new Game({
   id: 'shelf-sort', title: 'Shelf Sort', width: 560, height: 800, fluid: true, capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0); let level = game.getData<number>('level') ?? 1, s: State = newLevel(level, rng), phase: 'menu' | 'play' | 'end' = 'menu', clock = 0, since = 0, btn: Button | null = null, helps = { hint: 3, mix: 2 }, tip: [number, number] | null = null, tipT = 0, note = '', noteT = 0, nb = false;
     let drag: { from: number; x: number; y: number; sx: number; sy: number; kind: number; picked: boolean } | null = null, pick = -1;

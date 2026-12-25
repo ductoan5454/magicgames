@@ -11,6 +11,7 @@ const LV = ['easy', 'medium', 'hard'] as const, LV_COL = ['#10B981', '#3B82F6', 
 new Game({
   id: 'double-out-darts', title: 'Double Out Darts', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let s: State | null = null, aiming = false, ax = 0, ay = -0.6, lx = 0, ly = 0, holdT = 0, time = 0, cpuT = 0, shown: { x: number; y: number; hit: Hit; p: number }[] = [];
     let pop = '', popT = 0, legOver = false, endT = 0, reported = false, starter: 0 | 1 = 0;
@@ -45,6 +46,7 @@ new Game({
         else if (p.kind === 'move' && aiming) { ax = Math.max(-1.2, Math.min(1.2, ax + (p.x - lx) / BR * 0.6)); ay = Math.max(-1.2, Math.min(1.2, ay + (p.y - ly) / BR * 0.6)); lx = p.x; ly = p.y; }
         else if ((p.kind === 'up' || p.kind === 'release') && aiming) {
           aiming = false;
+          if (p.lost) return;
           const [sx, sy] = sway(), k = holdT < 0.25 ? 2.5 : 1, x = ax + sx * k, y = ay + sy * k;
           after(throwAt(s, x, y), 0, x, y);
         }

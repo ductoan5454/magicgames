@@ -25,6 +25,7 @@ function ballTexture([a, b]: readonly [string, string]): THREE.Texture {
 
 new Game({
   id: 'neon-tumble', title: 'Neon Tumble', width: 560, height: 560, fluid: true, capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     const stage = new Stage(game, { sky: ['#0B0726', '#7A1F7E'], fog: { color: '#4B1766', near: 70, far: 200 }, fov: 62, sun: { color: '#C4B5FD', intensity: 1.7, dir: [4, 18, 6], range: 26 }, ambient: { sky: '#A78BFA', ground: '#EC4899', intensity: 1.5 } });
     const { scene, camera } = stage, rng = createRng((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0), grid = gridTexture();
@@ -66,7 +67,7 @@ new Game({
       onKeyUp(c) { steer.keyUp(c); },
       onAction() { if (phase !== 'play') start(); },
       onPointer(p) {
-        if (phase === 'play') { steer.pointer(p, s.x, 60); return; }
+        if (phase === 'play' || p.kind === 'release') { steer.pointer(p, s.x, 60); return; }
         if (p.kind !== 'down') return;
         if (phase === 'menu' && skins.press(p.x, p.y)) { paint(skins.index); return; }
         if (btn && hit(btn, p.x, p.y)) start();

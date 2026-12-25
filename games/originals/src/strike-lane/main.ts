@@ -10,6 +10,7 @@ const t = createI18n({
 new Game({
   id: 'strike-lane', title: 'Strike Lane', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     let rolls: number[] = [], pins: Pin[] = rack(), roll: Roll | null = null, ballX = 300, wait = 0, msg: string | null = null, over = false, started = false, standingBefore = 10;
     let gesture: { x0: number; y0: number; pts: { x: number; y: number; t: number }[]; throwing: boolean } | null = null;
@@ -47,6 +48,7 @@ new Game({
       onPointer(p) {
         if (over) { if (p.kind === 'up') reset(); return; }
         if (roll || wait > 0) return;
+        if (p.lost) { gesture = null; return; }
         if (p.kind === 'down' && p.y > 700) gesture = { x0: p.x, y0: p.y, pts: [{ x: p.x, y: p.y, t: performance.now() }], throwing: false };
         else if (p.kind === 'move' && gesture) {
           gesture.pts.push({ x: p.x, y: p.y, t: performance.now() });

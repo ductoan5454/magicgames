@@ -22,6 +22,7 @@ type Slot = { kind: 'stock' } | { kind: 'loc'; loc: Loc };
 new Game({
   id: 'rune-solitaire', title: 'Rune Solitaire', width: W, height: H,
   capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     let draw: 1 | 3 = game.getData<number>('draw') === 3 ? 3 : 1;
     let s: SolitaireState = deal(Date.now() & 0xffffffff, draw);
@@ -176,7 +177,7 @@ new Game({
 
     return {
       onPointer(p) {
-        // A long press suppresses 'up'; finish an open drag on the 'release' that always follows.
+        // A finger the system took away sends no 'up'; finish an open drag on the 'release' that always follows.
         if (p.kind === 'release') { if (press) this.onPointer!({ ...p, kind: 'up' }); return; }
         if (p.kind === 'down') {
           if (finished) return;

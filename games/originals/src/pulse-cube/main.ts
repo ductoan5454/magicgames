@@ -26,7 +26,7 @@ new Game({
       press(s);
     };
     return {
-      onPointer(p) { if (p.kind === 'down') down(); else if (p.kind === 'up' || p.kind === 'release') unpress(s); },
+      onPointer(p) { if (p.kind === 'down') down(); else if (p.kind === 'release' && !game.touching) unpress(s); },
       onAction() { down(); },
       onKey(c) { if (c === 'ArrowUp' || c === 'KeyW') down(); },
       onKeyUp(c) { if (c === 'Space' || c === 'Enter' || c === 'ArrowUp' || c === 'KeyW') unpress(s); },

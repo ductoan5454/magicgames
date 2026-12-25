@@ -11,6 +11,7 @@ const t = createI18n({
 new Game({
   id: 'bullseye-bow', title: 'Bullseye Bow', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     let s: State = newRound(0, rng), lx = 0, ly = 0, fly: { shot: Shot; t: number } | null = null, endT = 0, started = false, reported = false, popT = 0, pop = '';
@@ -30,7 +31,7 @@ new Game({
         if (fly) return;
         if (p.kind === 'down') { if (!started) { started = true; game.sdk.gameStart(); } lx = p.x; ly = p.y; startDraw(s); game.sound.tone(180, 120, 'sine', 0.03, 240); }
         else if (p.kind === 'move' && s.drawing) { aim(s, (p.x - lx) / R() * 0.6, (p.y - ly) / R() * 0.6); lx = p.x; ly = p.y; }
-        else if (p.kind === 'up' || p.kind === 'release') doRelease();
+        else if (p.kind === 'release') { if (p.lost) s.drawing = false; else doRelease(); }
       },
       onAction() { if (s.roundDone || s.over) tapAfter(); else if (!s.drawing && !fly) { startDraw(s); if (!started) { started = true; game.sdk.gameStart(); } } },
       onKey(c) {

@@ -29,6 +29,7 @@ function wrap(ctx: CanvasRenderingContext2D, s: string, maxW: number, size: numb
 new Game({
   id: 'crown-choices', title: 'Crown of Choices', width: W, height: H,
   capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     const lang = t('yes') === 'Đồng ý' ? 'vi' : 'en';
     let s: ReignState = createReign((Date.now() & 0xffffffff) >>> 0);
@@ -53,7 +54,7 @@ new Game({
         if (p.kind === 'move' && dragging) dragX = p.x - startX;
         if (p.kind === 'release' && dragging) {
           dragging = false;
-          if (dragX > 110) choose(true); else if (dragX < -110) choose(false); else dragX = 0;
+          if (p.lost) dragX = 0; else if (dragX > 110) choose(true); else if (dragX < -110) choose(false); else dragX = 0;
         }
       },
       onDirection(d) { if (d === 'left') choose(false); if (d === 'right') choose(true); },

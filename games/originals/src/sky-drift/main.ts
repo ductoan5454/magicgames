@@ -58,15 +58,16 @@ new Game({
       o.position.set(g.x, 0, g.z); scene.add(o);
       return { g: o, coins, born: clock, drop: -1 };
     };
+    const keys = new Set<string>();
     const reset = (auto: boolean) => { for (const r of roads.values()) scene.remove(r.g); roads.clear(); s = newRun(rng); skid.forEach((k) => { k.visible = false; }); hold = false; if (!auto) scene.remove(me), me = car(CARS[skins.active]!), scene.add(me); };
     const start = () => { if (phase === 'play' || since < 0.35) return; reset(false); phase = 'play'; since = 0; best = false; game.sdk.gameStart(); game.sound.chord([392, 523, 659], 130); };
     const focus = new THREE.Vector3(0, 0, 8);
     return {
-      onKey(c) { if (c === 'Space' || c === 'ArrowRight' || c === 'KeyD') hold = true; if (phase === 'menu' && c === 'ArrowLeft') skins.move(-1); if (phase === 'menu' && c === 'ArrowRight') skins.move(1); },
-      onKeyUp() { hold = false; },
+      onKey(c) { if (c === 'Space' || c === 'ArrowRight' || c === 'KeyD') { keys.add(c); hold = true; } if (phase === 'menu' && c === 'ArrowLeft') skins.move(-1); if (phase === 'menu' && c === 'ArrowRight') skins.move(1); },
+      onKeyUp(c) { if (keys.delete(c)) hold = keys.size > 0 || game.touching > 0; },
       onAction() { if (phase !== 'play') start(); },
       onPointer(p) {
-        if (phase === 'play') { if (p.kind === 'down') hold = true; else if (p.kind === 'release') hold = false; return; }
+        if (phase === 'play') { if (p.kind === 'down') hold = true; else if (p.kind === 'release') hold = game.touching > 0 || keys.size > 0; return; }
         if (p.kind !== 'down') return;
         if (phase === 'menu' && skins.press(p.x, p.y)) { scene.remove(me); me = car(CARS[skins.index]!); scene.add(me); return; }
         if (btn && hit(btn, p.x, p.y)) start();

@@ -10,6 +10,7 @@ const t = createI18n({
 new Game({
   id: 'spiral-drop', title: 'Spiral Drop', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     let level = game.getData<number>('level') ?? 0;
     const mk = (lv: number, sc = 0) => newLevel(lv, createRng(lv * 104729 + 7), sc);
@@ -25,10 +26,10 @@ new Game({
     const go = () => { if (!s.started) { begin(s); if (!sdkOn) { sdkOn = true; game.sdk.gameStart(); } } };
     return {
       onPointer(p) {
+        if (p.kind === 'release') { lastX = -1; return; }
         if (s.won || s.dead) { if (p.kind === 'down') next(); return; }
         if (p.kind === 'down') { lastX = p.x; go(); }
         else if (p.kind === 'move' && lastX >= 0) { rotate(s, (p.x - lastX) * 0.012); lastX = p.x; }
-        else if (p.kind === 'up') lastX = -1;
       },
       onKey(c) { keys.add(c); if (c === 'ArrowLeft' || c === 'ArrowRight') go(); },
       onKeyUp(c) { keys.delete(c); },

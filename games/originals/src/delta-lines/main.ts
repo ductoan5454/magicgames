@@ -12,6 +12,7 @@ interface Draft { how: 'new' | 'grow' | 'bend'; route: Route | null; stops: numb
 
 new Game({
   id: 'delta-lines', title: 'Delta Lines', width: 560, height: 860, fluid: true,
+  singleTouch: true,
   createScene(game): Scene {
     const zones = new Zones(), sparks = new Sparks(), snd = game.sound;
     let phase: 'menu' | 'play' | 'end' = 'menu', map = 0, s: State = newGame(0, 7), daily = false, clock = 0, since = 0, pace = 1, still = false, draft: Draft | null = null, picked: Route | null = null, note = '', noteT = 0, warned = 0, bg: HTMLCanvasElement | null = null, bgKey = '', opened = false, acc = 0;
