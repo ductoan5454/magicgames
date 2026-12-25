@@ -44,6 +44,11 @@ describe('sign-in', () => {
 });
 
 describe('playing together', () => {
+  it('starts each player on the path they chose, and refuses one that does not exist', async () => {
+    const { post, join } = await boot(), good = { password: 'mat-khau-dai', invite: 'lua-am' }; expect((await post('/api/register', { ...good, name: 'Sai', job: 'gm' })).code).toBe(400);
+    const p = await join((await post('/api/register', { ...good, name: 'Xa Thu', job: 'bow' })).body.token!), q = await join((await post('/api/register', { ...good, name: 'Den Nho', job: 'lamp' })).body.token!), hp = await p.find('hi');
+    expect((await p.find('s', (m) => !!m.n)).n!.at(-1)).toBe(1); expect((await p.find('bag')).gear.weapon!.name).toContain('Cung'); expect((await q.find('bag')).gear.weapon!.name).toContain('Đèn'); await q.find('s', (m) => !!m.h?.some((r) => r[0] === hp.id && r.at(-1) === 1));
+  });
   it('shows players to each other, moves them, and carries chat and parties', async () => {
     const { user, join } = await boot();
     const b = await join(await user('Bao')), c = await join(await user('Chi')), hb = await b.find('hi'), hc = await c.find('hi'); expect(hb.ch).toBe(hc.ch);
@@ -82,7 +87,7 @@ describe.skipIf(!process.env.REALTIME_TEST_DATABASE_URL)('PostgreSQL', () => {
   it('stores characters, keeps names unique and ignores saves from an older session', async () => {
     const url = process.env.REALTIME_TEST_DATABASE_URL!; if (!/test/.test(new URL(url).pathname)) throw new Error('the test database name must contain "test"');
     const db = new PgStore(url); await Promise.all([db.ready(), db.ready()]); const name = `T${Date.now() % 1e9}`, a = (await db.create(name, 'h'))!; expect(await db.create(name.toLowerCase(), 'h')).toBeNull();
-    expect((await db.claim(a.id, 'one'))!.character.hero).toBeUndefined(); const hero = { lv: 3, xp: 1, points: 0, stats: { str: 0, vit: 0, fire: 0 }, gear: {}, bag: [], gold: 5, stone: 1, potions: 2 };
+    expect((await db.claim(a.id, 'one'))!.character.hero).toBeUndefined(); const hero = { job: 'lamp' as const, lv: 3, xp: 1, points: 0, stats: { str: 0, vit: 0, fire: 0 }, gear: {}, bag: [], gold: 5, stone: 1, potions: 2 };
     expect(await db.save(a.id, 'one', { hero, kills: 4, wins: 1 })).toBe(true); expect((await db.claim(a.id, 'two'))!.character).toEqual({ hero, kills: 4, wins: 1 }); expect(await db.save(a.id, 'one', { hero: { ...hero, gold: 9999 }, kills: 4, wins: 1 })).toBe(false); expect((await db.claim(a.id, 'three'))!.character.hero!.gold).toBe(5);
     await db.close(); expect(await db.claim(1, 'x').catch(() => 'closed')).toBe('closed');
   });

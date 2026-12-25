@@ -10,6 +10,9 @@ Closed test only. Do not open it to the public before the G1 licence question is
 | Browser game (solo `main.ts`, online `online.ts`) | `games/originals/prototypes/tro-bac` |
 | Setup for its own machine | `infrastructure/realtime` |
 
+## Content
+Three classes (`JOBS` in `rules.ts`): Kiếm Lửa (sword), Cung Than (bow), Giữ Đèn (lantern, heals nearby heroes). Seven areas after the camp, eleven kinds of monster, two of them bosses: Vua Tro Orsel ends the first half, Mẹ Sao Lạc the second. A test plays the whole story with each class. The built-in helper needs 11 to 16 minutes; people take longer.
+
 ## Run locally
 ```
 pnpm --filter @magic-games/realtime build
@@ -32,8 +35,9 @@ Changing the invitation code: edit `.env`, run `./deploy.sh`. Blocking a player:
 
 Measured 25 Dec 2026 on a 4-core cloud machine, server, database and 300 simulated players together, for 40 s:
 300 of 300 joined, 10 channels, 52% of one core, 150 MB memory, no late steps, answers 0.6 ms median and 18 ms p99, 10 KB/s per player (25 Mbit/s upload in all). Network distance was zero; measure again on the real machine.
+Measured again the same day with all three classes for 30 s: 47% of one core, 163 MB, 10 KB/s per player, no late steps. These bots only reached the first areas.
 
 ## Known gaps
 - No link to Magic Games accounts yet, no password reset, no word filter, reports or mute.
 - Shared progress and parties are lost on restart.
-- One class, five areas, one boss.
+- No guilds or events yet. Changing class means a new character.

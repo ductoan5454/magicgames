@@ -14,6 +14,8 @@ h1{margin:0;font-size:52px;line-height:1.05;letter-spacing:.01em}
 #enter>p{margin:0 0 6px;color:#FFC98A;text-align:center;max-width:26em}
 label{display:grid;gap:4px;width:min(300px,86vw);font-size:14px;color:#CBD5E1}
 input{font:inherit;color:#F8FAFC;background:#161b2c;border:1px solid #475069;border-radius:10px;padding:11px 12px;min-width:0}
+#jobs{border:0;margin:0;padding:0;width:min(300px,86vw);gap:6px}#jobs:not([hidden]){display:grid}#jobs legend{padding:0 0 4px;font-size:14px;color:#CBD5E1}
+#jobs label{grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;width:auto;font-size:13px;background:#161b2c;border:1px solid #475069;border-radius:10px;padding:9px 10px}#jobs label:has(:checked){border-color:#FFB45A;background:#4a1f10}#jobs b{color:#F8FAFC;white-space:nowrap}#jobs input{padding:0;accent-color:#FFB45A}
 button{font:inherit;font-weight:700;color:#fff;background:#C2410C;border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer}
 button:disabled{opacity:.55}
 #go,#again{width:min(300px,86vw)}
@@ -32,9 +34,14 @@ button:disabled{opacity:.55}
 <body>
 <form id="enter">
   <h1>Tro Bạc</h1>
-  <p>Bản thử nội bộ. Cùng nhau đốt lại ba đài lửa và hạ Vua Tro.</p>
+  <p>Bản thử nội bộ. Cùng nhau đốt lại các đài lửa và hạ Vua Tro.</p>
   <label>Tên nhân vật<input id="name" required minlength="3" maxlength="16" autocomplete="username"></label>
   <label>Mật khẩu<input id="pass" type="password" required minlength="8" maxlength="100"></label>
+  <fieldset id="jobs" hidden><legend>Lớp nhân vật</legend>
+    <label><input type="radio" name="job" value="blade" checked><b>Kiếm Lửa</b>Xông vào giữa bầy, máu dày</label>
+    <label><input type="radio" name="job" value="bow"><b>Cung Than</b>Bắn từ xa, lùi nhanh, máu mỏng</label>
+    <label><input type="radio" name="job" value="lamp"><b>Giữ Đèn</b>Đèn nổ lan, hồi máu bạn bè</label>
+  </fieldset>
   <label hidden>Mã mời<input id="invite" maxlength="60" autocomplete="off"></label>
   <button id="go">Vào game</button>
   <button id="swap" type="button">Tạo nhân vật</button>

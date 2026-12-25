@@ -8,7 +8,7 @@ const chat = $<HTMLFormElement>('chat'), say = $<HTMLInputElement>('say'), to = 
 const WHY = { auth: 'Phiên đăng nhập đã hết hạn. Đăng nhập lại nhé', version: 'Game vừa cập nhật. Tải lại trang để chơi tiếp', full: 'Máy chủ đang đầy, thử lại sau ít phút', other: 'Nhân vật vừa vào game ở nơi khác', closing: 'Máy chủ đang khởi động lại', slow: 'Mạng quá chậm', flood: 'Kết nối bị ngắt vì gửi quá nhiều', gone: 'Không nối lại được với máy chủ' } as const;
 let fresh = false, party = false, net: Net | null = null, started = false;
 
-const mode = (): void => { invite.parentElement!.hidden = !fresh; invite.required = fresh; pass.autocomplete = fresh ? 'new-password' : 'current-password'; go.textContent = fresh ? 'Tạo nhân vật' : 'Vào game'; swap.textContent = fresh ? 'Đã có nhân vật? Đăng nhập' : 'Chưa có nhân vật? Tạo bằng mã mời'; };
+const mode = (): void => { invite.parentElement!.hidden = $('jobs').hidden = !fresh; invite.required = fresh; pass.autocomplete = fresh ? 'new-password' : 'current-password'; go.textContent = fresh ? 'Tạo nhân vật' : 'Vào game'; swap.textContent = fresh ? 'Đã có nhân vật? Đăng nhập' : 'Chưa có nhân vật? Tạo bằng mã mời'; };
 swap.onclick = () => { fresh = !fresh; msg.textContent = ''; mode(); }; mode();
 const store = { get: () => { try { return sessionStorage.getItem('trobac.pass'); } catch { return null; } }, set: (v: string | null) => { try { if (v) sessionStorage.setItem('trobac.pass', v); else sessionStorage.removeItem('trobac.pass'); } catch { /* private mode */ } } };
 
@@ -29,7 +29,7 @@ function play(token: string): void {
 form.onsubmit = async (e) => {
   e.preventDefault(); msg.textContent = 'Chờ một chút…'; go.disabled = true;
   try {
-    const r = await fetch(fresh ? '/api/register' : '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.value, password: pass.value, ...(fresh ? { invite: invite.value } : {}) }) }), b = await r.json() as { token?: string; error?: string };
+    const r = await fetch(fresh ? '/api/register' : '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.value, password: pass.value, ...(fresh ? { invite: invite.value, job: new FormData(form).get('job') } : {}) }) }), b = await r.json() as { token?: string; error?: string };
     if (b.token) { pass.value = ''; play(b.token); return; }
     msg.textContent = b.error ?? 'Có lỗi, thử lại nhé';
   } catch { msg.textContent = 'Không nối được với máy chủ'; }

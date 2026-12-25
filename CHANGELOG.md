@@ -4,6 +4,7 @@
 ## Unreleased – Tro Bạc online (closed test)
 - New realtime server `apps/realtime`: accounts by invitation code, saved characters, channels of 30, parties of 4, chat, reconnect; the server decides every result. Rules and protocol in `packages/tro-bac`. Setup for its own machine in `infrastructure/realtime`. ADR 0009, docs/ONLINE-RPG.md. Not part of the Magic Games site or its compose file.
 - `scripts/build-prototype.mjs` bundles a prototype into one HTML file; prototypes are never published by `games:build`.
+- Tro Bạc content: two more classes (Cung Than, Giữ Đèn), three more areas, five more monsters and a second boss. Old saves go on where they stopped.
 ## Unreleased – Sign in with X
 - X joins Google, Facebook and Zalo as a sign-in provider (`X_CLIENT_ID`, `X_CLIENT_SECRET`). `scripts/set-social-login.sh` saves provider keys on the server without showing the secret. The privacy policy describes social sign-in.
 ## Unreleased – SEO launch pass for the real domain
