@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Bridge building and a street kitchen
+- Creekspan (30 rivers; spring-and-mass bridge simulation using only + - * / and sqrt, so results match on every device; budgets and stars come from bridges found by `creekspan/forge.ts`) and Alley Eatery (30 days in 3 kitchens, upgrades, endless night shift; star goals measured with `alley-eatery/bot.ts`). English and Vietnamese.
 ## Unreleased – Three deep Originals
 - Beaconfall Tactics (turn-based roguelike, 12 nights, exact forecast, 5 trials, daily run), Clockwork Echoes (40 time-rewind puzzles, each solved by an exhaustive search that also gives the true minimum) and Delta Lines (boat network with current and tides, 3 rivers, daily river). English and Vietnamese. Balance was tuned with the players in `bot.ts`; `clockwork-echoes/forge.ts` makes new levels.
 ## Unreleased – Tro Bạc online (closed test)
