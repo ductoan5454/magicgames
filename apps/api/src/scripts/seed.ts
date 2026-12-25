@@ -13,6 +13,8 @@ import { CONTENT_LOCALES } from '../common/locale';
 
 interface Manifest { slug: string; version: string; entry: string; thumbnail: string; sha256: string; bytes: number }
 interface GameJson {
+  /** Why this game must not be public right now, e.g. a legal reason. */
+  held?: string;
   slug: string; title: string; version: string; shortDescription: string; description: string; howToPlay: string[];
   controls: Record<string, string>; tips: string[]; features: string[]; categories: string[]; tags: string[];
   orientation: string; mobileFriendly: boolean; ageRating: string; featured: boolean; accent: string; multiplayer: boolean;
@@ -91,6 +93,12 @@ async function main() {
       for (const t of g.tags) {
         const tag = await db.tag.upsert({ where: { slug: t }, update: {}, create: { slug: t, name: t.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) } });
         await db.gameTag.create({ data: { gameId: game.id, tagId: tag.id } });
+      }
+      // Held games stay in the catalog but off the site: never published here, and taken down if they were.
+      if (g.held) {
+        await db.game.updateMany({ where: { id: game.id, status: 'PUBLISHED' }, data: { status: 'UNPUBLISHED' } });
+        console.log(`seeded ${g.slug}@${build.version} (held: ${g.held})`);
+        continue;
       }
       // First-party originals pass the same publish gate path: PENDING_REVIEW -> APPROVED -> PUBLISHED on first seed only.
       if (!existing) await db.game.update({ where: { id: game.id }, data: { status: 'PUBLISHED', publishedAt: new Date() } });

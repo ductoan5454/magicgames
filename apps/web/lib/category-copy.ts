@@ -31,8 +31,8 @@ const COPY: Record<string, { en: string; vi: string }> = {
     vi: 'Game nhẹ nhàng, mở ra là chơi được ngay: bắn bong bóng, gộp hành tinh, xếp tháp, đưa khách lên xe, ném bowling hay mở tiệm bánh. Game tải nhanh, chơi tốt trên điện thoại và không bắt bạn cài đặt gì.',
   },
   'classic-games': {
-    en: 'The games everybody knows, rebuilt for the browser with clean graphics and touch controls: snake, minesweeper, falling blocks, brick breaker, solitaire, chess, dominoes, sea battle and darts. The rules are the ones you remember.',
-    vi: 'Những trò chơi ai cũng từng biết, làm mới với hình ảnh gọn đẹp và điều khiển cảm ứng: rắn săn mồi, dò mìn, xếp gạch, phá gạch, Solitaire, cờ vua, cờ tướng, bắn tàu, ô ăn quan. Luật chơi vẫn đúng như bạn nhớ.',
+    en: 'The games everybody knows, rebuilt for the browser with clean graphics and touch controls: snake, minesweeper, falling blocks, brick breaker, chess, dominoes, sea battle and darts. The rules are the ones you remember.',
+    vi: 'Những trò chơi ai cũng từng biết, làm mới với hình ảnh gọn đẹp và điều khiển cảm ứng: rắn săn mồi, dò mìn, xếp gạch, phá gạch, cờ vua, cờ tướng, bắn tàu, ô ăn quan. Luật chơi vẫn đúng như bạn nhớ.',
   },
   'endless-runner': {
     en: 'How far can you go before you crash? Race a comet down a space track, steer a wisp through a winding cave or bounce ever higher into the sky. There is no finish line, only rising speed and your own best score.',

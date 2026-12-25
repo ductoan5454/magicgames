@@ -97,7 +97,7 @@ const en = {
   'footer.copyright': 'Copyright & Takedown', 'footer.rights': 'All rights reserved.',
   'error.title': 'Something went wrong', 'error.retry': 'Try again', 'notFound.title': 'Page not found', 'notFound.body': 'The page you are looking for does not exist or was moved.',
   'notFound.home': 'Back to home',
-  'seo.siteTitle': 'Magic Games – Free Online Games, Play Instantly', 'seo.siteDescription': 'Play free online browser games instantly on Magic Games: puzzle, arcade, card and brain games. No downloads, no account required.',
+  'seo.siteTitle': 'Magic Games – Free Online Games, Play Instantly', 'seo.siteDescription': 'Play free online browser games instantly on Magic Games: puzzle, arcade, board and brain games. No downloads, no account required.',
   'seo.gameTitle': '{title} – Play Free Online', 'seo.categoryTitle': '{name} – Play Free Online', 'seo.categoryDescription': 'Play {n} free {name} online on Magic Games. No downloads, no account required.',
   'seo.listDescription': '{name} on Magic Games – free online browser games, no download.', 'seo.categoriesTitle': 'All Game Categories', 'seo.categoriesDescription': 'Browse free online games by category on Magic Games.',
   'seo.trendingDescription': 'Games with the most plays on Magic Games over the last 7 days.',

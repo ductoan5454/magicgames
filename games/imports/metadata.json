@@ -166,7 +166,7 @@
   "zip": "tower-builder.zip",
   "slug": "tower-builder",
   "title": "Tower Builder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "thumbnail": "cover.jpg",
   "shortDescription": "Tap at the right moment to drop each swinging floor and stack the tallest, straightest tower you can.",
   "description": "Tower Builder is a one-tap stacking game based on the open-source tower_game by BMQB. A crane swings each new floor above your tower; tap to drop it. Land it squarely for a perfect drop and bonus points, land it off-centre and the overhang shakes your tower, miss completely and you lose a heart. After three misses the round is over. As the tower grows the swing gets faster and the city falls away below you, so timing matters more with every floor. Works great on phones. This copy is hosted by Magic Games under the MIT License, with a new title screen and without the original share and tracking code.",
@@ -199,7 +199,7 @@
   "codeLicense": "MIT",
   "assetLicense": "MIT",
   "copyrightOwner": "BMQB, Inc.",
-  "attribution": "Tower Builder is based on tower_game by BMQB, Inc. (MIT License). Changed by Magic Games: new title image, removed logo, share and analytics code.",
+  "attribution": "Tower Builder is based on tower_game by BMQB, Inc. (MIT License). Changed by Magic Games: new title image, new background music, removed logo, share and analytics code.",
   "confirmRights": true,
   "vi": {
    "title": "Xây Tháp – Tower Builder",
@@ -275,6 +275,7 @@
  },
  {
   "zip": "hexgl.zip",
+  "held": "Nine source files say CC BY-NC 3.0 (no commercial use) although the README says MIT; ask the author first",
   "slug": "hexgl",
   "title": "HexGL",
   "version": "1.0.0",
@@ -331,6 +332,7 @@
  },
  {
   "zip": "star-battle.zip",
+  "held": "The source of the artwork is not stated; confirm it is really MIT first",
   "slug": "star-battle",
   "title": "Star Battle",
   "version": "1.0.0",
