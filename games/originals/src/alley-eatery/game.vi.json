@@ -1,0 +1,29 @@
+{
+  "title": "Quán Nhỏ Đầu Hẻm – Nấu ăn",
+  "shortDescription": "Nấu phở, bánh mì, cơm tấm trong con hẻm đông vui và phục vụ khách trước khi họ sốt ruột.",
+  "description": "Quán Nhỏ Đầu Hẻm đưa bạn vào sau quầy của một quán ăn vỉa hè Việt Nam. Khách ngồi xuống và cho biết họ muốn gì: tô phở bò hay phở gà, ổ bánh mì giòn, hay đĩa cơm tấm sườn vừa nướng than. Trụng, nướng, thêm rau rồi đưa món khi còn nóng. Mỗi vị khách một tính. Bà cụ chờ lâu vẫn vui, sinh viên lúc nào cũng sắp trễ học, anh giao hàng trả thêm tiền nhưng không ở lại được lâu, còn nhà phê bình thưởng rất hậu nếu bạn nhanh tay. Nguyên liệu chỉ vào đúng món có người gọi, nên lỡ chạm nhầm cũng không hỏng món, cái khó nằm ở canh giờ và sắp xếp. Dùng tiền kiếm được để mua vỉ nướng rộng hơn, bếp khoẻ hơn hay quạt mát cho khách. Có ba mươi ngày ở ba quán, khách tới đúng thứ tự cũ khi bạn chơi lại, và một ca bán đêm kéo dài tới khi ba khách bỏ đi. Không thanh năng lượng, không phải chờ, không phải nạp tiền.",
+  "howToPlay": [
+    "Chạm nguyên liệu ở hàng dưới để bắt đầu nấu.",
+    "Khi vòng chuyển xanh, chạm lần nữa để cho ra đĩa.",
+    "Thêm rau, ớt đúng như khách gọi.",
+    "Chạm vào đĩa đã xong để mời khách.",
+    "Chạm vào khách để ưu tiên, giữ lâu vào đĩa để bỏ món."
+  ],
+  "controls": {
+    "touch": "Chạm, dùng nhiều ngón cùng lúc được",
+    "mouse": "Nhấp chuột",
+    "keyboard": "1-5 nguyên liệu, Q-E nồi, R-U vỉ nướng, A-F đĩa, G nước"
+  },
+  "tips": [
+    "Luôn để sẵn một phần bánh phở trước khi khách gọi.",
+    "Đưa món tiếp theo trong vòng năm giây để được thưởng liên tiếp.",
+    "Mua thêm chỗ nướng trước khi nâng cấp bếp."
+  ],
+  "features": [
+    "Ba quán vỉa hè, ba mươi ngày bán",
+    "Năm kiểu khách, mỗi người một tính",
+    "Sáu món nâng cấp cho mỗi quán",
+    "Có khách thích thịt mềm, có khách thích xém cạnh",
+    "Ca bán đêm không giới hạn"
+  ]
+}

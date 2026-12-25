@@ -1,0 +1,54 @@
+{
+  "slug": "alley-eatery",
+  "title": "Alley Eatery Cooking Rush",
+  "version": "1.0.0",
+  "shortDescription": "Cook noodle soup, baguettes and charcoal rice in a busy alley, and serve every guest before they lose patience.",
+  "description": "Alley Eatery puts you behind the counter of a small Vietnamese street kitchen. Guests sit down and show what they want: noodle soup with beef or chicken, a crunchy baguette, or rice with a chop fresh from the coals. Boil, grill, add the toppings and hand the dish over while it is hot. Every guest is different. Granny waits happily, the student is always late for class, the rider pays extra but cannot stay, and the critic tips well when you are quick. An ingredient only goes where somebody ordered it, so a hasty tap never ruins a dish, and the challenge lies in timing and planning. Spend your coins on a bigger grill, a stronger stove or a cooling fan. There are thirty days in three kitchens, with guests who arrive in the same order when you try a day again, and a night shift that goes on until three guests have left. No energy bar, no waiting and nothing to buy.",
+  "howToPlay": [
+    "Tap an ingredient at the bottom to start cooking it.",
+    "Tap it again when its ring turns green to put it on a plate.",
+    "Add the toppings shown in the order.",
+    "Tap the finished plate to serve it.",
+    "Tap a guest to serve them first, and hold a plate to throw it away."
+  ],
+  "controls": {
+    "touch": "Tap; several fingers work at once",
+    "mouse": "Click",
+    "keyboard": "1-5 ingredients, Q-E pots, R-U grill, A-F plates, G drink"
+  },
+  "tips": [
+    "Keep one plate of noodles ready before it is needed.",
+    "Serving within five seconds of the last dish builds a combo.",
+    "Buy a second grill place before a stronger stove."
+  ],
+  "features": [
+    "Three street kitchens and thirty days",
+    "Five kinds of guests with their own temper",
+    "Six upgrades for every kitchen",
+    "Orders for tender or crisp meat",
+    "Endless night shift"
+  ],
+  "categories": [
+    "cooking",
+    "management",
+    "simulation",
+    "casual"
+  ],
+  "tags": [
+    "restaurant",
+    "kitchen",
+    "food",
+    "time management",
+    "street food",
+    "vietnamese"
+  ],
+  "accent": "#E8743B",
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

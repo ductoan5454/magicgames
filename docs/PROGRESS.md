@@ -20,6 +20,7 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 - Tro Bạc (online RPG, closed test, 2026-12-25): solo prototype, realtime server, two-browser play, 300 simulated players, Docker stack with backup and restore, all tested in the cloud container. Not deployed: needs its own machine. See docs/ONLINE-RPG.md.
 - Originality audit (docs/ORIGINALITY.md), `held` flag for games in doubt (8 held), and 3 Originals: Taffy Tides, Mochi Burst, Night Market Link.
 - 3 deep Originals for demanding players: Beaconfall Tactics, Clockwork Echoes, Delta Lines (rules unit-tested, balance simulated, every Clockwork Echoes level played through in a browser).
+- 2 more Originals in genres the site lacked: Creekspan (bridge building; all 30 rivers have a proven three-star bridge, rebuilt by real drags in a browser) and Alley Eatery (street kitchen, 30 days, star goals from simulated players).
 
 ## Test results (latest run)
 | Suite | Result |
