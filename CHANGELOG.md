@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Three deep Originals
+- Beaconfall Tactics (turn-based roguelike, 12 nights, exact forecast, 5 trials, daily run), Clockwork Echoes (40 time-rewind puzzles, each solved by an exhaustive search that also gives the true minimum) and Delta Lines (boat network with current and tides, 3 rivers, daily river). English and Vietnamese. Balance was tuned with the players in `bot.ts`; `clockwork-echoes/forge.ts` makes new levels.
 ## Unreleased – Sign in with X
 - X joins Google, Facebook and Zalo as a sign-in provider (`X_CLIENT_ID`, `X_CLIENT_SECRET`). `scripts/set-social-login.sh` saves provider keys on the server without showing the secret. The privacy policy describes social sign-in.
 ## Unreleased – SEO launch pass for the real domain

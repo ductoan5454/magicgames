@@ -1,0 +1,16 @@
+export const WORDS = {
+  en: {
+    title: 'Delta Lines', sub: 'Draw the boat routes of a floating village', m0: 'Quiet River', m1: 'Crosswind Bend', m2: 'Sandbank Maze', lock: '{n} trips on the river before', goal: 'Goal {n}', rec: 'Best {n}', play: 'Set sail', daily: 'River of the day', dailyB: 'River of the day · {n}', open: 'New river opened!',
+    week: 'Week {n}', high: 'High water', lowW: 'Low water', none: 'No route left: extend one, or tap a colour below to remove it', noBoat: 'All boats are out', added: 'Boat added', pierHint: 'Tap a village to build the big pier', still: 'Paused: you can still draw', crowd: 'A pier is overcrowded!',
+    tip1: 'Drag from one village to another to open a boat route.', tip2: 'Travellers show the kind of place they want to reach. Link different kinds!', tip3: 'Drag the round end of a route to make it longer, or pull its middle to a village.', tip4: 'Boats run faster with the current. Sandbanks slow them at low water.',
+    market: 'Market day, week {n}', pick: 'You get one boat. Choose a gift as well:', g_route: 'New route', g_boats: 'Second boat', g_hull: 'Longer boats', g_motor: 'Better motors', g_pilot: 'River pilots', g_pier: 'Big pier', d_route: 'One more colour to draw with', d_boats: 'One extra boat right now', d_hull: 'Every boat carries 2 more', d_motor: 'All boats go 14% faster', d_pilot: 'Sandbanks never slow you again', d_pier: 'One village can hold 14 waiting',
+    end: 'The pier overflowed', trips: 'Trips', weeks: 'Weeks', villages: 'Villages', again2: 'Try again', menu: 'Rivers', need: '{n} more trips open the next river', fine: 'What a network!', remove: 'Remove', boatsN: 'Boats {n}', spare: 'In harbour {n}',
+  },
+  vi: {
+    title: 'Bến Đò Miền Sông', sub: 'Vẽ tuyến đò nối những làng nổi', m0: 'Khúc Sông Êm', m1: 'Ngã Ba Gió Chướng', m2: 'Mê Cung Cồn Cát', lock: 'Cần {n} chuyến ở khúc sông trước', goal: 'Mục tiêu {n}', rec: 'Kỷ lục {n}', play: 'Ra khơi', daily: 'Khúc sông hôm nay', dailyB: 'Khúc sông hôm nay · {n}', open: 'Đã mở khúc sông mới!',
+    week: 'Tuần {n}', high: 'Nước lớn', lowW: 'Nước ròng', none: 'Hết tuyến: hãy kéo dài tuyến cũ, hoặc chạm màu bên dưới để gỡ bớt', noBoat: 'Đò đã chạy hết rồi', added: 'Đã thêm đò', pierHint: 'Chạm vào một làng để xây bến lớn', still: 'Đang dừng: vẫn vẽ tuyến được', crowd: 'Có bến đang quá đông khách!',
+    tip1: 'Kéo từ làng này sang làng khác để mở tuyến đò.', tip2: 'Hình bên cạnh bến là loại làng khách muốn tới. Hãy nối các loại khác nhau!', tip3: 'Kéo đầu tròn của tuyến để nối dài, hoặc kéo giữa tuyến vào một làng.', tip4: 'Đò xuôi dòng chạy nhanh hơn. Nước ròng thì cồn cát làm đò chậm lại.',
+    market: 'Phiên chợ tuần {n}', pick: 'Bạn được một chiếc đò. Chọn thêm một món quà:', g_route: 'Tuyến mới', g_boats: 'Thêm đò', g_hull: 'Đò dài hơn', g_motor: 'Máy khoẻ hơn', g_pilot: 'Hoa tiêu', g_pier: 'Bến lớn', d_route: 'Thêm một màu để vẽ tuyến', d_boats: 'Có thêm một chiếc đò ngay', d_hull: 'Mỗi đò chở thêm 2 khách', d_motor: 'Mọi đò nhanh hơn 14%', d_pilot: 'Cồn cát không còn làm chậm đò', d_pier: 'Một làng chứa được 14 khách chờ',
+    end: 'Bến đò vỡ trận', trips: 'Chuyến', weeks: 'Tuần', villages: 'Làng', again2: 'Chơi lại', menu: 'Chọn khúc sông', need: 'Thêm {n} chuyến nữa là mở khúc sông tiếp theo', fine: 'Mạng lưới quá đỉnh!', remove: 'Gỡ tuyến', boatsN: 'Đò {n}', spare: 'Đò rảnh {n}',
+  },
+};

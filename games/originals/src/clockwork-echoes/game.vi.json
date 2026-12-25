@@ -1,0 +1,29 @@
+{
+  "title": "Tiếng Vọng Thời Gian – Giải đố cùng bản sao",
+  "shortDescription": "Tua ngược thời gian và phối hợp với chính mình: bản sao lặp lại bước đi, giữ nút, mở cửa qua 40 màn.",
+  "description": "Trong Tiếng Vọng Thời Gian, bạn giải từng căn phòng cùng với chính mình. Đưa nhân vật dây cót tới một cái nút, bấm Tua lại, thời gian quay về lúc đầu: một bản sao sẽ lặp lại mọi thứ bạn vừa làm trong khi bạn đi những bước mới bên cạnh. Một mình thì không bao giờ tới được cổng, nên lượt nào cũng phải tính sẵn cho những lượt sau. Cửa mở khi có người giữ nút, cửa dấu chéo thì ngược lại, cần gạt kéo rồi thì giữ nguyên, ô mũi tên chỉ cho đi một chiều, và những màn sau cần tới ba người khớp nhịp. Thanh thời gian cho thấy bản sao sắp làm gì. Cả 40 màn đều được máy tính giải bằng cách tìm hết mọi phương án, nên số bước ít nhất hiện trên màn hình đúng là tốt nhất. Bạn hoàn tác bao nhiêu lần cũng được, kể cả lùi qua lần tua, và có dấu chân gợi ý khi bí.",
+  "howToPlay": [
+    "Di chuyển bằng cách vuốt, phím mũi tên hoặc chạm ô bên cạnh.",
+    "Đứng lên nút để giữ cửa mở rồi bấm Tua lại.",
+    "Bản sao lặp lại các bước của bạn rồi đứng yên.",
+    "Đứng chờ cũng tính một bước, dùng nó để canh nhịp.",
+    "Gom đủ pha lê và tới cánh cổng phát sáng."
+  ],
+  "controls": {
+    "touch": "Vuốt hoặc chạm ô bên cạnh, chạm vào mình để đứng chờ",
+    "mouse": "Nhấp vào ô bên cạnh",
+    "keyboard": "Phím mũi tên hoặc WASD để đi, phím cách để chờ, R tua lại, Z hoàn tác, X làm lại, H gợi ý"
+  },
+  "tips": [
+    "Hãy nghĩ ngược: cánh cửa nào phải mở sau cùng?",
+    "Bản sao đi xong sớm vẫn tiếp tục giữ nút.",
+    "Nhìn thanh thời gian để biết lúc nào bản sao rời đi."
+  ],
+  "features": [
+    "40 màn, màn nào cũng chắc chắn giải được và có số bước ít nhất chính xác",
+    "Tối đa ba nhân vật phối hợp",
+    "Thanh thời gian cho từng lượt",
+    "Hoàn tác không giới hạn, kể cả qua lần tua",
+    "Có gợi ý trọn vẹn, phân biệt bằng cả hình lẫn màu"
+  ]
+}
