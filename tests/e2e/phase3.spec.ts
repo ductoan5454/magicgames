@@ -161,6 +161,10 @@ test.describe.serial('admin', () => {
     await page.getByTestId('admin-link').click();
     await expect(page.getByTestId('admin-overview')).toContainText('PUBLISHED');
 
+    await page.getByRole('link', { name: 'Statistics' }).click();
+    await expect(page.getByTestId('stats-now')).toContainText('On the site');
+    await expect(page.getByTestId('stats-two')).toBeVisible();
+
     await page.getByRole('link', { name: 'Games', exact: true }).click();
     // Warm the page cache in every web worker (WEB_WORKERS) before changing anything.
     const statuses = async () => Promise.all(Array.from({ length: 8 }, async () => (await page.request.get('/game/mana-sweeper')).status()));

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseGameMessage, wrap, type GameCapabilities, type HostToGameMessage } from '@magic-games/game-sdk/protocol';
 import { api } from '@/lib/client-api';
 import { guest } from '@/lib/guest-store';
+import { setPlaying } from '@/lib/presence';
 import { IconExpand, IconMute, IconPause, IconPlay, IconRestart, IconTheater, IconVolume } from './icons';
 import { useApp } from './providers';
 
@@ -40,6 +41,7 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
   }, [props.gameOrigin]);
 
   const recordPlay = useCallback(() => {
+    setPlaying(props.slug);
     if (counted.current) return;
     counted.current = true;
     guest.addRecent(props.slug);
@@ -105,7 +107,7 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setPhase((p) => (p === 'loading' ? 'error' : p)), LOAD_TIMEOUT_MS);
   };
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); setPlaying(null); }, []);
 
   /** Games without the SDK cannot say "ready": treat the loaded page as started. Host pause/mute controls stay hidden. */
   const onPlainLoad = () => {

@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { translate, type Locale, type MessageKey } from '@/lib/i18n';
 import { api } from '@/lib/client-api';
 import { guest } from '@/lib/guest-store';
+import { startPresence } from '@/lib/presence';
 
 export interface SessionUser { id: string; email: string; displayName: string; roles: string[]; isStaff: boolean; permissions: string[]; mfaEnabled: boolean; mfaRequiredForStaff: boolean }
 interface Ctx {
@@ -36,6 +37,7 @@ export function AppProviders({ locale, children }: { locale: Locale; children: R
   }, [loadFavorites]);
 
   useEffect(() => { void refreshSession(); }, [refreshSession]);
+  useEffect(startPresence, []);
   useEffect(() => {
     const onChange = () => { if (!user) setFavorites(new Set(guest.favorites())); };
     window.addEventListener('mg:guest-change', onChange);

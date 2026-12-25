@@ -436,6 +436,17 @@ model SearchQueryDaily {
   @@map("search_queries_daily")
 }
 
+/// Most devices seen at the same moment, per UTC hour (sampled every minute by PresenceService).
+/// Scopes: "site", "playing", "two-player", "game:<slug>". Totals only: no device or user ids.
+model OnlinePeak {
+  hour   DateTime
+  scope  String   @db.VarChar(130)
+  people Int
+
+  @@id([hour, scope])
+  @@map("online_peaks")
+}
+
 model AuditLog {
   id         BigInt   @id @default(autoincrement())
   actorId    String?  @db.Uuid
