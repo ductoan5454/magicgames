@@ -56,6 +56,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
   .input { @apply w-full rounded-xl border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30; }
   .prose-mg { @apply space-y-3 leading-relaxed text-fg/90; }
   .prose-mg h2 { @apply mt-6 text-lg font-bold text-fg; }
+  .prose-mg h3 { @apply mt-4 font-semibold text-fg; }
   .prose-mg ul { @apply list-disc space-y-1 pl-5; }
   .prose-mg ol { @apply list-decimal space-y-1 pl-5; }
 }
