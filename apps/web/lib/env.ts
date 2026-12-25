@@ -7,6 +7,8 @@ export function serverEnv() {
     gameHostUrl: (process.env.GAME_HOST_URL ?? 'http://localhost:4100').replace(/\/$/, ''),
     /** Same files as gameHostUrl, reachable from this server without leaving the internal network. */
     gameHostInternalUrl: (process.env.GAME_HOST_INTERNAL_URL || process.env.GAME_HOST_URL || 'http://localhost:4100').replace(/\/$/, ''),
+    /** Public address of the online RPG. Empty hides its banner on the home page. */
+    onlineRpgUrl: /^https?:\/\//.test(process.env.ONLINE_RPG_URL ?? '') ? process.env.ONLINE_RPG_URL! : undefined,
     /** Ownership tokens from Google Search Console and Bing Webmaster Tools (optional meta tags). */
     googleVerification: process.env.GOOGLE_SITE_VERIFICATION || undefined,
     bingVerification: process.env.BING_SITE_VERIFICATION || undefined,

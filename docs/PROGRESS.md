@@ -17,7 +17,7 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 
 - Two-step sign-in (TOTP): authenticator-app enrolment with QR code, 10 one-time recovery codes, pending sessions that grant nothing until the code, replay protection, lockout after 5 wrong codes, secrets encrypted with AES-256-GCM (`MFA_ENCRYPTION_KEY`), required for every admin action (`REQUIRE_STAFF_MFA=true`); `create-admin.js` with `ADMIN_RESET_MFA=true` is the owner's recovery path.
 
-- Tro Bạc (online RPG, closed test, 2026-12-25): solo prototype, realtime server, two-browser play, 300 simulated players, Docker stack with backup and restore, all tested in the cloud container. Not deployed: needs its own machine. See docs/ONLINE-RPG.md.
+- Tro Bạc (online RPG, closed test, 2026-12-25): solo prototype, realtime server, two-browser play, 300 simulated players, Docker stack with backup and restore, all tested in the cloud container. Live since 2026-12-25 beside the site, by invitation, at most 50 players; the home page banner needs `ONLINE_RPG_URL`. See docs/ONLINE-RPG.md.
 - Originality audit (docs/ORIGINALITY.md), `held` flag for games in doubt (8 held), and 3 Originals: Taffy Tides, Mochi Burst, Night Market Link.
 - 3 deep Originals for demanding players: Beaconfall Tactics, Clockwork Echoes, Delta Lines (rules unit-tested, balance simulated, every Clockwork Echoes level played through in a browser).
 - 2 more Originals in genres the site lacked: Creekspan (bridge building; all 30 rivers have a proven three-star bridge, rebuilt by real drags in a browser) and Alley Eatery (street kitchen, 30 days, star goals from simulated players).
