@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – A turn-based farm
+- Dewdrop Acre (28 days in four seasons, 11 crops with their own traits, soil, forecast, demand, gifts, land fee; five difficulty years, farm of the day, undo within a day, a lost season can be repeated). Weather and demand come from the seed, so nothing is random inside a day. Prices and fees were tuned with the players in `dewdrop-acre/bot.ts`. English and Vietnamese.
 ## Unreleased – Controls that stay pressed
 - Every Original: a held button is let go even when the phone never reports that the finger left (`packages/game-engine/src/pointers.ts`). Each finger is followed on its own and checked against the browser's list of touches; pausing or leaving the page releases everything; a finger taken away by the system does not fire a shot; a slow tap counts as a tap.
 - Own fixes: Wobble Wheels (brake stuck after sliding to the gas), Trickster Tower (wrong button released), Neon Rally, Gobble Hole and Wiggle Arena (steering carried into the next round), Comet Pinball (both flippers by finger), Sky Hopper, and arrow keys in Neon Rally, Deep Lure, Gobble Hole and Spell Breaker.
