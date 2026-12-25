@@ -21,6 +21,7 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 - Originality audit (docs/ORIGINALITY.md), `held` flag for games in doubt (8 held), and 3 Originals: Taffy Tides, Mochi Burst, Night Market Link.
 - 3 deep Originals for demanding players: Beaconfall Tactics, Clockwork Echoes, Delta Lines (rules unit-tested, balance simulated, every Clockwork Echoes level played through in a browser).
 - 2 more Originals in genres the site lacked: Creekspan (bridge building; all 30 rivers have a proven three-star bridge, rebuilt by real drags in a browser) and Alley Eatery (street kitchen, 30 days, star goals from simulated players).
+- Player statistics (`/admin/stats`, 2026-12-25): who is on the site and playing now, accounts, plays, devices and hourly peaks, two-player games apart. Presence lives in the API's memory; only hourly totals are stored (`online_peaks`). Online two-player games with chat are planned, not built: the owner decides from these numbers.
 
 ## Test results (latest run)
 | Suite | Result |
