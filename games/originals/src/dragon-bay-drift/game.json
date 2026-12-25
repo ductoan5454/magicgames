@@ -1,0 +1,51 @@
+{
+  "slug": "dragon-bay-drift",
+  "title": "Dragon Bay Drift Kart Racing",
+  "version": "1.0.0",
+  "shortDescription": "3D kart racing with drifts and nitro: slide through the bends to fill your bottles, then blast past six rivals on four circuits.",
+  "description": "Dragon Bay Drift is a 3D kart racing game built around one idea: the longer you drift, the more nitro you earn. Your kart accelerates by itself, so you can think about the racing line. Hold drift through a bend and the tyres smoke while the nitro gauge fills; let go for a short push, or save up two bottles for the long straight. Four original circuits are inspired by places in Vietnam: causeways between limestone islands, misty pine hills, red sand dunes and an old town full of lanterns, with a flyover that crosses its own road. Six computer rivals race you over three laps at three levels. Collect coins, finish high and buy six more karts, each with its own speed, launch, handling and nitro.",
+  "howToPlay": [
+    "The kart accelerates by itself. Steer with the arrow keys or the left buttons.",
+    "Hold drift while steering through a bend to fill the nitro gauge.",
+    "Press nitro on a straight to use a full bottle. You can carry two.",
+    "Finish in the top 3 to open the next circuit."
+  ],
+  "controls": {
+    "touch": "Left buttons to steer, right buttons to drift and boost",
+    "keyboard": "Arrow keys or A / D to steer, Space to drift, X to boost, down to brake"
+  },
+  "tips": [
+    "Press nitro just before GO! for a flying start.",
+    "Let go of drift once the sparks appear to get a short push out of the bend.",
+    "Drive close behind a rival to be pulled along, then pass."
+  ],
+  "features": [
+    "Drift to earn nitro",
+    "4 circuits inspired by Vietnam",
+    "7 karts to collect",
+    "6 rivals and 3 levels, best times saved"
+  ],
+  "categories": [
+    "racing",
+    "drift",
+    "car",
+    "3d-games"
+  ],
+  "tags": [
+    "kart",
+    "racing",
+    "drift",
+    "nitro",
+    "3d",
+    "cars"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#E11D48",
+  "motif": "rally",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

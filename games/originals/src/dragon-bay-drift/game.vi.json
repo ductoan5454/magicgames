@@ -1,0 +1,26 @@
+{
+  "title": "Vịnh Rồng Drift – Đua xe kart 3D",
+  "shortDescription": "Đua xe kart 3D với drift và nitro: trượt qua khúc cua để nạp bình, rồi bứt tốc vượt sáu đối thủ trên bốn đường đua.",
+  "description": "Vịnh Rồng Drift là game đua xe kart 3D xoay quanh một ý tưởng: drift càng lâu, nitro càng nhiều. Xe tự tăng tốc nên bạn chỉ cần lo ôm cua cho đẹp. Giữ drift qua khúc cua, lốp bốc khói và thanh nitro đầy dần; thả ra để được đẩy một đoạn ngắn, hoặc để dành hai bình cho đoạn thẳng dài. Bốn đường đua gốc lấy cảm hứng từ cảnh đẹp Việt Nam: con đường giữa vịnh đá vôi, đồi thông phủ sương, đồi cát đỏ và phố cổ rực đèn lồng có cầu vượt bắc ngang chính đường đua. Sáu đối thủ máy đua cùng bạn ba vòng ở ba mức khó. Nhặt xu, về đích thứ hạng cao và mua thêm sáu chiếc xe, mỗi xe có tốc độ, sức tăng tốc, khả năng vào cua và nitro riêng.",
+  "howToPlay": [
+    "Xe tự tăng tốc. Lái bằng phím mũi tên hoặc hai nút bên trái.",
+    "Giữ drift trong lúc bẻ lái qua khúc cua để nạp thanh nitro.",
+    "Bấm nitro ở đoạn thẳng để dùng một bình đầy. Mang được tối đa hai bình.",
+    "Về đích trong top 3 để mở đường đua tiếp theo."
+  ],
+  "controls": {
+    "touch": "Nút trái để lái, nút phải để drift và tăng tốc",
+    "keyboard": "Phím mũi tên hoặc A / D để lái, Space để drift, X để dùng nitro, mũi tên xuống để phanh"
+  },
+  "tips": [
+    "Bấm nitro ngay trước khi xuất phát để vọt lên.",
+    "Thả drift khi thấy tia lửa để được đẩy ra khỏi khúc cua.",
+    "Bám sát sau xe đối thủ để được hút gió, rồi vượt."
+  ],
+  "features": [
+    "Drift để tích nitro",
+    "4 đường đua lấy cảm hứng từ Việt Nam",
+    "7 chiếc xe để sưu tầm",
+    "6 đối thủ, 3 mức khó, lưu kỷ lục"
+  ]
+}

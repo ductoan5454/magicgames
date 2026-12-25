@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { Game } from '@magic-games/game-engine';
 
 export { THREE };
@@ -15,6 +16,8 @@ function getRenderer(): THREE.WebGLRenderer | null {
   } catch { shared = null; }
   return shared;
 }
+
+let studio: THREE.Texture | null = null;
 
 export interface StageOptions { sky: [string, string]; fog?: { color: string; near: number; far: number }; fov?: number; sun?: { color?: Col; intensity?: number; dir?: [number, number, number]; range?: number }; ambient?: { sky: Col; ground: Col; intensity: number } }
 
@@ -46,6 +49,12 @@ export class Stage {
     this.lightAt(0, 0, 0);
   }
   get ok(): boolean { return this.r !== null; }
+  /** Soft studio reflections for shiny things such as car paint. */
+  reflections(): THREE.Texture | null {
+    if (!this.r) return null;
+    if (!studio) { const g = new THREE.PMREMGenerator(this.r), room = new RoomEnvironment(); studio = g.fromScene(room, 0.04).texture; g.dispose(); }
+    return studio;
+  }
   /** Keeps the shadow area around the action. */
   lightAt(x: number, y: number, z: number): void {
     this.sun.target.position.set(x, y, z);
@@ -135,8 +144,8 @@ export class Particles {
   private next = 0;
   private readonly o = new THREE.Object3D();
   private readonly c = new THREE.Color();
-  constructor(scene: THREE.Scene, private readonly n = 160, glow = false) {
-    this.mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), glow ? new THREE.MeshBasicMaterial() : new THREE.MeshLambertMaterial(), n);
+  constructor(scene: THREE.Scene, private readonly n = 160, glow = false, round = false) {
+    this.mesh = new THREE.InstancedMesh(round ? new THREE.IcosahedronGeometry(0.6, 1) : new THREE.BoxGeometry(1, 1, 1), glow ? new THREE.MeshBasicMaterial() : new THREE.MeshLambertMaterial(round ? { transparent: true, opacity: 0.6, depthWrite: false } : {}), n);
     this.mesh.frustumCulled = false;
     this.o.scale.setScalar(0); this.o.updateMatrix();
     for (let i = 0; i < n; i++) { this.p.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, t: 9, life: 1, size: 0, g: 0 }); this.mesh.setMatrixAt(i, this.o.matrix); this.mesh.setColorAt(i, this.c); }
