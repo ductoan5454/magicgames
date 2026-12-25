@@ -6,7 +6,7 @@ import { label } from '../../lib/ui';
 import { LESSONS, deck, tilesFor, type Word } from './logic';
 
 export const t = createI18n({
-  en: { title: 'Word Train', how: 'Load the letters and send the train off', l0: '3-letter words', l1: '4-letter words', l2: 'Long words', prompt: 'Spell the word', enPrompt: 'Spell the word' },
+  en: { title: 'Letter Wagons', how: 'Load the letters and send the train off', l0: '3-letter words', l1: '4-letter words', l2: 'Long words', prompt: 'Spell the word', enPrompt: 'Spell the word' },
   vi: { title: 'Đoàn Tàu Ghép Chữ', how: 'Xếp chữ lên toa cho tàu chạy', l0: 'Từ ngắn', l1: 'Từ có dấu', l2: 'Từ dài', l3: 'Tiếng Anh: từ 3 chữ cái', l4: 'Tiếng Anh: từ 4–5 chữ cái', prompt: 'Ghép chữ theo tranh', enPrompt: 'Tiếng Anh của “{x}” là gì?' },
 });
 export const ROUND = 8;

@@ -5,7 +5,7 @@ import { chunky, label } from '../../lib/ui';
 import { DAY, STEPS, digital, lesson, turn, wrap } from './logic';
 
 export const t = createI18n({
-  en: { title: 'Clock Town', how: 'Read the clock and turn the hands', l0: 'Full hours', l1: 'Half past', l2: 'Quarters', l3: 'Every 5 minutes', read: 'What time is it?', set: 'Turn the hands to {x}', ok: 'Check' },
+  en: { title: 'Tower Time', how: 'Read the clock and turn the hands', l0: 'Full hours', l1: 'Half past', l2: 'Quarters', l3: 'Every 5 minutes', read: 'What time is it?', set: 'Turn the hands to {x}', ok: 'Check' },
   vi: { title: 'Bé Học Xem Đồng Hồ', how: 'Xem giờ và vặn kim đồng hồ', l0: 'Giờ đúng', l1: 'Giờ rưỡi', l2: 'Mỗi 15 phút', l3: 'Mỗi 5 phút', read: 'Đồng hồ chỉ mấy giờ?', set: 'Vặn kim đến {x}', ok: 'Kiểm tra' },
 });
 export function inWords(m: number): string {

@@ -3,7 +3,7 @@ import { kidsGame } from '../../lib/kids';
 import { face, make, t, town } from './tasks';
 
 kidsGame({
-  id: 'clock-town', title: 'Clock Town', name: t('title'), how: t('how'), accent: '#0EA5E9', shade: '#075985',
+  id: 'tower-time', title: 'Tower Time', name: t('title'), how: t('how'), accent: '#0EA5E9', shade: '#075985',
   levels: [0, 1, 2, 3].map((i) => ({ name: t(`l${i}`), count: 8 })), make,
   backdrop(ctx, w, h, clock) {
     const n = town.hour, night = n < 6 || n >= 19, edge = n === 6 || n === 18;

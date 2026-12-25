@@ -3,9 +3,9 @@ import { createRng } from '@magic-games/game-engine';
 import type { Api, Box, Look, Task } from '../lib/kids';
 import { ask } from '../src/number-picnic/logic';
 import { GLYPHS, SETS, Tracer } from '../src/letter-trace/logic';
-import { LESSONS, tilesFor } from '../src/word-train/logic';
-import { sum } from '../src/rocket-math/logic';
-import { DAY, STEPS, digital, lesson, turn } from '../src/clock-town/logic';
+import { LESSONS, tilesFor } from '../src/letter-wagons/logic';
+import { sum } from '../src/planet-sums/logic';
+import { DAY, STEPS, digital, lesson, turn } from '../src/tower-time/logic';
 import { MAX_COINS, sale } from '../src/market-day/logic';
 import { compress, expand, puzzle, run, solve } from '../src/robot-stars/logic';
 import { BINS, WASTE, round } from '../src/eco-sort/logic';
@@ -34,15 +34,15 @@ describe('learning games: questions', () => {
     }
     const lazy = new Tracer(GLYPHS['O']!); lazy.move(50, 8); lazy.move(50, 132); expect(lazy.done).toBe(false); expect(lazy.slips).toBe(1);
   });
-  it('word train: every word can be built from its tiles', () => {
+  it('letter wagons: every word can be built from its tiles', () => {
     const r = createRng(4);
     for (const lang of ['vi', 'en'] as const) for (const list of LESSONS[lang]) { expect(list.length).toBeGreaterThanOrEqual(8); expect(unique(list.map((w) => w.word))).toBe(true); for (const w of list) { const tiles = tilesFor(w, 4, r); for (const c of w.word) { const i = tiles.indexOf(c); expect(i).toBeGreaterThanOrEqual(0); tiles.splice(i, 1); } expect(tiles).toHaveLength(4); for (const x of tiles) expect(w.word).not.toContain(x); } }
   });
-  it('rocket math: answers are right, whole and inside the lesson', () => {
+  it('planet sums: answers are right, whole and inside the lesson', () => {
     const r = createRng(7);
     for (let l = 0; l < 5; l++) for (let i = 0; i < 500; i++) { const q = sum(l, r), v = { '+': q.a + q.b, '−': q.a - q.b, '×': q.a * q.b, '÷': q.a / q.b }[q.op]; expect(q.ans).toBe(v); expect(Number.isInteger(v)).toBe(true); expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual([10, 20, 100, 81, 81][l]!); expect(q.choices).toHaveLength(4); expect(unique(q.choices)).toBe(true); expect(q.choices).toContain(v); }
   });
-  it('clock town: times fit the lesson and the hands can pass twelve', () => {
+  it('tower time: times fit the lesson and the hands can pass twelve', () => {
     const r = createRng(9); expect(digital(0)).toBe('12:00'); expect(digital(425)).toBe('7:05'); expect(turn(6.2, 0.1)).toBeCloseTo(0.183, 2);
     for (let l = 0; l < 4; l++) for (let i = 0; i < 400; i++) { const q = lesson(l, i, r); expect(q.at % STEPS[l]!).toBe(0); expect(q.at).toBeLessThan(DAY); expect(q.at).not.toBe(q.from); expect(q.choices).toHaveLength(3); expect(unique(q.choices)).toBe(true); expect(q.choices).toContain(q.at); }
   });
@@ -64,7 +64,7 @@ function paper(): CanvasRenderingContext2D {
 }
 const AREAS: Box[] = [{ x: 14, y: 146, w: 532, h: 1000 }, { x: 14, y: 146, w: 532, h: 478 }, { x: 60, y: 146, w: 1080, h: 478 }];
 type Make = (level: number, index: number, api: Api) => Task;
-const GAMES: [string, number, number][] = [['number-picnic', 5, 9], ['letter-trace', 5, 8], ['word-train', 0, 8], ['rocket-math', 5, 10], ['clock-town', 4, 8], ['market-day', 4, 8], ['robot-stars', 4, 8], ['eco-sort', 3, 10]];
+const GAMES: [string, number, number][] = [['number-picnic', 5, 9], ['letter-trace', 5, 8], ['letter-wagons', 0, 8], ['planet-sums', 5, 10], ['tower-time', 4, 8], ['market-day', 4, 8], ['robot-stars', 4, 8], ['eco-sort', 3, 10]];
 
 describe.each(['en', 'vi'])('learning games played through (%s)', (lang) => {
   beforeAll(() => { vi.resetModules(); vi.stubGlobal('location', { href: `http://game.test/?lang=${lang}` }); vi.stubGlobal('Path2D', class {}); });

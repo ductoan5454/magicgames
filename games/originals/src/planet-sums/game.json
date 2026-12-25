@@ -1,9 +1,9 @@
 {
-  "slug": "rocket-math",
-  "title": "Rocket Math Practice",
+  "slug": "planet-sums",
+  "title": "Planet Sums Practice",
   "version": "1.0.0",
   "shortDescription": "Every right answer pushes the rocket closer to its planet. Practise plus, minus, times tables and division, then learn a space fact.",
-  "description": "Rocket Math is mental arithmetic with a destination. Ten questions take the rocket to the Moon, Mars, Jupiter, Saturn or Neptune, and each arrival brings a true fact about that place. Lessons go from adding to 10, through plus and minus to 20 and 100, to the times tables and division. When an answer is wrong the sum appears as coloured dots, so children can count and see why. Wrong choices are typical slips, which makes guessing less useful than thinking.",
+  "description": "Planet Sums is mental arithmetic with a destination. Ten questions take the rocket to the Moon, Mars, Jupiter, Saturn or Neptune, and each arrival brings a true fact about that place. Lessons go from adding to 10, through plus and minus to 20 and 100, to the times tables and division. When an answer is wrong the sum appears as coloured dots, so children can count and see why. Wrong choices are typical slips, which makes guessing less useful than thinking.",
   "howToPlay": [
     "Pick a lesson that fits your school year.",
     "Work out the sum in your head.",

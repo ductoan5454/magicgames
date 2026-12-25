@@ -1,9 +1,9 @@
 {
-  "slug": "clock-town",
-  "title": "Clock Town Telling Time",
+  "slug": "tower-time",
+  "title": "Tower Time – Learn the Clock",
   "version": "1.0.0",
   "shortDescription": "Learn to read a clock and turn its hands to the right time, from full hours to every five minutes, while day turns into night.",
-  "description": "Clock Town has one big clock on its tower and it needs your help. In half of the questions you read the time, in the other half you turn the hands yourself, and the hour hand moves along with the minute hand just like on a real clock. Lessons start with full hours, then half past, quarters and finally every five minutes, with small minute numbers around the rim. The sky over the town changes from morning to night with the time on the clock.",
+  "description": "Tower Time has one big clock on its tower and it needs your help. In half of the questions you read the time, in the other half you turn the hands yourself, and the hour hand moves along with the minute hand just like on a real clock. Lessons start with full hours, then half past, quarters and finally every five minutes, with small minute numbers around the rim. The sky over the town changes from morning to night with the time on the clock.",
   "howToPlay": [
     "Look at the short red hour hand first, then the long blue minute hand.",
     "Tap the matching time.",

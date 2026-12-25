@@ -5,7 +5,7 @@ import { sum, type Sum } from './logic';
 
 export const t = createI18n({
   en: {
-    title: 'Rocket Math', how: 'Right answers power the rocket', l0: 'Adding to 10', l1: 'Plus and minus to 20', l2: 'Plus and minus to 100', l3: 'Times tables', l4: 'Times and divide', prompt: 'What is the answer?', '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divided by',
+    title: 'Planet Sums', how: 'Right answers power the rocket', l0: 'Adding to 10', l1: 'Plus and minus to 20', l2: 'Plus and minus to 100', l3: 'Times tables', l4: 'Times and divide', prompt: 'What is the answer?', '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divided by',
     f0: 'The Moon: people first walked here in 1969.', f1: 'Mars looks red because its dust is full of rust.', f2: 'Jupiter is the biggest planet in the Solar System.', f3: 'The rings of Saturn are made of ice and rock.', f4: 'Neptune is the planet farthest from the Sun.',
   },
   vi: {

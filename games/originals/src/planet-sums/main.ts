@@ -2,7 +2,7 @@ import { kidsGame } from '../../lib/kids';
 import { ROUND, factFor, make, planet, rocket, t } from './tasks';
 
 kidsGame({
-  id: 'rocket-math', title: 'Rocket Math', name: t('title'), how: t('how'), accent: '#6366F1', shade: '#3730A3',
+  id: 'planet-sums', title: 'Planet Sums', name: t('title'), how: t('how'), accent: '#6366F1', shade: '#3730A3',
   levels: [0, 1, 2, 3, 4].map((i) => ({ name: t(`l${i}`), count: ROUND })), make, ending: factFor,
   backdrop(ctx, w, h, clock) {
     const g = ctx.createLinearGradient(0, 0, w * 0.4, h); g.addColorStop(0, '#1E1B5E'); g.addColorStop(0.6, '#5B2A9D'); g.addColorStop(1, '#C0458F'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
