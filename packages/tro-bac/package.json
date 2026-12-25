@@ -1,0 +1,11 @@
+{
+  "name": "@magic-games/tro-bac",
+  "version": "0.2.0",
+  "description": "Tro Bạc: game rules and network protocol, shared by the browser client and the realtime server.",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": { "build": "tsc -p tsconfig.json --noEmit", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "vitest run" },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "5.1.2" }
+}

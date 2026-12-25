@@ -1,0 +1,47 @@
+# Tro Bạc online: game server and its own database. Runs on a SEPARATE machine from the Magic Games site.
+#   cp .env.example .env   (fill in)   then   ./deploy.sh
+name: magic-realtime
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trobac
+      POSTGRES_USER: trobac
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "trobac", "-d", "trobac"], interval: 5s, timeout: 3s, retries: 20 }
+    # No published port: only the game server can reach it.
+    networks: [data]
+    deploy: { resources: { limits: { cpus: "1.0", memory: 1g } } }
+    security_opt: ["no-new-privileges:true"]
+    shm_size: 128m
+
+  game:
+    image: magic-games/realtime:${IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile, target: realtime }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://trobac:${POSTGRES_PASSWORD}@postgres:5432/trobac
+      REALTIME_TOKEN_SECRET: ${REALTIME_TOKEN_SECRET:?set REALTIME_TOKEN_SECRET in .env}
+      REALTIME_ORIGINS: ${PUBLIC_ORIGIN:?set PUBLIC_ORIGIN in .env}
+      REALTIME_INVITE_CODE: ${REALTIME_INVITE_CODE:-}
+      REALTIME_METRICS_TOKEN: ${REALTIME_METRICS_TOKEN:-}
+      REALTIME_CHANNEL_SIZE: ${REALTIME_CHANNEL_SIZE:-30}
+      REALTIME_MAX_PLAYERS: ${REALTIME_MAX_PLAYERS:-300}
+      TRUST_PROXY: "true"
+    depends_on: { postgres: { condition: service_healthy } }
+    ports: ["127.0.0.1:${GAME_PORT:-4200}:4200"]
+    networks: [data, web]
+    # Everyone is saved before the process ends.
+    stop_grace_period: 40s
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+    deploy: { resources: { limits: { cpus: "2.0", memory: 1g } } }
+
+networks: { data: { internal: true }, web: {} }
+volumes: { pgdata: {} }
