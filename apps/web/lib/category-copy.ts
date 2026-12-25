@@ -40,7 +40,7 @@ const COPY: Record<string, { en: string; vi: string }> = {
   },
   family: {
     en: 'Games that children, parents and grandparents can enjoy together: Ludo, snakes-and-ladders style dice races, jigsaws, memory cards, dominoes, picture words and colouring by number. The rules are simple and the pace is gentle.',
-    vi: 'Game cho cả nhà cùng chơi: cờ cá ngựa, leo thang, ghép hình, lật thẻ trí nhớ, domino, đuổi hình bắt chữ và tô màu theo số. Luật đơn giản, nhịp chơi nhẹ nhàng, hợp với cả trẻ em lẫn người lớn tuổi.',
+    vi: 'Game cho cả nhà cùng chơi: cờ cá ngựa, leo thang, ghép hình, lật thẻ trí nhớ, domino, nhìn hình đoán chữ và tô màu theo số. Luật đơn giản, nhịp chơi nhẹ nhàng, hợp với cả trẻ em lẫn người lớn tuổi.',
   },
   'hyper-casual': {
     en: 'One tap, one goal, one more try. Hyper casual games take a single idea, such as swinging, stacking, colour matching or slicing, and make it surprisingly hard to stop. Perfect for a minute in a queue or on the bus.',
@@ -96,7 +96,7 @@ const COPY: Record<string, { en: string; vi: string }> = {
   },
   'word-games': {
     en: 'Guess the hidden five-letter word, search a letter grid or work out a phrase from pictures. Our word games come with both English and Vietnamese word sets, which makes them a pleasant way to practise a language.',
-    vi: 'Đoán từ bí ẩn trong sáu lượt, tìm từ trong bảng chữ hoặc đuổi hình bắt chữ. Các game chữ có cả bộ từ tiếng Việt và tiếng Anh, vừa chơi vừa ôn vốn từ.',
+    vi: 'Đoán từ bí ẩn trong sáu lượt, tìm từ trong bảng chữ hoặc nhìn hình đoán chữ. Các game chữ có cả bộ từ tiếng Việt và tiếng Anh, vừa chơi vừa ôn vốn từ.',
   },
 };
 
