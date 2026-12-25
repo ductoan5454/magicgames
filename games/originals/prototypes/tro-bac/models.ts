@@ -1,6 +1,6 @@
 import { THREE, ball, box, cyl, group, mat, torus, type Col } from '../../lib/stage3d';
 import { bake } from '../../lib/kart3d';
-import type { Kind } from './logic';
+import type { Kind } from '@magic-games/tro-bac';
 
 /** Everything is modelled here from simple shapes; no outside art. Each limb is merged into one or two meshes. */
 const lit = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.12, flatShading: true });

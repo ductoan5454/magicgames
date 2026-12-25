@@ -1,6 +1,6 @@
 import { THREE, group, mat, Particles, type Stage } from '../../lib/stage3d';
 import { beacon, flame, flicker, glowMat, propGeo, propMat, Puppet, type Prop } from './models';
-import { gateAt, HEALER, land, ZONES, type State } from './logic';
+import { gateAt, HEALER, land, ZONES, type Solo, type State } from '@magic-games/tro-bac';
 
 const hash = (x: number, z: number) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x: number, z: number) => { const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b; };
@@ -76,7 +76,7 @@ export class World {
     }
     c.needsUpdate = true;
   }
-  update(s: State, dt: number, clock: number, fx: Particles): void {
+  update(s: Solo, dt: number, clock: number, fx: Particles): void {
     const h = s.hero; let sum = 0;
     for (const f of this.fires) { const on = s.lit >= f.zone; f.on = on ? Math.min(1, f.on + dt * 0.45) : 0; sum += f.on; f.fire.visible = on || (s.waveLeft > 0 && s.lit + 1 === f.zone); if (f.fire.visible) flicker(f.fire, clock); f.light.intensity = f.on * (85 + Math.sin(clock * 11) * 8) + (!on && f.fire.visible ? 40 : 0); if (f.fire.visible && Math.random() < dt * 14) fx.emit(f.at.x, 3.4, f.at.z, '#FFB45A', { v: [0, 2.6, 0], spread: 1.2, life: 1.3, size: 0.12, gravity: -0.5 }); }
     if (Math.round(sum * 24) !== this.painted) { this.painted = Math.round(sum * 24); this.paint(); }
