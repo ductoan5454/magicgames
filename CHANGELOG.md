@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Home page banner for Tro Bạc
+- The Vietnamese and English home pages lead to the online RPG when `ONLINE_RPG_URL` is set; empty hides the banner.
 ## Unreleased – Player statistics
 - `/admin/stats`: people on the site and playing right now, per game; registered accounts, plays, devices and the highest number playing at once over 7, 30 or 90 days, with a separate summary for two-player games. Open pages report once a minute (`POST /v1/presence`, memory only); hourly peaks go to the new table `online_peaks` (migration `20261225080000_online_peaks`).
 - Caro Five joins the Two Player category (it always had a two-player mode).

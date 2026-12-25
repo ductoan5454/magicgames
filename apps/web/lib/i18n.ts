@@ -28,6 +28,8 @@ const en = {
   'auth.password': 'Password', 'auth.displayName': 'Display name', 'auth.noAccount': 'New here?', 'auth.haveAccount': 'Already have an account?',
   'auth.passwordHint': 'At least 10 characters.', 'auth.guestNote': 'No account needed to play. Sign in to sync favorites and history across devices.',
   'oauth.continue': 'Continue with {p}', 'oauth.or': 'or', 'oauth.failed': 'Sign-in with that account did not work. Please try again.', 'oauth.emailInUse': 'This email already has an account. Sign in with your password, then you can use this button next time.', 'oauth.cancelled': 'Sign-in was cancelled.',
+  'rpg.badge': 'Online RPG, closed test', 'rpg.about': 'Fight through a land of ash with other players: three classes, eight areas and two bosses.', 'rpg.enter': 'Enter Tro Bạc',
+  'rpg.invite': 'You need an invitation code to create a character. The game is in Vietnamese.', 'rpg.alt': 'Three heroes with a sword, a bow and a lantern stand before the Ash King',
   'home.gotd': 'Game of the Day', 'home.featured': 'Featured Games', 'home.trending': 'Trending Now', 'home.mostPlayed': 'Most Played',
   'home.new': 'New Releases', 'home.continue': 'Continue Playing', 'home.originals': 'Magic Games Originals', 'home.mobile': 'Top Mobile Games',
   'home.categories': 'Popular Categories', 'home.recommended': 'Recommended For You', 'home.seeAll': 'See all', 'home.hero': 'Play Beyond Imagination',
@@ -120,8 +122,9 @@ const en = {
 export type MessageKey = keyof typeof en;
 type Dict = Record<MessageKey, string>;
 /** Keys every public locale must translate (admin, import and MFA screens may fall back to English). */
+/** `rpg.*` keys belong to a banner shown only in English and Vietnamese (the game is in Vietnamese). */
 /** `seo.*` keys are only needed by locales that have their own indexable URLs (see PATH_LOCALES). */
-export type PublicKey = Exclude<MessageKey, `admin.${string}` | `imp.${string}` | `mfa.${string}` | `seo.${string}`>;
+export type PublicKey = Exclude<MessageKey, `admin.${string}` | `imp.${string}` | `mfa.${string}` | `seo.${string}` | `rpg.${string}`>;
 export type LocaleDict = Record<PublicKey, string> & Partial<Record<MessageKey, string>>;
 
 const vi: Dict = {
@@ -136,6 +139,8 @@ const vi: Dict = {
   'auth.password': 'Mật khẩu', 'auth.displayName': 'Tên hiển thị', 'auth.noAccount': 'Chưa có tài khoản?', 'auth.haveAccount': 'Đã có tài khoản?',
   'auth.passwordHint': 'Ít nhất 10 ký tự.', 'auth.guestNote': 'Không cần tài khoản để chơi. Đăng nhập để đồng bộ yêu thích và lịch sử giữa các thiết bị.',
   'oauth.continue': 'Tiếp tục với {p}', 'oauth.or': 'hoặc', 'oauth.failed': 'Không đăng nhập được bằng tài khoản này. Vui lòng thử lại.', 'oauth.emailInUse': 'Email này đã có tài khoản. Hãy đăng nhập bằng mật khẩu trước.', 'oauth.cancelled': 'Bạn đã hủy đăng nhập.',
+  'rpg.badge': 'Game nhập vai online, thử nghiệm kín', 'rpg.about': 'Cùng người chơi khác băng qua vùng đất tro: ba lớp nhân vật, tám khu vực và hai trùm.', 'rpg.enter': 'Vào Tro Bạc',
+  'rpg.invite': 'Cần mã mời để tạo nhân vật.', 'rpg.alt': 'Ba nhân vật cầm kiếm, cung và đèn lồng đứng trước Vua Tro',
   'home.gotd': 'Game của ngày', 'home.featured': 'Game nổi bật', 'home.trending': 'Đang thịnh hành', 'home.mostPlayed': 'Chơi nhiều nhất',
   'home.new': 'Mới phát hành', 'home.continue': 'Tiếp tục chơi', 'home.originals': 'Game độc quyền Magic Games', 'home.mobile': 'Game di động hàng đầu',
   'home.categories': 'Danh mục phổ biến', 'home.recommended': 'Gợi ý cho bạn', 'home.seeAll': 'Xem tất cả', 'home.hero': 'Play Beyond Imagination',
