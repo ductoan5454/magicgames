@@ -1,0 +1,27 @@
+{
+  "title": "Đoàn Tàu Ghép Chữ – Học vần và tiếng Anh",
+  "shortDescription": "Nhìn tranh, xếp chữ lên toa đúng thứ tự cho tàu chạy. Có từ tiếng Việt đủ dấu và hai bài từ vựng tiếng Anh.",
+  "description": "Trong Đoàn Tàu Ghép Chữ, mỗi bức tranh là một từ chờ bé ghép. Bé chạm các chữ theo đúng thứ tự để xếp lên toa, đủ chữ thì tàu xình xịch chạy đi. Bài đầu có chữ mờ để bé nhìn theo, các bài sau từ dài hơn và nhiều chữ hơn để chọn. Chữ gây nhiễu là những chữ hay nhầm, như a với á, ạ, ă, nên bé phải nhìn kỹ dấu. Hai bài cuối là từ tiếng Anh quen thuộc về con vật, đồ vật và món ăn.",
+  "howToPlay": [
+    "Nhìn tranh và đọc to từ đó.",
+    "Chạm các chữ theo đúng thứ tự.",
+    "Chọn nhầm thì chữ rung nhẹ, bé thử chữ khác.",
+    "Ghép xong tám từ là hoàn thành bài."
+  ],
+  "controls": {
+    "touch": "Chạm vào chữ",
+    "mouse": "Nhấp vào chữ",
+    "keyboard": "Gõ chữ cái, hoặc phím mũi tên và Enter"
+  },
+  "tips": [
+    "Đọc chậm từng từ và nghe âm đầu tiên.",
+    "Chạm cái loa để nghe lại, nếu máy có giọng đọc.",
+    "Để ý dấu: “bò” và “bó” là hai từ khác nhau."
+  ],
+  "features": [
+    "Hơn 30 từ tiếng Việt có tranh",
+    "Hai bài từ vựng tiếng Anh",
+    "Bài đầu có chữ mờ để nhìn theo",
+    "Luyện phân biệt dấu thanh"
+  ]
+}

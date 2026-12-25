@@ -34,6 +34,10 @@ const COPY: Record<string, { en: string; vi: string }> = {
     en: 'The games everybody knows, rebuilt for the browser with clean graphics and touch controls: snake, minesweeper, falling blocks, brick breaker, chess, dominoes, sea battle and darts. The rules are the ones you remember.',
     vi: 'Những trò chơi ai cũng từng biết, làm mới với hình ảnh gọn đẹp và điều khiển cảm ứng: rắn săn mồi, dò mìn, xếp gạch, phá gạch, cờ vua, cờ tướng, bắn tàu, ô ăn quan. Luật chơi vẫn đúng như bạn nhớ.',
   },
+  educational: {
+    en: 'Learning that feels like play: count fruit with a rabbit, trace letters, spell words for a train, fly a rocket with mental maths, read a clock, pay at the market, plan a robot’s path and sort waste. Lessons are short, wrong answers can be tried again and there is no timer.',
+    vi: 'Vừa chơi vừa học: đếm quả cùng thỏ, tập viết chữ, ghép vần cho tàu chạy, tính nhẩm cho tên lửa bay, xem đồng hồ, đi chợ tính tiền, xếp lệnh cho robot và phân loại rác. Bài ngắn, sai thì được thử lại và không tính giờ.',
+  },
   'endless-runner': {
     en: 'How far can you go before you crash? Race a comet down a space track, steer a wisp through a winding cave or bounce ever higher into the sky. There is no finish line, only rising speed and your own best score.',
     vi: 'Bạn đi được bao xa trước khi va chạm? Lái sao chổi trên đường đua vũ trụ, đưa đốm sáng xuyên hang động hoặc nhảy cao mãi lên bầu trời. Không có vạch đích, chỉ có tốc độ tăng dần và kỷ lục của chính bạn.',
@@ -50,9 +54,17 @@ const COPY: Record<string, { en: string; vi: string }> = {
     en: 'Grow, claim territory and top the leaderboard in games inspired by the .io style. Be the biggest worm in the arena, paint the map with your ink or swallow a whole city. You play against computer rivals, so there is no waiting for a match.',
     vi: 'Lớn dần, chiếm lãnh thổ và leo lên đầu bảng xếp hạng theo phong cách game .io. Làm chú sâu to nhất đấu trường, tô mực khắp bản đồ hoặc nuốt cả thành phố. Đối thủ do máy điều khiển nên bạn vào chơi ngay, không phải chờ ghép trận.',
   },
+  kids: {
+    en: 'Bright, simple games for younger players: first numbers and letters, telling the time, spotting differences, sorting shelves and gentle arcade fun. They need no reading to get started, work with one finger, and a grown-up can join in at any time.',
+    vi: 'Game tươi vui, dễ hiểu cho các bé: làm quen con số và chữ cái, xem đồng hồ, tìm điểm khác nhau, xếp đồ lên kệ và vài trò phản xạ nhẹ nhàng. Bé chơi bằng một ngón tay, chưa cần đọc nhiều, ba mẹ có thể chơi cùng bất cứ lúc nào.',
+  },
   mahjong: {
     en: 'Relaxing tile matching in the mahjong tradition. Clear layered layouts by pairing free tiles, link matching tiles along a short path or collect sets of three in a tray. Hints and undo are there whenever you get stuck.',
     vi: 'Game ghép quân thư giãn theo kiểu mạt chược. Dọn các chồng quân bằng cách ghép cặp quân tự do, nối hai hình giống nhau bằng đường đi ngắn hoặc gom đủ bộ ba vào khay. Khi bí, bạn có thể dùng gợi ý và hoàn tác.',
+  },
+  'math-games': {
+    en: 'Practise maths by using it: add fruit, work through the times tables on the way to Saturn, set a clock, give change at a market stall or choose the best gate for a running crowd. Start with counting to five and go as far as division.',
+    vi: 'Luyện toán bằng cách dùng toán: cộng trái cây, thuộc bảng nhân trên đường tới Sao Thổ, vặn kim đồng hồ, trả lại tiền thừa ở sạp hàng hoặc chọn cổng phép tính có lợi nhất. Bắt đầu từ đếm đến năm và đi tới phép chia.',
   },
   'number-games': {
     en: 'For people who enjoy numbers without the homework: sudoku in three difficulties, merging tiles, sliding number puzzles and picture logic. Thinking a few steps ahead pays off far more than guessing.',

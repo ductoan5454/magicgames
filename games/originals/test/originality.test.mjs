@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /** Names of other people's games: they never belong in our titles, tags or texts (docs/ORIGINALITY.md). */
-const BRANDS = ['candy crush', 'saga', 'tetris', 'tetromino', 'bejeweled', 'pikachu', 'pokemon', 'pokémon', 'pac-man', 'pacman', 'uno', 'connect four', 'connect 4', 'battleship', 'doodle jump', 'picross', 'wordle', 'geometry dash', 'subway surfers', 'temple run', 'flappy bird', 'angry birds', 'mario', 'sonic', 'zelda', 'minecraft', 'among us', 'đuổi hình bắt chữ', 'mu online', 'võ lâm truyền kỳ', 'kiếm thế', 'onet', 'plants vs'];
+const BRANDS = ['candy crush', 'saga', 'tetris', 'tetromino', 'bejeweled', 'pikachu', 'pokemon', 'pokémon', 'pac-man', 'pacman', 'uno', 'connect four', 'connect 4', 'battleship', 'doodle jump', 'picross', 'wordle', 'geometry dash', 'subway surfers', 'temple run', 'flappy bird', 'angry birds', 'mario', 'sonic', 'zelda', 'minecraft', 'among us', 'đuổi hình bắt chữ', 'mu online', 'võ lâm truyền kỳ', 'kiếm thế', 'onet', 'plants vs', 'rocket math', 'clock town'];
 const src = join(import.meta.dirname, '..', 'src');
 const word = (b) => new RegExp(`(?<![\\p{L}\\p{N}])${b}(?![\\p{L}\\p{N}])`, 'iu');
 
