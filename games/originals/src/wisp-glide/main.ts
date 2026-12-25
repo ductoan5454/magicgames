@@ -29,7 +29,7 @@ new Game({
     return {
       onPointer(p) {
         if (p.kind === 'down') { pointerHeld = true; press(); }
-        if (p.kind === 'release') pointerHeld = false;
+        if (p.kind === 'release') pointerHeld = game.touching > 0;
       },
       onKey(code) { if (HOLD_KEYS.has(code)) { keysHeld.add(code); press(); } },
       onKeyUp(code) { keysHeld.delete(code); },

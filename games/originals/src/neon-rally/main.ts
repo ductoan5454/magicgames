@@ -1,5 +1,6 @@
 import { Game, createI18n, drawButton, hit, roundRect, text, type Scene } from '@magic-games/game-engine';
 import { LAPS, TRACKS, newRace, place, step, type Car, type Race } from './logic';
+import { KeyAxis } from '../../lib/keyaxis';
 
 const W = 600, H = 1000;
 const t = createI18n({
@@ -13,32 +14,33 @@ new Game({
   id: 'neon-rally', title: 'Neon Rally', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
   createScene(game): Scene {
-    let r: Race | null = null, track = 0, steer = 0, keys = 0, held = new Map<number, number>(), banner: { s: string; t: number } | null = null, done = false, started = false, lastLap = 0;
+    let r: Race | null = null, track = 0, steer = 0, held = new Map<number, number>(), banner: { s: string; t: number } | null = null, done = false, started = false, lastLap = 0;
     const trackBtns = TRACKS.map((d, i) => ({ x: 110, y: 330 + i * 120, w: 380, h: 88, label: t(d.name) }));
     const retryBtn = { x: 150, y: 560, w: 300, h: 70, label: t('retry') };
     const menuBtn = { x: 150, y: 650, w: 300, h: 62, label: t('menu') };
     const bestOf = (i: number) => game.getData<number>(`best_${i}`) ?? 0;
 
+    const keys = new KeyAxis();
     const start = (i: number) => { track = i; r = newRace(i, SKILL[i]!); done = false; banner = { s: t('hold'), t: 3 }; lastLap = 0; if (!started) { started = true; game.sdk.gameStart(); } };
 
     return {
       onPointer(p) {
+        const id = p.pointerId ?? 0;
+        if (p.kind === 'release') { held.delete(id); return; }
         if (!r) { if (p.kind === 'up') trackBtns.forEach((b, i) => { if (hit(b, p.x, p.y)) start(i); }); return; }
         if (done) {
           if (p.kind === 'up') { if (hit(retryBtn, p.x, p.y)) start(track); else if (hit(menuBtn, p.x, p.y)) r = null; }
           return;
         }
         // Each pointer contributes -1 (left half) or +1 (right half) while held.
-        const id = (p as { pointerId?: number }).pointerId ?? 0;
         if (p.kind === 'down' || p.kind === 'move') { if (p.kind === 'down' || held.has(id)) held.set(id, p.x < W / 2 ? -1 : 1); }
-        if (p.kind === 'release') held.delete(id);
       },
-      onKey(k) { if (k === 'ArrowLeft' || k === 'KeyA') keys = -1; else if (k === 'ArrowRight' || k === 'KeyD') keys = 1; },
-      onKeyUp(k) { if ((k === 'ArrowLeft' || k === 'KeyA') && keys < 0) keys = 0; if ((k === 'ArrowRight' || k === 'KeyD') && keys > 0) keys = 0; },
+      onKey(k) { keys.press(k); },
+      onKeyUp(k) { keys.release(k); },
       update(dt) {
         if (banner && (banner.t -= dt) <= 0) banner = null;
         if (!r) return;
-        let s = keys; for (const v of held.values()) s += v;
+        let s = keys.x; for (const v of held.values()) s += v;
         const want = Math.max(-1, Math.min(1, s));
         steer += (want - steer) * Math.min(1, dt * 12);
         const before = r.countdown;

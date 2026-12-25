@@ -9,6 +9,7 @@ const ENEMY_COLORS = { line: '#F472B6', sine: '#22D3EE', dive: '#FBBF24' } as co
 
 new Game({
   id: 'nebula-defender', title: 'Nebula Defender', width: W, height: H,
+  singleTouch: true,
   createScene(game): Scene {
     let s: NebulaState = createNebula(Date.now() & 0xffffffff);
     let phase: 'ready' | 'play' | 'over' = 'ready', isBest = false, clock = 0, overAt = 0, waveFlash = 0;

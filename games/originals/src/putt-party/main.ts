@@ -11,6 +11,7 @@ const t = createI18n({
 new Game({
   id: 'putt-party', title: 'Putt Party', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let r: Round = newRound(); startHole(r, HOLES, 0);
     let segs = segments(HOLES[0]!);
@@ -25,6 +26,7 @@ new Game({
         if (finished) { if (p.kind === 'up') { r = newRound(); go(0); finished = false; isBest = false; } return; }
         if (r.sunk) { if (p.kind === 'up' && hit(nextBtn, p.x, p.y)) { if (r.hole + 1 < HOLES.length) go(r.hole + 1); else { finished = true; const sc = Math.max(0, 200 - total(r) * 4); isBest = game.recordScore(sc); game.sdk.gameOver(sc); } } return; }
         if (r.ball.moving) return;
+        if (p.lost) { drag = null; return; }
         if (p.kind === 'down') drag = { x: p.x, y: p.y };
         if ((p.kind === 'move' || p.kind === 'release') && drag) drag = { x: p.x, y: p.y };
         if (p.kind === 'release' && drag) {

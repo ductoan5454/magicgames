@@ -23,6 +23,7 @@ function cardAt(ctx: CanvasRenderingContext2D, c: Card, x: number, y: number, gl
 new Game({
   id: 'free-cells', title: 'Free Cells Solitaire', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     // Only deal games the solver can finish, so every deal is winnable.
     const fresh = () => { for (let k = 0; k < 20; k++) { const n = (Math.random() * 1e6) | 0; const d = deal(n); if (solve(d, 15000)) return { n, d }; } const n = 1; return { n, d: deal(n) }; };

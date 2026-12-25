@@ -19,6 +19,7 @@ function puzzleFor(level: number): { sol: number[][]; name: string } {
 new Game({
   id: 'pixel-logic', title: 'Pixel Logic', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let level = Math.max(1, game.getData<number>('level') ?? 1);
     let cur = puzzleFor(level);

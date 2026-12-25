@@ -10,6 +10,7 @@ const t = createI18n({
 new Game({
   id: 'hoop-flick', title: 'Hoop Flick', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     const seed = () => (Date.now() & 0x7fffffff) >>> 0;
     let c: Court = createCourt(seed());
@@ -22,6 +23,7 @@ new Game({
       onPointer(p) {
         if (c.over) { if (p.kind === 'up') { c = createCourt(seed()); relocate(c); c.makes = 0; isBest = false; lastScore = 0; } return; }
         if (c.ball.live) return;
+        if (p.lost) { pull = null; return; }
         if (p.kind === 'down') pull = { x: p.x, y: p.y, cx: p.x, cy: p.y };
         if ((p.kind === 'move' || p.kind === 'release') && pull) { pull.cx = p.x; pull.cy = p.y; }
         if (p.kind === 'release' && pull) {

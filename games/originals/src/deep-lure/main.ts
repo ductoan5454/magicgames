@@ -1,5 +1,6 @@
 import { Game, createI18n, createRng, drawButton, hit, roundRect, text, type Scene } from '@magic-games/game-engine';
 import { ARMOR, HOOK_R, LINE, capacity, finishTrip, haul, lineLen, maxed, newSave, price, startTrip, step, buy, type Fish, type Save, type Trip, type Upgrade } from './logic';
+import { KeyAxis } from '../../lib/keyaxis';
 
 const W = 600, H = 1000, SURF = 300; // screen y of the water surface at the dock
 const t = createI18n({
@@ -11,16 +12,18 @@ const m = (px: number) => Math.round(px / 10);
 new Game({
   id: 'deep-lure', title: 'Deep Lure', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     const save: Save = { ...newSave(), ...(game.getData<Save>('save') ?? {}) };
-    let mode: 'dock' | 'trip' | 'tally' = 'dock', trip: Trip | null = null, steerX: number | null = null, keys = 0, cam = 0, msg: { s: string; t: number } | null = null, lastHaul = 0, started = false, tm = 0;
+    let mode: 'dock' | 'trip' | 'tally' = 'dock', trip: Trip | null = null, steerX: number | null = null, cam = 0, msg: { s: string; t: number } | null = null, lastHaul = 0, started = false, tm = 0;
     const castBtn = { x: 150, y: 880, w: 300, h: 76, label: t('cast') };
     const rows: { id: Upgrade; y: number }[] = [{ id: 'line', y: 560 }, { id: 'hook', y: 660 }, { id: 'armor', y: 760 }];
     const buyBox = (y: number) => ({ x: 400, y: y + 14, w: 170, h: 60 });
     const persist = () => game.setData('save', save);
     const toY = (y: number) => SURF + y - cam;
 
+    const keys = new KeyAxis();
     const cast = () => {
       if (!started) { started = true; game.sdk.gameStart(); }
       trip = startTrip(save, rng); mode = 'trip'; cam = 0; steerX = null; msg = { s: t('steer'), t: 2.5 };
@@ -29,6 +32,7 @@ new Game({
 
     return {
       onPointer(p) {
+        if (p.kind === 'release') { steerX = null; return; }
         if (mode === 'dock') {
           if (p.kind !== 'up') return;
           if (hit(castBtn, p.x, p.y)) { cast(); return; }
@@ -36,16 +40,15 @@ new Game({
           return;
         }
         if (mode === 'tally') { if (p.kind === 'up') mode = 'dock'; return; }
-        if (p.kind === 'down' || p.kind === 'move') steerX = p.x;
-        if (p.kind === 'release') steerX = null;
+        if (p.kind === 'down' || (p.kind === 'move' && game.touching)) steerX = p.x;
       },
-      onKey(k) { if (k === 'ArrowLeft' || k === 'KeyA') keys = -1; else if (k === 'ArrowRight' || k === 'KeyD') keys = 1; else if ((k === 'Space' || k === 'Enter') && mode !== 'trip') { if (mode === 'dock') cast(); else mode = 'dock'; } },
-      onKeyUp(k) { if (['ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD'].includes(k)) keys = 0; },
+      onKey(k) { keys.press(k); if ((k === 'Space' || k === 'Enter') && mode !== 'trip') { if (mode === 'dock') cast(); else mode = 'dock'; } },
+      onKeyUp(k) { keys.release(k); },
       update(dt) {
         tm += dt;
         if (msg && (msg.t -= dt) <= 0) msg = null;
         if (mode !== 'trip' || !trip) return;
-        const target = keys && trip ? trip.x + keys * 200 : steerX;
+        const target = keys.x ? trip.x + keys.x * 200 : steerX;
         const before = trip.phase;
         step(trip, save, Math.min(dt, 0.05), target);
         if (before === 'down' && trip.phase === 'up') { msg = { s: t('up'), t: 1.8 }; }

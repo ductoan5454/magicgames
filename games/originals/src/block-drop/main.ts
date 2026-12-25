@@ -24,7 +24,7 @@ new Game({
   createScene(game): Scene {
     let s: DropState = createGame((Date.now() & 0xffffffff) >>> 0);
     let started = false, ended = false, isBest = false, fall = 0, lockDelay = 0, flash = 0, flashText = '';
-    let pointerDown = false, heldBtn: string | null = null, repeat = 0;
+    let pointerDown = false, heldBtn: string | null = null, heldBy = -1, repeat = 0;
     const bw = (W - 48 - 5 * 8) / 6;
     const btns: Array<Button & { id: string }> = ['left', 'rot', 'right', 'soft', 'drop', 'hold'].map((id, i) => ({
       id, x: 24 + i * (bw + 8), y: BY + ROWS * CELL + 16, w: bw, h: 70,
@@ -72,9 +72,9 @@ new Game({
           pointerDown = true;
           if (ended) { restart(); return; }
           const b = btns.find((b) => hit(b, p.x, p.y));
-          if (b) { act(b.id); heldBtn = b.id; repeat = -0.2; }
+          if (b) { act(b.id); heldBtn = b.id; heldBy = p.pointerId ?? 0; repeat = -0.2; }
         }
-        if (p.kind === 'release') { pointerDown = false; heldBtn = null; }
+        if (p.kind === 'release') { pointerDown = game.touching > 0; if (heldBy === (p.pointerId ?? 0)) heldBtn = null; }
         if (p.kind === 'up' && !heldBtn && p.y < BY + ROWS * CELL && !ended) {
           // a tap on the board rotates (swipes are handled in onDirection)
         }

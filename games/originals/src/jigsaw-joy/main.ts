@@ -11,6 +11,7 @@ const THEMES = ['lake', 'meadow', 'city', 'reef', 'balloons', 'forest'] as const
 new Game({
   id: 'jigsaw-joy', title: 'Jigsaw Joy', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let size = game.getData<number>('size') ?? 0, picNo = game.getData<number>('pic') ?? 0;
     let rng = createRng((Date.now() >>> 0) ^ picNo);

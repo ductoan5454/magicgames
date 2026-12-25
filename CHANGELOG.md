@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased – Controls that stay pressed
+- Every Original: a held button is let go even when the phone never reports that the finger left (`packages/game-engine/src/pointers.ts`). Each finger is followed on its own and checked against the browser's list of touches; pausing or leaving the page releases everything; a finger taken away by the system does not fire a shot; a slow tap counts as a tap.
+- Own fixes: Wobble Wheels (brake stuck after sliding to the gas), Trickster Tower (wrong button released), Neon Rally, Gobble Hole and Wiggle Arena (steering carried into the next round), Comet Pinball (both flippers by finger), Sky Hopper, and arrow keys in Neon Rally, Deep Lure, Gobble Hole and Spell Breaker.
+- Drag, aim and joystick games set `singleTouch`, so a second finger or a palm no longer interrupts them.
 ## Unreleased – Vietnamese search texts
 - Every visible game has a Vietnamese search title, snippet and FAQ (`apps/web/content/game-copy.vi.json`), shown on its page with FAQPage data. Section headings on English and Vietnamese game pages name the game.
 - `scripts/build-portal.mjs` packages first-party games for CrazyGames and GameDistribution with their SDKs (docs/PORTALS.md). The site's own build does not change.

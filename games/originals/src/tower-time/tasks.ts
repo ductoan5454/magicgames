@@ -40,13 +40,13 @@ export function make(level: number, index: number, api: Api): Task {
   return setTask(q.at, q.from, level, api, deco);
 }
 function setTask(goal: number, from: number, level: number, api: Api, deco: (ctx: Ctx, c: { x: number; y: number; r: number }, a: Box) => void): Task {
-  const step = STEPS[level]!; let raw = from, held: 'hour' | 'minute' | null = null, last = 0, c = { x: 0, y: 0, r: 1 }, ok: Box = { x: 0, y: 0, w: 0, h: 0 }, tick = from; const now = () => wrap(Math.round(raw / step) * step);
+  const step = STEPS[level]!; let raw = from, held: 'hour' | 'minute' | null = null, last = 0, by = -1, c = { x: 0, y: 0, r: 1 }, ok: Box = { x: 0, y: 0, w: 0, h: 0 }, tick = from; const now = () => wrap(Math.round(raw / step) * step);
   const check = () => { if (now() === goal) { raw = goal; api.done(); } else api.oops(); }, moved = () => { if (now() !== tick) { tick = now(); api.good(Math.floor(tick / 60)); } };
   return {
     prompt: t('set', { x: inWords(goal) }), action: check, dir(d) { raw = now() + (d === 'right' || d === 'up' ? step : -step); moved(); },
     pointer(p) {
       const a = Math.atan2(p.x - c.x, c.y - p.y), d = Math.hypot(p.x - c.x, p.y - c.y);
-      if (p.kind === 'down') { if (hit(ok, p.x, p.y)) { check(); return; } if (d > c.r * 1.05) return; const m = Math.abs(turn(a, (now() % 60) / 60 * Math.PI * 2)), h = Math.abs(turn(a, now() / DAY * Math.PI * 2)); held = d < c.r * 0.52 && h < m ? 'hour' : 'minute'; last = a; } else if (p.kind === 'move' && held) { raw += turn(last, a) / (Math.PI * 2) * (held === 'minute' ? 60 : DAY); last = a; moved(); } else if (p.kind === 'release') { held = null; raw = now(); }
+      if (p.kind === 'down') { if (hit(ok, p.x, p.y)) { check(); return; } if (d > c.r * 1.05) return; const m = Math.abs(turn(a, (now() % 60) / 60 * Math.PI * 2)), h = Math.abs(turn(a, now() / DAY * Math.PI * 2)); if (held) return; by = p.pointerId ?? 0; held = d < c.r * 0.52 && h < m ? 'hour' : 'minute'; last = a; } else if (p.kind === 'move' && held && by === (p.pointerId ?? 0)) { raw += turn(last, a) / (Math.PI * 2) * (held === 'minute' ? 60 : DAY); last = a; moved(); } else if (p.kind === 'release' && by === (p.pointerId ?? 0)) { held = null; raw = now(); }
     },
     draw(ctx, a, look: Look) {
       c = tower(ctx, { ...a, h: a.h - 84 }); deco(ctx, c, a); face(ctx, c.x, c.y, c.r, held ? wrap(raw) : now(), level >= 2, held);

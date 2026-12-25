@@ -52,6 +52,7 @@ type Anim =
 new Game({
   id: 'potion-match', title: 'Potion Match', width: W, height: H,
   capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     let s: MatchState = createBoard(Date.now() & 0xffffffff);
     let level = 1, goal = levelGoal(1), movesLeft = goal.moves, levelScore = 0, total = 0;

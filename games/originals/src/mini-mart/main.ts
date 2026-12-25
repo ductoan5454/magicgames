@@ -50,6 +50,7 @@ const shelfModel = (p: Product) => group(box(2.7, 0.5, 1.2, '#FFFFFF', [0, 0.27,
 
 new Game({
   id: 'mini-mart', title: 'Mini Mart 3D', width: 560, height: 560, fluid: true, capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     const stage = new Stage(game, { sky: ['#7DD3FC', '#BBF7D0'], fov: 36, sun: { dir: [-6, 15, 9], range: 19, intensity: 2.1 } }), { scene, camera } = stage, rng = createRng((Date.now() & 0xffffff) + 1);
     const saved = game.getData<Save>('mart');
@@ -97,9 +98,10 @@ new Game({
       onKeyUp(c) { keys.delete(c); },
       onAction() { if (phase === 'menu') begin(false); else if (phase === 'done' && since > 0.6) phase = 'play'; },
       onPointer(p) {
+        if (p.kind === 'release') { stick = null; return; }
         if (phase !== 'play') { if (p.kind === 'down') { if (btn && hit(btn, p.x, p.y)) { if (phase === 'menu') begin(false); else phase = 'play'; } else if (btn2 && hit(btn2, p.x, p.y)) begin(true); } return; }
         if (p.kind === 'down') stick = { x: p.x, y: p.y, dx: 0, dy: 0 };
-        else if (p.kind === 'move' && stick) { let dx = p.x - stick.x, dy = p.y - stick.y; const l = Math.hypot(dx, dy); if (l > 70) { stick.x += dx * (1 - 70 / l); stick.y += dy * (1 - 70 / l); dx *= 70 / l; dy *= 70 / l; } stick.dx = dx / 55; stick.dy = dy / 55; } else if (p.kind === 'release') stick = null;
+        else if (p.kind === 'move' && stick) { let dx = p.x - stick.x, dy = p.y - stick.y; const l = Math.hypot(dx, dy); if (l > 70) { stick.x += dx * (1 - 70 / l); stick.y += dy * (1 - 70 / l); dx *= 70 / l; dy *= 70 / l; } stick.dx = dx / 55; stick.dy = dy / 55; }
       },
       update(dt) {
         clock += dt; since += dt; ding = Math.max(0, ding - dt);

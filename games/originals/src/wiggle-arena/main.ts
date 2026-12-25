@@ -11,6 +11,7 @@ const BOOST_DIST = 230;
 new Game({
   id: 'wiggle-arena', title: 'Wiggle Arena', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     let wd: World = newWorld(rng, t('you'));
@@ -19,14 +20,13 @@ new Game({
 
     return {
       onPointer(p) {
+        if (p.kind === 'release') { if (p.pointerType === 'mouse') boost = false; else ptr = null; return; }
         if (mode === 'title') { if (p.kind === 'up') { mode = 'play'; game.sdk.gameStart(); } return; }
         if (mode === 'dead') { if (p.kind === 'up' && deadT > 0.8) { respawnPlayer(wd, t('you')); mode = 'play'; game.sdk.gameStart(); } return; }
         if (p.kind === 'down' || p.kind === 'move') {
           if (p.kind === 'move' && !ptr && p.pointerType !== 'mouse') return;
           ptr = { x: p.x, y: p.y };
         }
-        if (p.kind === 'release' && p.pointerType !== 'mouse') ptr = null;
-        if (p.kind === 'release' && p.pointerType === 'mouse') boost = false;
       },
       onKey(k) { if (k === 'ArrowLeft' || k === 'KeyA') keys.l = true; if (k === 'ArrowRight' || k === 'KeyD') keys.r = true; if (k === 'Space' || k === 'ArrowUp') keys.b = true; if (mode !== 'play' && (k === 'Space' || k === 'Enter')) { if (mode === 'dead') respawnPlayer(wd, t('you')); mode = 'play'; } },
       onKeyUp(k) { if (k === 'ArrowLeft' || k === 'KeyA') keys.l = false; if (k === 'ArrowRight' || k === 'KeyD') keys.r = false; if (k === 'Space' || k === 'ArrowUp') keys.b = false; },

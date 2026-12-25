@@ -54,6 +54,7 @@ function rider(skin: number): { root: THREE.Group; tilt: THREE.Group } {
 
 new Game({
   id: 'frost-sled', title: 'Frost Sled', width: 560, height: 560, fluid: true, capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     const stage = new Stage(game, { sky: ['#5BB5F0', '#FFE9D6'], fog: { color: '#E4EFFB', near: 60, far: 150 }, fov: 58, sun: { color: '#FFE3BD', dir: [9, 16, 7], range: 30, intensity: 2 }, ambient: { sky: '#E0F0FF', ground: '#AFC6E8', intensity: 1.9 } });
     const { scene, camera } = stage;
@@ -106,7 +107,7 @@ new Game({
       onDirection(d) { if (d === 'up' && phase === 'play' && steer.target === null) jump(s); },
       onAction() { if (phase === 'play') jump(s); else start(); },
       onPointer(p) {
-        if (phase === 'play') { steer.pointer(p, s.x, HALF); return; }
+        if (phase === 'play' || p.kind === 'release') { steer.pointer(p, s.x, HALF); return; }
         if (p.kind === 'down') { if (phase === 'menu' && skins.press(p.x, p.y)) { scene.remove(pen.root); pen = rider(skins.index); scene.add(pen.root); return; } if (btn && hit(btn, p.x, p.y)) start(); }
       },
       update(dt) {

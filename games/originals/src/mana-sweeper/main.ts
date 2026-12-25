@@ -14,6 +14,7 @@ const NUM_COLORS = ['', '#38BDF8', '#4ADE80', '#F87171', '#A78BFA', '#FB923C', '
 new Game({
   id: 'mana-sweeper', title: 'Mana Sweeper', width: W, height: H,
   capabilities: { gamepad: false },
+  longPress: true,
   createScene(game): Scene {
     let diff = game.getData<number>('difficulty') ?? 0;
     let s: SweeperState = createBoard(DIFFICULTIES[diff]!, Date.now() & 0xffffffff);

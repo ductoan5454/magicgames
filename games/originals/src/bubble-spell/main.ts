@@ -35,6 +35,7 @@ function shade(hex: string) {
 
 new Game({
   id: 'bubble-spell', title: 'Bubble Spell', width: W, height: H,
+  singleTouch: true,
   createScene(game): Scene {
     let level = 1, total = 0;
     let s: BubbleState = createBubbles(Date.now() & 0xffffffff, level);

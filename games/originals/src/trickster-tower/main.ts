@@ -23,7 +23,8 @@ new Game({
     let room: Room = loadRoom(LEVELS, level);
     let timer = 0, acc = 0, face = 1, touchUi = false, shake = 0, finalPts = 0, isBest = false;
     const keys = new Set<string>();
-    const pads = { left: false, right: false, jump: false };
+    // Which button each finger is on; null once it has slid off.
+    const fingers = new Map<number, Btn['id'] | null>(), on = (id: Btn['id']) => [...fingers.values()].includes(id);
     let parts: Array<{ x: number; y: number; vx: number; vy: number; life: number; c: string }> = [];
 
     const save = () => { game.setData('room', level); game.setData('deaths', deaths); game.setData('seconds', Math.floor(seconds)); };
@@ -33,9 +34,9 @@ new Game({
       game.sdk.gameStart();
     };
     const input = () => ({
-      left: pads.left || keys.has('ArrowLeft') || keys.has('KeyA'),
-      right: pads.right || keys.has('ArrowRight') || keys.has('KeyD'),
-      jump: pads.jump || keys.has('Space') || keys.has('ArrowUp') || keys.has('KeyW') || keys.has('KeyZ'),
+      left: on('left') || keys.has('ArrowLeft') || keys.has('KeyA'),
+      right: on('right') || keys.has('ArrowRight') || keys.has('KeyD'),
+      jump: on('jump') || keys.has('Space') || keys.has('ArrowUp') || keys.has('KeyW') || keys.has('KeyZ'),
     });
     const burst = (x: number, y: number, c: string, n = 18) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 220; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: 0.7, c }); } };
     const advanceMenu = () => {
@@ -53,19 +54,15 @@ new Game({
       },
       onKeyUp(code) { keys.delete(code); },
       onPointer(p) {
+        const id = p.pointerId ?? 0;
+        if (p.kind === 'release') { fingers.delete(id); return; }
         if (p.pointerType !== 'mouse') touchUi = true;
         if (p.kind === 'down') {
           if (mode === 'title' || mode === 'done') { advanceMenu(); return; }
-          const b = touchUi ? btnAt(p.x, p.y) : undefined;
-          if (b) pads[b.id] = true;
-          else if (!touchUi) pads.jump = true; // mouse: click to jump
-        }
-        if (p.kind === 'release') {
-          if (!touchUi) { pads.jump = false; return; }
-          // Multi-touch: release the held button nearest to where the finger lifted.
-          let best: Btn | null = null, bd = 1e9;
-          for (const b of BTNS) if (pads[b.id]) { const d = Math.hypot(p.x - b.x, p.y - b.y); if (d < bd) { bd = d; best = b; } }
-          if (best) pads[best.id] = false;
+          if (touchUi) fingers.set(id, btnAt(p.x, p.y)?.id ?? null); else fingers.set(id, 'jump'); // mouse: click to jump
+        } else if (p.kind === 'move' && touchUi && fingers.has(id) && fingers.get(id) !== 'jump') {
+          // The steering thumb may slide between the two arrows.
+          const b = btnAt(p.x, p.y)?.id; fingers.set(id, b === 'left' || b === 'right' ? b : null);
         }
       },
       update(dt) {
@@ -134,7 +131,7 @@ new Game({
         if (mode === 'clear') text(ctx, t('levelClear'), W / 2, 240, 40, '#FDE047', 'center', 900);
         if (touchUi && mode === 'play') {
           for (const b of BTNS) {
-            ctx.globalAlpha = pads[b.id] ? 0.55 : 0.28; ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = on(b.id) ? 0.55 : 0.28; ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
             ctx.globalAlpha = 0.9; text(ctx, b.id === 'left' ? '◀' : b.id === 'right' ? '▶' : '▲', b.x, b.y + 2, 30, '#0F172A', 'center', 900);
           }
           ctx.globalAlpha = 1;

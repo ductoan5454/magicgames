@@ -33,6 +33,7 @@ function cardAt(ctx: CanvasRenderingContext2D, c: Card, x: number, y: number, gl
 new Game({
   id: 'spider-web', title: 'Spider Web Solitaire', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     let suits = (game.getData<number>('suits') ?? 1) as 1 | 2 | 4;
     let s: State = deal(Date.now() & 0x7fffffff, suits), hist: State[] = [], started = false, finished = false, isBest = false, time = 0;

@@ -14,13 +14,18 @@ new Game({
     const seed = () => (Date.now() & 0x7fffffff) >>> 0;
     let r: Run = createRun(seed()), started = false, endT = 0, isBest = false, hold = 0, squash = 0, why = '';
     const keys = new Set<string>();
+    const fingers = new Map<number, number>();
     const restart = () => { r = createRun(seed()); started = false; endT = 0; isBest = false; hold = 0; };
     const begin = () => { if (!started) { started = true; game.sdk.gameStart(); } };
     return {
       onPointer(p) {
+        // Each finger pulls to its side; the one that came down last wins, and lifting it falls back to the other.
+        const id = p.pointerId ?? 0;
+        if (p.kind === 'release') fingers.delete(id);
+        else if (p.kind === 'down' || (p.kind === 'move' && fingers.has(id))) fingers.set(id, p.x < W / 2 ? -1 : 1);
+        hold = [...fingers.values()].pop() ?? 0;
         if (r.over) { if (p.kind === 'up' && endT > 0.8) restart(); return; }
-        if (p.kind === 'down' || p.kind === 'move' || p.kind === 'long') { if (p.kind === 'down') begin(); if (p.kind === 'down' || hold !== 0) hold = p.x < W / 2 ? -1 : 1; }
-        else if (p.kind === 'up' || p.kind === 'release') hold = 0;
+        if (p.kind === 'down') begin();
       },
       onKey(c) { keys.add(c); if (r.over) { if ((c === 'Space' || c === 'Enter') && endT > 0.8) restart(); } else begin(); },
       onKeyUp(c) { keys.delete(c); },

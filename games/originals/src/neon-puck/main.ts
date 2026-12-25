@@ -12,6 +12,7 @@ const LV_COL = ['#10B981', '#3B82F6', '#EF4444'];
 new Game({
   id: 'neon-puck', title: 'Neon Puck', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     let s: State | null = null, endT = 0, flash = 0, flashWho = 0, reported = false;
     const keys = new Set<string>();

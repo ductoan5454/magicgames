@@ -12,16 +12,15 @@ const HP_COLORS = ['', '#8B5CF6', '#06B6D4', '#F59E0B'];
 
 new Game({
   id: 'spell-breaker', title: 'Spell Breaker', width: W, height: H,
+  singleTouch: true,
   createScene(game): Scene {
     let s: BreakerState = createBreaker();
     let started = false;
     const keys = { left: false, right: false };
-    const onKeyEvent = (e: KeyboardEvent, down: boolean) => {
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = down;
-      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = down;
+    const steer = (code: string, down: boolean) => {
+      if (code === 'ArrowLeft' || code === 'KeyA') keys.left = down;
+      if (code === 'ArrowRight' || code === 'KeyD') keys.right = down;
     };
-    window.addEventListener('keydown', (e) => onKeyEvent(e, true));
-    window.addEventListener('keyup', (e) => onKeyEvent(e, false));
     const go = () => {
       if (s.status === 'over') { s = createBreaker(); started = false; return; }
       if (s.status === 'levelClear') { s = createBreaker(s.level + 1, s.score, s.lives); game.sdk.levelStart(s.level); return; }
@@ -30,6 +29,8 @@ new Game({
     };
     return {
       onAction: go,
+      onKey(c) { steer(c, true); },
+      onKeyUp(c) { steer(c, false); },
       onDirection(d) { if (d === 'up') go(); },
       onPointer(p) {
         if (p.kind === 'move' || p.kind === 'down') setPaddle(s, p.x);

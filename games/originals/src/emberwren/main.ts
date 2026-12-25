@@ -20,7 +20,7 @@ new Game({
   createScene(game): Scene {
     const old = game.getData<Save | null>('story') ?? undefined;
     let s = newSave(), mode: 'title' | 'world' | 'battle' | 'finale' | 'end' = 'title', clock = 0, since = 0, fade = 1, step = 0, face = 1, back = false, moving = false, warmR = 0, toast = '', toastT = 0, shake = 0, cool = 0, ending: Ending = 'hearth', f: Fight | null = null, pick = 0, target: Placed | null = null, dawn = 0;
-    let fx = { x: 0, y: 0 }, cam = { x: 0, y: 0 }, stick: { x: number; y: number; dx: number; dy: number; t: number } | null = null, hot: { b: Button; go: () => void }[] = [];
+    let fx = { x: 0, y: 0 }, cam = { x: 0, y: 0 }, stick: { x: number; y: number; dx: number; dy: number; t: number; id: number } | null = null, hot: { b: Button; go: () => void }[] = [];
     const keys = new Set<string>(), sparks: { x: number; y: number; vx: number; vy: number; l: number; c: string }[] = [], nums: { x: number; y: number; s: string; c: string; l: number }[] = [];
     const VOICE: Record<string, number> = { cinder: 520, bram: 200, oda: 400, pip: 720, rook: 300, tobb: 180, maren: 460, sister: 440, wren: 600 };
     const talk = new Talk(CAST, vi, (w) => game.sound.tone(VOICE[w ?? ''] ?? 340, 28, 'triangle', 0.05));
@@ -208,8 +208,8 @@ new Game({
           if (talk.active) { talk.tap(p.x, p.y); return; }
           const b = [...hot].reverse().find((q) => hit(q.b, p.x, p.y)); if (b) { b.go(); return; }
           if (mode === 'battle') { ringTap(); return; }
-          if (mode === 'world') stick = { x: p.x, y: p.y, dx: 0, dy: 0, t: clock };
-        } else if (p.kind === 'move' && stick) { stick.dx = p.x - stick.x; stick.dy = p.y - stick.y; } else if (p.kind === 'release') stick = null;
+          if (mode === 'world' && !stick) stick = { x: p.x, y: p.y, dx: 0, dy: 0, t: clock, id: p.pointerId ?? 0 };
+        } else if (p.kind === 'move' && stick?.id === (p.pointerId ?? 0)) { stick.dx = p.x - stick.x; stick.dy = p.y - stick.y; } else if (p.kind === 'release' && stick?.id === (p.pointerId ?? 0)) stick = null;
       },
       onAction() {
         if (talk.active) { talk.key('ok'); return; }

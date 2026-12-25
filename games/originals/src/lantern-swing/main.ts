@@ -21,7 +21,7 @@ new Game({
     };
     const letGo = () => { holding = false; if (s.rope) { release(s); game.sound.tone(760, 30, 'sine', 0.05); } };
     return {
-      onPointer(p) { if (p.kind === 'down') press(); if (p.kind === 'release') letGo(); },
+      onPointer(p) { if (p.kind === 'down') press(); if (p.kind === 'release' && !game.touching) letGo(); },
       onAction() { press(); },
       onKey(code) { if (code === 'ArrowUp' || code === 'KeyW') press(); },
       onKeyUp(code) { if (code === 'Space' || code === 'Enter' || code === 'ArrowUp' || code === 'KeyW') letGo(); },

@@ -28,6 +28,7 @@ export function runSweets<P extends Tile, S extends Board<P>>(g: SweetGame<P, S>
   const t = createI18n(WORDS), vi = t.lang === 'vi', title = vi ? g.name.vi : g.name.en, tips = vi ? g.tips.vi : g.tips.en, N = g.cols * g.rows;
   new Game({
     id: g.id, title: g.title, width: 560, height: 800, fluid: true, capabilities: { gamepad: false, keyboard: false },
+    singleTouch: true,
     createScene(game): Scene {
       const prog = new Progress(game, g.levels), zones = new Zones(), sparks = new Sparks();
       let phase: 'map' | 'play' | 'end' = 'map', page = Math.floor((prog.open - 1) / 20), clock = 0, since = 0, s: S = g.newLevel(prog.open, Date.now() >>> 0);

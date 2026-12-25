@@ -1,5 +1,6 @@
 import { Game, createI18n, createRng, roundRect, text, type Scene } from '@magic-games/game-engine';
 import { MAP, ROUND, newWorld, over, ranking, step, type Hole, type Thing, type World } from './logic';
+import { KeyAxis } from '../../lib/keyaxis';
 
 const W = 600, H = 1000;
 const t = createI18n({
@@ -10,27 +11,29 @@ const t = createI18n({
 new Game({
   id: 'gobble-hole', title: 'Gobble Hole', width: W, height: H,
   capabilities: { gamepad: false, keyboard: true },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     const names = () => [t('you'), 'Pip', 'Bolt', 'Mochi'];
     let wd: World = newWorld(rng, names());
-    let mode: 'title' | 'play' | 'end' = 'title', origin: { x: number; y: number } | null = null, mv: { x: number; y: number } | null = null, keys = { x: 0, y: 0 }, zoom = 1.2, banner: { s: string; t: number } | null = null, endT = 0, scored = false;
+    let mode: 'title' | 'play' | 'end' = 'title', origin: { x: number; y: number } | null = null, mv: { x: number; y: number } | null = null, zoom = 1.2, banner: { s: string; t: number } | null = null, endT = 0, scored = false;
     const me = () => wd.holes[0]!;
 
+    const keys = new KeyAxis();
     return {
       onPointer(p) {
+        if (p.kind === 'release') { origin = null; mv = null; }
         if (mode === 'title') { if (p.kind === 'up') { mode = 'play'; game.sdk.gameStart(); } return; }
         if (mode === 'end') { if (p.kind === 'up' && endT > 1) { wd = newWorld(rng, names()); mode = 'play'; scored = false; game.sdk.gameStart(); } return; }
         if (p.kind === 'down') { origin = { x: p.x, y: p.y }; mv = { x: 0, y: 0 }; }
         if (p.kind === 'move' && origin) mv = { x: (p.x - origin.x) / 70, y: (p.y - origin.y) / 70 };
-        if (p.kind === 'release') { origin = null; mv = null; }
       },
-      onKey(k) { if (k === 'ArrowLeft' || k === 'KeyA') keys.x = -1; if (k === 'ArrowRight' || k === 'KeyD') keys.x = 1; if (k === 'ArrowUp' || k === 'KeyW') keys.y = -1; if (k === 'ArrowDown' || k === 'KeyS') keys.y = 1; if (mode === 'title' && (k === 'Space' || k === 'Enter')) mode = 'play'; },
-      onKeyUp(k) { if (['ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD'].includes(k)) keys.x = 0; if (['ArrowUp', 'KeyW', 'ArrowDown', 'KeyS'].includes(k)) keys.y = 0; },
+      onKey(k) { keys.press(k); if (mode === 'title' && (k === 'Space' || k === 'Enter')) mode = 'play'; },
+      onKeyUp(k) { keys.release(k); },
       update(dt) {
         dt = Math.min(dt, 0.05);
         if (mode === 'play') {
-          const m = keys.x || keys.y ? keys : mv;
+          const m = keys.x || keys.y ? { x: keys.x, y: keys.y } : mv;
           step(wd, dt, m);
           for (const e of wd.events) {
             if (e.kind === 'gulp' && e.hole === 0) game.sound.tone(Math.max(120, 700 - (e.value ?? 1) * 12), 50 + (e.value ?? 1) * 4, 'sine', 0.06, 200);

@@ -46,6 +46,7 @@ const carrot = (ctx: CanvasRenderingContext2D, x: number, y: number, s: number) 
 
 new Game({
   id: 'burrow-maze', title: 'Burrow Maze', width: BW + 16, height: BH + 100, fluid: true, capabilities: { gamepad: true },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     let s: State = newLevel(1), art = board(s.map, 1), phase: 'menu' | 'play' | 'end' = 'menu', clock = 0, since = 0, nb = false, chomp = 0;

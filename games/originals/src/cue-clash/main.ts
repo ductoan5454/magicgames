@@ -14,6 +14,7 @@ const SKILL = [0.15, 0.55, 0.92];
 new Game({
   id: 'cue-clash', title: 'Cue Clash', width: W, height: H,
   capabilities: { gamepad: false, keyboard: false },
+  singleTouch: true,
   createScene(game): Scene {
     const rng = createRng(Date.now() >>> 0);
     let tb: Table = rack(rng);
@@ -91,7 +92,7 @@ new Game({
           else if (Math.hypot(p.x - c.x, p.y - c.y) > 6) angle = Math.atan2(p.y - c.y, p.x - c.x);
         }
         if (p.kind === 'release') {
-          if (grab === 'power' && power > 0.04) shoot(angle, power * MAX_POWER);
+          if (grab === 'power' && !p.lost && power > 0.04) shoot(angle, power * MAX_POWER);
           if (grab === 'power') power = 0;
           grab = null;
         }
