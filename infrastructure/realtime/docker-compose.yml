@@ -1,4 +1,5 @@
-# Tro Bạc online: game server and its own database. Runs on a SEPARATE machine from the Magic Games site.
+# Tro Bạc online: game server and its own database. Its own project, network and data: it can run on a machine of its own
+# or, for a small closed test, beside the site (docs/ONLINE-RPG.md).
 #   cp .env.example .env   (fill in)   then   ./deploy.sh
 name: magic-realtime
 
@@ -14,7 +15,7 @@ services:
     healthcheck: { test: ["CMD", "pg_isready", "-U", "trobac", "-d", "trobac"], interval: 5s, timeout: 3s, retries: 20 }
     # No published port: only the game server can reach it.
     networks: [data]
-    deploy: { resources: { limits: { cpus: "1.0", memory: 1g } } }
+    deploy: { resources: { limits: { cpus: "${DB_CPUS:-1.0}", memory: "${DB_MEMORY:-1g}" } } }
     security_opt: ["no-new-privileges:true"]
     shm_size: 128m
 
@@ -41,7 +42,7 @@ services:
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
-    deploy: { resources: { limits: { cpus: "2.0", memory: 1g } } }
+    deploy: { resources: { limits: { cpus: "${GAME_CPUS:-2.0}", memory: "${GAME_MEMORY:-1g}" } } }
 
 networks: { data: { internal: true }, web: {} }
 volumes: { pgdata: {} }
