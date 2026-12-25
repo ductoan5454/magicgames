@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased – Vietnamese search texts
+- Every visible game has a Vietnamese search title, snippet and FAQ (`apps/web/content/game-copy.vi.json`), shown on its page with FAQPage data. Section headings on English and Vietnamese game pages name the game.
+- `scripts/build-portal.mjs` packages first-party games for CrazyGames and GameDistribution with their SDKs (docs/PORTALS.md). The site's own build does not change.
 ## Unreleased – Home page banner for Tro Bạc
 - The Vietnamese and English home pages lead to the online RPG when `ONLINE_RPG_URL` is set; empty hides the banner.
 ## Unreleased – Player statistics

@@ -6,7 +6,8 @@ import { apiGet, apiGetOrNull } from '@/lib/api';
 import { serverEnv } from '@/lib/env';
 import { breadcrumbLd, fitDescription, fitTitle, seoAlternates, socialMeta } from '@/lib/seo';
 import { getT } from '@/lib/i18n-server';
-import { LOCALE_TAGS } from '@/lib/i18n';
+import { isPathLocale, LOCALE_TAGS } from '@/lib/i18n';
+import { faqLd, gameCopy, shortGameTitle } from '@/lib/game-copy';
 import { JsonLd } from '@/lib/jsonld';
 import { formatCount } from '@/lib/format';
 import type { GameCard, GameDetail } from '@/lib/types';
@@ -30,8 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await load(slug);
   if (!g) return { title: 'Game not found', robots: { index: false } };
   const { t, locale } = await getT();
-  const title = t('seo.gameTitle', { title: g.title });
-  const description = fitDescription(g.shortDescription, t('seo.gameSuffix'));
+  const copy = gameCopy(locale, g.slug);
+  const title = copy?.title ?? t('seo.gameTitle', { title: g.title });
+  const description = copy?.description ?? fitDescription(g.shortDescription, t('seo.gameSuffix'));
   const alternates = seoAlternates(`/game/${g.slug}`, locale, g.locales ?? ['en']);
   return {
     title: { absolute: fitTitle([title, g.title]) }, description,
@@ -55,6 +57,10 @@ export default async function GamePage({ params }: Props) {
   const related = await apiGet<GameCard[]>(`/v1/games/${g.slug}/related`, 300).catch(() => []);
   const primary = g.categories.find((c) => c.isPrimary) ?? g.categories[0];
   const url = `${env.siteUrl}${lp(`/game/${g.slug}`)}`;
+  const faq = gameCopy(locale, g.slug)?.faq ?? [];
+  // Headings name the game in the languages that have their own URLs; `seo.*` texts do not exist in the others.
+  const named = locale === 'en' || isPathLocale(locale);
+  const heading = { title: shortGameTitle(g.title) };
   // Structured data reflects real data only: AggregateRating is emitted only when real ratings exist.
   const videoGame: Record<string, unknown> = {
     '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'], name: g.title, url, description: g.shortDescription, inLanguage: g.contentLocale ?? 'en',
@@ -74,7 +80,7 @@ export default async function GamePage({ params }: Props) {
 
   return (
     <article>
-      <JsonLd nonce={nonce} data={[videoGame, breadcrumb]} />
+      <JsonLd nonce={nonce} data={[videoGame, breadcrumb, ...(faq.length > 0 ? [faqLd(faq)] : [])]} />
       <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li><Link href="/" className="hover:text-fg">{t('nav.home')}</Link></li>
@@ -97,14 +103,15 @@ export default async function GamePage({ params }: Props) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="prose-mg lg:col-span-2">
-          <h2>{t('game.about')}</h2>
+          <h2>{named ? t('seo.gameAbout', heading) : t('game.about')}</h2>
           <p>{g.description}</p>
-          <h2>{t('game.howToPlay')}</h2>
+          <h2>{named ? t('seo.gameHowTo', heading) : t('game.howToPlay')}</h2>
           <ol>{g.howToPlay.map((s, i) => <li key={i}>{s}</li>)}</ol>
           <h2>{t('game.controls')}</h2>
           <ul>{Object.entries(g.controls).map(([k, v]) => <li key={k}><strong>{(CONTROL_LABEL[locale] ?? CONTROL_LABEL.en!)[k] ?? CONTROL_LABEL.en![k] ?? k}:</strong> {v}</li>)}</ul>
-          {g.tips.length > 0 && <><h2>{t('game.tips')}</h2><ul>{g.tips.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
+          {g.tips.length > 0 && <><h2>{named ? t('seo.gameTips', heading) : t('game.tips')}</h2><ul>{g.tips.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
           {g.features.length > 0 && <><h2>{t('game.features')}</h2><ul>{g.features.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
+          {faq.length > 0 && <section data-testid="game-faq"><h2>{t('seo.faqTitle')}</h2>{faq.map(({ q, a }) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}</section>}
         </div>
         <div className="h-fit space-y-5">
         <Leaderboard slug={g.slug} />
