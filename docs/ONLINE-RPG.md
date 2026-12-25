@@ -33,6 +33,8 @@ Changing the invitation code: edit `.env`, run `./deploy.sh`. Blocking a player:
 ### Beside the site, for a small closed test
 The owner asked for 50 players online (25 Dec 2026). That fits next to the site: a separate compose project, database and `.env`, published only on `127.0.0.1:4200`, held back by the limits in the last line of `.env.example`. The site's own files and `.env` are not touched. nginx gets one new file, `nginx.cloudflare.conf.template`, in place of step 3. Step 1 above is then only the DNS record, and `.env` never goes in the repository. Move the game to its own machine before raising the cap.
 
+The site's home page shows a banner for the game when `ONLINE_RPG_URL` is set in the site's `.env` (web container). Its picture, `apps/web/public/promo/tro-bac.webp`, was rendered from the game's own models. Live since 25 Dec 2026. Build outside the working hours of other services on that machine: the first build kept one of them from answering for a minute.
+
 ## Load test
 `node apps/realtime/build.mjs --load`, then run `dist/load.mjs` against a throwaway server and database (it creates accounts; needs `TRUST_PROXY=true`).
 

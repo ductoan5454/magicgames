@@ -10,6 +10,7 @@ import type { HomeData } from '@/lib/types';
 import { GameGrid } from '@/components/game-card';
 import { Section } from '@/components/section';
 import { ContinuePlaying } from '@/components/continue-playing';
+import { OnlineRpgBanner } from '@/components/online-rpg-banner';
 import { IconPlay } from '@/components/icons';
 import { categoryName } from '@/lib/category-names';
 
@@ -64,6 +65,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+      {/* The game itself is in Vietnamese, so only the Vietnamese and English pages lead to it. */}
+      {env.onlineRpgUrl && (locale === 'vi' || locale === 'en') && <OnlineRpgBanner url={env.onlineRpgUrl} t={t} />}
       {home.popularCategories.length > 0 && (
         <nav aria-label={t('home.categories')} className="-mx-3 mb-8 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
           <ul className="flex gap-2 sm:flex-wrap">
