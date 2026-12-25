@@ -3,11 +3,11 @@ import { useState } from 'react';
 
 const H = 132, TOP = 18;
 
-/** Smallest "clean" axis maximum (1, 2, 5 × 10ⁿ) that holds the value; whole numbers only. */
+/** Smallest "clean" axis maximum (1, 2, 4, 6 × 10ⁿ) that holds the value; its half is a whole number too. */
 export function niceMax(v: number): number {
   if (v <= 2) return 2;
   const p = 10 ** Math.floor(Math.log10(v));
-  return [1, 2, 5, 10].map((m) => m * p).find((m) => m >= v)!;
+  return [1, 2, 4, 6, 10].map((m) => m * p).find((m) => m >= v)!;
 }
 
 /** One measure per day as columns. The full numbers are also in the table under the charts. */

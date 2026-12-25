@@ -41,7 +41,6 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
   }, [props.gameOrigin]);
 
   const recordPlay = useCallback(() => {
-    setPlaying(props.slug);
     if (counted.current) return;
     counted.current = true;
     guest.addRecent(props.slug);
@@ -107,7 +106,13 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setPhase((p) => (p === 'loading' ? 'error' : p)), LOAD_TIMEOUT_MS);
   };
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); setPlaying(null); }, []);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // "Playing now" in the admin statistics: from the moment the game is open until the player leaves the page.
+  useEffect(() => {
+    if (phase !== 'ready') return;
+    setPlaying(props.slug);
+    return () => setPlaying(null);
+  }, [phase, props.slug]);
 
   /** Games without the SDK cannot say "ready": treat the loaded page as started. Host pause/mute controls stay hidden. */
   const onPlainLoad = () => {
