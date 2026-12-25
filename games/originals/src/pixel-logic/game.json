@@ -18,7 +18,7 @@
   ],
   "features": ["16 hand-drawn pictures plus endless bonus puzzles", "Always solvable by logic, no guessing", "Drag to paint, right-click to cross", "Saved progress"],
   "categories": ["puzzle", "brain-games", "number-games"],
-  "tags": ["nonogram", "picross", "griddler", "logic", "pixel art"],
+  "tags": ["nonogram", "picture logic", "griddler", "logic", "pixel art"],
   "orientation": "portrait",
   "mobileFriendly": true,
   "ageRating": "everyone",

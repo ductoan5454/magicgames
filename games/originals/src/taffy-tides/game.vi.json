@@ -1,0 +1,28 @@
+{
+  "title": "Taffy Tides – Biển Kẹo xếp 3",
+  "shortDescription": "Đổi chỗ kẹo biển, xếp 3 viên thẳng hàng và rửa sạch đầm nước qua 60 màn với sóng, thuyền giấy và ngọc trai cầu vồng.",
+  "description": "Biển Kẹo là game xếp kẹo ghép 3 giữa đầm nước đầy nắng. Đổi chỗ hai viên kẹo cạnh nhau để xếp từ 3 viên giống nhau trở lên: bánh quy sao biển, thạch vỏ điệp, kẹo dẻo cá, kẹo bạc hà rùa, bánh mặt trời và bánh su bạch tuộc. Xếp 4 viên thẳng hàng tạo con sóng quét cả hàng, xếp ô vuông 4 viên gấp thành thuyền giấy tự bơi tới chỗ bạn đang cần, xếp hình góc tạo bom bong bóng, còn 5 viên thẳng hàng tạo ngọc trai cầu vồng. Đổi chỗ hai viên đặc biệt với nhau sẽ nổ lớn hơn nữa. Mỗi màn có mục tiêu riêng: gom đủ kẹo, rửa sạch bọt biển hoặc đập vỡ vỏ sò trong số lượt cho phép. Có 60 màn trên bản đồ, mỗi màn tối đa 3 sao, không giới hạn thời gian nên bạn cứ thong thả suy nghĩ.",
+  "howToPlay": [
+    "Kéo viên kẹo sang ô bên cạnh, hoặc chạm lần lượt hai viên cạnh nhau, để đổi chỗ.",
+    "Xếp từ 3 viên giống nhau thẳng hàng, hoặc ô vuông 2×2, để ăn điểm.",
+    "Hoàn thành các mục tiêu phía trên trước khi hết lượt.",
+    "Ghép kẹo ngay trên bọt để rửa bọt, ghép cạnh vỏ sò để đập vỡ.",
+    "Còn dư nhiều lượt thì được 3 sao."
+  ],
+  "controls": {
+    "touch": "Kéo viên kẹo hoặc chạm hai viên cạnh nhau",
+    "mouse": "Kéo viên kẹo hoặc nhấp hai viên cạnh nhau"
+  },
+  "tips": [
+    "Ghép ở phía dưới bàn sẽ làm nhiều kẹo rơi và dễ nổ dây chuyền hơn.",
+    "Thuyền giấy tự tìm tới mục tiêu, hãy để dành cho góc khó.",
+    "Đổi chỗ ngọc trai cầu vồng với con sóng để biến cả một màu thành sóng."
+  ],
+  "features": [
+    "60 màn chơi có bản đồ và sao",
+    "Sóng, thuyền giấy, bom bong bóng, ngọc trai cầu vồng",
+    "Chướng ngại bọt biển và vỏ sò",
+    "Muỗng và nút trộn, chơi là được thưởng",
+    "Không giới hạn thời gian, không mạng, không nạp tiền"
+  ]
+}

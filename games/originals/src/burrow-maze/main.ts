@@ -6,7 +6,7 @@ const t = createI18n({
   en: { title: 'Burrow Maze', how: 'Swipe or use the arrow keys', how2: 'Eat every seed, dodge the foxes', how3: 'A golden carrot lets you chase them back', play: 'Tap to play', again: 'Play again', next: 'Next maze', over: 'Caught!', ready: 'Ready!' },
   vi: { title: 'Mê Cung Thỏ', how: 'Vuốt hoặc dùng phím mũi tên', how2: 'Ăn hết hạt, tránh bầy cáo', how3: 'Cà rốt vàng giúp thỏ đuổi ngược lại cáo', play: 'Chạm để chơi', again: 'Chơi lại', next: 'Mê cung tiếp', over: 'Bị bắt rồi!', ready: 'Sẵn sàng!' },
 });
-const T = 28, BW = MW * T, BH = MH * T, FOX = ['#F97316', '#EC4899', '#38BDF8', '#A855F7'];
+const T = 28, BW = MW * T, BH = MH * T, FOX = ['#EA580C', '#94A3B8', '#D6C7B0', '#8B4A2B'];
 const THEME = [{ g: ['#0F3D2E', '#072A20'], hedge: '#2FA35B', dark: '#1B7A41', lite: '#6EE7A0' }, { g: ['#1E1B4B', '#110E33'], hedge: '#6D5BE8', dark: '#4634B8', lite: '#B4A9FF' }, { g: ['#4A1D3A', '#2A0F22'], hedge: '#E0559A', dark: '#A82E6C', lite: '#FFB0D4' }];
 
 function board(map: string[], level: number): HTMLCanvasElement {
@@ -32,7 +32,7 @@ function fox(ctx: CanvasRenderingContext2D, x: number, y: number, c: string, dir
   ctx.save(); ctx.translate(x, y + Math.sin(clock * 9) * 1.2); ctx.scale(s, s);
   const lx = DX[dir]! * 2, ly = dir === 0 ? -2 : dir === 2 ? 2 : 0;
   if (!eaten) {
-    const body = scare > 0 ? (scare < 2 && Math.floor(clock * 6) % 2 ? '#F1F5F9' : '#3B82F6') : c;
+    const body = scare > 0 ? (scare < 2 && Math.floor(clock * 6) % 2 ? '#F1F5F9' : '#C4B5FD') : c;
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(0, 13, 10, 3.5, 0, 0, 7); ctx.fill();
     ctx.fillStyle = body; for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(k * 12, -14); ctx.lineTo(k * 13, 0); ctx.lineTo(k * 2, -9); ctx.fill(); }
     ctx.beginPath(); ctx.moveTo(-13, -3); ctx.quadraticCurveTo(0, -15, 13, -3); ctx.quadraticCurveTo(11, 8, 0, 14); ctx.quadraticCurveTo(-11, 8, -13, -3); ctx.fill();
@@ -68,7 +68,7 @@ new Game({
         for (const e of s.events) {
           const px = e.x * T + T / 2, py = e.y * T + T / 2, burst = (n: number, cs: string[]) => { for (let i = 0; i < n; i++) bits.push({ x: px, y: py, vx: (rng() - 0.5) * 260, vy: (rng() - 0.7) * 240, t: 0, c: cs[i % cs.length]! }); };
           if (e.n) pops.push({ x: px, y: py, s: String(e.n), t: 0 });
-          if (e.e === 'seed') { chomp ^= 1; game.sound.tone(chomp ? 520 : 440, 45, 'triangle', 0.09); } else if (e.e === 'carrot') { game.sound.chord([523, 784, 1047], 120); burst(14, ['#FDE047', '#FBBF24']); } else if (e.e === 'fox') { game.sound.tone(300, 260, 'square', 0.07, 1200); burst(12, ['#60A5FA', '#fff']); } else if (e.e === 'bonus') game.sound.chord([659, 880, 1175], 120);
+          if (e.e === 'seed') { chomp ^= 1; game.sound.tone(chomp ? 520 : 440, 45, 'triangle', 0.09); } else if (e.e === 'carrot') { game.sound.chord([523, 784, 1047], 120); burst(14, ['#FDE047', '#FBBF24']); } else if (e.e === 'fox') { game.sound.tone(300, 260, 'square', 0.07, 1200); burst(12, ['#C4B5FD', '#fff']); } else if (e.e === 'bonus') game.sound.chord([659, 880, 1175], 120);
           else if (e.e === 'caught') { game.sound.tone(620, 600, 'sawtooth', 0.1, 90); burst(20, ['#fff', '#FDA4AF']); } else if (e.e === 'clear') { game.sound.chord([523, 659, 784, 1047, 1319], 180); game.sdk.levelComplete(s.level, s.score); }
         }
         s.events = [];

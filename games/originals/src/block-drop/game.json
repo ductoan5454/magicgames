@@ -3,7 +3,7 @@
   "title": "Block Drop",
   "version": "1.0.0",
   "shortDescription": "Rotate and drop falling gem blocks to fill complete rows. Clear lines, chain combos and survive as the pace speeds up.",
-  "description": "Block Drop is a fast falling-block puzzle with a glowing gem look. Shapes made of four gems fall into a 10×20 well; move and rotate each one before it lands so it fits the stack below. Fill a row from wall to wall and it clears, everything above drops down and you score points: clearing several rows with one piece is worth far more than clearing them one by one, and clearing rows with piece after piece builds a combo. Every ten lines the level goes up and the shapes fall faster. A ghost outline shows exactly where the current piece will land, the next three shapes are always on show, and you can put one shape on hold to save it for the perfect gap. The game ends when the stack reaches the top. Play with the keyboard, a gamepad, swipes or the large on-screen buttons.",
+  "description": "Block Drop is a fast falling-gem puzzle with its own set of shapes. Sparks, twins, rods, corners, cups and flags, made of one to five round gems, fall into a well nine columns wide; move and turn each one before it lands so it settles into the stack below. Fill a row from wall to wall and it clears, everything above drops down and you score points: clearing several rows with one shape is worth far more than clearing them one by one, and clearing rows with shape after shape builds a combo. Every eight rows the level goes up and the shapes fall faster. A beam of light shows the columns the current shape will land in, the next shapes are always on show, and you can put one shape on hold to save it for the perfect gap. The game ends when the stack reaches the top. Play with the keyboard, a gamepad, swipes or the large on-screen buttons.",
   "howToPlay": [
     "Move the falling shape left and right and rotate it to fit the stack.",
     "Fill a whole row to clear it; clearing several rows at once scores more.",
@@ -16,18 +16,28 @@
     "mouse": "Click the buttons under the board"
   },
   "tips": [
-    "Keep the stack low and flat, and leave one column open for the long bar.",
-    "Watch the ghost outline: it shows where the piece will land.",
-    "Use hold to save the long bar for a four-row clear."
+    "Keep the stack low and flat, and save a rod for deep gaps.",
+    "Follow the beam of light: it shows where the shape will land.",
+    "The single spark fits any one-gem hole. Put it on hold for an emergency."
   ],
   "features": [
-    "Ghost piece, three-piece preview and hold",
-    "Combos and multi-line bonuses",
-    "Speed rises every ten lines",
+    "Seven original shapes of one to five gems",
+    "Landing beam, preview and hold",
+    "Combos and multi-row bonuses",
     "Keyboard, gamepad, swipe and on-screen buttons"
   ],
-  "categories": ["puzzle", "classic-games", "arcade", "brain-games"],
-  "tags": ["falling blocks", "block puzzle", "lines", "retro"],
+  "categories": [
+    "puzzle",
+    "classic-games",
+    "arcade",
+    "brain-games"
+  ],
+  "tags": [
+    "falling blocks",
+    "block puzzle",
+    "lines",
+    "retro"
+  ],
   "orientation": "portrait",
   "mobileFriendly": true,
   "ageRating": "everyone",
