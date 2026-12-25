@@ -6,6 +6,7 @@
  * metadata.json is an array; every entry is the Import Center form (see ImportSchema) plus:
  *   zip   – ZIP file name, relative to metadata.json
  *   entry – start page inside the ZIP (default index.html)
+ *   held  – optional reason to skip the game entirely (kept in the list so nobody imports it again by mistake)
  *   vi    – optional Vietnamese content { title?, shortDescription, description, howToPlay?, controls?, tips?, features? }
  * The archive and license checks of ImportsService run unchanged. A slug that already exists is skipped,
  * unless its metadata names a version it does not have yet: then that build is added as the active version
@@ -33,7 +34,7 @@ const Translation = z.object({
   tips: z.array(z.string().trim().min(3).max(300)).max(10).default([]),
   features: z.array(z.string().trim().min(3).max(200)).max(10).default([]),
 });
-const Entry = ImportSchema.omit({ uploadId: true }).extend({ zip: z.string().regex(/^[A-Za-z0-9._-]+\.zip$/), vi: Translation.optional() });
+const Entry = ImportSchema.omit({ uploadId: true }).extend({ zip: z.string().regex(/^[A-Za-z0-9._-]+\.zip$/), vi: Translation.optional(), held: z.string().optional() });
 
 async function main() {
   const args = process.argv.slice(2);
@@ -50,6 +51,7 @@ async function main() {
   try {
     for (const e of entries) {
       const tag = `[${e.slug}]`;
+      if (e.held) { console.log(`${tag} held, not imported or published: ${e.held}`); continue; }
       try {
         let game = await db.game.findUnique({ where: { slug: e.slug }, select: { id: true, status: true, versions: { select: { version: true } } } });
         if (game && game.versions.some((v) => v.version === e.version)) console.log(`${tag} v${e.version} exists (${game.status}), skipping import`);
@@ -66,7 +68,7 @@ async function main() {
           if (!up.report.ok) { failed++; console.error(`${tag} archive rejected:`, up.report.errors); continue; }
           for (const w of up.report.warnings) console.warn(`${tag} warning: ${w.code}${w.path ? ` (${w.path})` : ''}${w.detail ? `: ${w.detail}` : ''}`);
           if (dryRun) { console.log(`${tag} archive OK (dry run)`); continue; }
-          const { zip: _zip, vi: _vi, ...form } = e;
+          const { zip: _zip, vi: _vi, held: _held, ...form } = e;
           const created = await imports.create({ ...form, uploadId: up.uploadId }, req);
           console.log(`${tag} imported v${created.version}`);
           game = { id: created.id, status: created.status, versions: [] };

@@ -3,7 +3,7 @@
   "title": "Fleet Strike Sea Battle",
   "version": "1.0.0",
   "shortDescription": "Classic sea battle against the computer: fire at the hidden grid, find the enemy ships and sink the whole fleet before yours goes down.",
-  "description": "Fleet Strike is the classic guessing game of naval battle. You and the computer each hide a fleet of five ships on a 10×10 grid: a five-square carrier, a four-square battleship, two three-square cruisers and a two-square patrol boat. Take turns calling shots at the enemy's waters. A hit lets you fire again, a miss passes the turn. Sink a ship and the water around it is marked for you, because ships are never placed touching. Sink the entire enemy fleet before the computer sinks yours. Choose an easy computer that fires at random, a medium one that hunts around hits, or a hard one that calculates where ships are most likely to be hiding.",
+  "description": "Fleet Strike is the classic guessing game of naval battle. You and the computer each hide a fleet of five ships on a 10×10 grid: a five-square carrier, a four-square warship, two three-square cruisers and a two-square patrol boat. Take turns calling shots at the enemy's waters. A hit lets you fire again, a miss passes the turn. Sink a ship and the water around it is marked for you, because ships are never placed touching. Sink the entire enemy fleet before the computer sinks yours. Choose an easy computer that fires at random, a medium one that hunts around hits, or a hard one that calculates where ships are most likely to be hiding.",
   "howToPlay": [
     "Tap a square in the enemy waters to fire.",
     "A hit (orange cross) lets you fire again; a miss passes the turn.",
@@ -18,7 +18,7 @@
   ],
   "features": ["Three computer opponents", "Automatic water marking around sunk ships", "Shuffle your fleet before the first shot", "Score based on shots used"],
   "categories": ["board-games", "strategy", "classic-games"],
-  "tags": ["battleship", "sea battle", "naval", "ships", "guessing", "strategy"],
+  "tags": ["sea battle", "naval", "ships", "guessing", "strategy"],
   "orientation": "portrait",
   "mobileFriendly": true,
   "ageRating": "everyone",

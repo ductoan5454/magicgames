@@ -2,10 +2,10 @@ import { Game, createI18n, drawButton, hit, roundRect, text, type Scene } from '
 import { COLS, ROWS, bestMove, canDrop, drop, idx, newGame, type State } from './logic';
 
 const W = 600, H = 1000, CELL = 80, BX = (W - CELL * COLS) / 2, BY = 300;
-const COL = ['', '#EF4444', '#FACC15'];
+const COL = ['', '#F97316', '#2DD4BF'];
 const t = createI18n({
-  en: { replay: 'Play again', title: 'Four Drop', sub: 'Drop discs and connect four in a row', two: '2 players', you: 'You', cpu: 'CPU', p1: 'Red', p2: 'Yellow', turn: "{p}'s turn", win: '{p} wins!', draw: 'Draw!', menu: 'Menu', think: 'CPU is thinking…' },
-  vi: { replay: 'Chơi lại', title: 'Four Drop', sub: 'Thả đĩa, nối bốn quân thẳng hàng để thắng', two: '2 người chơi', you: 'Bạn', cpu: 'Máy', p1: 'Đỏ', p2: 'Vàng', turn: 'Lượt {p}', win: '{p} thắng!', draw: 'Hòa!', menu: 'Menu', think: 'Máy đang nghĩ…' },
+  en: { replay: 'Play again', title: 'Four Drop', sub: 'Drop discs and line up four in a row', two: '2 players', you: 'You', cpu: 'CPU', p1: 'Orange', p2: 'Teal', turn: "{p}'s turn", win: '{p} wins!', draw: 'Draw!', menu: 'Menu', think: 'CPU is thinking…' },
+  vi: { replay: 'Chơi lại', title: 'Four Drop', sub: 'Thả đĩa, xếp bốn quân thẳng hàng để thắng', two: '2 người chơi', you: 'Bạn', cpu: 'Máy', p1: 'Cam', p2: 'Xanh', turn: 'Lượt {p}', win: '{p} thắng!', draw: 'Hòa!', menu: 'Menu', think: 'Máy đang nghĩ…' },
 });
 const MODES = ['easy', 'medium', 'hard', 'two'] as const, MODE_COL = ['#10B981', '#3B82F6', '#EF4444', '#8B5CF6'];
 const DEPTH = [2, 4, 6], NOISE = [60, 3, 0];
@@ -82,8 +82,8 @@ new Game({
         // board with holes
         ctx.save(); ctx.beginPath(); roundRect(ctx, BX - 14, BY - 10, CELL * COLS + 28, CELL * ROWS + 24, 18);
         for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) { const x = BX + c * CELL + CELL / 2, y = BY + r * CELL + CELL / 2; ctx.moveTo(x + CELL * 0.38, y); ctx.arc(x, y, CELL * 0.38, 0, Math.PI * 2, true); }
-        ctx.fillStyle = '#1D4ED8'; ctx.fill('evenodd'); ctx.restore();
-        ctx.fillStyle = '#1E40AF'; ctx.fillRect(BX - 30, BY + CELL * ROWS + 14, 24, 60); ctx.fillRect(BX + CELL * COLS + 6, BY + CELL * ROWS + 14, 24, 60);
+        ctx.fillStyle = '#7C4A21'; ctx.fill('evenodd'); ctx.restore();
+        ctx.fillStyle = '#5B3415'; ctx.fillRect(BX - 30, BY + CELL * ROWS + 14, 24, 60); ctx.fillRect(BX + CELL * COLS + 6, BY + CELL * ROWS + 14, 24, 60);
         if (s.winner && s.winner < 3 && !anim) {
           ctx.strokeStyle = '#F8FAFC'; ctx.lineWidth = 5;
           for (const i of s.line) { const c = i % COLS, r = Math.floor(i / COLS); ctx.beginPath(); ctx.arc(BX + c * CELL + CELL / 2, BY + (ROWS - 1 - r) * CELL + CELL / 2, CELL * 0.3, 0, 7); ctx.stroke(); }

@@ -17,6 +17,8 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 
 - Two-step sign-in (TOTP): authenticator-app enrolment with QR code, 10 one-time recovery codes, pending sessions that grant nothing until the code, replay protection, lockout after 5 wrong codes, secrets encrypted with AES-256-GCM (`MFA_ENCRYPTION_KEY`), required for every admin action (`REQUIRE_STAFF_MFA=true`); `create-admin.js` with `ADMIN_RESET_MFA=true` is the owner's recovery path.
 
+- Originality audit (docs/ORIGINALITY.md), `held` flag for games in doubt (8 held), and 3 Originals: Taffy Tides, Mochi Burst, Night Market Link.
+
 ## Test results (latest run)
 | Suite | Result |
 |---|---|

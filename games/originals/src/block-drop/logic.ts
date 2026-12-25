@@ -1,17 +1,21 @@
 import { createRng, type Rng } from '@magic-games/game-engine';
 
-export const COLS = 10, ROWS = 20;
-/** Seven four-cell shapes, as (x, y) cells in a 4×4 box, spawn orientation. */
+export const COLS = 9, ROWS = 17;
+/**
+ * Our own set of seven shapes made of one to five gems, as (x, y) cells in spawn orientation.
+ * Keep it that way: the well size, the piece set and the landing beam are deliberately not those of
+ * the best-known falling-block game, whose look is protected (see docs/ORIGINALITY.md).
+ */
 const SHAPES: Array<Array<[number, number]>> = [
-  [[0, 1], [1, 1], [2, 1], [3, 1]], // bar
-  [[1, 0], [2, 0], [1, 1], [2, 1]], // square
-  [[1, 0], [0, 1], [1, 1], [2, 1]], // tee
-  [[1, 0], [2, 0], [0, 1], [1, 1]], // step right
-  [[0, 0], [1, 0], [1, 1], [2, 1]], // step left
-  [[0, 0], [0, 1], [1, 1], [2, 1]], // hook left
-  [[2, 0], [0, 1], [1, 1], [2, 1]], // hook right
+  [[0, 1], [1, 1], [2, 1]], // rod
+  [[0, 0], [0, 1], [1, 1]], // small corner
+  [[0, 1], [1, 1]], // twin
+  [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]], // big corner
+  [[0, 0], [2, 0], [0, 1], [1, 1], [2, 1]], // cup
+  [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]], // flag
+  [[0, 0]], // spark
 ];
-const SIZE = [4, 4, 3, 3, 3, 3, 3];
+const SIZE = [3, 2, 2, 3, 3, 3, 1];
 
 export interface Piece { k: number; r: number; x: number; y: number }
 export interface DropState {
@@ -24,7 +28,6 @@ export function cells(p: Piece): Array<[number, number]> {
   return SHAPES[p.k]!.map(([x, y]) => {
     let cx = x, cy = y;
     for (let i = 0; i < ((p.r % 4) + 4) % 4; i++) { const t = cx; cx = n - 1 - cy; cy = t; }
-    if (p.k === 1) { cx = x; cy = y; }
     return [p.x + cx, p.y + cy] as [number, number];
   });
 }
@@ -40,7 +43,7 @@ function refill(s: DropState) {
     s.queue.push(...bag);
   }
 }
-const spawnPiece = (k: number): Piece => ({ k, r: 0, x: k === 1 ? 3 : 3, y: -1 });
+const spawnPiece = (k: number): Piece => ({ k, r: 0, x: 3, y: -1 });
 
 function spawn(s: DropState, k?: number) {
   refill(s);
@@ -64,7 +67,7 @@ export function move(s: DropState, dx: number): boolean {
 
 const KICKS: Array<[number, number]> = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1], [-1, -1], [1, -1]];
 export function rotate(s: DropState, dir: 1 | -1): boolean {
-  if (s.over || s.cur.k === 1) return false;
+  if (s.over) return false;
   for (const [kx, ky] of KICKS) {
     const p = { ...s.cur, r: (s.cur.r + dir + 4) % 4, x: s.cur.x + kx, y: s.cur.y + ky };
     if (!collides(s.board, p)) { s.cur = p; return true; }
@@ -78,7 +81,7 @@ export function ghostY(s: DropState): number {
   return y;
 }
 
-const LINE_POINTS = [0, 100, 300, 500, 800];
+const LINE_POINTS = [0, 120, 320, 640];
 /** Locks the current piece, clears full rows, scores them and spawns the next piece. Returns rows cleared. */
 export function lock(s: DropState): number {
   for (const [x, y] of cells(s.cur)) {
@@ -99,7 +102,7 @@ export function lock(s: DropState): number {
     s.combo++;
     s.score += LINE_POINTS[cleared]! * s.level + Math.max(0, s.combo) * 50 * s.level;
     s.lines += cleared;
-    s.level = Math.max(s.level, 1 + Math.floor(s.lines / 10));
+    s.level = Math.max(s.level, 1 + Math.floor(s.lines / 8));
   } else s.combo = -1;
   s.lastClear = cleared;
   s.canHold = true;

@@ -1,6 +1,6 @@
 import { shuffle, type Rng } from '@magic-games/game-engine';
 /** Colours 0-3; 4 = wild. Kinds: 0-9 numbers, then the action cards. */
-export type Kind = number | 'skip' | 'turn' | 'plus2' | 'wild' | 'wild4';
+export type Kind = number | 'skip' | 'turn' | 'plus2' | 'wild' | 'wild3';
 export interface Card { id: number; c: number; k: Kind }
 export interface State { hands: Card[][]; deck: Card[]; pile: Card[]; color: number; turn: number; dir: 1 | -1; drew: Card | null; winner: number; events: { e: 'play' | 'draw' | 'skip' | 'turn' | 'wild' | 'win' | 'last'; who: number; n?: number; card?: Card }[] }
 export const points = (c: Card) => typeof c.k === 'number' ? c.k : c.c === 4 ? 50 : 20;
@@ -8,7 +8,7 @@ export const points = (c: Card) => typeof c.k === 'number' ? c.k : c.c === 4 ? 5
 export function makeDeck(): Card[] {
   const out: Card[] = []; let id = 0;
   for (let c = 0; c < 4; c++) { out.push({ id: id++, c, k: 0 }); for (let r = 0; r < 2; r++) { for (let n = 1; n <= 9; n++) out.push({ id: id++, c, k: n }); for (const k of ['skip', 'turn', 'plus2'] as const) out.push({ id: id++, c, k }); } }
-  for (let i = 0; i < 4; i++) out.push({ id: id++, c: 4, k: 'wild' }, { id: id++, c: 4, k: 'wild4' });
+  for (let i = 0; i < 4; i++) out.push({ id: id++, c: 4, k: 'wild' }, { id: id++, c: 4, k: 'wild3' });
   return out;
 }
 export function deal(rng: Rng, players = 4): State {
@@ -38,7 +38,7 @@ export function play(s: State, card: Card, color: number, rng: Rng): boolean {
   let hop = 1;
   if (card.k === 'turn') { s.dir = s.dir === 1 ? -1 : 1; s.events.push({ e: 'turn', who }); if (s.hands.length === 2) hop = 2; }
   if (card.k === 'skip') { s.events.push({ e: 'skip', who: at(s, 1) }); hop = 2; }
-  if (card.k === 'plus2' || card.k === 'wild4') { give(s, at(s, 1), card.k === 'plus2' ? 2 : 4, rng); hop = 2; }
+  if (card.k === 'plus2' || card.k === 'wild3') { give(s, at(s, 1), card.k === 'plus2' ? 2 : 3, rng); hop = 2; }
   s.turn = at(s, hop);
   return true;
 }
@@ -57,6 +57,6 @@ export function choose(s: State): Card | null {
   const h = s.hands[s.turn]!, ok = (s.drew ? [s.drew] : h).filter((c) => canPlay(s, c));
   if (!ok.length) return null;
   const threat = s.hands[at(s, 1)]!.length <= 2, col = bestColor(h);
-  const v = (c: Card) => (c.c === 4 ? (threat && c.k === 'wild4' ? 60 : -30) : 0) + (typeof c.k === 'number' ? c.k : threat ? 50 : 12) + (c.c === col ? 6 : 0);
+  const v = (c: Card) => (c.c === 4 ? (threat && c.k === 'wild3' ? 60 : -30) : 0) + (typeof c.k === 'number' ? c.k : threat ? 50 : 12) + (c.c === col ? 6 : 0);
   return ok.reduce((a, b) => v(b) > v(a) ? b : a);
 }

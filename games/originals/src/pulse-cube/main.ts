@@ -87,9 +87,10 @@ new Game({
         trail.forEach((p, i) => { ctx.fillStyle = `hsla(${(h + 180) % 360},90%,70%,${(i / trail.length) * 0.35})`; const sz = 8 + i; ctx.fillRect(p.x - cam - sz / 2, p.y - sz / 2, sz, sz); });
         if (!s.dead) {
           ctx.save(); ctx.translate(PX + SIZE / 2, s.y + SIZE / 2); ctx.rotate(s.rot);
-          ctx.fillStyle = '#FDE047'; ctx.fillRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE);
+          ctx.fillStyle = '#FB7185'; ctx.fillRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE);
           ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 4; ctx.strokeRect(-SIZE / 2 + 2, -SIZE / 2 + 2, SIZE - 4, SIZE - 4);
-          ctx.fillStyle = '#06B6D4'; ctx.fillRect(-12, -12, 24, 24); ctx.strokeRect(-12, -12, 24, 24);
+          // A pulse line across the face, after the game's name.
+          ctx.strokeStyle = '#FFF1F2'; ctx.lineJoin = 'round'; ctx.beginPath(); for (const [a, b] of [[-16, 3], [-8, 3], [-3, -11], [4, 12], [9, 3], [16, 3]]) ctx.lineTo(a!, b!); ctx.stroke();
           ctx.restore();
         }
         for (const q of parts) { ctx.fillStyle = `rgba(253,224,71,${q.life})`; ctx.fillRect(q.x - cam - 5, q.y - 5, 10, 10); }
