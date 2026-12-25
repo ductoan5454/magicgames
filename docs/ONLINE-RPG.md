@@ -31,7 +31,7 @@ Tests: `pnpm --filter @magic-games/tro-bac --filter @magic-games/realtime test`.
 Changing the invitation code: edit `.env`, run `./deploy.sh`. Blocking a player: `UPDATE trobac_accounts SET blocked = true WHERE name_key = '…'` (takes effect at the next sign-in or reconnect after leaving).
 
 ### Beside the site, for a small closed test
-The owner asked for 50 players online (25 Dec 2026). That fits next to the site: a separate compose project, database and `.env`, published only on `127.0.0.1:4200`, held back by the limits in the last line of `.env.example`. The site's own files and `.env` are not touched. Step 1 above is then only the DNS record, and `.env` never goes in the repository. Move the game to its own machine before raising the cap.
+The owner asked for 50 players online (25 Dec 2026). That fits next to the site: a separate compose project, database and `.env`, published only on `127.0.0.1:4200`, held back by the limits in the last line of `.env.example`. The site's own files and `.env` are not touched. nginx gets one new file, `nginx.cloudflare.conf.template`, in place of step 3. Step 1 above is then only the DNS record, and `.env` never goes in the repository. Move the game to its own machine before raising the cap.
 
 ## Load test
 `node apps/realtime/build.mjs --load`, then run `dist/load.mjs` against a throwaway server and database (it creates accounts; needs `TRUST_PROXY=true`).

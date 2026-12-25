@@ -1,0 +1,35 @@
+# For a machine where nginx already serves another site behind Cloudflare (proxied DNS, SSL mode Full).
+# A file of its own: nothing in the existing configuration changes. Replace GAME_DOMAIN, TLS_CERT and TLS_KEY (the certificate the
+# machine already uses). First write the list of Cloudflare addresses, so that limits count players and not Cloudflare's own servers:
+#   { curl -fsS https://www.cloudflare.com/ips-v4; echo; curl -fsS https://www.cloudflare.com/ips-v6; echo; } | sed -n 's/^[0-9a-f.:]*\/[0-9]*$/set_real_ip_from &;/p' > /etc/nginx/snippets/cloudflare-real-ip.conf
+# Then: nginx -t && systemctl reload nginx
+map $http_upgrade $tro_bac_connection { default upgrade; '' close; }
+limit_conn_zone $binary_remote_addr zone=game_conn:10m;
+limit_req_zone $binary_remote_addr zone=game_req:10m rate=10r/s;
+
+server {
+  listen 443 ssl;
+  server_name GAME_DOMAIN;
+  ssl_certificate TLS_CERT;
+  ssl_certificate_key TLS_KEY;
+  include /etc/nginx/snippets/cloudflare-real-ip.conf;
+  real_ip_header CF-Connecting-IP;
+  server_tokens off;
+  client_max_body_size 8k;
+  location / {
+    # Wide enough for many players behind one shared address (an office, a mobile network).
+    limit_conn game_conn 120;
+    limit_req zone=game_req burst=150 nodelay;
+    proxy_pass http://127.0.0.1:4200;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $tro_bac_connection;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    # Game packets are small and must not wait. The server pings every 15 s, so idle connections stay open.
+    proxy_buffering off;
+    tcp_nodelay on;
+    proxy_read_timeout 60s;
+  }
+}
