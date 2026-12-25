@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { addHero, addMob, auto, cleanChat, cleanName, emberNeed, goal, IDLE, land, Mirror, newWorld, readClient, readSave, Sender, SHARE, step, stepHero, TICK, Wishes, ZONES, type State } from '../src';
+import { addHero, addMob, auto, cleanChat, cleanName, emberNeed, goal, IDLE, JOB_LIST, JOBS, land, Mirror, newWorld, readClient, readSave, Sender, SHARE, step, stepHero, TICK, Wishes, ZONES, type State } from '../src';
 
 const rng = (n: number) => () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-const world = (seed: number, n: number): State => { const s = newWorld(rng(seed), undefined, true); for (let i = 0; i < n; i++) addHero(s, undefined, { name: `h${i}` }); s.crowd = n; return s; };
+const world = (seed: number, n: number): State => { const s = newWorld(rng(seed), undefined, true); for (let i = 0; i < n; i++) addHero(s, undefined, { name: `h${i}`, job: JOB_LIST[i % 3] }); s.crowd = n; return s; };
 const wire = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 describe('a shared world', () => {
@@ -20,11 +20,11 @@ describe('a shared world', () => {
   });
   it('finishes the story with three heroes, then night falls and it starts again', { timeout: 60_000 }, () => {
     const s = world(3, 3); s.heroes.forEach((h) => { h.party = 7; }); const seen: string[] = [];
-    for (let i = 0; i < 40 * 60 / TICK && !seen.includes('night'); i++) {
+    for (let i = 0; i < 50 * 60 / TICK && !seen.includes('night'); i++) {
       step(s, TICK, (h) => auto(s, h, true)); for (const e of s.events.splice(0)) if (['gate', 'boss', 'win', 'night'].includes(e.type)) seen.push(e.type);
       for (const h of s.heroes) { while (h.points) { h.points--; h.stats[(['str', 'vit', 'fire'] as const)[h.points % 3]!]++; } if (i % 200 === 0) for (const it of [...h.bag]) { const w = h.gear[it.slot]; if (!w || it.lv > w.lv || it.rar > w.rar) h.gear[it.slot] = it; h.bag = []; } if (land(h.x, h.z, s.open) > 0.4) throw new Error('hero left the land'); }
     }
-    expect(seen.filter((e) => e === 'gate')).toHaveLength(3); expect(seen).toContain('win'); expect(seen.at(-1)).toBe('night'); expect(s.lit).toBe(0); expect(s.open).toBe(1); expect(s.heroes.every((h) => h.wins === 1)).toBe(true);
+    expect(seen.filter((e) => e === 'gate')).toHaveLength(6); expect(seen).toContain('win'); expect(seen.at(-1)).toBe('night'); expect(s.lit).toBe(0); expect(s.open).toBe(1); expect(s.heroes.every((h) => h.wins === 1)).toBe(true);
     for (const h of s.heroes) expect(land(h.x, h.z, s.open)).toBeLessThan(0.1);
   });
   it('asks for more embers when more people play, and sends newcomers where they can fight', () => {
@@ -39,7 +39,7 @@ describe('a shared world', () => {
 
 describe('snapshots', () => {
   it('rebuild the same picture in the browser from changes alone', () => {
-    const s = world(6, 3), me = s.heroes[0]!, out = new Sender(me), view = new Mirror(me.id, me.name); let bytes = 0;
+    const s = world(12, 3), me = s.heroes[0]!, out = new Sender(me), view = new Mirror(me.id, me.name); let bytes = 0;
     for (let i = 0; i < 60 / TICK; i++) {
       step(s, TICK, (h) => auto(s, h, true)); const e = s.events.splice(0); if (i % 2) continue;
       const b = out.bag(); if (b?.t === 'bag') { const w = wire(b); view.bag(w.gear, w.bag); }
@@ -49,6 +49,12 @@ describe('snapshots', () => {
     expect(near.length).toBeGreaterThan(3); for (const m of near) { const v = view.s.mobs.find((o) => o.id === m.id)!; expect(v.kind).toBe(m.kind); expect(Math.hypot(v.x - m.x, v.z - m.z)).toBeLessThan(1.6); }
     expect(view.s.hero).toMatchObject({ lv: me.lv, gold: me.gold, stone: me.stone, kills: me.kills }); expect(view.s.hero.bag).toEqual(me.bag); expect(view.s.embers).toBe(s.embers);
     expect(bytes / 60).toBeLessThan(8000);
+  });
+  it('shows the path of others, their shots, and never lets a browser decide a hit', () => {
+    const s = world(6, 3), me = s.heroes[0]!, view = new Mirror(me.id, ''), out = new Sender(me); s.spawns = []; const m = addMob(s, 'stump', { x: 0, z: -3 }, 9, { stun: 99 }); for (const h of s.heroes) { h.x = 0; h.z = 3; }
+    for (let i = 0; i < 5; i++) step(s, TICK, (h) => (h.job === 'blade' ? IDLE : { ...IDLE, attack: true, target: m.id })); view.apply(wire(out.snap(s, s.events.splice(0), 0, 0)), 0);
+    expect(view.s.heroes.map((h) => h.job).sort()).toEqual([...JOB_LIST].sort()); expect(view.s.shots.map((q) => q.look).sort()).toEqual([1, 3]);
+    const w = new Mirror(1, ''); w.s.hero.job = 'bow'; w.s.hero.mp = 99; addMob(w.s, 'stump', { x: 0, z: 0 }, 1); for (let i = 0; i < 9; i++) stepHero(w.s, w.s.hero, TICK, { ...IDLE, attack: true, skill: 0 }); expect(w.s.shots).toHaveLength(0); expect(w.s.mobs[0]!.hp).toBe(w.s.mobs[0]!.max); expect(JOBS.bow.skills[0].cd).toBeGreaterThan(w.s.hero.cds[0]!);
   });
   it('hides what belongs to others: their loot and their bags', () => {
     const s = world(7, 2), [a, b] = s.heroes as [typeof s.heroes[0], typeof s.heroes[0]]; s.drops.push({ id: 901, owner: b.id, x: 0, z: 9, t: 0, item: { ...b.gear.weapon!, name: 'SECRET' } }); b.gold = 12345;
@@ -82,6 +88,6 @@ describe('what players may send', () => {
   });
   it('stops a hero whose browser went silent, and will not read a broken save', () => {
     const s = world(9, 1), h = s.heroes[0]!, w = new Wishes(); w.want({ t: 'in', q: 1, x: 1, z: 0, a: 1, g: 0 }, 0); expect(w.take(h, TICK).mx).toBe(1); let last = w.take(h, TICK); for (let i = 0; i < 25; i++) last = w.take(h, TICK); expect(last.mx).toBe(0); expect(last.attack).toBe(false);
-    expect(readSave({ lv: 'x' })).toBeUndefined(); expect(readSave(null)).toBeUndefined();
+    expect(readSave({ lv: 'x' })).toBeUndefined(); expect(readSave(null)).toBeUndefined(); expect(readSave({ lv: 3, bag: [], gear: {} })?.job).toBe('blade'); expect(readSave({ lv: 3, bag: [], gear: {}, job: '__proto__' })).toBeUndefined();
   });
 });

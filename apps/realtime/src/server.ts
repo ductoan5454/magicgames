@@ -4,7 +4,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { cleanName, PROTOCOL, readClient, TICK, type ServerMsg } from '@magic-games/tro-bac';
+import { cleanName, isJob, PROTOCOL, readClient, starter, TICK, type ServerMsg } from '@magic-games/tro-bac';
 import { checkPassword, hashPassword, issue, Limiter, same, verify } from './auth';
 import { Channel, character, type Player } from './channel';
 import type { Config } from './config';
@@ -42,8 +42,9 @@ export function createRealtime(cfg: Config, store: Store) {
     if (password.length < 8 || password.length > 100) return json(res, 400, { error: 'Mật khẩu cần ít nhất 8 ký tự' });
     if (fresh) {
       if (!cfg.inviteCode || typeof b?.invite !== 'string' || !same(b.invite.trim(), cfg.inviteCode)) return json(res, 403, { error: 'Mã mời không đúng' });
+      const job = b.job ?? 'blade'; if (!isJob(job)) return json(res, 400, { error: 'Chọn một lớp nhân vật' });
       if (!bySignup.take(who)) return json(res, 429, { error: 'Tạo quá nhiều tài khoản. Thử lại sau' });
-      const a = await store.create(name, await hashPassword(password)); if (!a) return json(res, 409, { error: 'Tên này đã có người dùng' });
+      const a = await store.create(name, await hashPassword(password), starter(job)); if (!a) return json(res, 409, { error: 'Tên này đã có người dùng' });
       return json(res, 201, { token: issue(a.id, cfg.tokenSecret), name });
     }
     const key = name.toLocaleLowerCase('vi'); if (!byAccount.take(key)) return json(res, 429, { error: 'Sai quá nhiều lần. Chờ 10 phút rồi thử lại' });

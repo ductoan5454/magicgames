@@ -3,9 +3,9 @@
  * Everything is JSON; positions are whole numbers (1/20 m) so rows stay short. The server only sends what a hero can
  * see, and a row only when it changed. The browser sends wishes (walk, hit, equip); the server decides every result.
  */
-import { BAG, clamp, DEFS, IDLE, newWorld, packHero, sheet, SLOTS, SKILLS, type Drop, type Ev, type Hero, type HeroSave, type Input, type Item, type Kind, type Slot, type Solo, type Stat, type State } from './rules';
+import { BAG, clamp, DEFS, IDLE, newWorld, packHero, sheet, SLOTS, isJob, JOB_LIST, JOBS, LAST, pull, type Drop, type Ev, type Hero, type HeroSave, type Input, type Item, type Kind, type Slot, type Solo, type Stat, type State } from './rules';
 
-export const PROTOCOL = 1, SIGHT = 32, SEND_HZ = 10, TICK = 0.05, PARTY_MAX = 4, CHAT_MAX = 120;
+export const PROTOCOL = 2, SIGHT = 32, SEND_HZ = 10, TICK = 0.05, PARTY_MAX = 4, CHAT_MAX = 120;
 
 // ---------------------------------------------------------------- browser to server
 export type Act =
@@ -56,7 +56,7 @@ export interface Snap {
   t: 's'; q: number; age: number;
   /** x, z, angle, hp, mp, dead (1/10 s), safe (1/10 s) of the receiver's own hero. */
   me: number[]; w?: WorldRow;
-  /** Own numbers: lv, xp, points, str, vit, fire, gold, stone, potions, kills, wins, party. */
+  /** Own numbers: lv, xp, points, str, vit, fire, gold, stone, potions, kills, wins, party, job. */
   n?: number[];
   h?: Row[]; m?: Row[]; k?: Row[]; o?: Row[]; d?: Row[]; x?: number[]; e?: Row[];
 }
@@ -94,15 +94,15 @@ export class Sender {
       this.rows.set(id, now); (out[key] ??= []).push(was === undefined ? [id, ...row, ...head] : [id, ...row]);
     };
     for (const o of s.heroes) if (o !== h && see(o)) {
-      const w = o.gear.weapon; add('h', o.id, [q(o.x), q(o.z), ang(o.a), Math.ceil(o.hp / Math.max(1, sheetHp(o)) * 100), (o.moving ? 1 : 0) + (o.dead > 0 ? 2 : 0) + (o.safe > 0 ? 4 : 0), o.lv, w ? w.rar : -1, w?.plus ?? 0, o.party], [o.name]);
+      const w = o.gear.weapon; add('h', o.id, [q(o.x), q(o.z), ang(o.a), Math.ceil(o.hp / Math.max(1, sheetHp(o)) * 100), (o.moving ? 1 : 0) + (o.dead > 0 ? 2 : 0) + (o.safe > 0 ? 4 : 0), o.lv, w ? w.rar : -1, w?.plus ?? 0, o.party], [o.name, JOB_LIST.indexOf(o.job)]);
     }
     for (const m of s.mobs) if (see(m)) add('m', m.id, [q(m.x), q(m.z), ang(m.a), Math.ceil(m.hp / m.max * 1000), (m.angry ? 1 : 0) + (m.moving ? 2 : 0) + (m.stun > 0 ? 4 : 0), m.blow], [KINDS.indexOf(m.kind), m.lv, (m.elite ? 1 : 0) + (m.wave ? 2 : 0)]);
     for (const k of s.marks) if (see(k)) add('k', k.id, [], [q(k.x), q(k.z), q(k.r), Math.round(k.t * 100), Math.round(k.T * 100), k.by], true);
-    for (const o of s.shots) if (see(o)) add('o', o.id, [], [q(o.x), q(o.z), q(o.vx), q(o.vz), Math.round(o.t * 100)], true);
+    for (const o of s.shots) if (see(o)) add('o', o.id, [], [q(o.x), q(o.z), q(o.vx), q(o.vz), Math.round(o.t * 100), o.look], true);
     for (const d of s.drops) if ((!d.owner || d.owner === h.id) && see(d)) add('d', d.id, [], [q(d.x), q(d.z), d.item ? SLOTS.indexOf(d.item.slot) : d.gold ? 4 : d.stone ? 5 : d.potion ? 6 : 7, d.item?.rar ?? 0, d.item?.name ?? ''], true);
     for (const id of this.rows.keys()) if (!live.has(id)) { this.rows.delete(id); (out.x ??= []).push(id); }
     const w: WorldRow = [s.embers, s.lit, s.waveLeft, s.boss, Math.ceil(s.night), s.crowd, s.wins]; if (w.join() !== this.world) { this.world = w.join(); out.w = w; }
-    const n = [h.lv, h.xp, h.points, h.stats.str, h.stats.vit, h.stats.fire, h.gold, h.stone, h.potions, h.kills, h.wins, h.party]; if (n.join() !== this.nums) { this.nums = n.join(); out.n = n; }
+    const n = [h.lv, h.xp, h.points, h.stats.str, h.stats.vit, h.stats.fire, h.gold, h.stone, h.potions, h.kills, h.wins, h.party, JOB_LIST.indexOf(h.job)]; if (n.join() !== this.nums) { this.nums = n.join(); out.n = n; }
     for (const e of events) if (e.who === h.id || TOLD.has(e.type) || (SEEN.has(e.type) && see(e))) (out.e ??= []).push([e.type, e.who, q(e.x), q(e.z), e.n ?? 0, e.big ? 1 : 0, e.id ?? 0, ...(e.s ? [e.s] : [])]);
     return out;
   }
@@ -134,11 +134,11 @@ export class Mirror {
     const at = this.sent.get(p.q), then = at === undefined ? undefined : this.trail.reduce<{ t: number; x: number; z: number } | undefined>((b, c) => (!b || Math.abs(c.t - at - p.age) < Math.abs(b.t - at - p.age) ? c : b), undefined);
     const ex = X - (then?.x ?? h.x), ez = Z - (then?.z ?? h.z), gap = Math.hypot(ex, ez), k = !then || gap > 3.5 || was !== h.dead > 0 ? 1 : gap < 0.06 ? 0 : 0.2;
     if (k === 1) { h.x = X; h.z = Z; h.a = a / 20; this.trail = []; } else if (k) { h.x += ex * k; h.z += ez * k; for (const c of this.trail) { c.x += ex * k; c.z += ez * k; } }
-    if (p.w) { let night; [s.embers, s.lit, s.waveLeft, s.boss, night, s.crowd, s.wins] = p.w; s.night = night; s.open = Math.min(4, s.lit + 1); }
-    if (p.n) { const n = p.n as [number, number, number, number, number, number, number, number, number, number, number, number]; [h.lv, h.xp, h.points, h.stats.str, h.stats.vit, h.stats.fire, h.gold, h.stone, h.potions, h.kills, h.wins, h.party] = n; }
+    if (p.w) { let night; [s.embers, s.lit, s.waveLeft, s.boss, night, s.crowd, s.wins] = p.w; s.night = night; s.open = Math.min(LAST, s.lit + 1); }
+    if (p.n) { const n = p.n as [number, number, number, number, number, number, number, number, number, number, number, number]; h.job = JOB_LIST[p.n[12]!]!; [h.lv, h.xp, h.points, h.stats.str, h.stats.vit, h.stats.fire, h.gold, h.stone, h.potions, h.kills, h.wins, h.party] = n; }
     for (const r of p.h ?? []) {
-      const [id, rx, rz, ra, php, fl, lv, rar, plus, party, name] = r as [number, number, number, number, number, number, number, number, number, number, string | undefined];
-      let o = s.heroes.find((v) => v.id === id); if (!o) { o = { ...(blank as Hero), stats: { str: 0, vit: 0, fire: 0 }, gear: {}, bag: [], cds: [0, 0, 0], dashHit: [], id, x: rx / K, z: rz / K, a: ra / 20, name: name ?? '' }; s.heroes.push(o); }
+      const [id, rx, rz, ra, php, fl, lv, rar, plus, party, name, job] = r as [number, number, number, number, number, number, number, number, number, number, string | undefined, number | undefined];
+      let o = s.heroes.find((v) => v.id === id); if (!o) { o = { ...(blank as Hero), stats: { str: 0, vit: 0, fire: 0 }, gear: {}, bag: [], cds: [0, 0, 0], dashHit: [], id, x: rx / K, z: rz / K, a: ra / 20, name: name ?? '', job: JOB_LIST[job ?? 0]! }; s.heroes.push(o); }
       o.hp = php; o.moving = !!(fl & 1); o.dead = fl & 2 ? Math.max(o.dead, 0.1) : 0; o.safe = fl & 4 ? 1 : 0; o.lv = lv; o.party = party;
       if (rar < 0) delete o.gear.weapon; else if (o.gear.weapon?.rar !== rar || o.gear.weapon.plus !== plus) o.gear.weapon = { id: 0, slot: 'weapon', rar, lv: 1, plus, fails: 0, name: '', aff: [] };
       this.aim(o, rx, rz, ra);
@@ -151,7 +151,7 @@ export class Mirror {
       this.aim(m, rx, rz, ra);
     }
     for (const r of p.k ?? []) { const [id, rx, rz, rr, t, T, by] = r as number[] as [number, number, number, number, number, number, number]; s.marks.push({ id, by, x: rx / K, z: rz / K, r: rr / K, t: t / 100, T: T / 100, dmg: 0, mine: !!by }); }
-    for (const r of p.o ?? []) { const [id, rx, rz, vx, vz, t] = r as number[] as [number, number, number, number, number, number]; s.shots.push({ id, x: rx / K, z: rz / K, vx: vx / K, vz: vz / K, t: t / 100, dmg: 0 }); }
+    for (const r of p.o ?? []) { const [id, rx, rz, vx, vz, t, look] = r as number[] as [number, number, number, number, number, number, number]; s.shots.push({ id, by: look ? 1 : 0, look, hit: [], x: rx / K, z: rz / K, vx: vx / K, vz: vz / K, t: t / 100, dmg: 0 }); }
     for (const r of p.d ?? []) {
       const [id, rx, rz, kind, rar, name] = r as [number, number, number, number, number, string], d: Drop = { id, owner: 0, x: rx / K, z: rz / K, t: 0 };
       if (kind < 4) d.item = { id: 0, slot: SLOTS[kind] as Slot, rar, lv: 1, plus: 0, fails: 0, name, aff: [] }; else if (kind === 4) d.gold = 1; else if (kind === 5) d.stone = 1; else if (kind === 6) d.potion = true; else d.ember = true;
@@ -160,7 +160,7 @@ export class Mirror {
     if (p.x) { const gone = new Set(p.x); s.heroes = s.heroes.filter((o) => o === h || !gone.has(o.id)); s.mobs = s.mobs.filter((o) => !gone.has(o.id)); s.marks = s.marks.filter((o) => !gone.has(o.id)); s.shots = s.shots.filter((o) => !gone.has(o.id)); s.drops = s.drops.filter((o) => !gone.has(o.id)); p.x.forEach((id) => this.aims.delete(id)); }
     for (const r of p.e ?? []) {
       const [type, who, ex2, ez2, n, big, id, str] = r as [Ev['type'], number, number, number, number, number, number, string | undefined], e: Ev = { type, who, x: ex2 / K, z: ez2 / K, n, big: !!big, id, s: str };
-      if (who === h.id) { if (type === 'swing' || type === 'skill' || type === 'dodge') { if (type === 'skill') h.cds[n] = Math.max(h.cds[n]!, COOL[n]! - 0.3); continue; } if (type === 'heal' && !str) h.potionCd = 5; if (type === 'die') { h.swing = -1; h.dash = 0; } } else {
+      if (who === h.id) { if (type === 'swing' || type === 'skill' || type === 'dodge') { if (type === 'skill') h.cds[n] = Math.max(h.cds[n]!, JOBS[h.job].skills[n]!.cd - 0.3); continue; } if (type === 'heal' && !str) h.potionCd = 5; if (type === 'die') { h.swing = -1; h.dash = 0; } } else {
         const o = s.heroes.find((v) => v.id === who); if (o && type === 'swing') { o.swing = 0; o.combo = n; } else if (o && type === 'skill' && n === 1) o.dash = 0.24;
       }
       s.events.push(e);
@@ -176,11 +176,10 @@ export class Mirror {
     for (const m of s.mobs) { to(m); m.hurt = Math.max(0, m.hurt - dt); m.wind = Math.max(0, m.wind - dt); }
     for (const m of s.marks) m.t = Math.max(0, m.t - dt);
     for (const o of s.shots) { o.x += o.vx * dt; o.z += o.vz * dt; }
-    for (const d of s.drops) { d.t += dt; const g = Math.hypot(d.x - s.hero.x, d.z - s.hero.z); if (d.t > 0.45 && g < 3.4 && !(d.item && s.hero.bag.length >= BAG)) { const p = Math.min(1, dt * 9); d.x += (s.hero.x - d.x) * p; d.z += (s.hero.z - d.z) * p; } }
+    for (const d of s.drops) { d.t += dt; const g = Math.hypot(d.x - s.hero.x, d.z - s.hero.z); if (d.t > 0.45 && g < pull(s.hero) && !(d.item && s.hero.bag.length >= BAG)) { const p = Math.min(1, dt * 9); d.x += (s.hero.x - d.x) * p; d.z += (s.hero.z - d.z) * p; } }
   }
 }
-const COOL = SKILLS.map((k) => k.cd);
-const blank: Omit<Hero, 'stats' | 'gear' | 'bag' | 'cds' | 'dashHit'> = { id: 0, name: '', party: 0, kills: 0, wins: 0, x: 0, z: 3, a: Math.PI, lv: 1, xp: 0, hp: 1, mp: 1, points: 0, gold: 0, stone: 0, potions: 0, potionCd: 0, swing: -1, combo: 0, struck: false, atkCd: 0, dash: 0, safe: 0, dead: 0, moving: false, quiet: 9 };
+const blank: Omit<Hero, 'stats' | 'gear' | 'bag' | 'cds' | 'dashHit'> = { id: 0, name: '', job: 'blade', party: 0, kills: 0, wins: 0, x: 0, z: 3, a: Math.PI, lv: 1, xp: 0, hp: 1, mp: 1, points: 0, gold: 0, stone: 0, potions: 0, potionCd: 0, swing: -1, combo: 0, struck: false, atkCd: 0, dash: 0, safe: 0, dead: 0, moving: false, quiet: 9 };
 
 /** Turns the last wishes of a player into one step of input; a skill waits a moment for its cooldown to finish. */
 export class Wishes {
@@ -202,6 +201,7 @@ export class Wishes {
 }
 /** Reads a stored hero and refuses anything that is not one. */
 export function readSave(v: unknown): HeroSave | undefined {
-  const o = v as HeroSave | null; if (!o || typeof o !== 'object' || !int(o.lv, 1, 999) || !Array.isArray(o.bag) || typeof o.gear !== 'object') return undefined;
-  return packHero(o as Hero);
+  const o = v as HeroSave | null; if (!o || typeof o !== 'object' || !int(o.lv, 1, 999) || !Array.isArray(o.bag) || !o.gear || typeof o.gear !== 'object' || (o.job !== undefined && !isJob(o.job))) return undefined;
+  // Heroes from before there were three paths carry a sword.
+  return packHero({ ...o, job: o.job ?? 'blade' } as Hero);
 }

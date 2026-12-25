@@ -5,7 +5,8 @@ export interface Character { hero?: HeroSave; kills: number; wins: number }
 export interface Account { id: number; name: string; hash: string }
 export interface Store {
   ready(): Promise<void>;
-  create(name: string, hash: string): Promise<Account | null>;
+  /** `hero` is the character the account starts with. */
+  create(name: string, hash: string, hero?: HeroSave): Promise<Account | null>;
   byName(name: string): Promise<Account | null>;
   /** Takes the character for this session. From then on, saves of any older session are ignored. */
   claim(account: number, session: string): Promise<{ name: string; character: Character } | null>;
@@ -32,8 +33,8 @@ export class PgStore implements Store {
   private pool: pg.Pool;
   constructor(url: string) { this.pool = new pg.Pool({ connectionString: url, max: 10, connectionTimeoutMillis: 5000 }); this.pool.on('error', (e) => console.error(JSON.stringify({ level: 'error', msg: 'database connection lost', error: e.message }))); }
   async ready(): Promise<void> { await this.pool.query(`BEGIN; SELECT pg_advisory_xact_lock(727001); ${SCHEMA} COMMIT;`); }
-  async create(name: string, hash: string): Promise<Account | null> {
-    const r = await this.pool.query<{ id: string }>('WITH a AS (INSERT INTO trobac_accounts (name, name_key, password_hash) VALUES ($1, $2, $3) ON CONFLICT (name_key) DO NOTHING RETURNING id), c AS (INSERT INTO trobac_characters (account_id) SELECT id FROM a) SELECT id FROM a', [name, fold(name), hash]);
+  async create(name: string, hash: string, hero?: HeroSave): Promise<Account | null> {
+    const r = await this.pool.query<{ id: string }>('WITH a AS (INSERT INTO trobac_accounts (name, name_key, password_hash) VALUES ($1, $2, $3) ON CONFLICT (name_key) DO NOTHING RETURNING id), c AS (INSERT INTO trobac_characters (account_id, hero) SELECT id, $4 FROM a) SELECT id FROM a', [name, fold(name), hash, hero ? JSON.stringify(hero) : null]);
     return r.rows[0] ? { id: Number(r.rows[0].id), name, hash } : null;
   }
   async byName(name: string): Promise<Account | null> {
@@ -58,7 +59,7 @@ export class PgStore implements Store {
 export class MemoryStore implements Store {
   private rows: { a: Account; json: string | null; kills: number; wins: number; session: string }[] = [];
   async ready(): Promise<void> { /* nothing to prepare */ }
-  async create(name: string, hash: string): Promise<Account | null> { if (await this.byName(name)) return null; const a = { id: this.rows.length + 1, name, hash }; this.rows.push({ a, json: null, kills: 0, wins: 0, session: '' }); return a; }
+  async create(name: string, hash: string, hero?: HeroSave): Promise<Account | null> { if (await this.byName(name)) return null; const a = { id: this.rows.length + 1, name, hash }; this.rows.push({ a, json: hero ? JSON.stringify(hero) : null, kills: 0, wins: 0, session: '' }); return a; }
   async byName(name: string): Promise<Account | null> { return this.rows.find((r) => fold(r.a.name) === fold(name))?.a ?? null; }
   async claim(account: number, session: string): Promise<{ name: string; character: Character } | null> { const r = this.rows[account - 1]; if (!r) return null; r.session = session; return { name: r.a.name, character: read(r.kills, r.wins, r.json && JSON.parse(r.json)) }; }
   async save(account: number, session: string, c: Character): Promise<boolean> { const r = this.rows[account - 1]; if (!r || r.session !== session) return false; Object.assign(r, { json: JSON.stringify(c.hero), kills: c.kills, wins: c.wins }); return true; }

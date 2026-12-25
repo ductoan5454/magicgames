@@ -46,7 +46,8 @@ SEO center & redirect manager · provider adapters & bulk import (BullMQ + Redis
 - [ ] Rent and set up the game machine, closed test with invited players
 - [ ] Sign-in with the Magic Games account (single-use ticket), password reset
 - [ ] Chat word filter, reports, mute
-- [ ] Phase 3 (needs the licence decision): two more classes, more areas, guilds, phone check, play-time limits
+- [x] Phase 3 content, first part: two more classes, three more areas, a second boss
+- [ ] Phase 3, the rest (public opening needs the licence decision): guilds, events, phone check, play-time limits
 
 ## Known gaps / tech debt
 - API image is 771 MB (Prisma CLI kept for migrations) – split a slim runtime image from the migrate image.

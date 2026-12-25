@@ -4,7 +4,7 @@
  *   node load.mjs  URL=ws://127.0.0.1:4200/ws ORIGIN=... PLAYERS=300 SECONDS=60 (all from the environment)
  */
 import { WebSocket } from 'ws';
-import { auto, Mirror, PROTOCOL, SLOTS, stepHero, type ServerMsg } from '@magic-games/tro-bac';
+import { auto, JOB_LIST, Mirror, PROTOCOL, SLOTS, starter, stepHero, type ServerMsg } from '@magic-games/tro-bac';
 import { issue } from '../src/auth';
 import { PgStore } from '../src/store';
 
@@ -12,7 +12,7 @@ const e = process.env, URL_ = e.URL ?? 'ws://127.0.0.1:4200/ws', N = Number(e.PL
 await db.ready();
 const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms)), pings: number[] = [], gaps: number[] = [], errs: number[] = []; let bytes = 0, byes = 0, kills = 0, measuring = false, on = 0;
 async function bot(i: number): Promise<void> {
-  const name = `Bot${String(FROM + i).padStart(4, '0')}`, a = await db.create(name, 'none') ?? await db.byName(name), ws = new WebSocket(URL_, { origin: e.ORIGIN, headers: { 'X-Forwarded-For': `10.1.${(FROM + i) >> 8}.${(FROM + i) & 255}` } });
+  const name = `Bot${String(FROM + i).padStart(4, '0')}`, a = await db.create(name, 'none', starter(JOB_LIST[i % 3]!)) ?? await db.byName(name), ws = new WebSocket(URL_, { origin: e.ORIGIN, headers: { 'X-Forwarded-For': `10.1.${(FROM + i) >> 8}.${(FROM + i) & 255}` } });
   let v: Mirror | null = null, q = 0, last = 0, k0 = -1; const send = (m: object) => { if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(m)); };
   ws.on('open', () => send({ t: 'hi', token: issue(a!.id, secret), v: PROTOCOL })); ws.on('error', () => undefined);
   ws.on('message', (d) => {
