@@ -16,7 +16,8 @@ interface Seat { p: Player; ch: Channel }
 
 export function createRealtime(cfg: Config, store: Store) {
   const channels = new Map<number, Channel>(), seats = new Map<number, Seat>(), joining = new Set<number>();
-  const byIp = new Limiter(20, 10 * 60e3), bySignup = new Limiter(5, 60 * 60e3), byAccount = new Limiter(8, 10 * 60e3), bySocket = new Limiter(60, 60e3);
+  // A whole office or a mobile network can share one address, so these are wide; guessing a password is held back per account.
+  const byIp = new Limiter(100, 10 * 60e3), bySignup = new Limiter(50, 60 * 60e3), byAccount = new Limiter(8, 10 * 60e3), bySocket = new Limiter(60, 60e3);
   const stats = { out: 0, messages: 0, late: 0, slowest: 0 }; let closing = false, decoy = '';
 
   // ---------------------------------------------------------------- web
