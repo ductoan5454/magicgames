@@ -11,6 +11,8 @@ import { breadcrumbLd, fitTitle, leadSentences, MIN_INDEXABLE_CATEGORY_GAMES, se
 import type { Category, GameCard, Paged } from '@/lib/types';
 import { Listing, parseListParams } from '@/components/listing';
 import { categoryHeading } from '@/lib/category-names';
+import { GameGuide } from '@/components/game-guide';
+import { categoryGuide } from '@/lib/game-guides';
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -47,7 +49,9 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const heading = categorySearch(locale, c.slug, c.name)?.heading ?? categoryHeading(locale, c.name, t);
   const url = `${siteUrl}${lp(`/category/${c.slug}`)}`;
-  const { sort, cursor } = parseListParams(await searchParams, 'popular');
+  const { sort, cursor, isDefault } = parseListParams(await searchParams, 'popular');
+  // Only on the indexed page: sorted and paginated variants would repeat the text.
+  const guide = isDefault ? categoryGuide(locale, c.slug) : null;
   const data = await apiGet<Paged<GameCard>>(`/v1/games?${new URLSearchParams({ category: c.slug, sort, limit: '24', ...(cursor ? { cursor } : {}) })}`, 60);
   return (
     <>
@@ -62,6 +66,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <h1 className="mb-1 text-2xl font-extrabold sm:text-3xl">{heading}</h1>
       <p className="mb-5 max-w-4xl text-muted">{c.description ?? categoryCopy(locale, c.slug) ?? t('cat.games', { n: c.gameCount })}</p>
       <Listing basePath={`/category/${c.slug}`} data={data} sort={sort} showSort t={t} emptyText={t('list.empty')} />
+      {guide && <div className="mt-10 max-w-4xl"><GameGuide guide={guide} locale={locale} moreLabel={t('seo.guideMore')} /></div>}
     </>
   );
 }

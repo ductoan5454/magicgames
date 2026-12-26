@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Guides for four categories
+- The Vietnamese pages for two-player games, tile linking and mahjong, children's games and board games explain below the game list how the games differ, which to pick and how to win (`apps/web/content/category-guides.vi.json`).
 ## Unreleased – Guides for eight games
 - Long Vietnamese guides for the games with the best chance in search: Ô Ăn Quan, Cờ Caro, Cờ Cá Ngựa, Đoán Chữ, Bắt Chữ, clock reading, letter tracing and waste sorting (`apps/web/content/game-guides.vi.json`), linked from the Vietnamese home page and to each other.
 - Vietnamese category pages have headings and search titles in the words people type (“Game 2 người chơi”), and eight more categories have an introduction. The Vietnamese home page's main heading is in Vietnamese.

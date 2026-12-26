@@ -1,6 +1,7 @@
 import type { Locale } from './i18n';
 import { gameCopy, shortGameTitle } from './game-copy';
 import vi from '../content/game-guides.vi.json';
+import categoriesVi from '../content/category-guides.vi.json';
 
 export interface GuideSection {
   h: string;
@@ -23,6 +24,14 @@ const GUIDES: Partial<Record<Locale, Record<string, GameGuide>>> = { vi };
 
 export function gameGuide(locale: Locale, slug: string): GameGuide | null {
   const table = GUIDES[locale];
+  return table && Object.hasOwn(table, slug) ? table[slug]! : null;
+}
+
+const CATEGORY_GUIDES: Partial<Record<Locale, Record<string, GameGuide>>> = { vi: categoriesVi };
+
+/** A guide below the game list of a category: how the games differ and which one to pick. */
+export function categoryGuide(locale: Locale, slug: string): GameGuide | null {
+  const table = CATEGORY_GUIDES[locale];
   return table && Object.hasOwn(table, slug) ? table[slug]! : null;
 }
 
