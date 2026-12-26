@@ -85,5 +85,290 @@
       { "h": "Hoạt động tiếp theo ở nhà hoặc ở lớp", "steps": ["Chuẩn bị ba hộp giấy và cho bé tự vẽ nhãn từng nhóm.", "Sau bữa ăn, để bé phân loại rác trên bàn vào ba hộp.", "Mỗi lần bé bỏ đúng, hỏi “vì sao con bỏ vào đây?” để bé nói lại lý do.", "Cuối tuần cùng bé mang chai lọ, giấy báo tới nơi thu mua hoặc điểm tái chế."] }
     ],
     "related": ["market-day", "letter-trace", "robot-stars"]
+  },
+  "pair-link": {
+    "anchor": "Game nối thú",
+    "sections": [
+      {
+        "h": "Luật nối thú trong 4 bước",
+        "steps": [
+          "Bàn chơi có 80 ô, gồm 8 cột và 10 hàng. Mỗi con thú luôn có số lượng chẵn nên lúc nào cũng ghép đủ đôi.",
+          "Chạm hai con giống nhau. Hai con biến mất nếu nối được bằng đường ngang dọc rẽ tối đa hai lần.",
+          "Đường nối chỉ đi qua ô trống hoặc vòng ra ngoài mép bàn, không được cắt qua con thú khác.",
+          "Dọn sạch cả bàn trước khi hết giờ thì qua màn. Hết giờ là phải chơi lại từ màn 1."
+        ]
+      },
+      {
+        "h": "Các màn khó dần thế nào?",
+        "p": ["Màn 1 có 315 giây và 12 loại thú. Mỗi màn sau bớt 15 giây, thấp nhất còn 150 giây. Số loại thú tăng dần tới 20 loại ở màn 5. Hướng dồn ô cũng đổi theo từng màn, rồi lặp lại sau năm màn."],
+        "table": {
+          "head": ["Màn", "Sau mỗi lần nối, các ô còn lại"],
+          "rows": [
+            ["1, 6, 11", "Đứng yên"],
+            ["2, 7, 12", "Rơi xuống dưới"],
+            ["3, 8, 13", "Dồn sang trái"],
+            ["4, 9, 14", "Dồn lên trên"],
+            ["5, 10, 15", "Dồn sang phải"]
+          ]
+        }
+      },
+      {
+        "h": "Mẹo nối thú không bị hết giờ",
+        "list": [
+          "Quét viền ngoài trước. Hai con cùng nằm trên một mép luôn nối được với nhau bằng đường vòng ra ngoài bàn.",
+          "Hai con nằm sát nhau cũng luôn nối được, nên cứ thấy là ăn ngay.",
+          "Ở màn có dồn ô, hãy ăn các cặp nằm ở phía mà ô đang dồn tới sau cùng. Ăn phía đối diện trước thì bàn ít bị xáo trộn, bạn nhớ được vị trí các con vừa thấy.",
+          "Khi tìm mãi không ra, chọn một con thú nổi bật như con sư tử rồi tìm các con giống nó, đừng nhìn cả bàn một lúc."
+        ]
+      },
+      {
+        "h": "Khi nào nên dùng Gợi ý và Đổi chỗ?",
+        "p": [
+          "Mỗi lần gợi ý bị trừ 20 điểm, bằng điểm của hai cặp. Bù lại, mỗi giây còn dư khi qua màn được cộng 2 điểm. Vì vậy, nếu bạn đã tìm quá 10 giây chưa ra thì dùng gợi ý là đáng.",
+          "Mỗi màn có ba lần đổi chỗ, không bị trừ điểm. Nên để dành cho lúc bàn còn ít ô nhưng nằm rải rác. Khi thật sự hết cặp nối được, game tự đổi chỗ giúp bạn mà không tính vào ba lần này."
+        ]
+      }
+    ],
+    "related": ["night-market-link", "mahjong-garden", "tile-trio"]
+  },
+  "co-tuong": {
+    "anchor": "Cờ tướng online",
+    "sections": [
+      {
+        "h": "Nhận mặt quân cờ tướng",
+        "p": ["Quân cờ trong game ghi chữ Hán như bàn cờ thật. Hai bên có vài chữ viết khác nhau nhưng đi giống hệt nhau. Mỗi bên có 16 quân."],
+        "table": {
+          "head": ["Quân", "Bên đỏ", "Bên đen", "Cách đi"],
+          "rows": [
+            ["Tướng", "帥", "將", "Một ô ngang hoặc dọc, không ra khỏi cung"],
+            ["Sĩ", "仕", "士", "Một ô chéo, không ra khỏi cung"],
+            ["Tượng", "相", "象", "Hai ô chéo, không qua sông, bị cản nếu có quân ở giữa"],
+            ["Mã", "傌", "馬", "Một ô thẳng rồi một ô chéo, bị cản nếu có quân sát cạnh"],
+            ["Xe", "俥", "車", "Ngang dọc bao xa cũng được"],
+            ["Pháo", "炮", "砲", "Đi như xe, muốn ăn quân phải nhảy qua đúng một quân"],
+            ["Tốt", "兵", "卒", "Một ô tiến, qua sông được đi ngang, không đi lùi"]
+          ]
+        }
+      },
+      {
+        "h": "Quân nào đáng giá hơn khi đổi quân?",
+        "p": [
+          "Người chơi thường ước lượng như sau: xe mạnh nhất, đổi một xe lấy cả pháo và mã là tạm cân bằng. Pháo và mã gần bằng nhau. Pháo mạnh lúc đầu ván vì còn nhiều quân làm ngòi, mã mạnh dần về cuối ván khi bàn cờ thoáng. Tốt chưa qua sông giá trị thấp, qua sông rồi thì mạnh lên rõ rệt."
+        ]
+      },
+      {
+        "h": "Khai cuộc cho người mới",
+        "steps": [
+          "Đưa một pháo vào cột giữa. Pháo nhắm thẳng vào tốt giữa của đối phương, buộc họ phải phòng thủ.",
+          "Nhảy mã lên phía trước, hướng vào giữa bàn. Mã đứng ở mép bàn đi được ít ô hơn.",
+          "Đưa xe ra khỏi góc càng sớm càng tốt, vì xe nằm ở góc thì chưa làm được gì.",
+          "Giữ sĩ và tượng ở nhà khi chưa cần, chúng là lớp bảo vệ của tướng."
+        ]
+      },
+      {
+        "h": "Những lỗi làm người mới thua nhanh",
+        "list": [
+          "Ham ăn tốt bằng pháo rồi pháo bị bắt.",
+          "Quên luật lộ mặt tướng: khi hai tướng cùng cột, quân duy nhất đứng giữa không được rời khỏi cột đó.",
+          "Chỉ nhìn quân mình. Sau mỗi nước của đối phương, hãy kiểm tra quân đó đang nhắm vào đâu.",
+          "Đổi quân liên tục khi đang ít quân hơn. Càng ít quân, bên đang thua càng khó gỡ."
+        ]
+      },
+      {
+        "h": "Luyện cờ tướng với máy",
+        "p": [
+          "Bạn cầm quân đỏ và đi trước. Mức Dễ chỉ nhìn nước đi ngay trước mắt và đôi khi đi sai, hợp để làm quen. Mức Thường tính hai nước, mức Khó tính ba nước. Chạm vào quân nào, game hiện mọi ô quân đó đi được, và bạn có thể đi lại khi lỡ tay.",
+          "Lưu ý: game chưa áp dụng luật cấm chiếu mãi như khi thi đấu. Nếu hai bên lặp đi lặp lại nước cờ, hãy coi như hòa và bấm ván mới."
+        ]
+      }
+    ],
+    "related": ["chess-duel", "caro-five", "o-an-quan"]
+  },
+  "spot-five": {
+    "anchor": "Game tìm 5 điểm khác nhau",
+    "sections": [
+      {
+        "h": "Cách chơi tìm điểm khác nhau",
+        "steps": [
+          "Hai bức tranh gần giống hệt nhau, nhưng có đúng 5 chỗ khác. Trên điện thoại dựng đứng, hai tranh nằm trên và dưới.",
+          "Chạm vào chỗ khác ở tranh nào cũng được. Chạm đúng thì chỗ đó được khoanh xanh ở cả hai tranh.",
+          "Mỗi màn có 3 trái tim. Chạm sai mất một tim, hết tim thì phải chơi lại màn.",
+          "Tìm đủ 5 điểm là sang tranh mới. Bốn khung cảnh thay nhau xuất hiện: đồng cỏ, đáy biển, vũ trụ và mùa tuyết."
+        ]
+      },
+      {
+        "h": "5 kiểu khác nhau cần để ý",
+        "p": ["Tranh nào cũng chỉ dùng năm kiểu thay đổi dưới đây, và mỗi kiểu xuất hiện nhiều nhất hai lần trong một tranh. Tìm được hai chỗ đổi màu rồi thì đừng tìm đổi màu nữa."],
+        "table": {
+          "head": ["Kiểu thay đổi", "Nên nhìn vào đâu"],
+          "rows": [
+            ["Biến mất", "Khoảng trống lạ giữa các vật"],
+            ["Đổi màu", "Hoa, cá, nhà, quả bóng, hộp quà"],
+            ["To nhỏ khác nhau", "Mặt trời, mây, cây, người tuyết"],
+            ["Quay ngược hướng", "Chim, mèo, cá, rùa, tên lửa, ngôi nhà"],
+            ["Đổi chi tiết", "Cửa sổ nhà, quả trên cây, vằn trên mình cá, mũ người tuyết"]
+          ]
+        }
+      },
+      {
+        "h": "Mẹo tìm nhanh đủ 5 điểm",
+        "list": [
+          "Đi theo một đường cố định, ví dụ từ trái sang phải, từ trên xuống dưới. Nhìn lung tung sẽ bỏ sót.",
+          "So từng cặp vật: nhìn một vật ở tranh này rồi nhìn ngay vật đó ở tranh kia.",
+          "Bỏ qua các ngọn núi và bong bóng nước. Trong game này chúng không bao giờ khác nhau.",
+          "Đếm những vật có nhiều cái như hoa, cá, ngôi sao. Số lượng lệch là có một cái đã biến mất.",
+          "Chưa chắc thì đừng chạm thử, vì chỉ được sai hai lần."
+        ]
+      },
+      {
+        "h": "Gợi ý và điểm thưởng nhanh",
+        "p": [
+          "Mỗi tranh có hai lần gợi ý. Bấm vào thì một vòng vàng hiện quanh chỗ khác trong ba giây. Dùng gợi ý không bị trừ điểm, nên bạn cứ dùng khi chỉ còn một điểm cuối tìm mãi không ra.",
+          "Mỗi tranh hoàn thành được 500 điểm, cộng thêm điểm thưởng nếu tìm xong trong khoảng 75 giây. Càng nhanh thưởng càng nhiều. Không có đồng hồ đếm ngược nên bé nhỏ vẫn chơi thong thả được."
+        ]
+      },
+      {
+        "h": "Chơi cùng bé",
+        "p": ["Trò này giúp bé tập quan sát và gọi tên đồ vật. Ba mẹ thử để bé nói ra chỗ khác bằng câu đầy đủ, ví dụ “con mèo bên trên quay sang trái, bên dưới quay sang phải”, rồi mới cho chạm."]
+      }
+    ],
+    "related": ["jigsaw-joy", "number-picnic", "rune-memory"]
+  },
+  "number-picnic": {
+    "anchor": "Game bé học đếm số",
+    "sections": [
+      {
+        "h": "Năm bài học đếm và cộng trừ",
+        "table": {
+          "head": ["Bài", "Bé làm gì", "Khi nào nên sang bài sau"],
+          "rows": [
+            ["Đếm đến 5", "Đếm quả, lấy đúng số quả cho thỏ", "Bé nhìn 3 quả là nói được ngay, không cần đếm"],
+            ["Đếm đến 10", "Như trên, số lớn hơn", "Bé đếm không bỏ sót và không đếm lặp"],
+            ["Đếm đến 20", "Đếm nhóm quả xếp theo hàng năm", "Bé biết 10 và 3 là 13"],
+            ["Tập cộng", "Gộp hai nhóm quả, tổng tối đa 10", "Bé đếm tiếp từ số lớn thay vì đếm lại từ 1"],
+            ["Tập trừ", "Bớt đi một số quả, xem còn mấy", "Bé làm được mà ít khi phải đếm lại từng quả"]
+          ]
+        }
+      },
+      {
+        "h": "Ba dạng câu hỏi trong bài đếm",
+        "list": [
+          "Có bao nhiêu quả: bé đếm rồi chọn một trong ba số.",
+          "Cho bạn thỏ đúng số quả: bé tự lấy từng quả đặt lên đĩa rồi bấm Xong. Dạng này khó hơn vì bé phải nhớ số cần lấy trong lúc đếm.",
+          "Đĩa nào nhiều hơn, đĩa nào ít hơn: bé so sánh hai đĩa. Nhắc bé nghe kỹ câu hỏi, vì có lúc hỏi nhiều hơn, có lúc hỏi ít hơn."
+        ]
+      },
+      {
+        "h": "Dạy bé đếm không bị sót",
+        "steps": [
+          "Cho bé chạm vào từng quả. Chạm quả nào, game ghi số lên quả đó, nên bé biết quả nào đã đếm rồi.",
+          "Đếm theo hàng từ trái sang phải. Quả được xếp mỗi hàng nhiều nhất năm quả để bé dễ nhìn.",
+          "Đếm xong, hỏi lại “vậy có tất cả mấy quả?”. Nhiều bé đếm đúng 1, 2, 3, 4 nhưng chưa hiểu số cuối cùng chính là số lượng.",
+          "Đổi chỗ các quả thật trên bàn rồi hỏi lại. Khi bé trả lời ngay mà không đếm lại, bé đã hiểu số lượng không đổi."
+        ]
+      },
+      {
+        "h": "Từ đếm sang cộng trừ",
+        "p": [
+          "Ở bài cộng, hai nhóm quả đứng hai bên dấu cộng và phép tính hiện ngay bên dưới. Ví dụ 4 + 3: thay vì đếm lại từ đầu, dạy bé nói “bốn” rồi đếm tiếp năm, sáu, bảy.",
+          "Ở bài trừ, những quả bị bớt được gạch chéo và mờ đi. Bé chỉ cần đếm những quả còn rõ, nên hiểu phép trừ là lấy bớt chứ không phải học thuộc."
+        ]
+      },
+      {
+        "h": "Khi bé trả lời sai",
+        "p": ["Game không tính giờ và không có thua, bé được chọn lại. Ba mẹ đừng vội chỉ đáp án, hãy bảo bé chạm từng quả để đếm lại. Chơi vài phút mỗi ngày tốt hơn chơi lâu một lần."]
+      }
+    ],
+    "related": ["planet-sums", "market-day", "letter-trace", "tower-time"]
+  },
+  "domino-duel": {
+    "anchor": "Chơi domino online",
+    "sections": [
+      {
+        "h": "Bộ domino có những quân nào?",
+        "p": [
+          "Một bộ có 28 quân, mỗi quân chia làm hai nửa, mỗi nửa có từ 0 đến 6 chấm. Không có hai quân nào trùng nhau. Mỗi số xuất hiện trên đúng 7 quân, đây là con số quan trọng nhất khi bạn muốn đoán bài đối thủ. Bảy quân có hai nửa giống nhau gọi là quân đôi."
+        ]
+      },
+      {
+        "h": "Luật chơi domino bốc",
+        "steps": [
+          "Mỗi người được chia 7 quân, còn 14 quân úp để bốc.",
+          "Ván đầu, ai có quân đôi lớn nhất được đi trước; không ai có quân đôi thì tính quân nhiều chấm nhất. Các ván sau hai bên thay nhau đi trước.",
+          "Đến lượt mình, đặt một quân có số trùng với một trong hai đầu dãy.",
+          "Không có quân hợp thì bốc cho tới khi đi được. Hết quân để bốc mới được bỏ lượt.",
+          "Ai hết quân trước thì thắng ván và được cộng tổng số chấm còn trên tay đối thủ. Ai đạt 100 điểm trước thắng cả trận."
+        ]
+      },
+      {
+        "h": "Ván bị chặn tính điểm thế nào?",
+        "p": ["Khi hai bên đều không đi được và không còn quân để bốc, ván dừng lại. Hai bên đếm số chấm trên tay, ai ít hơn thì thắng và được cộng số chấm của đối thủ. Vì vậy, giữ nhiều quân lớn trên tay tới cuối ván rất nguy hiểm."]
+      },
+      {
+        "h": "Mẹo chơi domino dễ thắng",
+        "list": [
+          "Đánh quân nhiều chấm trước. Nếu thua ván, bạn mất ít điểm hơn.",
+          "Đánh quân đôi sớm khi có dịp, vì quân đôi chỉ hợp với một số nên dễ bị kẹt lại.",
+          "Giữ trên tay nhiều số khác nhau. Trước khi đánh, xem quân còn lại có nối được với đầu mới tạo ra không.",
+          "Khi máy phải bốc, nhớ lại hai số ở hai đầu dãy lúc đó. Trước khi bốc, máy không có hai số này.",
+          "Đếm quân đã ra. Nếu 6 quân có số 5 đã nằm trên bàn và bạn giữ quân thứ 7, chỉ mình bạn đi được ở đầu số 5."
+        ]
+      },
+      {
+        "h": "Ví dụ chọn quân để đánh",
+        "p": ["Hai đầu dãy đang là 3 và 6. Trên tay bạn có 3-5, 6-2, 5-5 và 5-1. Đánh 3-5 tốt hơn 6-2: đầu mới là số 5, và bạn còn hai quân 5-5, 5-1 để đi tiếp. Nếu đánh 6-2 thì đầu mới là số 2, trên tay không còn quân nào có số 2."]
+      }
+    ],
+    "related": ["ludo-quest", "fleet-strike", "checkers-duel"]
+  },
+  "fleet-strike": {
+    "anchor": "Game bắn tàu",
+    "sections": [
+      {
+        "h": "Luật chơi bắn tàu trên lưới 10×10",
+        "steps": [
+          "Mỗi bên có 5 tàu giấu trên lưới 100 ô: một tàu 5 ô, một tàu 4 ô, hai tàu 3 ô và một tàu 2 ô.",
+          "Tàu của bạn được xếp sẵn. Trước phát bắn đầu tiên, bạn có thể bấm xếp lại tàu bao nhiêu lần tùy ý.",
+          "Chạm một ô bên vùng biển địch để bắn. Bắn trúng thì được bắn tiếp, bắn trượt thì tới lượt máy.",
+          "Bắn hết các ô của một tàu thì tàu đó chìm. Ai đánh chìm cả 5 tàu trước thì thắng."
+        ]
+      },
+      {
+        "h": "Hai điều nên nhớ về cách xếp tàu",
+        "list": [
+          "Các tàu không bao giờ chạm nhau, kể cả chạm góc. Vì thế khi một tàu chìm, game tự đánh dấu mọi ô xung quanh là nước.",
+          "Tàu chỉ nằm ngang hoặc dọc, không nằm chéo. Đã trúng hai ô cùng hàng thì ô tiếp theo chắc chắn cũng ở hàng đó."
+        ]
+      },
+      {
+        "h": "Chiến thuật bắn theo ô bàn cờ",
+        "p": [
+          "Hãy tưởng tượng lưới được tô đen trắng như bàn cờ vua. Tàu nhỏ nhất dài 2 ô nên tàu nào cũng phải nằm trên ít nhất một ô đen. Khi đi tìm tàu, bạn chỉ cần bắn các ô đen, tức là 50 ô thay vì 100 ô.",
+          "Khi tàu 2 ô đã chìm, tàu nhỏ nhất còn lại dài 3 ô. Lúc này trong mỗi hàng chỉ cần bắn cách nhau ba ô, hàng sau lệch đi một ô, là không tàu nào lọt."
+        ]
+      },
+      {
+        "h": "Bắn trúng rồi thì làm gì tiếp?",
+        "steps": [
+          "Bắn bốn ô kề bên theo hình chữ thập: trên, dưới, trái, phải.",
+          "Khi trúng ô thứ hai, bạn biết tàu nằm ngang hay dọc. Chỉ bắn tiếp ở hai đầu.",
+          "Một đầu trượt thì quay lại bắn đầu kia.",
+          "Tàu chìm xong, quay về cách bắn theo ô bàn cờ ở vùng nước rộng nhất còn trống."
+        ]
+      },
+      {
+        "h": "Ba mức độ khó khác nhau ra sao?",
+        "table": {
+          "head": ["Mức", "Máy bắn thế nào"],
+          "rows": [
+            ["Dễ", "Bắn ngẫu nhiên, trúng rồi cũng không biết bắn tiếp ô bên cạnh"],
+            ["Thường", "Trúng thì bắn các ô kề, tìm tàu ở chỗ có nhiều khả năng nhưng còn đoán sai"],
+            ["Khó", "Luôn chọn gần đúng ô có nhiều cách đặt tàu nhất"]
+          ]
+        },
+        "p": ["Ở mọi mức, máy chỉ dựa vào các phát đã bắn để đoán vị trí tàu của bạn."]
+      }
+    ],
+    "related": ["domino-duel", "chess-duel", "mana-sweeper"]
   }
 }
