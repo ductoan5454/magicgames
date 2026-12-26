@@ -35,7 +35,7 @@ export default async function HomePage() {
           potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}${lp('/search')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
         { '@context': 'https://schema.org', '@type': 'Organization', name: 'Magic Games', url: env.siteUrl, logo: `${env.siteUrl}/icon-512.png`, slogan: 'Play Beyond Imagination' },
       ]} />
-      <h1 className="sr-only">Magic Games – {t('home.hero')}</h1>
+      <h1 className="sr-only">Magic Games – {locale === 'vi' ? t('seo.homeTitle') : t('home.hero')}</h1>
       {gotd && (
         <section aria-labelledby="gotd" className="relative mb-8 overflow-hidden rounded-3xl border border-line bg-surface">
           {gotd.thumbnailUrl && (
