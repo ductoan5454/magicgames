@@ -12,6 +12,7 @@ import { Section } from '@/components/section';
 import { ContinuePlaying } from '@/components/continue-playing';
 import { OnlineRpgBanner } from '@/components/online-rpg-banner';
 import { IconPlay } from '@/components/icons';
+import { guideLinks } from '@/lib/game-guides';
 import { categoryName } from '@/lib/category-names';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default async function HomePage() {
   const home = await apiGet<HomeData>('/v1/games/home', 60);
   const trendingSlugs = home.trending.map((g) => g.slug);
   const gotd = home.gameOfTheDay;
+  const guides = guideLinks(locale);
   return (
     <>
       <JsonLd nonce={nonce} data={[
@@ -33,7 +35,7 @@ export default async function HomePage() {
           potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}${lp('/search')}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
         { '@context': 'https://schema.org', '@type': 'Organization', name: 'Magic Games', url: env.siteUrl, logo: `${env.siteUrl}/icon-512.png`, slogan: 'Play Beyond Imagination' },
       ]} />
-      <h1 className="sr-only">Magic Games – {t('home.hero')}</h1>
+      <h1 className="sr-only">Magic Games – {locale === 'vi' ? t('seo.homeTitle') : t('home.hero')}</h1>
       {gotd && (
         <section aria-labelledby="gotd" className="relative mb-8 overflow-hidden rounded-3xl border border-line bg-surface">
           {gotd.thumbnailUrl && (
@@ -87,6 +89,12 @@ export default async function HomePage() {
         <h2 id="about-site" className="!mt-0">{t('seo.homeTitle')}</h2>
         <p>{t('seo.homeIntro')}</p>
         <p>{t('seo.homePick')}</p>
+        {guides.length > 0 && (
+          <>
+            <h2>{t('seo.guidesTitle')}</h2>
+            <ul data-testid="guide-links" className="grid gap-x-6 sm:grid-cols-2">{guides.map((g) => <li key={g.slug}><Link href={`/game/${g.slug}`} className="text-accent hover:underline">{g.anchor}</Link></li>)}</ul>
+          </>
+        )}
         <h2>{t('seo.faqTitle')}</h2>
         {([['seo.faq1q', 'seo.faq1a'], ['seo.faq2q', 'seo.faq2a'], ['seo.faq3q', 'seo.faq3a']] as const).map(([q, a]) => (
           <div key={q}><h3 className="font-semibold text-fg">{t(q)}</h3><p>{t(a)}</p></div>

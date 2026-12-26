@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORY_COPY_FOR_TESTS, categoryCopy } from '../lib/category-copy';
+import { CATEGORY_COPY_FOR_TESTS, CATEGORY_SEARCH_FOR_TESTS, categoryCopy, categorySearch } from '../lib/category-copy';
 import { BASE_CATEGORIES } from '../lib/category-names';
 import { fitDescription, fitTitle, leadSentences, ogImagePath, wwwRedirect } from '../lib/seo';
 
@@ -41,6 +41,23 @@ describe('category introductions', () => {
     expect(new Set(all.flatMap(([, c]) => [c.en, c.vi])).size).toBe(all.length * 2);
     expect(categoryCopy('vi', 'puzzle')).toContain('giải đố');
     expect(categoryCopy('en', 'horror')).toBeNull();
+  });
+});
+
+describe('Vietnamese category search titles', () => {
+  it('fit a search result, are unique and have an introduction to go with them', () => {
+    const all = Object.entries(CATEGORY_SEARCH_FOR_TESTS);
+    for (const [slug, s] of all) {
+      expect(s.title.length, slug).toBeLessThanOrEqual(60);
+      expect(categoryCopy('vi', slug), slug).not.toBeNull();
+    }
+    expect(new Set(all.map(([, s]) => s.title)).size).toBe(all.length);
+    expect(new Set(all.map(([, s]) => s.heading)).size).toBe(all.length);
+  });
+  it('give way to other languages and to names the admin typed', () => {
+    expect(categorySearch('vi', 'two-player', 'Two Player')?.heading).toBe('Game 2 người chơi');
+    expect(categorySearch('en', 'two-player', 'Two Player')).toBeNull();
+    expect(categorySearch('vi', 'two-player', 'Đấu đôi')).toBeNull();
   });
 });
 

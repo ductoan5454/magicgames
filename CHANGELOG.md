@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased – Guides for eight games
+- Long Vietnamese guides for the games with the best chance in search: Ô Ăn Quan, Cờ Caro, Cờ Cá Ngựa, Đoán Chữ, Bắt Chữ, clock reading, letter tracing and waste sorting (`apps/web/content/game-guides.vi.json`), linked from the Vietnamese home page and to each other.
+- Vietnamese category pages have headings and search titles in the words people type (“Game 2 người chơi”), and eight more categories have an introduction. The Vietnamese home page's main heading is in Vietnamese.
 ## Unreleased – Controls that stay pressed
 - Every Original: a held button is let go even when the phone never reports that the finger left (`packages/game-engine/src/pointers.ts`). Each finger is followed on its own and checked against the browser's list of touches; pausing or leaving the page releases everything; a finger taken away by the system does not fire a shot; a slow tap counts as a tap.
 - Own fixes: Wobble Wheels (brake stuck after sliding to the gas), Trickster Tower (wrong button released), Neon Rally, Gobble Hole and Wiggle Arena (steering carried into the next round), Comet Pinball (both flippers by finger), Sky Hopper, and arrow keys in Neon Rally, Deep Lure, Gobble Hole and Spell Breaker.

@@ -1,4 +1,7 @@
 import type { Locale } from './i18n';
+import { BASE_CATEGORIES } from './category-names';
+
+const BASE_NAMES = new Set(BASE_CATEGORIES);
 
 /**
  * Introductions for the categories that have enough games to be worth finding in search.
@@ -110,10 +113,83 @@ const COPY: Record<string, { en: string; vi: string }> = {
     en: 'Guess the hidden five-letter word, search a letter grid or work out a phrase from pictures. Our word games come with both English and Vietnamese word sets, which makes them a pleasant way to practise a language.',
     vi: 'Đoán từ bí ẩn trong sáu lượt, tìm từ trong bảng chữ hoặc nhìn hình đoán chữ. Các game chữ có cả bộ từ tiếng Việt và tiếng Anh, vừa chơi vừa ôn vốn từ.',
   },
+  simulation: {
+    en: 'Run a small place of your own: cook in an alley kitchen, stock a mini mart, bake, plan ferry lines or build bridges that have to carry real loads. Each game shows how small decisions add up.',
+    vi: 'Tự tay điều hành một góc nhỏ: nấu ăn ở quán đầu hẻm, bán hàng siêu thị mini, làm bánh, mở tuyến đò hoặc xây cầu chịu tải thật. Mỗi game cho thấy từng quyết định nhỏ dồn lại thành kết quả thế nào.',
+  },
+  '3d-games': {
+    en: 'Full 3D in the browser without an install: kart racing with drifts and nitro, sledding down a mountain, rolling a ball through a maze or running a small shop. They work on phones as well as computers.',
+    vi: 'Game 3D chạy thẳng trên trình duyệt, không phải cài đặt: đua xe kart có drift và nitro, trượt tuyết xuống núi, lăn bóng qua mê cung hoặc bán hàng trong siêu thị mini. Chơi được cả trên điện thoại lẫn máy tính.',
+  },
+  management: {
+    en: 'Balance money, time and people. Serve hungry customers, restock shelves, connect ferry stops or keep a kingdom calm for one more year. In the shops, what you earn goes into upgrades.',
+    vi: 'Cân đối tiền bạc, thời gian và con người: phục vụ khách đang đói, xếp hàng lên kệ, nối các bến đò hoặc giữ vương quốc yên ổn thêm một năm. Quán và cửa hàng lớn dần khi bạn biết đầu tư đúng chỗ.',
+  },
+  car: {
+    en: 'Pick a car and go. Drift a kart through bends to earn nitro, race with items on candy tracks, or steer with a single finger. Races are short and start right away.',
+    vi: 'Chọn xe và chạy ngay: drift xe kart qua khúc cua để tích nitro, đua xe có đạo cụ trên đường bánh kẹo, hoặc lái chỉ bằng một ngón tay. Mỗi chặng đua ngắn, vào là chơi luôn.',
+  },
+  'match-3': {
+    en: 'Swap, line up and pop. Match three candies, potions or goods on a shelf, or tap groups of rice cakes. Levels have clear goals, and you can take your time to look for the best move.',
+    vi: 'Đổi chỗ, xếp thẳng hàng rồi xem cả dãy nổ tung. Bạn ghép ba viên kẹo, lọ thuốc phép, món hàng trên kệ, hoặc chạm nổ cả nhóm bánh mochi. Màn chơi có mục tiêu rõ ràng để bạn tìm nước đi tốt nhất.',
+  },
+  rpg: {
+    en: 'Stories where your choices and your party matter: explore a world in Emberwren, guide a small squad through turn-based fights, or start with nothing but a fire in a dark room.',
+    vi: 'Game nhập vai có cốt truyện và nhân vật lớn dần theo bạn: khám phá thế giới Emberwren, chỉ huy đội nhỏ trong những trận đánh theo lượt, hoặc bắt đầu chỉ với một đống lửa trong căn phòng tối.',
+  },
+  idle: {
+    en: 'Easy to play in short visits: earn a little, upgrade, and come back for more. Cast a line into the deep, grow a mini mart or see what a small fire can turn into.',
+    vi: 'Game thư giãn, chơi từng chút một: kiếm ít tiền, nâng cấp rồi quay lại chơi tiếp. Bạn thả câu xuống biển sâu, mở rộng siêu thị mini hoặc xem một đống lửa nhỏ dẫn tới đâu.',
+  },
+  adventure: {
+    en: 'Games with a story to finish: solve what happened at a lighthouse, travel through Emberwren or explore the world outside a dark room. They suit players who like to read and work things out.',
+    vi: 'Game có câu chuyện để theo tới cùng: phá vụ án ở ngọn hải đăng, phiêu lưu trong thế giới Emberwren hoặc khám phá những gì nằm ngoài căn phòng tối. Hợp với người thích đọc và suy luận.',
+  },
 };
 
 export function categoryCopy(locale: Locale, slug: string): string | null {
   const c = COPY[slug];
   return c ? (locale === 'vi' ? c.vi : c.en) : null;
 }
+/** Vietnamese heading and search title per category, written around the words people type ("game 2 người chơi"). */
+const VI_SEARCH: Record<string, { heading: string; title: string }> = {
+  'casual': { heading: 'Game giải trí nhẹ', title: 'Game giải trí nhẹ nhàng online – Chơi ngay, miễn phí' },
+  'puzzle': { heading: 'Game giải đố', title: 'Game giải đố online miễn phí – Xếp hình, nối hình, đố chữ' },
+  'brain-games': { heading: 'Game trí tuệ', title: 'Game trí tuệ online miễn phí – Rèn luyện trí não' },
+  'arcade': { heading: 'Game arcade', title: 'Game arcade online – Rắn săn mồi, phá gạch, xếp khối' },
+  'classic-games': { heading: 'Game cổ điển', title: 'Game cổ điển online – Dò mìn, nối thú, rắn săn mồi, cờ' },
+  'strategy': { heading: 'Game chiến thuật', title: 'Game chiến thuật online – Thủ thành, đánh cờ, theo lượt' },
+  'family': { heading: 'Game cho cả nhà', title: 'Game cho cả gia đình chơi cùng – Miễn phí, dễ chơi' },
+  'hyper-casual': { heading: 'Game một chạm', title: 'Game một chạm đơn giản – Chơi nhanh trên điện thoại' },
+  'board-games': { heading: 'Game cờ online', title: 'Game cờ online miễn phí – Cờ caro, cờ tướng, ô ăn quan' },
+  'kids': { heading: 'Game cho bé', title: 'Game cho bé vừa học vừa chơi – Miễn phí, tiếng Việt' },
+  'two-player': { heading: 'Game 2 người chơi', title: 'Game 2 người chơi trên một máy – Miễn phí, không cần tải' },
+  'sports': { heading: 'Game thể thao', title: 'Game thể thao online – Bi-a, bóng đá, bóng rổ, bowling' },
+  'educational': { heading: 'Game học tập', title: 'Game học tập cho bé – Toán, chữ cái, xem đồng hồ' },
+  'simulation': { heading: 'Game mô phỏng', title: 'Game mô phỏng online – Nấu ăn, siêu thị, xây cầu' },
+  '3d-games': { heading: 'Game 3D', title: 'Game 3D online trên trình duyệt – Đua xe, trượt tuyết' },
+  'action': { heading: 'Game hành động', title: 'Game hành động online miễn phí – Không cần tải' },
+  'physics': { heading: 'Game vật lý', title: 'Game vật lý online – Xây cầu, lái xe leo đồi, bắn bi' },
+  'management': { heading: 'Game quản lý', title: 'Game quản lý cửa hàng online – Quán ăn, siêu thị' },
+  'number-games': { heading: 'Game số', title: 'Game số online – Sudoku, 2048, tô ô theo số' },
+  'endless-runner': { heading: 'Game chạy vô tận', title: 'Game chạy vô tận online – Né vật cản, phá kỷ lục' },
+  'math-games': { heading: 'Game toán cho bé', title: 'Game toán cho bé – Đếm số, cộng trừ nhân chia, tính tiền' },
+  'racing': { heading: 'Game đua xe', title: 'Game đua xe online miễn phí – Đua xe 3D, drift, nitro' },
+  'mahjong': { heading: 'Game nối hình và mạt chược', title: 'Game nối hình, xếp bài mạt chược online miễn phí' },
+  'car': { heading: 'Game xe hơi', title: 'Game lái xe hơi online – Đua kart, drift, nitro' },
+  'word-games': { heading: 'Game đoán chữ', title: 'Game đoán chữ tiếng Việt online – Đố chữ, tìm từ ẩn' },
+  'match-3': { heading: 'Game xếp 3', title: 'Game xếp 3 online – Xếp kẹo, ghép 3 món giống nhau' },
+  'shooting': { heading: 'Game bắn cung, bắn máy bay', title: 'Game bắn cung, bắn máy bay online miễn phí' },
+  'rpg': { heading: 'Game nhập vai', title: 'Game nhập vai cốt truyện – Chơi ngay trên trình duyệt' },
+  'space': { heading: 'Game vũ trụ', title: 'Game vũ trụ online – Bắn phi thuyền, lái sao chổi' },
+  'idle': { heading: 'Game idle thư giãn', title: 'Game idle thư giãn – Câu cá, mở siêu thị mini' },
+  'adventure': { heading: 'Game phiêu lưu', title: 'Game phiêu lưu cốt truyện – Phá án, khám phá' },
+  'io-games': { heading: 'Game .io', title: 'Game .io online – Rắn săn mồi, chiếm đất, hố đen' },
+};
+
+/** Null for other languages, categories without an entry and categories the admin renamed. */
+export function categorySearch(locale: Locale, slug: string, name: string): { heading: string; title: string } | null {
+  return locale === 'vi' && BASE_NAMES.has(name) && Object.hasOwn(VI_SEARCH, slug) ? VI_SEARCH[slug]! : null;
+}
+export const CATEGORY_SEARCH_FOR_TESTS = VI_SEARCH;
 export const CATEGORY_COPY_FOR_TESTS = COPY;

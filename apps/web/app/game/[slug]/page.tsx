@@ -8,6 +8,8 @@ import { breadcrumbLd, fitDescription, fitTitle, seoAlternates, socialMeta } fro
 import { getT } from '@/lib/i18n-server';
 import { isPathLocale, LOCALE_TAGS } from '@/lib/i18n';
 import { faqLd, gameCopy, shortGameTitle } from '@/lib/game-copy';
+import { gameGuide } from '@/lib/game-guides';
+import { GameGuide } from '@/components/game-guide';
 import { JsonLd } from '@/lib/jsonld';
 import { formatCount } from '@/lib/format';
 import type { GameCard, GameDetail } from '@/lib/types';
@@ -58,6 +60,7 @@ export default async function GamePage({ params }: Props) {
   const primary = g.categories.find((c) => c.isPrimary) ?? g.categories[0];
   const url = `${env.siteUrl}${lp(`/game/${g.slug}`)}`;
   const faq = gameCopy(locale, g.slug)?.faq ?? [];
+  const guide = gameGuide(locale, g.slug);
   // Headings name the game in the languages that have their own URLs; `seo.*` texts do not exist in the others.
   const named = locale === 'en' || isPathLocale(locale);
   const heading = { title: shortGameTitle(g.title) };
@@ -111,6 +114,7 @@ export default async function GamePage({ params }: Props) {
           <ul>{Object.entries(g.controls).map(([k, v]) => <li key={k}><strong>{(CONTROL_LABEL[locale] ?? CONTROL_LABEL.en!)[k] ?? CONTROL_LABEL.en![k] ?? k}:</strong> {v}</li>)}</ul>
           {g.tips.length > 0 && <><h2>{named ? t('seo.gameTips', heading) : t('game.tips')}</h2><ul>{g.tips.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
           {g.features.length > 0 && <><h2>{t('game.features')}</h2><ul>{g.features.map((s, i) => <li key={i}>{s}</li>)}</ul></>}
+          {guide && <GameGuide guide={guide} locale={locale} moreLabel={t('seo.guideMore')} />}
           {faq.length > 0 && <section data-testid="game-faq"><h2>{t('seo.faqTitle')}</h2>{faq.map(({ q, a }) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}</section>}
         </div>
         <div className="h-fit space-y-5">
