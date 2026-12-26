@@ -161,6 +161,10 @@ test.describe.serial('admin', () => {
     await page.getByTestId('admin-link').click();
     await expect(page.getByTestId('admin-overview')).toContainText('PUBLISHED');
 
+    await page.getByRole('link', { name: 'Statistics' }).click();
+    await expect(page.getByTestId('stats-now')).toContainText('On the site');
+    await expect(page.getByTestId('stats-two')).toBeVisible();
+
     await page.getByRole('link', { name: 'Games', exact: true }).click();
     // Warm the page cache in every web worker (WEB_WORKERS) before changing anything.
     const statuses = async () => Promise.all(Array.from({ length: 8 }, async () => (await page.request.get('/game/mana-sweeper')).status()));
@@ -185,7 +189,7 @@ test.describe.serial('admin', () => {
     await expect(page.getByRole('table')).toContainText(ADMIN_EMAIL!);
 
     for (const scheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
+      await page.addInitScript((m) => localStorage.setItem('mg:theme', m), scheme);
       await page.goto('/admin/games');
       await expect(page.getByTestId('admin-game-mana-sweeper')).toBeVisible();
       const r = await new AxeBuilder({ page }).analyze();
@@ -225,7 +229,7 @@ test.describe.serial('admin', () => {
     await f.locator('[name=copyrightOwner]').fill('Test Author');
     await f.locator('[name=attribution]').fill('Box by Test Author, MIT License');
     for (const scheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
+      await page.addInitScript((m) => localStorage.setItem('mg:theme', m), scheme);
       const r = await new AxeBuilder({ page }).include('[data-testid=admin-import]').analyze();
       expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     }

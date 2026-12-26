@@ -1,0 +1,27 @@
+{
+  "title": "Sky Drift – Drift xe trên mây",
+  "shortDescription": "Lái chiếc xe nhỏ drift trên con đường zíc zắc giữa trời mây chỉ bằng một nút: giữ để rẽ phải, thả để rẽ trái.",
+  "description": "Sky Drift là game lái xe chỉ có một nút điều khiển. Xe của bạn không bao giờ dừng, còn con đường thì lơ lửng trên mây và liên tục rẽ phải, rẽ trái. Giữ để xe văng sang phải, thả ra để xe quay về bên trái, canh đúng lúc để bánh xe trượt qua khúc cua chứ không lao ra ngoài. Xu rải trên đường dùng để mở xe mới. Vào cua gọn sẽ có điểm thưởng. Càng qua nhiều khúc cua, đường càng hẹp và xe càng nhanh, nên bí quyết nằm ở nhịp tay.",
+  "howToPlay": [
+    "Giữ màn hình, chuột hoặc phím Space để drift sang phải.",
+    "Thả ra để drift sang trái.",
+    "Đổi hướng ngay trước mỗi khúc cua.",
+    "Ra khỏi đường là hết lượt."
+  ],
+  "controls": {
+    "touch": "Giữ và thả",
+    "mouse": "Giữ và thả",
+    "keyboard": "Giữ và thả phím Space"
+  },
+  "tips": [
+    "Đổi hướng sớm một chút vì xe còn trượt thêm.",
+    "Ôm sát phía trong khúc cua để được thưởng cua đẹp.",
+    "Giữ nhịp theo khúc cua, đừng vội."
+  ],
+  "features": [
+    "Lái xe bằng một nút",
+    "Con đường 3D trên trời",
+    "Sáu chiếc xe để mở khoá",
+    "Ván nhanh, chơi lại ngay"
+  ]
+}

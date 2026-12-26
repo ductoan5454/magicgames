@@ -1,0 +1,18 @@
+{
+  "title": "Wiggle Arena – Rắn săn mồi .io",
+  "shortDescription": "Đấu trường rắn neon kiểu game .io: ăn chấm sáng để dài ra, tăng tốc vượt đối thủ và khiến chúng đâm vào đuôi bạn.",
+  "description": "Wiggle Arena là game rắn săn mồi tốc độ theo phong cách .io. Lái chú rắn phát sáng quanh đấu trường tròn rộng lớn và ăn các chấm sáng để dài ra. Mười một con rắn đối thủ cũng đang săn cùng những chấm đó, và luật rất đơn giản: đầu con nào chạm vào thân con khác thì con đó bị loại và vỡ thành một đống chấm ngon lành. Vậy nên hãy cắt mặt đối thủ, vây quanh chúng và để chúng đâm vào bạn, đồng thời đừng bao giờ đâm vào ai khác hay vào rìa đấu trường. Kéo xa tâm màn hình để tăng tốc, đổi lại mất một chút độ dài. Bảng xếp hạng hiển thị năm con rắn dài nhất, bản đồ nhỏ cho biết những con lớn đang ở đâu. Bạn dài được bao nhiêu, và có giành được ngôi đầu?",
+  "howToPlay": [
+    "Chạm và kéo để lái rắn về phía ngón tay (hoặc dùng chuột, phím mũi tên).",
+    "Ăn các chấm sáng để dài ra.",
+    "Khiến đối thủ đâm vào thân bạn; đừng để đầu bạn chạm vào ai.",
+    "Kéo xa tâm màn hình (hoặc giữ Space) để tăng tốc. Tăng tốc tốn một chút độ dài."
+  ],
+  "controls": { "touch": "Kéo để lái, kéo xa để tăng tốc", "keyboard": "Chuột hoặc phím mũi tên, Space để tăng tốc" },
+  "tips": [
+    "Tăng tốc vượt lên trước đối thủ rồi rẽ ngang đường của nó.",
+    "Rắn càng to rẽ càng chậm, hãy chừa khoảng trống.",
+    "Theo dõi các trận đấu từ xa và nhặt những chấm chúng để lại."
+  ],
+  "features": ["Đấu trường .io vô tận với 11 rắn đối thủ", "Lớn lên, tăng tốc và chặn đầu đối thủ", "Bảng xếp hạng trực tiếp và bản đồ nhỏ", "Đồ họa neon mượt trên mọi thiết bị"]
+}

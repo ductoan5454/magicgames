@@ -1,0 +1,18 @@
+{
+  "title": "Penalty Clash – Sút luân lưu",
+  "shortDescription": "Đá luân lưu bóng đá: vuốt để sút bóng xoáy qua thủ môn, rồi bay người đúng hướng để cản phá. Thắng ba vòng để nâng cúp.",
+  "description": "Penalty Clash là game bóng đá chơi nhanh xoay quanh chấm phạt đền. Vuốt quả bóng về phía khung thành: hướng vuốt quyết định góc sút, vuốt dài hơn thì bóng bay cao hơn, vuốt nhanh thì khó cản phá hơn nhưng kém chính xác, còn vuốt cong thì bóng xoáy vào góc. Sau đó đổi vai đứng trong khung thành: quan sát cầu thủ đối phương chạy đà và chạm vào chỗ bạn muốn bay người. Đoán sớm có thể bị lừa, phản xạ muộn có thể không kịp. Mỗi loạt luân lưu gồm năm lượt sút mỗi đội, hòa thì đá tiếp kiểu cái chết bất ngờ. Vượt qua tứ kết, bán kết và chung kết, với thủ môn và cầu thủ ngày càng giỏi hơn, để trở thành nhà vô địch. Mỗi bàn thắng và mỗi pha cản phá đều được cộng điểm.",
+  "howToPlay": [
+    "Vuốt từ quả bóng về phía khung thành để sút. Vuốt dài bóng bay cao, vuốt cong bóng xoáy.",
+    "Khi đối thủ sút, chạm vào chỗ trong khung thành bạn muốn bay người tới.",
+    "Mỗi đội sút năm quả; nếu hòa sẽ đá kiểu cái chết bất ngờ.",
+    "Thắng tứ kết, bán kết và chung kết để nâng cúp."
+  ],
+  "controls": { "touch": "Vuốt để sút, chạm để bay người", "keyboard": "Chuột: kéo để sút, bấm để bay người" },
+  "tips": [
+    "Góc chết khó cản phá nhất, nhưng ngắm quá rộng sẽ trúng cột hoặc ra ngoài.",
+    "Vuốt thật nhanh thì khó cản nhưng kém chính xác.",
+    "Ở vòng đầu, hướng chạy đà của cầu thủ sẽ tiết lộ góc sút."
+  ],
+  "features": ["Sút bằng thao tác vuốt, có xoáy và độ cao", "Chế độ thủ môn dựa vào thời điểm bay người", "Giải đấu ba vòng với luật cái chết bất ngờ", "Lưu điểm và kỷ lục"]
+}

@@ -1,0 +1,40 @@
+{
+  "held": "Playing-card imagery: Vietnam Decree 147/2024, Art. 43 and 52",
+  "slug": "tien-len",
+  "title": "Tien Len (Vietnamese Cards)",
+  "version": "1.0.0",
+  "shortDescription": "Vietnam's favourite climbing card game: be the first to shed all 13 cards against three computer players. No betting.",
+  "description": "Tien Len, the southern Vietnamese card game known as Tiến lên miền Nam, is fast, tactical and easy to learn. Four players each get thirteen cards and the player holding the three of spades opens with it. On your turn beat the cards on the table with a higher combo of the same kind: a single, a pair, three or four of a kind, a straight of three or more ranks, or a run of three or more consecutive pairs. Twos are the strongest cards, and there are special ways to chop them: three consecutive pairs beat a single two, while four of a kind and longer runs of pairs can beat even a pair of twos. If you cannot or do not want to play, pass, but then you sit out until the next round. When everyone passes, the last player leads anything. The first player to empty their hand wins the deal. Play as many hands as you like against three computer players; points add up over time. This is a free game for fun only, with no money or betting.",
+  "howToPlay": [
+    "Tap cards to select them, then press Play; press Pass to skip.",
+    "Beat the table with a higher combo of the same type and size.",
+    "Combos: single, pair, triple, four of a kind, straight (3+ ranks, no 2s), consecutive pairs (3+ pairs).",
+    "Be the first to play all your cards. 2 is the highest card; bombs can chop twos."
+  ],
+  "controls": {
+    "mouse": "Click cards to select, then Play or Pass",
+    "touch": "Tap cards to select, then Play or Pass"
+  },
+  "tips": [
+    "Get rid of low single cards in straights instead of one by one.",
+    "Keep a two or a bomb to win back the lead near the end.",
+    "Watch how many cards each opponent has left before passing."
+  ],
+  "features": [
+    "Southern Vietnamese rules with chops (chặt heo)",
+    "Three computer players",
+    "Points that build up over many hands",
+    "No money, no betting: just for fun"
+  ],
+  "categories": ["card-games", "strategy", "classic-games", "casual"],
+  "tags": ["tien len", "cards", "vietnamese", "shedding"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "tienlen",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

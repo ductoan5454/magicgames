@@ -1,0 +1,27 @@
+{
+  "title": "Emberwren – Mùa đông bất tận",
+  "shortDescription": "Mang đốm lửa cuối cùng đi qua mùa đông mười năm. Khám phá, chiến đấu hoặc kết bạn, và tự chọn cái kết cho câu chuyện.",
+  "description": "Mùa đông đã kéo dài mười năm, và ngọn lửa cuối cùng trong làng sắp tắt. Bỗng đốm lửa thức dậy, hoá ra là một con cáo biết nói. Emberwren là game nhập vai kể chuyện về Wren, cô bé thắp đèn đi xuyên Rừng Thì Thầm, vòng qua Hồ Gương và leo lên Đỉnh Mùa Đông để gặp Nữ hoàng Mùa Đông. Hãy trò chuyện với dân làng, tìm những ký ức thất lạc trong băng và thắp lại các lò lửa cổ để mùa xuân trở về từng vùng đất. Trận đánh theo lượt, canh nhịp đơn giản: chạm khi vòng tròn khép lại để đánh mạnh hơn hoặc né đòn. Bạn có thể đánh các linh hồn đóng băng, hoặc sưởi ấm cho tới khi họ tan băng, và những người bạn đó sẽ mở ra một kết thúc khác. Có ba kết thúc, tiến trình được lưu trên máy.",
+  "howToPlay": [
+    "Kéo ngón tay hoặc dùng phím mũi tên để đi. Chạm nhãn vàng hoặc nhấn phím cách để nói chuyện, thắp lửa, xem đồ vật.",
+    "Trong trận, chọn Đánh, Sưởi ấm, Bùng cháy hoặc Hồi phục rồi chạm khi vòng tròn khép lại.",
+    "Chạm đúng lúc vào vòng đỏ để né đòn.",
+    "Thắp lò lửa ở mỗi vùng để mở đường đi tiếp."
+  ],
+  "controls": {
+    "touch": "Kéo để đi, chạm để hành động",
+    "mouse": "Kéo để đi, bấm để hành động",
+    "keyboard": "Phím mũi tên hoặc WASD để đi, phím cách để hành động"
+  },
+  "tips": [
+    "Sưởi ấm lâu hơn đánh, nhưng đối thủ càng tan băng thì đánh càng nhẹ.",
+    "Sưởi ấm cả hai thần hộ vệ, cuối truyện sẽ có lựa chọn thứ ba.",
+    "Tìm các mảnh băng phát sáng. Mỗi ký ức hé lộ cốt truyện và tăng máu."
+  ],
+  "features": [
+    "Bốn vùng đất chuyển từ đông sang xuân",
+    "Đánh theo lượt có canh nhịp",
+    "Đánh hoặc kết bạn với mọi đối thủ",
+    "Ba kết thúc, có tiếng Việt và tiếng Anh"
+  ]
+}

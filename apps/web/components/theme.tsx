@@ -4,9 +4,10 @@ import { IconMonitor, IconMoon, IconSun } from './icons';
 import { useApp } from './providers';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
+/** The site is dark unless the visitor picks Light or System. */
 export const THEME_KEY = 'mg:theme';
 /** Runs before paint (inline, nonce'd) to avoid a flash of the wrong theme. */
-export const themeInitScript = `(function(){try{var m=localStorage.getItem('${THEME_KEY}')||'system';var d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.theme=m;}catch(e){document.documentElement.classList.add('dark')}})();`;
+export const themeInitScript = `(function(){try{var m=localStorage.getItem('${THEME_KEY}')||'dark';var d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.theme=m;}catch(e){document.documentElement.classList.add('dark')}})();`;
 
 export function applyTheme(mode: ThemeMode) {
   const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -16,13 +17,13 @@ export function applyTheme(mode: ThemeMode) {
 
 export function ThemeSwitcher() {
   const { t } = useApp();
-  const [mode, setMode] = useState<ThemeMode>('system');
+  const [mode, setMode] = useState<ThemeMode>('dark');
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setMode((localStorage.getItem(THEME_KEY) as ThemeMode) || 'system');
+    setMode((localStorage.getItem(THEME_KEY) as ThemeMode) || 'dark');
     const mq = matchMedia('(prefers-color-scheme: dark)');
-    const onSys = () => { if ((localStorage.getItem(THEME_KEY) || 'system') === 'system') applyTheme('system'); };
+    const onSys = () => { if ((localStorage.getItem(THEME_KEY) || 'dark') === 'system') applyTheme('system'); };
     mq.addEventListener('change', onSys);
     const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener('click', close);

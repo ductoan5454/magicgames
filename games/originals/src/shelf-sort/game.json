@@ -1,0 +1,52 @@
+{
+  "slug": "shelf-sort",
+  "title": "Shelf Sort Triple Goods Match",
+  "version": "1.0.0",
+  "shortDescription": "Tidy the shop by dragging goods between shelves: line up three of the same item to sell them and clear every shelf.",
+  "description": "Shelf Sort is a satisfying tidy-up puzzle. The shelves are a jumble of milk, fruit, toys and treats, and it is your job to sort them out. Drag an item to a free spot on another shelf; when three of a kind stand side by side, they are sold and the shelf is free again. Some shelves are deeper than they look, with more goods hiding behind the front row. Clear trios quickly to build a combo, and use a hint or a shuffle when you are stuck. Levels grow from a few shelves to a whole shop.",
+  "howToPlay": [
+    "Drag an item to a free spot on another shelf.",
+    "Put three of the same item on one shelf to sell them.",
+    "Clear the front row to bring the next one forward.",
+    "Sell everything before the time runs out."
+  ],
+  "controls": {
+    "touch": "Drag items",
+    "mouse": "Drag items",
+    "keyboard": "Mouse or touch recommended"
+  },
+  "tips": [
+    "Try to keep one shelf empty as a parking place.",
+    "The faded goods show what comes next.",
+    "Quick trios in a row raise your combo."
+  ],
+  "features": [
+    "Eighteen different goods",
+    "Hidden rows to uncover",
+    "Hints and shuffles",
+    "Endless levels"
+  ],
+  "categories": [
+    "puzzle",
+    "match-3",
+    "casual",
+    "brain-games"
+  ],
+  "tags": [
+    "sort",
+    "goods",
+    "match",
+    "shelf",
+    "triple",
+    "organize"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F59E0B",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

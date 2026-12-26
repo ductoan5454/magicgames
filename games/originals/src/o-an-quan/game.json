@@ -1,0 +1,39 @@
+{
+  "slug": "o-an-quan",
+  "title": "Mandarin Squares (Ô Ăn Quan)",
+  "version": "1.0.0",
+  "shortDescription": "The traditional Vietnamese stone-sowing game: spread your stones around the board and capture the mandarins.",
+  "description": "Mandarin Squares, known in Vietnam as Ô ăn quan, is a centuries-old folk game of counting and planning. The board has ten small squares with five stones each and two large mandarin squares at the ends, each holding one mandarin stone worth ten points. On your turn pick one of your five squares and a direction, then sow its stones one by one into the following squares. If the next square has stones you pick them up and keep sowing; if it is empty and the one after holds stones, you capture them, and an empty-full pattern lets you capture again and again. A mandarin square can never be picked up, only captured. When your side runs out of stones you must spread five of your captured stones back onto the board. The game ends once both mandarins are taken, and the player with more points wins. Play the computer at three levels or a friend on the same screen.",
+  "howToPlay": [
+    "Tap one of your squares (bottom row), then choose left or right.",
+    "Stones are sown one per square; if the next square has stones, you pick them up and continue.",
+    "If the next square is empty, you capture the stones in the square after it, again and again while the empty-full pattern repeats.",
+    "When both mandarin squares are empty the game ends: small stones are 1 point, a mandarin is 10."
+  ],
+  "controls": {
+    "mouse": "Click a square, then an arrow",
+    "touch": "Tap a square, then an arrow"
+  },
+  "tips": [
+    "Count the stones before you sow: aim to finish just before an empty square.",
+    "Do not leave an empty square in front of a full mandarin on your opponent's turn.",
+    "Keep stones on your side so you do not have to spend your captures refilling."
+  ],
+  "features": [
+    "Traditional Vietnamese rules with mandarin stones",
+    "Step-by-step sowing animation",
+    "Computer opponent at three levels",
+    "Two players on one device"
+  ],
+  "categories": ["board-games", "strategy", "classic-games", "two-player"],
+  "tags": ["mancala", "vietnamese", "folk game", "stones"],
+  "orientation": "landscape",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#B45309",
+  "motif": "oanquan",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

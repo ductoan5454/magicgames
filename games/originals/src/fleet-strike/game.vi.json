@@ -1,0 +1,18 @@
+{
+  "title": "Fleet Strike – Hải chiến bắn tàu",
+  "shortDescription": "Trò hải chiến kinh điển đấu với máy: bắn vào lưới ẩn, tìm tàu địch và đánh chìm cả hạm đội trước khi tàu của bạn bị chìm.",
+  "description": "Fleet Strike là trò đoán vị trí kinh điển của hải chiến. Bạn và máy mỗi bên giấu một hạm đội năm tàu trên lưới 10×10: tàu sân bay năm ô, thiết giáp hạm bốn ô, hai tuần dương hạm ba ô và một tàu tuần tra hai ô. Hai bên lần lượt bắn vào vùng biển của đối phương. Bắn trúng được bắn tiếp, bắn trượt thì mất lượt. Đánh chìm một tàu thì vùng nước xung quanh được đánh dấu sẵn, vì các tàu không bao giờ nằm sát nhau. Hãy đánh chìm toàn bộ hạm đội địch trước khi máy đánh chìm hạm đội của bạn. Chọn máy dễ bắn ngẫu nhiên, máy vừa biết lần quanh ô trúng, hoặc máy khó tính xác suất chỗ tàu ẩn nấp.",
+  "howToPlay": [
+    "Chạm một ô trong vùng biển địch để bắn.",
+    "Trúng (dấu chéo cam) được bắn tiếp; trượt thì mất lượt.",
+    "Tàu không nằm sát nhau, nên vùng nước quanh tàu chìm được đánh dấu.",
+    "Đánh chìm cả năm tàu địch trước khi hạm đội của bạn chìm."
+  ],
+  "controls": { "touch": "Chạm vào ô", "mouse": "Nhấp vào ô" },
+  "tips": [
+    "Bắn theo kiểu bàn cờ: tàu nào cũng chiếm ít nhất hai ô.",
+    "Sau khi trúng, thử bốn ô xung quanh rồi bắn theo đường thẳng.",
+    "Xem bảng hạm đội để biết còn những tàu cỡ nào."
+  ],
+  "features": ["Ba mức đối thủ máy", "Tự đánh dấu vùng nước quanh tàu chìm", "Xếp lại tàu trước phát bắn đầu tiên", "Tính điểm theo số phát bắn"]
+}

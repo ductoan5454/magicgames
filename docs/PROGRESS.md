@@ -17,6 +17,12 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 
 - Two-step sign-in (TOTP): authenticator-app enrolment with QR code, 10 one-time recovery codes, pending sessions that grant nothing until the code, replay protection, lockout after 5 wrong codes, secrets encrypted with AES-256-GCM (`MFA_ENCRYPTION_KEY`), required for every admin action (`REQUIRE_STAFF_MFA=true`); `create-admin.js` with `ADMIN_RESET_MFA=true` is the owner's recovery path.
 
+- Tro Bạc (online RPG, closed test, 2026-12-25): solo prototype, realtime server, two-browser play, 300 simulated players, Docker stack with backup and restore, all tested in the cloud container. Live since 2026-12-25 beside the site, by invitation, at most 50 players; the home page banner needs `ONLINE_RPG_URL`. See docs/ONLINE-RPG.md.
+- Originality audit (docs/ORIGINALITY.md), `held` flag for games in doubt (8 held), and 3 Originals: Taffy Tides, Mochi Burst, Night Market Link.
+- 3 deep Originals for demanding players: Beaconfall Tactics, Clockwork Echoes, Delta Lines (rules unit-tested, balance simulated, every Clockwork Echoes level played through in a browser).
+- 2 more Originals in genres the site lacked: Creekspan (bridge building; all 30 rivers have a proven three-star bridge, rebuilt by real drags in a browser) and Alley Eatery (street kitchen, 30 days, star goals from simulated players).
+- Player statistics (`/admin/stats`, 2026-12-25): who is on the site and playing now, accounts, plays, devices and hourly peaks, two-player games apart. Presence lives in the API's memory; only hourly totals are stored (`online_peaks`). Online two-player games with chat are planned, not built: the owner decides from these numbers.
+
 ## Test results (latest run)
 | Suite | Result |
 |---|---|
@@ -32,11 +38,11 @@ _Last updated: 2026-12-11 (UTC). Environment: cloud dev container, not the produ
 Nothing running. Waiting for the owner to approve the candidate open-source games (GAME-IMPORT-GUIDE). Next: category/tag CRUD, Import Center hardening.
 
 ## Not done / Pending
-Role management UI (owner decided: single admin for now) · category/tag CRUD · bulk import (JSON/CSV/XML/provider APIs), ClamAV + headless health check · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP) · Google OAuth (credentials).
+Role management UI (owner decided: single admin for now) · category/tag CRUD · bulk import (JSON/CSV/XML/provider APIs), ClamAV + headless health check · Redis, BullMQ worker, Meilisearch · object storage/CDN adapters · ads/consent · analytics pipeline · cloud save/achievements/daily challenges · translated content + locale URLs + hreflang · realtime/multiplayer · monitoring (Prometheus/Grafana/OTel) · password recovery (SMTP).
 
 ## Blocked (needs owner)
 - Production server access, domains (site + separate game host), TLS.
-- SMTP provider, Google OAuth credentials, legal review, ad accounts.
+- SMTP provider, Google / Facebook / X / Zalo app credentials (social sign-in is built, docs/SOCIAL-LOGIN.md), legal review, ad accounts.
 
 ## Known issues
 - API image 771 MB (Prisma CLI) – slim it.

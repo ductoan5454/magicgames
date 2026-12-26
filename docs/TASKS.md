@@ -41,6 +41,14 @@ Legend: [x] done & tested · [~] partial · [ ] todo. Phases from the master pro
 ## Phase 4+ (see ROADMAP.md)
 SEO center & redirect manager · provider adapters & bulk import (BullMQ + Redis) · object storage (S3/R2) + CDN · analytics pipeline · consent + ads adapter · cloud saves, achievements · translated content & locale URLs · realtime/multiplayer · scaling.
 
+## Online RPG (Tro Bạc)
+- [x] Phase 1: solo prototype · Phase 2: realtime server, browser client, load test, setup files
+- [ ] Rent and set up the game machine, closed test with invited players
+- [ ] Sign-in with the Magic Games account (single-use ticket), password reset
+- [ ] Chat word filter, reports, mute
+- [x] Phase 3 content, first part: two more classes, three more areas, a second boss
+- [ ] Phase 3, the rest (public opening needs the licence decision): guilds, events, phone check, play-time limits
+
 ## Known gaps / tech debt
 - API image is 771 MB (Prisma CLI kept for migrations) – split a slim runtime image from the migrate image.
 - Rate limiting is in-memory per API instance – move to Redis before running >1 replica.

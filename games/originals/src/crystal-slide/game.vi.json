@@ -1,0 +1,26 @@
+{
+  "shortDescription": "Trượt các viên pha lê đánh số về đúng thứ tự trên bàn 3×3, 4×4 hoặc 5×5 với ít nước đi nhất có thể.",
+  "description": "Crystal Slide là game xếp hình trượt ô số. Bàn được xáo bằng các nước đi hợp lệ ngẫu nhiên nên mọi câu đố đều chắc chắn giải được. Trượt các ô vào chỗ trống cho đến khi chúng xếp theo thứ tự từ số 1 ở góc trên bên trái, với ô trống ở góc dưới bên phải. Ô đã nằm đúng vị trí sẽ phát sáng màu lam. Chọn 3×3 để chơi nhanh hoặc 5×5 để thử thách lâu hơn; kỷ lục ít nước đi nhất được lưu riêng cho từng cỡ bàn.",
+  "howToPlay": [
+    "Chọn cỡ bàn: 3×3, 4×4 hoặc 5×5.",
+    "Chạm vào một ô cùng hàng hoặc cùng cột với ô trống để trượt nó (và các ô ở giữa) về phía ô trống.",
+    "Xếp các ô theo thứ tự từ 1 đến số cuối, từ trái sang phải và từ trên xuống dưới.",
+    "Câu đố được giải khi ô trống nằm ở góc dưới bên phải."
+  ],
+  "controls": {
+    "mouse": "Bấm vào ô thẳng hàng với ô trống",
+    "touch": "Chạm vào ô, hoặc vuốt để đẩy ô vào chỗ trống",
+    "keyboard": "Phím mũi tên đẩy ô bên cạnh vào chỗ trống"
+  },
+  "tips": [
+    "Giải hàng trên cùng trước, rồi cột bên trái, sau đó lặp lại trên phần bàn nhỏ hơn còn lại.",
+    "Đặt hai ô cuối của một hàng cùng lúc bằng cách xoay chúng quanh ô trống.",
+    "Ô màu lam đã đúng chỗ; cố gắng đừng xáo trộn chúng."
+  ],
+  "features": [
+    "Luôn giải được",
+    "Ba cỡ bàn",
+    "Kỷ lục ít nước nhất cho từng cỡ",
+    "Hỗ trợ chuột, chạm, vuốt và bàn phím"
+  ]
+}

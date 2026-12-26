@@ -1,0 +1,53 @@
+{
+  "slug": "clockwork-echoes",
+  "title": "Clockwork Echoes Time Puzzle",
+  "version": "1.0.0",
+  "shortDescription": "Rewind time and team up with your own earlier selves: echoes repeat your moves, hold plates and open doors across 40 levels.",
+  "description": "In Clockwork Echoes you solve every room together with yourself. Walk a wind-up figure to a plate, press Rewind, and time jumps back to the start: now an echo repeats everything you just did while you make new moves next to it. One figure alone can never reach the gate, so each run has to be planned for the ones that follow. Doors open while a plate is held, crossed doors do the opposite, levers stay pulled, arrows only let you through one way, and later rooms need three figures in step. A timeline shows what every echo is about to do. All 40 levels were solved by a computer that searched every possible plan, so the shortest number of steps you see is truly the best there is. Undo as often as you like, even past a rewind, and ask for footprints when you are stuck.",
+  "howToPlay": [
+    "Move with swipes, arrow keys or by tapping a neighbouring tile.",
+    "Stand on a plate to hold its door open, then press Rewind.",
+    "Your echo repeats your moves and then stands still.",
+    "Waiting counts as a step: use it to get the timing right.",
+    "Reach the glowing gate with every crystal collected."
+  ],
+  "controls": {
+    "touch": "Swipe or tap a neighbouring tile, tap yourself to wait",
+    "mouse": "Click a neighbouring tile",
+    "keyboard": "Arrows or WASD to move, Space to wait, R to rewind, Z to undo, X to restart, H for a hint"
+  },
+  "tips": [
+    "Work backwards: which door must be open last?",
+    "An echo that finishes early keeps holding its plate.",
+    "Watch the timeline to see when an echo will move on."
+  ],
+  "features": [
+    "40 levels, each proven solvable with its true minimum of steps",
+    "Up to three figures working together",
+    "Timeline of every recorded run",
+    "Unlimited undo, even past a rewind",
+    "Full hints for every level, shapes as well as colours"
+  ],
+  "categories": [
+    "puzzle",
+    "brain-games",
+    "casual"
+  ],
+  "tags": [
+    "time",
+    "rewind",
+    "clone",
+    "logic",
+    "robot",
+    "levels"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#1E9FB0",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

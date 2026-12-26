@@ -1,0 +1,51 @@
+{
+  "slug": "eco-sort",
+  "title": "Green Park Sorters Recycling Game",
+  "version": "1.0.0",
+  "shortDescription": "Sort bottles, peels, wrappers and batteries into the right bins and watch a grey park turn green, with a short reason each time.",
+  "description": "The park has lost its colour and only careful sorting brings it back. Drag each thing to its bin: recycling, food waste, other waste or hazardous. After every right answer a short line explains why it belongs there, and the park gets a little greener, with trees, flowers and animals coming back. Start with two bins and work up to four. The first three groups follow the household sorting used in Viet Nam; rules differ from place to place, so check the labels on the bins where you live.",
+  "howToPlay": [
+    "Look at the thing in the middle.",
+    "Drag it to the right bin, or tap the bin.",
+    "Read why it belongs there.",
+    "Sort ten things to bring the park back to life."
+  ],
+  "controls": {
+    "touch": "Drag to a bin or tap a bin",
+    "mouse": "Drag to a bin or click a bin",
+    "keyboard": "Number keys 1–4, or arrow keys and Enter"
+  },
+  "tips": [
+    "Food scraps go to food waste, their clean packaging often does not.",
+    "Batteries and spray cans never go with normal waste.",
+    "Rinse bottles and cans before recycling them at home."
+  ],
+  "features": [
+    "19 everyday things to sort",
+    "Two, three or four bins",
+    "A reason after every answer",
+    "A park that grows greener as you play"
+  ],
+  "categories": [
+    "educational",
+    "kids",
+    "family",
+    "casual"
+  ],
+  "tags": [
+    "recycling",
+    "environment",
+    "sorting",
+    "nature",
+    "kids"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22C55E",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

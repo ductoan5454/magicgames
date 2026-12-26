@@ -1,0 +1,27 @@
+{
+  "title": "Đếm Quả Cùng Thỏ – Bé tập đếm, cộng, trừ",
+  "shortDescription": "Đếm quả, mời bạn thỏ ăn rồi tập cộng, tập trừ. Năm bài ngắn cho bé 3 đến 7 tuổi, không tính giờ, không có thua.",
+  "description": "Đếm Quả Cùng Thỏ biến những bài toán đầu đời thành buổi dã ngoại với một bạn thỏ đang đói. Bé chạm từng quả để đếm, xếp đúng số quả lên đĩa, tìm đĩa nhiều hơn hoặc ít hơn, rồi tập cộng và tập trừ bằng những quả nhìn thấy được. Quả xếp thành hàng năm nên số lớn cũng dễ đếm. Trả lời sai thì thẻ chỉ rung nhẹ và bé được thử lại. Trên máy có giọng đọc tiếng Việt, câu hỏi và con số được đọc thành tiếng.",
+  "howToPlay": [
+    "Chọn bài, từ đếm đến 5 cho tới tập trừ.",
+    "Chạm vào từng quả để đếm.",
+    "Chọn số đúng, hoặc xếp đủ quả lên đĩa rồi bấm Xong.",
+    "Đúng ngay lần đầu để được ba ngôi sao."
+  ],
+  "controls": {
+    "touch": "Chạm vào quả và đáp án",
+    "mouse": "Nhấp vào quả và đáp án",
+    "keyboard": "Phím số 1–3, phím mũi tên và Enter"
+  },
+  "tips": [
+    "Lần đầu ba mẹ nên đếm cùng bé.",
+    "Một hàng đầy luôn là năm quả, cứ thế đếm tiếp.",
+    "Chơi lại một bài đến khi đủ ba sao rồi hãy sang bài mới."
+  ],
+  "features": [
+    "Năm bài từ 5 đến 20",
+    "Đếm, so sánh, cộng và trừ",
+    "Không tính giờ, không có thua",
+    "Đọc thành tiếng khi máy có giọng tiếng Việt"
+  ]
+}

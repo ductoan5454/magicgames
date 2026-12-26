@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { apiGet } from '@/lib/api';
 import { getT } from '@/lib/i18n-server';
+import { seoAlternates, socialMeta } from '@/lib/seo';
 import type { GameCard, Paged } from '@/lib/types';
 import { Listing, parseListParams } from '@/components/listing';
 
@@ -8,7 +9,10 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { isDefault } = parseListParams(await searchParams, 'popular');
-  return { title: 'Popular Games', description: 'Popular Games on Magic Games – free online browser games.', alternates: { canonical: '/popular' }, robots: isDefault ? undefined : { index: false, follow: true } };
+  const { t, locale } = await getT();
+  const title = t('nav.popular');
+  const description = t('seo.listDescription', { name: title });
+  return { title, description, alternates: seoAlternates('/popular', locale), ...socialMeta({ locale, title, description, url: seoAlternates('/popular', locale).canonical }), ...(isDefault ? {} : { robots: { index: false, follow: true } }) };
 }
 
 export default async function Page({ searchParams }: Props) {

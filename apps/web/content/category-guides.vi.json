@@ -1,0 +1,384 @@
+{
+  "two-player": {
+    "anchor": "Game 2 người chơi",
+    "sections": [
+      {
+        "h": "Chọn game 2 người nào cho hợp?",
+        "p": [
+          "Tất cả game trong bảng đều chơi được hai người trên cùng một điện thoại, máy tính bảng hoặc máy tính. Hai bạn thay phiên nhau, không cần tạo phòng, không cần đăng ký tài khoản."
+        ],
+        "table": {
+          "head": [
+            "Game",
+            "Hợp khi",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "Cờ ca-rô 3×3",
+              "Chỉ có một, hai phút",
+              "Có thêm bàn siêu cấp ghép 9 bàn nhỏ cho ai thấy 3×3 quá dễ"
+            ],
+            [
+              "Four Drop",
+              "Muốn ván nhanh mà vẫn phải nghĩ",
+              "Thả đĩa vào cột, ai có 4 đĩa thẳng hàng trước thì thắng"
+            ],
+            [
+              "Cờ caro",
+              "Cả hai đã quen chơi trên giấy",
+              "Bàn 15×15, bật hoặc tắt được luật chặn hai đầu"
+            ],
+            [
+              "Ô ăn quan",
+              "Muốn chơi trò dân gian",
+              "Mỗi bên 5 ô dân, quan tính 10 điểm"
+            ],
+            [
+              "Cờ lật",
+              "Thích thế trận đảo chiều",
+              "Kẹp quân đối thủ để lật sang màu của mình trên bàn 8×8"
+            ],
+            [
+              "Cờ đam",
+              "Thích ăn quân liên tiếp",
+              "Có thể ăn thì bắt buộc phải ăn"
+            ],
+            [
+              "Cờ tướng, cờ vua",
+              "Có nhiều thời gian",
+              "Đủ luật, nước đi sai luật không thực hiện được"
+            ],
+            [
+              "Bi-a 8 bóng",
+              "Muốn thi khéo tay",
+              "Ngắm và chỉnh lực, phạm lỗi thì đối thủ được đặt bi trắng"
+            ],
+            [
+              "Cờ cầu thang",
+              "Chơi cùng trẻ nhỏ hoặc cả nhà",
+              "Gieo xúc xắc, chơi được 2 hoặc 4 người"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Cách chơi 2 người trên một máy",
+        "steps": [
+          "Mở game và chọn chế độ 2 người. Ở vài game, chế độ này nằm cạnh các mức độ khó của máy.",
+          "Đặt điện thoại nằm giữa hai người, hoặc chuyền tay nhau sau mỗi lượt.",
+          "Nhìn dòng chữ báo lượt trên màn hình để biết tới ai đi.",
+          "Hết ván, bấm chơi lại. Nên đổi bên cho nhau để công bằng, vì ở cờ caro hay ô ăn quan người đi trước có lợi hơn."
+        ]
+      },
+      {
+        "h": "Chơi 2 người mà trình độ chênh lệch thì sao?",
+        "list": [
+          "Chọn game có xúc xắc như cờ cầu thang: người mới và người chơi lâu có cơ hội như nhau.",
+          "Ở cờ caro và ô ăn quan, để người yếu hơn đi trước.",
+          "Cho người mới tập với máy ở mức Dễ vài ván trước khi đấu với bạn.",
+          "Với cờ vua và cờ tướng, thỏa thuận trước là có cho đi lại hay không."
+        ]
+      },
+      {
+        "h": "Hai người ở hai nơi có chơi chung được không?",
+        "p": [
+          "Hiện chưa. Các game ở đây dành cho hai người ngồi cạnh nhau, dùng chung một màn hình. Nếu chỉ có một mình, bạn vẫn đấu được với máy trong tất cả game ở bảng trên."
+        ]
+      }
+    ],
+    "related": [
+      "caro-five",
+      "o-an-quan",
+      "co-tuong",
+      "chess-duel",
+      "four-drop",
+      "tic-tac-glow",
+      "checkers-duel",
+      "flip-reversi",
+      "cue-clash",
+      "vine-ladders"
+    ]
+  },
+  "mahjong": {
+    "anchor": "Game nối hình và mạt chược",
+    "sections": [
+      {
+        "h": "Ba kiểu ghép hình, đừng nhầm với nhau",
+        "p": [
+          "Các game ở trang này đều bắt đầu từ việc tìm hình giống nhau, nhưng luật để hình biến mất thì khác hẳn."
+        ],
+        "table": {
+          "head": [
+            "Kiểu chơi",
+            "Hình biến mất khi nào",
+            "Game"
+          ],
+          "rows": [
+            [
+              "Nối hình",
+              "Hai hình giống nhau nối được bằng đường rẽ tối đa hai lần qua ô trống",
+              "Nối Thú Phép Thuật, Chợ Đêm Nối Món"
+            ],
+            [
+              "Mạt chược ghép cặp",
+              "Hai quân giống nhau đều không bị đè và còn hở cạnh trái hoặc phải",
+              "Mahjong Garden, Temple Tiles"
+            ],
+            [
+              "Ghép 3 vào khay",
+              "Trong khay 7 chỗ có đủ ba ô giống nhau",
+              "Tile Trio"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Luật nối thú: đường nối rẽ tối đa hai lần",
+        "steps": [
+          "Chạm vào hai con thú giống nhau.",
+          "Tưởng tượng một đường đi từ con này sang con kia, chỉ qua ô trống và chỉ đi ngang hoặc dọc.",
+          "Nếu đường đó thẳng, rẽ một lần hoặc rẽ hai lần thì cả hai con biến mất. Rẽ ba lần là không được.",
+          "Đường nối được phép vòng ra ngoài mép bàn, nên hai con cùng nằm ở một mép luôn nối được với nhau."
+        ]
+      },
+      {
+        "h": "Mẹo qua màn khi sắp hết giờ",
+        "list": [
+          "Ăn các cặp nằm cạnh nhau và các cặp ở mép ngoài trước, vì không cần tìm đường.",
+          "Sau đó mở dần vào giữa. Mỗi ô trống mới lại thành đường đi cho cặp khác.",
+          "Trong game nối thú, từ màn 2 các ô còn lại dồn về một phía sau mỗi lần nối. Hãy nhìn hướng dồn trước khi chọn cặp.",
+          "Ở Chợ Đêm Nối Món, ưu tiên món khách đang gọi để được cộng giờ.",
+          "Quét mắt tìm một loại hình duy nhất trên cả bàn, xong mới đổi sang loại khác. Cách này nhanh hơn nhìn lung tung."
+        ]
+      },
+      {
+        "h": "Mẹo xếp bài mạt chược một người",
+        "list": [
+          "Gỡ những quân nằm ở tầng trên cùng và ở hai đầu hàng dài trước, vì chúng đang khóa nhiều quân khác.",
+          "Nếu thấy ba quân giống nhau cùng chọn được, đừng ghép vội. Hãy chọn cặp nào mở ra nhiều quân mới hơn.",
+          "Ván nào trong hai game mạt chược cũng được tạo để dọn sạch được. Khi bí, hoàn tác vài bước thường tốt hơn xáo quân."
+        ]
+      },
+      {
+        "h": "Nên bắt đầu từ game nào?",
+        "p": [
+          "Muốn hồi hộp vì có đồng hồ thì chọn nối thú hoặc nối món. Muốn thư giãn, không bị thúc giờ thì chọn mạt chược ghép cặp. Tile Trio nằm ở giữa: không tính giờ nhưng khay chỉ có bảy chỗ, đầy khay mà chưa có bộ ba là thua."
+        ]
+      }
+    ],
+    "related": [
+      "pair-link",
+      "night-market-link",
+      "mahjong-garden",
+      "temple-tiles",
+      "tile-trio"
+    ]
+  },
+  "kids": {
+    "anchor": "Game cho bé",
+    "sections": [
+      {
+        "h": "Chọn game theo điều bé đang học",
+        "p": [
+          "Thay vì chọn theo tuổi, ba mẹ có thể chọn theo việc bé đang tập làm. Mỗi game dưới đây tập trung vào một kỹ năng."
+        ],
+        "table": {
+          "head": [
+            "Bé đang tập",
+            "Game",
+            "Bé làm gì trong game"
+          ],
+          "rows": [
+            [
+              "Đếm, so sánh, cộng trừ",
+              "Đếm Quả Cùng Thỏ",
+              "Đếm quả từ 5 đến 20, xem bên nào nhiều hơn"
+            ],
+            [
+              "Viết chữ và số",
+              "Bé Tập Viết",
+              "Tô 29 chữ cái in hoa và số 0 đến 9 theo mũi tên"
+            ],
+            [
+              "Ghép vần, phân biệt dấu",
+              "Đoàn Tàu Ghép Chữ",
+              "Nhìn tranh, đưa đúng chữ và dấu lên toa tàu"
+            ],
+            [
+              "Xem đồng hồ",
+              "Bé Học Xem Đồng Hồ",
+              "Đọc giờ và vặn kim"
+            ],
+            [
+              "Tính nhẩm, bảng nhân",
+              "Tên Lửa Tính Nhẩm",
+              "Trả lời mười câu để tên lửa tới một hành tinh"
+            ],
+            [
+              "Dùng tiền",
+              "Bé Đi Chợ",
+              "Xếp đồng xu cho đủ giá, trả lại tiền thừa"
+            ],
+            [
+              "Phân loại rác",
+              "Bé Phân Loại Rác",
+              "Bỏ từng món vào đúng thùng"
+            ],
+            [
+              "Suy nghĩ theo thứ tự",
+              "Robot Nhặt Sao",
+              "Xếp thẻ lệnh mũi tên cho robot đi"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Game vui khi bé đã học xong",
+        "list": [
+          "Tìm 5 điểm khác nhau: so hai bức tranh, tập quan sát kỹ. Chạm sai ba lần thì chơi lại màn.",
+          "Đập chuột chũi: 60 giây tập phản xạ, nhớ đừng đập gà con.",
+          "Phối đồ thời trang: chọn tóc, áo, giày theo chủ đề hoặc phối tự do không chấm điểm.",
+          "Chạm nổ bánh mochi: không tính giờ, chỉ giới hạn số lượt."
+        ]
+      },
+      {
+        "h": "Bé chưa biết đọc có chơi được không?",
+        "p": [
+          "Nhiều game chơi được, nhất là Robot Nhặt Sao, vì bé chỉ xếp các thẻ hình mũi tên. Đếm Quả Cùng Thỏ đọc câu hỏi thành tiếng nếu máy của bạn có giọng đọc tiếng Việt. Dù vậy, lần đầu ba mẹ nên ngồi cùng để giải thích cách chơi."
+        ]
+      },
+      {
+        "h": "Gợi ý khi cho bé chơi",
+        "list": [
+          "Thỏa thuận số bài trước khi bắt đầu, ví dụ hai bài đếm rồi nghỉ. Các bài đều ngắn nên dễ dừng đúng lúc.",
+          "Khi bé trả lời sai, hỏi bé nghĩ thế nào trước khi chỉ đáp án.",
+          "Học xong trên màn hình, làm lại bằng đồ thật: đếm quả trong rổ, xem đồng hồ treo tường, trả tiền khi đi chợ.",
+          "Bé dùng máy của ba mẹ thì nên bật chế độ toàn màn hình để không bấm nhầm ra ngoài."
+        ]
+      }
+    ],
+    "related": [
+      "number-picnic",
+      "letter-trace",
+      "letter-wagons",
+      "tower-time",
+      "planet-sums",
+      "market-day",
+      "eco-sort",
+      "robot-stars",
+      "spot-five"
+    ]
+  },
+  "board-games": {
+    "anchor": "Game cờ online",
+    "sections": [
+      {
+        "h": "Trò chơi dân gian và cờ quen thuộc ở Việt Nam",
+        "list": [
+          "Ô ăn quan: rải quân quanh bàn, ăn dân được 1 điểm, ăn quan được 10 điểm.",
+          "Cờ cá ngựa: gieo được 6 để ra quân, đá ngựa đối thủ về chuồng và đưa cả 4 quân về đích.",
+          "Cờ caro: xếp 5 quân thẳng hàng trên bàn 15×15, có luật chặn hai đầu nếu bạn muốn.",
+          "Cờ tướng: chiếu bí tướng đối phương. Bên hết nước đi hợp lệ bị xử thua."
+        ]
+      },
+      {
+        "h": "So sánh nhanh các game cờ",
+        "table": {
+          "head": [
+            "Game",
+            "May mắn hay tính toán",
+            "Chơi 2 người một máy"
+          ],
+          "rows": [
+            [
+              "Ô ăn quan",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Cờ caro",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Cờ tướng",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Cờ vua",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Cờ đam",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Cờ lật",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Thả 4 quân thẳng hàng",
+              "Tính toán",
+              "Có"
+            ],
+            [
+              "Cờ cầu thang",
+              "May mắn",
+              "Có, 2 hoặc 4 người"
+            ],
+            [
+              "Cờ cá ngựa",
+              "Cả hai",
+              "Không, chơi với máy"
+            ],
+            [
+              "Domino",
+              "Cả hai",
+              "Không, chơi với máy"
+            ],
+            [
+              "Bắn tàu",
+              "Cả hai",
+              "Không, chơi với máy"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Người mới nên học cờ nào trước?",
+        "steps": [
+          "Bắt đầu bằng cờ 3×3 hoặc thả 4 quân thẳng hàng để quen việc vừa tấn công vừa chặn.",
+          "Chuyển sang cờ caro. Tập tạo hai đường đe dọa cùng lúc, vì đối thủ chỉ chặn được một đường mỗi lượt.",
+          "Thử cờ đam hoặc cờ lật để tập nhìn trước vài nước.",
+          "Sau đó học cờ tướng hoặc cờ vua. Hãy chọn mức Dễ và dùng nút đi lại khi lỡ tay."
+        ]
+      },
+      {
+        "h": "Mẹo chung khi đấu với máy",
+        "list": [
+          "Trước mỗi nước, tự hỏi đối thủ vừa đi quân đó để làm gì.",
+          "Ở các game ghép hàng, chiếm khu vực giữa bàn sớm vì nơi đó có nhiều đường thắng hơn.",
+          "Thắng ba ván liền ở một mức thì tăng độ khó. Thua ba ván liền thì giảm xuống một mức.",
+          "Thua xong đừng chơi lại ngay. Hãy nhớ lại nước đi làm thế trận xấu đi rồi mới bắt đầu ván mới."
+        ]
+      }
+    ],
+    "related": [
+      "o-an-quan",
+      "caro-five",
+      "ludo-quest",
+      "co-tuong",
+      "chess-duel",
+      "checkers-duel",
+      "flip-reversi",
+      "domino-duel",
+      "fleet-strike",
+      "vine-ladders"
+    ]
+  }
+}

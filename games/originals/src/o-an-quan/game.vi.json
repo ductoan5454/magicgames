@@ -1,0 +1,26 @@
+{
+  "title": "Ô Ăn Quan",
+  "shortDescription": "Trò chơi dân gian Việt Nam: rải quân quanh bàn, ăn quân của đối thủ và bắt quan để giành chiến thắng.",
+  "description": "Ô ăn quan là trò chơi dân gian lâu đời của Việt Nam, rèn khả năng tính toán và tính trước nước đi. Bàn chơi có 10 ô dân, mỗi ô 5 quân, và 2 ô quan hình bán nguyệt ở hai đầu, mỗi ô có một viên quan tính 10 điểm. Đến lượt, bạn chọn một ô dân bên mình và một hướng, bốc hết quân rồi rải lần lượt mỗi ô một quân. Nếu ô kế tiếp còn quân thì bốc lên rải tiếp; nếu ô kế tiếp trống và ô sau đó có quân thì được ăn hết số quân đó, và cứ cách một ô trống lại một ô có quân thì được ăn tiếp. Không được bốc quân ở ô quan, chỉ có thể ăn. Khi năm ô dân bên mình hết quân, bạn phải lấy 5 quân đã ăn rải lại mỗi ô một quân. Khi cả hai ô quan đều hết quân (hết quan, tàn dân) thì ván kết thúc, ai nhiều điểm hơn là thắng. Chơi với máy ở ba mức độ hoặc hai người trên cùng một màn hình.",
+  "howToPlay": [
+    "Chạm vào một ô dân bên mình (hàng dưới), rồi chọn hướng trái hoặc phải.",
+    "Rải mỗi ô một quân; nếu ô tiếp theo còn quân thì bốc lên rải tiếp.",
+    "Nếu ô tiếp theo trống thì ăn quân ở ô sau đó, cứ trống một ô lại có quân một ô thì ăn tiếp.",
+    "Hết quan thì hết ván: mỗi quân dân 1 điểm, mỗi quan 10 điểm."
+  ],
+  "controls": {
+    "mouse": "Bấm vào ô, rồi bấm mũi tên",
+    "touch": "Chạm vào ô, rồi chạm mũi tên"
+  },
+  "tips": [
+    "Đếm quân trước khi rải: cố kết thúc ngay trước một ô trống.",
+    "Đừng để một ô trống ngay trước ô quan đầy khi tới lượt đối thủ.",
+    "Giữ quân bên mình để không phải dùng quân đã ăn để rải lại."
+  ],
+  "features": [
+    "Luật chơi truyền thống có quan",
+    "Hoạt cảnh rải quân từng bước",
+    "Chơi với máy ở 3 mức độ",
+    "Hai người chơi trên một thiết bị"
+  ]
+}

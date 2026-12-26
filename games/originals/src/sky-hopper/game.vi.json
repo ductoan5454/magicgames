@@ -1,0 +1,18 @@
+{
+  "title": "Sky Hopper – Nhảy lên trời",
+  "shortDescription": "Nảy ngày càng cao lên bầu trời: lái chú mầm lò xo từ bậc này sang bậc khác, bật lò xo, né chim và đừng để rơi.",
+  "description": "Sky Hopper là game nhảy vô tận để chơi nhanh. Chú mầm nhỏ tự nảy; bạn chỉ cần lái sang trái hoặc phải để đáp lên bậc kế tiếp phía trên. Bậc xanh lá là bậc chắc chắn, bậc xanh dương trượt qua lại, bậc nâu vỡ ngay khi chạm vào, còn lò xo đỏ bắn bạn vọt lên tận mây. Bay ra khỏi một bên màn hình thì sẽ xuất hiện ở bên kia. Lên cao hơn sẽ có những chú chim tím tuần tra: nhảy lên đầu chúng từ phía trên để bật lên, nhưng tông vào chim khi đang bay lên là thua. Càng lên cao bầu trời càng chuyển sang hoàng hôn rồi đêm. Trượt bậc và rơi khỏi đáy màn hình là kết thúc lượt. Bạn leo được bao nhiêu mét?",
+  "howToPlay": [
+    "Giữ nửa trái hoặc nửa phải màn hình, hoặc dùng phím mũi tên / A và D, để lái.",
+    "Chú mầm tự nảy lên mỗi khi đáp xuống bậc.",
+    "Bậc nâu sẽ vỡ, bậc xanh dương di chuyển, lò xo đỏ bắn bạn lên cao.",
+    "Đáp lên chim từ phía trên để bật lên. Đừng tông vào chim khi đang bay lên, và đừng để rơi."
+  ],
+  "controls": { "touch": "Giữ bên trái hoặc bên phải", "keyboard": "Phím mũi tên hoặc A / D" },
+  "tips": [
+    "Tận dụng việc đi xuyên mép màn hình: nhiều khi đó là đường ngắn nhất tới bậc tiếp theo.",
+    "Đừng tin bậc nâu; hãy tìm bậc chắc chắn ở gần đó.",
+    "Bắt đầu lái sớm khi còn đang bay lên."
+  ],
+  "features": ["Nhảy vô tận theo chiều dọc, điều khiển một ngón", "Bậc di chuyển, bậc vỡ và lò xo", "Chim để né hoặc giẫm lên", "Bầu trời đổi từ ngày sang đêm khi leo cao"]
+}

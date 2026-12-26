@@ -1,0 +1,31 @@
+{
+  "slug": "tile-trio",
+  "title": "Tile Trio",
+  "version": "1.0.0",
+  "shortDescription": "Tap uncovered tiles into a seven-slot tray: three of a kind vanish, but fill the tray and you lose.",
+  "description": "Tile Trio is a layered tile-matching puzzle that is easy to start and hard to put down. Tiles with fruit, flowers and little animals are piled in layers. Tap any tile that nothing is covering and it drops into your tray at the bottom. Get three of the same kind in the tray and they vanish. The tray only has seven slots, so every pick matters: grab tiles that finish a set, uncover what is hiding underneath, and avoid filling the tray with odd ones. Levels add more tiles, more kinds and taller piles. Every level is dealt so that it can be won, and you have three undos and a hint whenever you are stuck.",
+  "howToPlay": [
+    "Tap a tile that is not covered by another tile to move it to the tray.",
+    "Three matching tiles in the tray disappear.",
+    "Clear every tile to win; if the tray fills up with seven tiles, you lose.",
+    "Use Undo (3 per level) to put the last tile back, or Hint for a suggestion."
+  ],
+  "controls": { "touch": "Tap a tile", "mouse": "Click a tile" },
+  "tips": [
+    "Before tapping, check how many of that kind you can reach.",
+    "Uncover tall piles early: they hide the tiles you will need.",
+    "Keep at least three free slots whenever you can."
+  ],
+  "features": ["Every level can be won", "Seven-slot tray strategy", "Undo and hints", "Saved progress"],
+  "categories": ["puzzle", "casual", "mahjong"],
+  "tags": ["triple match", "tiles", "match 3", "layers", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#10B981",
+  "motif": "tiletrio",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

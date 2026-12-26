@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, drawButton, hit, type Scene, type Button } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, drawButton, hit, type Scene, type Button } from '@magic-games/game-engine';
 import { chord, createBoard, DIFFICULTIES, flagsLeft, reveal, toggleFlag, type SweeperState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"mines": "Mines {n}", "cleared": "Cleared in {n}s!", "tapAgain": "Tap to play again", "trap": "A mana trap!", "retry": "Tap to try again", "help": "Tap to reveal · long-press / right-click / F to flag", "flagMode": "Flag mode"},
+  vi: {"mines": "Mìn {n}", "cleared": "Dọn sạch trong {n} giây!", "tapAgain": "Chạm để chơi lại", "trap": "Dính bẫy mana!", "retry": "Chạm để thử lại", "help": "Chạm để mở · nhấn giữ / chuột phải / F để cắm cờ", "flagMode": "Chế độ cờ"},
+});
+
 
 const W = 640, H = 720, TOP = 120, PAD = 16;
 const NUM_COLORS = ['', '#38BDF8', '#4ADE80', '#F87171', '#A78BFA', '#FB923C', '#2DD4BF', '#F472B6', '#E2E8F0'];
@@ -7,12 +14,13 @@ const NUM_COLORS = ['', '#38BDF8', '#4ADE80', '#F87171', '#A78BFA', '#FB923C', '
 new Game({
   id: 'mana-sweeper', title: 'Mana Sweeper', width: W, height: H,
   capabilities: { gamepad: false },
+  longPress: true,
   createScene(game): Scene {
     let diff = game.getData<number>('difficulty') ?? 0;
     let s: SweeperState = createBoard(DIFFICULTIES[diff]!, Date.now() & 0xffffffff);
     let time = 0, started = false, flagMode = false, cursor = 0;
     const btns: Array<Button & { d: number }> = DIFFICULTIES.map((d, i) => ({ d: i, x: PAD + i * 160, y: 64, w: 150, h: 38, label: d.label }));
-    const flagBtn: Button = { x: W - PAD - 130, y: 64, w: 130, h: 38, label: 'Flag mode' };
+    const flagBtn: Button = { x: W - PAD - 130, y: 64, w: 130, h: 38, label: tr('flagMode') };
     const geom = () => { const cell = Math.min((W - PAD * 2) / s.cols, (H - TOP - PAD) / s.rows); return { cell, x0: (W - cell * s.cols) / 2, y0: TOP }; };
     const reset = (d: number) => { diff = d; game.setData('difficulty', d); s = createBoard(DIFFICULTIES[d]!, Date.now() & 0xffffffff); time = 0; started = false; cursor = 0; };
     const finish = () => {
@@ -57,8 +65,8 @@ new Game({
       onKey(code) { if (code === 'KeyF') act(cursor, true); },
       update(dt) { if (started && s.status === 'playing') time += dt; },
       render(ctx) {
-        text(ctx, `Mines ${flagsLeft(s)}`, PAD, 30, 20, palette.text, 'left');
-        text(ctx, `Time ${Math.floor(time)}s`, W - PAD, 30, 20, palette.muted, 'right');
+        text(ctx, tr('mines', { n: flagsLeft(s) }), PAD, 30, 20, palette.text, 'left');
+        text(ctx, tr('time', { t: `${Math.floor(time)}s` }), W - PAD, 30, 20, palette.muted, 'right');
         btns.forEach((b) => drawButton(ctx, b, b.d === diff ? palette.primary : palette.panel2));
         drawButton(ctx, flagBtn, flagMode ? palette.warn : palette.panel2);
         const { cell, x0, y0 } = geom();
@@ -75,9 +83,9 @@ new Game({
           } else if (t.open && t.adj) text(ctx, String(t.adj), x + cell / 2, y + cell / 2 + 1, cell * 0.5, NUM_COLORS[t.adj], 'center', 800);
           if (i === cursor && s.status === 'playing') { ctx.strokeStyle = palette.warn; ctx.lineWidth = 2; roundRect(ctx, x + 1, y + 1, cell - 2, cell - 2, 5); ctx.stroke(); }
         });
-        if (s.status === 'won') overlay(ctx, W, H, `Cleared in ${Math.floor(time)}s!`, 'Tap to play again');
-        if (s.status === 'lost') overlay(ctx, W, H, 'A mana trap!', 'Tap to try again');
-        if (!started) text(ctx, 'Tap to reveal · long-press / right-click / F to flag', W / 2, H - 14, 14, palette.muted);
+        if (s.status === 'won') overlay(ctx, W, H, tr('cleared', { n: Math.floor(time) }), tr('tapAgain'));
+        if (s.status === 'lost') overlay(ctx, W, H, tr('trap'), tr('retry'));
+        if (!started) text(ctx, tr('help'), W / 2, H - 14, 14, palette.muted);
       },
     };
   },

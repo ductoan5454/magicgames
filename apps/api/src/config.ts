@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+/** Optional secret: an empty value (e.g. `KEY=` in .env passed through docker compose) counts as not set. */
+const optional = z.preprocess((v) => (v === '' ? undefined : v), z.string().min(1).optional());
 const csv = z.string().transform((s) => s.split(',').map((x) => x.trim()).filter(Boolean));
 
 const EnvSchema = z.object({
@@ -30,6 +32,17 @@ const EnvSchema = z.object({
   IMPORT_MAX_ZIP_MB: z.coerce.number().int().min(1).max(500).default(50),
   IMPORT_MAX_UNPACKED_MB: z.coerce.number().int().min(1).max(2000).default(200),
   IMPORT_MAX_FILES: z.coerce.number().int().min(10).max(20_000).default(3000),
+  /** Public URL of the website (scheme + host), used to build OAuth redirect URIs. Defaults to the first WEB_ORIGINS entry. */
+  PUBLIC_SITE_URL: z.preprocess((v) => (v === '' ? undefined : v), z.string().url().optional()),
+  /** Social sign-in: a provider is offered only when both of its values are set. */
+  GOOGLE_CLIENT_ID: optional,
+  GOOGLE_CLIENT_SECRET: optional,
+  FACEBOOK_APP_ID: optional,
+  FACEBOOK_APP_SECRET: optional,
+  X_CLIENT_ID: optional,
+  X_CLIENT_SECRET: optional,
+  ZALO_APP_ID: optional,
+  ZALO_APP_SECRET: optional,
   REQUIRE_STAFF_MFA: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
 });
 

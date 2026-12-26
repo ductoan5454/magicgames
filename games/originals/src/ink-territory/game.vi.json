@@ -1,0 +1,18 @@
+{
+  "title": "Ink Territory – Chiếm đất",
+  "shortDescription": "Tô màu bản đồ bằng mực của bạn: rời đất nhà, vẽ một vòng rồi quay về để chiếm. Cắt đường mực đối thủ, giữ đường của mình và chiếm nửa bản đồ.",
+  "description": "Ink Territory là game chiếm đất nhịp nhanh theo phong cách các game đấu trường .io nổi tiếng, chơi ngoại tuyến với sáu đối thủ giọt mực. Bạn bắt đầu với một ô đất vuông nhỏ. Bước ra ngoài là bạn để lại một vệt mực phía sau; quay về đất nhà thì toàn bộ phần bên trong vòng vẽ trở thành của bạn. Nhưng khi ở ngoài, vệt mực là điểm yếu: đối thủ nào chạm vào là bạn bị loại, và tự cắt qua vệt mực của mình cũng bị loại. Đối thủ cũng chịu luật đó, nên hãy cắt ngang vệt mực của chúng để hạ gục và giành lại đất. Vòng lớn chiếm nhiều đất nhưng mất thời gian; vòng nhỏ an toàn cộng dồn cũng rất đáng kể. Chiếm được một nửa bản đồ là thắng. Vuốt trên điện thoại hoặc dùng phím mũi tên, WASD trên máy tính.",
+  "howToPlay": [
+    "Vuốt hoặc dùng phím mũi tên / WASD để rẽ. Nhân vật luôn tiến về phía trước.",
+    "Rời đất nhà để vẽ vệt mực, rồi quay về để tô kín vòng bằng màu của bạn.",
+    "Chạm vào vệt mực đối thủ là hạ gục họ. Nếu ai chạm vệt mực của bạn, hoặc bạn tự cắt qua nó, bạn bị loại.",
+    "Chiếm 50% bản đồ để thắng."
+  ],
+  "controls": { "touch": "Vuốt để rẽ", "keyboard": "Phím mũi tên hoặc WASD" },
+  "tips": [
+    "Vẽ những vòng dài và hẹp dọc mép đất nhà: đóng nhanh và khó bị cắt.",
+    "Xem bản đồ nhỏ ở góc để tìm vùng trống.",
+    "Đối thủ sẽ chạy về nhà khi bạn đến gần vệt mực của chúng. Hãy đuổi để ép chúng lùi lại."
+  ],
+  "features": ["Lối chơi chiếm đất kiểu .io, chơi ngoại tuyến", "Sáu đối thủ giọt mực với chiến thuật riêng", "Bảng xếp hạng trực tiếp và bản đồ nhỏ", "Ván chơi nhanh, mục tiêu rõ ràng"]
+}

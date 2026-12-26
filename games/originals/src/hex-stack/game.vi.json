@@ -1,0 +1,18 @@
+{
+  "title": "Hex Stack – Xếp chồng lục giác",
+  "shortDescription": "Đặt các chồng ô lục giác nhiều màu lên tổ ong; màu giống nhau đổ dồn vào nhau và đủ mười ô cùng màu sẽ biến mất.",
+  "description": "Hex Stack là game xếp màu cực đã tay trên bàn cờ tổ ong. Mỗi lượt bạn nhận ba chồng ô lục giác với các dải màu. Đặt một chồng vào ô trống và xem các ô di chuyển: khi các chồng cạnh nhau có cùng màu trên cùng, những ô đó sẽ đổ dồn về một chồng. Gom đủ mười ô cùng màu trên đỉnh một chồng là chúng nổ tung lấy điểm, thường để lộ màu mới bên dưới và tiếp tục đổ dồn thành chuỗi liên hoàn. Xóa càng nhiều ô càng mở thêm màu, tối đa bảy màu, nên bàn cờ đông dần. Hãy tính chỗ đặt từng chồng, tạo liên hoàn và giữ ô trống: khi bàn cờ đầy là hết lượt chơi.",
+  "howToPlay": [
+    "Chạm vào một trong ba chồng ở dưới để chọn.",
+    "Chạm vào ô trống để đặt chồng đó.",
+    "Các chồng cạnh nhau có cùng màu trên cùng sẽ đổ dồn vào nhau; đủ 10 ô cùng màu trên đỉnh sẽ biến mất.",
+    "Trò chơi kết thúc khi mọi ô đều đã có chồng."
+  ],
+  "controls": { "touch": "Chạm vào chồng, rồi chạm vào ô", "mouse": "Bấm vào chồng, rồi bấm vào ô" },
+  "tips": [
+    "Gom mỗi màu vào một góc riêng của bàn.",
+    "Đặt chồng nhiều màu ở chỗ màu trên cùng khớp với ô bên cạnh.",
+    "Chuỗi liên hoàn được nhiều điểm: lần xóa để lộ màu khớp sẽ được tính tiếp."
+  ],
+  "features": ["Bàn cờ tổ ong 37 ô", "Ô đổ dồn và phản ứng dây chuyền", "Mở khóa tới bảy màu", "Thư giãn, không giới hạn thời gian"]
+}

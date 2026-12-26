@@ -1,0 +1,40 @@
+{
+  "slug": "trickster-tower",
+  "title": "Trickster Tower",
+  "version": "1.0.0",
+  "shortDescription": "A mischievous platformer where every room lies to you: fake floors, shy doors, falling crushers and doors that bite.",
+  "description": "Trickster Tower is a short, cheeky platform game in twelve rooms. Each room looks easy: walk to the door and you are done. But the tower is full of tricks. Floors crumble the moment you trust them, the exit runs away when you come close, crushers drop from the ceiling, icicles wait for you to pass, spikes pop out of nowhere and one door is not a door at all. You will fall, a lot, and that is the fun: every death teaches you the trick, and the next try is instant. Read the signs (they are not always honest), bait the traps, and find the way up. Your progress is saved after every room, and your final score rewards clearing the tower with few deaths. Works with keyboard, touch buttons and a gamepad.",
+  "howToPlay": [
+    "Move with the arrow keys or A and D; jump with Space, Up or W. On a phone use the on-screen buttons.",
+    "Reach the door in each room to climb to the next one.",
+    "Things are not what they seem: when something kills you, remember how and try another way.",
+    "Press R to restart a room if you get stuck."
+  ],
+  "controls": {
+    "touch": "Left and right buttons to move, the jump button to jump",
+    "mouse": "Click to jump (use the keyboard to move)",
+    "keyboard": "Arrow keys or A/D to move, Space/Up/W to jump, R to restart the room"
+  },
+  "tips": [
+    "Walk in slowly and step back to make crushers and icicles fall before you pass.",
+    "If a floor looks suspicious, jump over it.",
+    "Hold jump longer for a higher jump, tap it for a short hop."
+  ],
+  "features": [
+    "Twelve hand-made trick rooms, all tested to be beatable",
+    "Instant retries and saved progress",
+    "Death counter and a score for the whole climb",
+    "Keyboard, touch and gamepad controls"
+  ],
+  "categories": ["platformer", "arcade", "casual"],
+  "tags": ["troll", "trap", "platform", "funny", "hard"],
+  "orientation": "landscape",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22D3EE",
+  "motif": "trickster",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

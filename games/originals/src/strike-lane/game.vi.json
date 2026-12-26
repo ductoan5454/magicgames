@@ -1,0 +1,18 @@
+{
+  "title": "Strike Lane – Bowling",
+  "shortDescription": "Bowling 10 ki điều khiển bằng vuốt: căn bóng, vuốt để lăn, vuốt cong để bóng xoáy vào khe và săn strike trong một ván 10 frame.",
+  "description": "Strike Lane là game bowling 10 ki chơi nhanh và đã tay. Kéo ngang trên đường chạy đà để căn vị trí bóng, rồi vuốt lên để ném: vuốt nhanh thì bóng lăn mạnh hơn, vuốt hơi chéo sẽ đổi góc lăn, còn vuốt cong sẽ tạo độ xoáy để bóng bẻ cong ở cuối đường lăn như các tay ném thật. Các ki đổ theo vật lý thật, bật vào thành bên và đánh đổ lẫn nhau, nên một cú vào đúng khe có thể thành strike dù bóng không chạm hết các ki. Chơi trọn một ván 10 frame với luật tính điểm chuẩn, có spare, strike và các lượt thưởng ở frame thứ mười. Săn double, turkey và ván hoàn hảo 300 điểm, rồi cố phá kỷ lục của bạn.",
+  "howToPlay": [
+    "Chạm vào đường chạy đà và kéo sang trái phải để căn bóng.",
+    "Vuốt lên để ném. Vuốt càng nhanh bóng lăn càng mạnh.",
+    "Vuốt cong để bóng xoáy vào khe giữa các ki phía trước.",
+    "Mười frame tính điểm theo luật chuẩn. Strike và spare được cộng điểm thưởng."
+  ],
+  "controls": { "touch": "Kéo để căn, vuốt lên để ném", "keyboard": "Phím mũi tên để căn, Space để ném" },
+  "tips": [
+    "Ngắm lệch tâm một chút, vào giữa ki đầu và ki kế bên, để dễ strike hơn.",
+    "Xoáy vừa phải làm ki văng mạnh; xoáy quá nhiều dễ bị tách ki.",
+    "Dùng các mũi tên trên đường lăn làm điểm ngắm, đừng nhìn ki."
+  ],
+  "features": ["Ném bowling bằng vuốt, có xoáy", "Vật lý ki đổ và bật thành", "Tính điểm đủ 10 frame, có lượt thưởng frame cuối", "Lưu điểm cao nhất"]
+}

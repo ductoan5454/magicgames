@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import type { GameCard, Paged } from '@/lib/types';
 import { GameGrid } from './game-card';
 import type { MessageKey } from '@/lib/i18n';

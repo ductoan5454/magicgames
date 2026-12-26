@@ -1,0 +1,31 @@
+{
+  "slug": "four-drop",
+  "title": "Four Drop Four in a Row",
+  "version": "1.0.0",
+  "shortDescription": "Classic four-in-a-row: drop orange and teal discs into the wooden frame and line up four before your opponent. Play the computer or a friend.",
+  "description": "Four Drop is the timeless four-in-a-row strategy game. Take turns dropping discs into a seven-column grid; each disc falls to the lowest free space. Line up four of your colour horizontally, vertically or diagonally to win, and block your opponent before they do the same. Play against the computer on easy, medium or hard (the hard one looks six moves ahead), or pass the phone and challenge a friend in two-player mode. Quick games, simple rules and surprisingly deep tactics.",
+  "howToPlay": [
+    "Tap a column (or use the arrow keys and Down) to drop your disc.",
+    "Discs fall to the lowest empty space in that column.",
+    "Line up four of your discs in a row, column or diagonal to win.",
+    "If the grid fills up with no line of four, the game is a draw."
+  ],
+  "controls": { "touch": "Tap a column", "mouse": "Click a column", "keyboard": "Left / Right to choose, Down or Space to drop" },
+  "tips": [
+    "The middle column is the strongest: start there.",
+    "Make two threats at once so your opponent can only block one.",
+    "Look at what your disc lets the opponent do in the space above it."
+  ],
+  "features": ["Three computer levels", "Two-player mode on one device", "Smooth drop animation", "Winning line highlight"],
+  "categories": ["board-games", "two-player", "strategy"],
+  "tags": ["four in a row", "discs", "strategy", "classic", "2 player"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#C2772F",
+  "motif": "fourdrop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

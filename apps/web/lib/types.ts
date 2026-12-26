@@ -4,7 +4,7 @@ export interface GameCard {
   rating: { average: number; count: number } | null; lastPlayedAt?: string;
 }
 export interface GameDetail extends GameCard {
-  id: string; description: string; howToPlay: string[]; controls: Record<string, string>; tips: string[]; features: string[];
+  id: string; contentLocale?: string; locales?: string[]; description: string; howToPlay: string[]; controls: Record<string, string>; tips: string[]; features: string[];
   engine: string; ageRating: string; orientation: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; status: string; version: string | null;
   playUrl: string | null; gameOrigin: string; developer: { slug: string; name: string } | null; copyrightOwner: string | null;
   attribution: string | null;

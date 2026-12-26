@@ -61,6 +61,16 @@ services:
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN in .env}
       MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?set MFA_ENCRYPTION_KEY in .env}
       REQUIRE_STAFF_MFA: ${REQUIRE_STAFF_MFA:-true}
+      # Sign-in with Google / Facebook / X / Zalo: each provider appears only when both of its values are set.
+      PUBLIC_SITE_URL: ${SITE_URL:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+      X_CLIENT_ID: ${X_CLIENT_ID:-}
+      X_CLIENT_SECRET: ${X_CLIENT_SECRET:-}
+      ZALO_APP_ID: ${ZALO_APP_ID:-}
+      ZALO_APP_SECRET: ${ZALO_APP_SECRET:-}
       IMPORT_MAX_ZIP_MB: ${IMPORT_MAX_ZIP_MB:-50}
       IMPORT_MAX_UNPACKED_MB: ${IMPORT_MAX_UNPACKED_MB:-200}
       TRUST_PROXY: "true"
@@ -81,7 +91,12 @@ services:
       API_INTERNAL_URL: http://api:4000
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN}
       GAME_HOST_URL: ${GAME_HOST_URL:-http://localhost:4100}
+      # Share images read game thumbnails directly from the game-host container.
+      GAME_HOST_INTERNAL_URL: http://game-host:4100
+      ONLINE_RPG_URL: ${ONLINE_RPG_URL:-}
       ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
+      GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+      BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}
       # Server processes in this container (Node cluster); keep WEB_WORKERS <= WEB_CPUS.

@@ -1,0 +1,18 @@
+{
+  "title": "Slice Stack – Xếp tháp khối",
+  "shortDescription": "Game xếp tháp một chạm: thả khối đang trượt lên đỉnh tháp, phần thừa ra ngoài bị cắt mất, nên hãy thả thật khớp để xây cao hơn.",
+  "description": "Slice Stack là game xây tháp một chạm nhẹ nhàng mà khó. Một khối trượt qua lại phía trên tháp; chạm để thả xuống. Phần nào chìa ra ngoài mép sẽ bị cắt và rơi xuống, nên khối tiếp theo nhỏ đi. Thả thật khớp thì khối giữ nguyên kích thước, và ba lần hoàn hảo liên tiếp sẽ giúp khối to lại một chút. Tháp càng cao khối trượt càng nhanh, màu sắc cũng đổi dần theo từng tầng. Thả trượt hẳn khỏi tháp là kết thúc lượt. Bạn xây được bao nhiêu tầng?",
+  "howToPlay": [
+    "Chạm (hoặc nhấn Space) để thả khối đang trượt xuống tháp.",
+    "Phần chìa ra ngoài bị cắt mất, khối tiếp theo sẽ nhỏ hơn.",
+    "Thả hoàn hảo giữ nguyên kích thước; ba lần liên tiếp khối to lại.",
+    "Thả trượt hẳn khỏi tháp là thua."
+  ],
+  "controls": { "touch": "Chạm để thả", "keyboard": "Space hoặc Enter" },
+  "tips": [
+    "Nhìn vào mép khối chứ đừng nhìn giữa khối.",
+    "Khối đổi hướng trượt luân phiên, hãy chuẩn bị trước.",
+    "Nối chuỗi thả hoàn hảo để tháp to lại."
+  ],
+  "features": ["Điều khiển một chạm", "Tháp 3D góc nghiêng", "Chuỗi hoàn hảo giúp khối to lại", "Xây vô tận, ngày càng nhanh"]
+}

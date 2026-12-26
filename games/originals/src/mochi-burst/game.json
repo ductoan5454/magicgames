@@ -1,0 +1,54 @@
+{
+  "slug": "mochi-burst",
+  "title": "Mochi Burst Tap and Pop",
+  "version": "1.0.0",
+  "shortDescription": "Tap groups of squishy mochi to pop them, cook up rolling pins, steam pots and paper fans, and clear 60 cheerful kitchen levels.",
+  "description": "Mochi Burst is a quick tap-and-pop puzzle in a busy little kitchen. Tap any two or more touching mochi of the same kind and they burst, letting the ones above tumble down. Bigger groups leave a kitchen helper behind: five mochi make a rolling pin that flattens a whole row or column, seven make a steam pot that clears everything around it, and nine or more unfold a paper fan that blows away the most common mochi on the board. Tap two helpers that touch and they join forces. Each of the 60 levels asks for something different, such as collecting certain mochi, opening bamboo baskets or unwrapping mochi from their leaves, and gives you a set number of moves. There is no timer, so look for the big groups before you tap.",
+  "howToPlay": [
+    "Tap a group of two or more touching mochi of the same kind.",
+    "Pop 5 for a rolling pin, 7 for a steam pot, 9 or more for a paper fan.",
+    "Tap a helper to use it. Two touching helpers combine.",
+    "Pop next to baskets to open them, and pop wrapped mochi twice.",
+    "Reach every goal before your moves run out."
+  ],
+  "controls": {
+    "touch": "Tap a group",
+    "mouse": "Click a group"
+  },
+  "tips": [
+    "Pop small groups first to bring one colour together.",
+    "Make helpers near baskets, then set them off.",
+    "A pin next to a pot clears three rows and three columns."
+  ],
+  "features": [
+    "60 levels with a map and stars",
+    "Three helpers and strong combinations",
+    "Bamboo baskets and leaf wraps",
+    "One-tap controls for all ages",
+    "No timer, no lives, no payments"
+  ],
+  "categories": [
+    "puzzle",
+    "match-3",
+    "casual",
+    "brain-games",
+    "kids"
+  ],
+  "tags": [
+    "tap",
+    "pop",
+    "mochi",
+    "blast",
+    "levels",
+    "cute"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F2607C",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

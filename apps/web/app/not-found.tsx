@@ -1,5 +1,10 @@
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { getT } from '@/lib/i18n-server';
+
+export async function generateMetadata() {
+  const { t } = await getT();
+  return { title: t('notFound.title'), robots: { index: false } };
+}
 
 export default async function NotFound() {
   const { t } = await getT();

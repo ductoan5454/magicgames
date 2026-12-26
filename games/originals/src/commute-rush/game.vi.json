@@ -1,0 +1,18 @@
+{
+  "title": "Commute Rush – Đưa khách lên xe",
+  "shortDescription": "Giải tỏa bãi xe kẹt cứng và đưa mọi hành khách về nhà: chạm cho xe chạy ra bến, khách lên đúng xe cùng màu, xe đầy thì xuất bến.",
+  "description": "Commute Rush là game giải đố giao thông đầy màu sắc về giờ cao điểm. Bãi đỗ chật kín ô tô và xe buýt, mỗi xe quay về một hướng, còn trên sân ga là hàng dài hành khách đang chờ. Chạm vào xe thì xe chạy thẳng ra ngoài nếu không bị chắn, rồi đỗ vào một trong bốn bến. Hành khách đầu hàng sẽ lên chiếc xe đầu tiên trong bến có cùng màu áo, xe đủ khách sẽ chạy đi và trả lại chỗ trống. Nếu cả bốn bến đều kín xe mà khách đầu hàng không lên được chiếc nào, sân ga bị tắc và bạn phải chơi lại. Hãy nhìn trước hàng khách, mở đúng xe theo đúng thứ tự và giữ cho các bến luôn thông thoáng. Màn chơi tăng dần từ bãi nhỏ ba màu đến bãi lớn sáu màu với hàng khách xen kẽ, và màn nào cũng được tạo để có lời giải.",
+  "howToPlay": [
+    "Chạm vào xe để cho xe chạy theo hướng mũi tên. Xe chỉ chạy được khi đường thông.",
+    "Xe đỗ vào bến trống phía trên. Hành khách đầu hàng lên xe cùng màu.",
+    "Xe đầy khách sẽ rời đi và trả chỗ bến. Đưa hết khách lên xe để qua màn.",
+    "Nếu cả bốn bến đều kín mà khách tiếp theo không lên được xe nào, bạn thua màn đó."
+  ],
+  "controls": { "touch": "Chạm vào xe", "mouse": "Bấm vào xe" },
+  "tips": [
+    "Xem trước vài hành khách tiếp theo rồi mới chọn xe.",
+    "Cố giữ một bến trống: nó cứu bạn khi hàng khách đổi màu.",
+    "Xe buýt lớn chở sáu khách và có thể chiếm bến khá lâu."
+  ],
+  "features": ["Giải đố lái xe thoát bãi kèm đưa khách", "Màn nào cũng có lời giải", "Ô tô và xe buýt, tối đa sáu màu", "Màn ngắn, hợp chơi trên điện thoại"]
+}

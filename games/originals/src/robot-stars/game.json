@@ -1,0 +1,51 @@
+{
+  "slug": "robot-stars",
+  "title": "Robot Star Path Coding for Kids",
+  "version": "1.0.0",
+  "shortDescription": "Plan the robot’s moves with command cards, press play and watch it reach the stars. First steps in coding for ages 5 and up.",
+  "description": "Robot Star Path teaches the ideas behind programming without a line of text. Line up command cards, press play and see the robot follow them exactly, right or wrong. If it bumps into a tree, change the plan and try again: finding the mistake is part of the fun. Children start with simple arrows, find ways around obstacles, learn to turn the robot from its own point of view, and finally use repeat cards to do more with fewer commands. Puzzles are new every time, and each one is checked to be solvable.",
+  "howToPlay": [
+    "Look where the robot and the stars are.",
+    "Tap command cards to build a plan.",
+    "Press the green play button to run it.",
+    "If the robot misses, tap a card to remove it and fix the plan."
+  ],
+  "controls": {
+    "touch": "Tap cards and play",
+    "mouse": "Click cards and play",
+    "keyboard": "Arrow keys or numbers add cards, Backspace removes, R or Enter runs"
+  },
+  "tips": [
+    "Trace the way with your finger before you choose cards.",
+    "For turns, imagine you are the robot.",
+    "×3 followed by an arrow goes three squares."
+  ],
+  "features": [
+    "Sequences, turns and loops",
+    "New puzzles in every round",
+    "Every puzzle has a checked solution",
+    "No reading needed"
+  ],
+  "categories": [
+    "educational",
+    "puzzle",
+    "brain-games",
+    "kids"
+  ],
+  "tags": [
+    "coding",
+    "robot",
+    "logic",
+    "programming",
+    "kids"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0284C7",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Robot Nhặt Sao – Bé tập lập trình",
+  "shortDescription": "Xếp thẻ lệnh cho robot, bấm chạy và xem robot đi nhặt sao. Bước đầu làm quen lập trình cho bé từ 5 tuổi.",
+  "description": "Robot Nhặt Sao dạy cách nghĩ của lập trình mà không cần gõ dòng chữ nào. Bé xếp các thẻ lệnh, bấm chạy và xem robot làm đúng y như vậy, kể cả khi lệnh sai. Robot đụng cây thì sửa kế hoạch rồi thử lại, tìm ra chỗ sai cũng là một phần của trò chơi. Bé bắt đầu với mũi tên đơn giản, tìm đường vòng qua vật cản, tập rẽ theo hướng nhìn của robot, cuối cùng dùng thẻ lặp để làm được nhiều hơn với ít lệnh hơn. Mỗi lượt là một câu đố mới và câu nào cũng được kiểm tra là giải được.",
+  "howToPlay": [
+    "Nhìn xem robot và ngôi sao ở đâu.",
+    "Chạm các thẻ lệnh để xếp kế hoạch.",
+    "Bấm nút xanh để robot chạy.",
+    "Nếu chưa tới sao, chạm vào thẻ để bỏ ra và sửa lại."
+  ],
+  "controls": {
+    "touch": "Chạm thẻ lệnh và nút chạy",
+    "mouse": "Nhấp thẻ lệnh và nút chạy",
+    "keyboard": "Phím mũi tên hoặc phím số thêm thẻ, Backspace xoá, R hoặc Enter để chạy"
+  },
+  "tips": [
+    "Lấy ngón tay vạch đường đi trước khi chọn thẻ.",
+    "Khi rẽ, hãy tưởng tượng mình là robot.",
+    "Thẻ ×3 đứng trước một mũi tên là đi ba ô."
+  ],
+  "features": [
+    "Thứ tự lệnh, rẽ hướng và vòng lặp",
+    "Câu đố mới mỗi lượt",
+    "Câu nào cũng chắc chắn giải được",
+    "Không cần biết đọc"
+  ]
+}
