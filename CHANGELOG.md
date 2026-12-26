@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Guides for six more games
+- Vietnamese guides for tile linking (`pair-link`), Cờ Tướng, spot the difference, counting, dominoes and sea battle, in the same file and format as the first eight.
 ## Unreleased – Guides for four categories
 - The Vietnamese pages for two-player games, tile linking and mahjong, children's games and board games explain below the game list how the games differ, which to pick and how to win (`apps/web/content/category-guides.vi.json`).
 ## Unreleased – Guides for eight games
