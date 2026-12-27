@@ -4,6 +4,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -126,9 +127,28 @@ describe('translated content', () => {
     const g = r.body.games.find((x: { slug: string }) => x.slug === 'glow-serpent');
     expect(g.locales).toContain('vi');
     expect(g.imageUrl).toMatch(/^https?:\/\/.+\/g\//);
+    expect(Date.parse(g.translated.vi)).toBeGreaterThan(0);
     const listed = (await http.get('/v1/categories')).body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount;
     expect(r.body.categories.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBe(listed);
   });
+});
+
+describe('sitemap dates', () => {
+  const dates = async () => (await http.get('/v1/seo/sitemap').expect(200)).body as { games: { slug: string; lastModified: string; translated: Record<string, string> }[]; categories: unknown[] };
+  it('do not move with plays or a repeated seed, and move with new texts', async () => {
+    const seed = () => execFileSync('node', ['dist/scripts/seed.js'], { cwd: join(__dirname, '..'), env: { ...process.env, DATABASE_URL: DB } });
+    const before = await dates();
+    await db.game.update({ where: { slug: 'glow-serpent' }, data: { playCount: { increment: 1 } } });
+    seed();
+    expect(await dates()).toEqual(before);
+    const { tips } = await db.game.findUniqueOrThrow({ where: { slug: 'glow-serpent' } });
+    await db.game.update({ where: { slug: 'glow-serpent' }, data: { tips: ['An old tip.'], playCount: { decrement: 1 } } });
+    seed();
+    const after = await dates(), of = (d: typeof before, s: string) => d.games.find((g) => g.slug === s)!;
+    expect((await db.game.findUniqueOrThrow({ where: { slug: 'glow-serpent' } })).tips).toEqual(tips);
+    expect(Date.parse(of(after, 'glow-serpent').lastModified)).toBeGreaterThan(Date.parse(of(before, 'glow-serpent').lastModified));
+    expect(of(after, 'spell-breaker')).toEqual(of(before, 'spell-breaker'));
+  }, 60_000);
 });
 
 describe('search', () => {

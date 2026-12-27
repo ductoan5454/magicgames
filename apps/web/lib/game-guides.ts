@@ -15,6 +15,8 @@ export interface GuideSection {
 export interface GameGuide {
   /** Link text used by other pages: the words people search for. */
   anchor: string;
+  /** Day of the last real change (YYYY-MM-DD), for the sitemap. */
+  updated: string;
   sections: GuideSection[];
   /** Slugs of games that suit the same reader. */
   related: string[];

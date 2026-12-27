@@ -5,6 +5,7 @@
  */
 import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client';
 import type { AgeRating, Orientation } from '../generated/prisma/enums';
@@ -27,6 +28,9 @@ interface TranslationJson {
 const repoRoot = resolve(process.env.REPO_ROOT ?? join(__dirname, '../../../..'));
 const srcDir = process.env.GAMES_SOURCE_DIR ?? join(repoRoot, 'games/originals/src');
 const distDir = process.env.GAMES_DIR ?? join(repoRoot, 'games/dist');
+
+/** True when a stored row already holds these values, so a deployment does not touch its dates. */
+const holds = (row: object, data: object) => Object.entries(data).every(([k, v]) => isDeepStrictEqual((row as Record<string, unknown>)[k] ?? null, v ?? null));
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -54,9 +58,9 @@ async function main() {
         orientation: g.orientation.toUpperCase() as Orientation, ageRating: g.ageRating.toUpperCase() as AgeRating,
         accentColor: g.accent, developerId: studio.id,
       };
-      const existing = await db.game.findUnique({ where: { slug: g.slug }, select: { id: true } });
+      const existing = await db.game.findUnique({ where: { slug: g.slug }, include: { translations: true } });
       const game = existing
-        ? await db.game.update({ where: { id: existing.id }, data })
+        ? holds(existing, data) ? existing : await db.game.update({ where: { id: existing.id }, data: { ...data, contentUpdatedAt: new Date() } })
         : await db.game.create({ data: { ...data, slug: g.slug, status: 'PENDING_REVIEW' } });
       await db.license.upsert({
         where: { gameId: game.id }, update: {},
@@ -87,6 +91,8 @@ async function main() {
           title: tr.title ?? null, shortDescription: tr.shortDescription, description: tr.description, howToPlay: tr.howToPlay ?? [],
           controls: tr.controls ?? undefined, tips: tr.tips ?? [], features: tr.features ?? [],
         };
+        const stored = existing?.translations.find((x) => x.locale === locale);
+        if (stored && holds(stored, content)) continue;
         await db.gameTranslation.upsert({ where: { gameId_locale: { gameId: game.id, locale } }, update: content, create: { ...content, gameId: game.id, locale } });
       }
       await db.gameTag.deleteMany({ where: { gameId: game.id } });

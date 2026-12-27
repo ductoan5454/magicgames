@@ -1,5 +1,6 @@
 {
   "o-an-quan": {
+    "updated": "2026-12-26",
     "anchor": "Ô ăn quan online",
     "sections": [
       { "h": "Bàn cờ ô ăn quan gồm những gì?", "p": ["Bàn chơi là một hình chữ nhật chia thành 10 ô vuông, mỗi bên 5 ô, gọi là ô dân. Hai đầu bàn có hai ô hình bán nguyệt gọi là ô quan. Lúc bắt đầu, mỗi ô dân có 5 quân dân, mỗi ô quan có 1 viên quan. Cả bàn có 50 quân dân và 2 quan, tổng cộng 70 điểm."], "list": ["Quân dân: 1 điểm mỗi quân.", "Quan: 10 điểm mỗi viên.", "Mỗi người chỉ được bốc quân ở 5 ô dân bên mình, không được bốc ở ô quan."] },
@@ -11,6 +12,7 @@
     "related": ["ludo-quest", "caro-five", "co-tuong"]
   },
   "caro-five": {
+    "updated": "2026-12-26",
     "anchor": "Cờ caro online",
     "sections": [
       { "h": "Luật cờ caro Việt Nam", "p": ["Hai người lần lượt đánh X và O vào bàn 15×15. Ai có 5 quân liền nhau theo hàng ngang, dọc hoặc chéo trước thì thắng. Người Việt thường chơi thêm luật chặn 2 đầu: đúng 5 quân mà bị đối thủ chặn cả hai đầu thì chưa thắng. Trong game bạn bật hoặc tắt luật này bằng một nút."], "list": ["Đúng 5 quân, còn trống ít nhất một đầu: thắng.", "Đúng 5 quân, bị chặn cả hai đầu: chưa thắng khi bật luật chặn.", "6 quân trở lên liền nhau: vẫn tính thắng.", "Bàn cờ kín mà chưa ai thắng: hoà."] },
@@ -21,6 +23,7 @@
     "related": ["tic-tac-glow", "co-tuong", "o-an-quan"]
   },
   "ludo-quest": {
+    "updated": "2026-12-26",
     "anchor": "Cờ cá ngựa online",
     "sections": [
       { "h": "Luật chơi cờ cá ngựa trong game", "steps": ["Mỗi người có 4 quân ở trong chuồng. Gieo được 6 thì được đưa một quân ra ô xuất phát.", "Quân chạy quanh bàn theo số vừa gieo. Đi hết một vòng thì rẽ vào cột màu của mình.", "Dừng đúng ô có quân đối thủ thì đá quân đó về chuồng, trừ khi nó đang đứng ở ô ngôi sao.", "Muốn về đích phải gieo đúng số bước còn lại. Ai đưa đủ 4 quân về đích trước thì thắng."] },
@@ -32,6 +35,7 @@
     "related": ["vine-ladders", "o-an-quan", "domino-duel"]
   },
   "word-guess": {
+    "updated": "2026-12-26",
     "anchor": "Đoán từ tiếng Việt mỗi ngày",
     "sections": [
       { "h": "Chơi đoán từ tiếng Việt không dấu thế nào?", "p": ["Đáp án là một tiếng có đúng 5 chữ cái khi viết không dấu. Ví dụ “người” thành nguoi, “thành” thành thanh. Vì bỏ dấu nên một đáp án có thể ứng với nhiều tiếng: thanh có thể là thanh, thành hay thạnh. Bạn chỉ cần đúng 5 chữ cái."] },
@@ -43,6 +47,7 @@
     "related": ["picture-words", "word-hunt", "letter-wagons"]
   },
   "picture-words": {
+    "updated": "2026-12-26",
     "anchor": "Nhìn hình đoán chữ",
     "sections": [
       { "h": "Nhìn hình đoán chữ là chơi thế nào?", "p": ["Mỗi câu đố có 2 hoặc 3 hình đặt cạnh nhau. Bạn ghép nghĩa các hình để ra một từ, một cụm từ hoặc một câu thành ngữ. Ví dụ hình con ong cạnh hũ mật cho đáp án “mật ong”. Bên dưới là các ô chữ cái, bạn chạm từng chữ để điền vào ô trống."] },
@@ -54,6 +59,7 @@
     "related": ["word-guess", "word-hunt", "spot-five"]
   },
   "tower-time": {
+    "updated": "2026-12-26",
     "anchor": "Bé học xem đồng hồ",
     "sections": [
       { "h": "Dạy bé xem đồng hồ kim theo 4 bước", "steps": ["Giờ đúng: kim dài chỉ số 12, bé chỉ cần đọc số mà kim ngắn chỉ vào.", "Giờ rưỡi: kim dài chỉ số 6, kim ngắn nằm giữa hai số. Bé đọc số nhỏ hơn rồi thêm “rưỡi”.", "Mỗi 15 phút: kim dài chỉ số 3 là 15 phút, chỉ số 9 là 45 phút.", "Mỗi 5 phút: đếm 5, 10, 15… theo từng số lớn kim dài đi qua."], "p": ["Game chia bài đúng theo bốn bước này. Bé làm chắc một bước rồi mới sang bước sau."] },
@@ -65,6 +71,7 @@
     "related": ["planet-sums", "market-day", "number-picnic"]
   },
   "letter-trace": {
+    "updated": "2026-12-26",
     "anchor": "Bé tập viết chữ cái tiếng Việt",
     "sections": [
       { "h": "Bảng 29 chữ cái tiếng Việt", "p": ["A, Ă, Â, B, C, D, Đ, E, Ê, G, H, I, K, L, M, N, O, Ô, Ơ, P, Q, R, S, T, U, Ư, V, X, Y.", "Bảng chữ cái tiếng Việt không có F, J, W, Z, nhưng có 7 chữ mà tiếng Anh không có: Ă, Â, Đ, Ê, Ô, Ơ, Ư. Trong game, 29 chữ được chia làm ba bài: A đến G, H đến P và Q đến Y."] },
@@ -76,6 +83,7 @@
     "related": ["letter-wagons", "number-picnic", "tower-time"]
   },
   "eco-sort": {
+    "updated": "2026-12-26",
     "anchor": "Game phân loại rác cho bé",
     "sections": [
       { "h": "Bảng phân loại rác cho bé", "table": { "head": ["Nhóm rác", "Các món trong game", "Vì sao"], "rows": [["Tái chế", "Chai nhựa, lon nước, báo cũ, hộp các tông, lọ thuỷ tinh, vỏ hộp sữa", "Làm sạch rồi có thể làm thành đồ mới"], ["Thực phẩm", "Vỏ chuối, lõi táo, xương cá, vỏ trứng, rau héo, bánh mì cũ", "Có thể ủ thành phân bón cho cây"], ["Rác khác", "Khăn giấy bẩn, bàn chải cũ, vỏ kẹo, đĩa vỡ", "Khó tái chế và không ủ phân được"], ["Nguy hại", "Pin cũ, bóng đèn hỏng, bình xịt", "Có chất hoặc áp suất gây hại, cần thu gom riêng"]] } },
@@ -87,6 +95,7 @@
     "related": ["market-day", "letter-trace", "robot-stars"]
   },
   "pair-link": {
+    "updated": "2026-12-26",
     "anchor": "Game nối thú",
     "sections": [
       {
@@ -132,6 +141,7 @@
     "related": ["night-market-link", "mahjong-garden", "tile-trio"]
   },
   "co-tuong": {
+    "updated": "2026-12-26",
     "anchor": "Cờ tướng online",
     "sections": [
       {
@@ -185,6 +195,7 @@
     "related": ["chess-duel", "caro-five", "o-an-quan"]
   },
   "spot-five": {
+    "updated": "2026-12-26",
     "anchor": "Game tìm 5 điểm khác nhau",
     "sections": [
       {
@@ -235,6 +246,7 @@
     "related": ["jigsaw-joy", "number-picnic", "rune-memory"]
   },
   "number-picnic": {
+    "updated": "2026-12-26",
     "anchor": "Game bé học đếm số",
     "sections": [
       {
@@ -282,6 +294,7 @@
     "related": ["planet-sums", "market-day", "letter-trace", "tower-time"]
   },
   "domino-duel": {
+    "updated": "2026-12-26",
     "anchor": "Chơi domino online",
     "sections": [
       {
@@ -322,6 +335,7 @@
     "related": ["ludo-quest", "fleet-strike", "checkers-duel"]
   },
   "fleet-strike": {
+    "updated": "2026-12-26",
     "anchor": "Game bắn tàu",
     "sections": [
       {

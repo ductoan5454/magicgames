@@ -180,6 +180,8 @@ model Game {
   ratingCount      Int           @default(0)
   publishedAt      DateTime?
   createdAt        DateTime      @default(now())
+  /// Last real change of the texts players read (sitemap lastmod). `updatedAt` also moves with every play and rating.
+  contentUpdatedAt DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
   deletedAt        DateTime?
   developer        Developer?    @relation(fields: [developerId], references: [id])
