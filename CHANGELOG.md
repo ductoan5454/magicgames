@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased – Honest dates in the sitemap
+- `lastmod` follows real changes only: a new column `games.contentUpdatedAt`, the translation's own date and the guide's `updated` day. Before, every play, rating and deployment gave almost all pages today's date, which teaches Google to ignore the field. The seed no longer rewrites unchanged games. Migration `20261227030000_game_content_updated_at`.
 ## Unreleased – Guides for six more games
 - Vietnamese guides for tile linking (`pair-link`), Cờ Tướng, spot the difference, counting, dominoes and sea battle, in the same file and format as the first eight.
 ## Unreleased – Guides for four categories

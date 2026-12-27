@@ -1,5 +1,6 @@
 {
   "two-player": {
+    "updated": "2026-12-26",
     "anchor": "Game 2 người chơi",
     "sections": [
       {
@@ -101,6 +102,7 @@
     ]
   },
   "mahjong": {
+    "updated": "2026-12-26",
     "anchor": "Game nối hình và mạt chược",
     "sections": [
       {
@@ -176,6 +178,7 @@
     ]
   },
   "kids": {
+    "updated": "2026-12-26",
     "anchor": "Game cho bé",
     "sections": [
       {
@@ -271,6 +274,7 @@
     ]
   },
   "board-games": {
+    "updated": "2026-12-26",
     "anchor": "Game cờ online",
     "sections": [
       {
