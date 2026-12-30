@@ -1,3 +1,4 @@
+import { relatedSlugs } from './related';
 import { findLicense } from '../imports/licenses';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
@@ -99,21 +100,16 @@ export class GamesService {
     };
   }
 
-  /** Content-based related games: shared categories/tags, then popularity. */
+  /** Content-based related games, see `relatedSlugs`. */
   async related(slug: string, limit = 8): Promise<GameCard[]> {
-    const g = await this.db.game.findFirst({ where: { ...publicWhere(), slug }, select: { id: true, categories: { select: { categoryId: true } }, tags: { select: { tagId: true } } } });
-    if (!g) throw new NotFoundException({ error: 'game_not_found' });
-    const catIds = g.categories.map((c) => c.categoryId), tagIds = g.tags.map((t) => t.tagId);
-    const candidates = await this.db.game.findMany({
-      where: { ...publicWhere(), id: { not: g.id } },
-      select: { ...cardSelect, categories: { select: { categoryId: true } }, tags: { select: { tagId: true } } },
-      orderBy: [{ playCount: 'desc' }, { id: 'asc' }], take: 200,
+    const rows = await this.db.game.findMany({
+      where: publicWhere(), orderBy: [{ playCount: 'desc' }, { id: 'asc' }],
+      select: { slug: true, categories: { select: { categoryId: true } }, tags: { select: { tagId: true } } },
     });
-    const scored = candidates.map((c) => ({
-      c, s: c.categories.filter((x) => catIds.includes(x.categoryId)).length * 2 + c.tags.filter((x) => tagIds.includes(x.tagId)).length,
-    }));
-    scored.sort((a, b) => b.s - a.s || b.c.playCount - a.c.playCount);
-    return this.cards(scored.slice(0, limit).map((x) => x.c));
+    if (!rows.some((g) => g.slug === slug)) throw new NotFoundException({ error: 'game_not_found' });
+    const slugs = relatedSlugs(rows.map((g) => ({ slug: g.slug, categories: g.categories.map((c) => c.categoryId), tags: g.tags.map((t) => t.tagId) })), limit).get(slug)!;
+    const found = await this.db.game.findMany({ where: { ...publicWhere(), slug: { in: slugs } }, select: cardSelect });
+    return this.cards(slugs.flatMap((s) => found.find((g) => g.slug === s) ?? []));
   }
 
   async randomSlug(): Promise<string | null> {

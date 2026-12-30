@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased – Links to every game, better list pages
+- Related games: five places by closeness and popularity, the other three first go to related games that few others link to (`apps/api/src/games/related.ts`). Before, about a quarter of the games had fewer than four such links.
+- `/popular`, `/new`, `/originals`, `/featured` and `/categories` have their own search titles, snippets and introductions in English and Vietnamese (`apps/web/lib/hub-copy.ts`); the first four also carry breadcrumb and list data and share one component.
 ## Unreleased – Honest dates in the sitemap
 - `lastmod` follows real changes only: a new column `games.contentUpdatedAt`, the translation's own date and the guide's `updated` day. Before, every play, rating and deployment gave almost all pages today's date, which teaches Google to ignore the field. The seed no longer rewrites unchanged games. Migration `20261227030000_game_content_updated_at`.
 ## Unreleased – Guides for six more games

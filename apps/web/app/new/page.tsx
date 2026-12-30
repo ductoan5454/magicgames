@@ -1,28 +1,5 @@
-import type { Metadata } from 'next';
-import { apiGet } from '@/lib/api';
-import { getT } from '@/lib/i18n-server';
-import { seoAlternates, socialMeta } from '@/lib/seo';
-import type { GameCard, Paged } from '@/lib/types';
-import { Listing, parseListParams } from '@/components/listing';
+import { hubPage } from '@/components/hub-page';
 
-type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { isDefault } = parseListParams(await searchParams, 'newest');
-  const { t, locale } = await getT();
-  const title = t('nav.new');
-  const description = t('seo.listDescription', { name: title });
-  return { title, description, alternates: seoAlternates('/new', locale), ...socialMeta({ locale, title, description, url: seoAlternates('/new', locale).canonical }), ...(isDefault ? {} : { robots: { index: false, follow: true } }) };
-}
-
-export default async function Page({ searchParams }: Props) {
-  const { t } = await getT();
-  const { sort, cursor } = parseListParams(await searchParams, 'newest');
-  const data = await apiGet<Paged<GameCard>>(`/v1/games?${new URLSearchParams({ sort, limit: '24', ...(cursor ? { cursor } : {}) })}`, 60);
-  return (
-    <>
-      <h1 className="mb-5 text-2xl font-extrabold sm:text-3xl">{t('nav.new')}</h1>
-      <Listing basePath="/new" data={data} sort={sort} showSort={false} t={t} emptyText={t('list.empty')} />
-    </>
-  );
-}
+const { generateMetadata, Page } = hubPage({ hub: 'new', sort: 'newest' });
+export { generateMetadata };
+export default Page;

@@ -68,6 +68,14 @@ export function breadcrumbLd(items: ReadonlyArray<readonly [string, string]>) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
 }
 
+/** schema.org CollectionPage listing the games shown on a page. `path` is unprefixed. */
+export function collectionLd({ siteUrl, locale, heading, path, items }: { siteUrl: string; locale: Locale; heading: string; path: string; items: ReadonlyArray<{ slug: string; title: string }> }) {
+  return {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: heading, url: `${siteUrl}${localePath(locale, path)}`, inLanguage: locale === 'vi' ? 'vi' : 'en',
+    mainEntity: { '@type': 'ItemList', itemListElement: items.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${siteUrl}${localePath(locale, `/game/${g.slug}`)}` })) },
+  };
+}
+
 /** For `www.<site host>` requests: the same path on the site's own origin (one address per page), else null. */
 export function wwwRedirect(siteUrl: string | undefined, host: string | null, pathAndQuery: string): string | null {
   if (!siteUrl || !host) return null;

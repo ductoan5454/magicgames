@@ -133,6 +133,20 @@ describe('translated content', () => {
   });
 });
 
+describe('related games', () => {
+  it('fill every place and give every game several links from others', async () => {
+    const slugs = ((await http.get('/v1/seo/sitemap')).body.games as { slug: string }[]).map((g) => g.slug);
+    const inbound = new Map(slugs.map((s) => [s, 0]));
+    for (const s of slugs) {
+      const list = ((await http.get(`/v1/games/${s}/related`).expect(200)).body as { slug: string }[]).map((g) => g.slug);
+      expect(new Set(list).size).toBe(8);
+      expect(list).not.toContain(s);
+      for (const x of list) inbound.set(x, inbound.get(x)! + 1);
+    }
+    expect([...inbound].filter(([, n]) => n < 4)).toEqual([]);
+  }, 60_000);
+});
+
 describe('sitemap dates', () => {
   const dates = async () => (await http.get('/v1/seo/sitemap').expect(200)).body as { games: { slug: string; lastModified: string; translated: Record<string, string> }[]; categories: unknown[] };
   it('do not move with plays or a repeated seed, and move with new texts', async () => {
