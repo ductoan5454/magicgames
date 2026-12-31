@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: Props) {
           <p className="mt-1 text-sm text-muted">{t('search.tryOther')} <Link href="/categories" className="text-accent hover:underline">{t('nav.categories')}</Link></p>
         </div>
       )}
-      {res.items.length > 0 && <GameGrid games={res.items} />}
+      {res.items.length > 0 && <GameGrid games={res.items} eager={4} />}
     </>
   );
 }

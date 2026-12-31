@@ -155,6 +155,8 @@ describe('sitemap dates', () => {
     await db.game.update({ where: { slug: 'glow-serpent' }, data: { playCount: { increment: 1 } } });
     seed();
     expect(await dates()).toEqual(before);
+    const listed = before.games.find((g) => g.slug === 'glow-serpent')!;
+    expect((await http.get('/v1/games/glow-serpent')).body.updatedAt).toBe(listed.lastModified);
     const { tips } = await db.game.findUniqueOrThrow({ where: { slug: 'glow-serpent' } });
     await db.game.update({ where: { slug: 'glow-serpent' }, data: { tips: ['An old tip.'], playCount: { decrement: 1 } } });
     seed();

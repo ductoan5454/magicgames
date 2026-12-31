@@ -46,10 +46,11 @@ export function GameCard({ game, trending = false, priority = false }: { game: C
   );
 }
 
-export function GameGrid({ games, trendingSlugs }: { games: Card[]; trendingSlugs?: string[] }) {
+/** `eager`: how many thumbnails load at once. Set it only for the first grid of a page; the others wait until they are near the screen. */
+export function GameGrid({ games, trendingSlugs, eager = 0 }: { games: Card[]; trendingSlugs?: string[]; eager?: number }) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
-      {games.map((g, i) => <li key={g.slug}><GameCard game={g} priority={i < 4} trending={trendingSlugs?.includes(g.slug)} /></li>)}
+      {games.map((g, i) => <li key={g.slug}><GameCard game={g} priority={i < eager} trending={trendingSlugs?.includes(g.slug)} /></li>)}
     </ul>
   );
 }

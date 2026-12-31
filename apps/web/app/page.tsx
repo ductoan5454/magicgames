@@ -79,7 +79,7 @@ export default async function HomePage() {
         </nav>
       )}
       <ContinuePlaying title={t('home.continue')} />
-      {home.featured.length > 0 && <Section title={t('home.featured')} href="/featured" linkLabel={t('home.seeAll')}><GameGrid games={home.featured} trendingSlugs={trendingSlugs} /></Section>}
+      {home.featured.length > 0 && <Section title={t('home.featured')} href="/featured" linkLabel={t('home.seeAll')}><GameGrid games={home.featured} trendingSlugs={trendingSlugs} eager={4} /></Section>}
       {home.trending.length > 0 && <Section title={t('home.trending')} href="/trending" linkLabel={t('home.seeAll')}><GameGrid games={home.trending} trendingSlugs={trendingSlugs} /></Section>}
       {home.mostPlayed.length > 0 && <Section title={t('home.mostPlayed')} href="/popular" linkLabel={t('home.seeAll')}><GameGrid games={home.mostPlayed} trendingSlugs={trendingSlugs} /></Section>}
       {home.newReleases.length > 0 && <Section title={t('home.new')} href="/new" linkLabel={t('home.seeAll')}><GameGrid games={home.newReleases} trendingSlugs={trendingSlugs} /></Section>}

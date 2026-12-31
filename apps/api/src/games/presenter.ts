@@ -31,6 +31,12 @@ export function toCard(g: CardRow, gameHostUrl: string, now = Date.now()) {
 }
 export type GameCard = ReturnType<typeof toCard>;
 
+/**
+ * Last real change of what a visitor reads. Search engines trust such dates only when they follow real changes of the
+ * page, so plays, ratings and deployments do not count.
+ */
+export const contentDate = (g: { contentUpdatedAt: Date; publishedAt: Date | null }): Date => (g.publishedAt && g.publishedAt > g.contentUpdatedAt ? g.publishedAt : g.contentUpdatedAt);
+
 /** Where-clause for games that may be shown publicly: published, not deleted, licensed, not expired. */
 export function publicWhere(now = new Date()): Prisma.GameWhereInput {
   return {
