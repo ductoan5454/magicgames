@@ -7,7 +7,7 @@ import { headers } from 'next/headers';
 import { serverEnv } from '@/lib/env';
 import { JsonLd } from '@/lib/jsonld';
 import { categoryCopy, categorySearch } from '@/lib/category-copy';
-import { breadcrumbLd, fitTitle, leadSentences, MIN_INDEXABLE_CATEGORY_GAMES, seoAlternates, socialMeta } from '@/lib/seo';
+import { breadcrumbLd, collectionLd, fitTitle, leadSentences, MIN_INDEXABLE_CATEGORY_GAMES, seoAlternates, socialMeta } from '@/lib/seo';
 import type { Category, GameCard, Paged } from '@/lib/types';
 import { Listing, parseListParams } from '@/components/listing';
 import { categoryHeading } from '@/lib/category-names';
@@ -57,8 +57,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <>
       <JsonLd nonce={nonce} data={[
         breadcrumbLd([[t('nav.home'), `${siteUrl}${lp('/')}`], [t('nav.categories'), `${siteUrl}${lp('/categories')}`], [heading, url]]),
-        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: heading, url, inLanguage: locale === 'vi' ? 'vi' : 'en',
-          mainEntity: { '@type': 'ItemList', itemListElement: data.items.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${siteUrl}${lp(`/game/${g.slug}`)}` })) } },
+        collectionLd({ siteUrl, locale, heading, path: `/category/${c.slug}`, items: data.items }),
       ]} />
       <nav aria-label="Breadcrumb" className="mb-2 text-sm text-muted">
         <Link href="/" className="hover:text-fg">{t('nav.home')}</Link> / <Link href="/categories" className="hover:text-fg">{t('nav.categories')}</Link>

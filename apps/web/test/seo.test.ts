@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_COPY_FOR_TESTS, CATEGORY_SEARCH_FOR_TESTS, categoryCopy, categorySearch } from '../lib/category-copy';
 import { BASE_CATEGORIES } from '../lib/category-names';
+import { HUB_COPY_FOR_TESTS } from '../lib/hub-copy';
 import { fitDescription, fitTitle, leadSentences, ogImagePath, wwwRedirect } from '../lib/seo';
 
 describe('search snippets', () => {
@@ -23,6 +24,20 @@ describe('search snippets', () => {
   it('builds share image paths for the two content languages', () => {
     expect(ogImagePath('vi', 'caro-five')).toBe('/og/vi/caro-five.png');
     expect(ogImagePath('de')).toBe('/og/en/_site.png');
+  });
+});
+
+describe('list pages', () => {
+  it('have their own title, a snippet that is not cut and an introduction in both languages', () => {
+    const all = Object.values(HUB_COPY_FOR_TESTS).flatMap((c) => [c.en, c.vi]);
+    for (const c of all) {
+      expect(c.title.length, c.title).toBeLessThanOrEqual(60);
+      expect(c.description.length, c.description).toBeGreaterThan(80);
+      expect(c.description.length, c.description).toBeLessThanOrEqual(160);
+      expect(c.intro).not.toBe(c.description);
+    }
+    expect(new Set(all.map((c) => c.title)).size).toBe(all.length);
+    expect(new Set(all.map((c) => c.description)).size).toBe(all.length);
   });
 });
 
