@@ -3,7 +3,7 @@ import { findLicense } from '../imports/licenses';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { APP_CONFIG, type AppConfig } from '../config';
-import { cardSelect, publicWhere, toCard, type GameCard } from './presenter';
+import { cardSelect, contentDate, publicWhere, toCard, type GameCard } from './presenter';
 import { pickTranslation } from '../common/locale';
 import type { Prisma } from '../generated/prisma/client';
 
@@ -52,12 +52,12 @@ export class GamesService {
       where: opts.includeUnpublished ? { slug, deletedAt: null } : { ...publicWhere(), slug },
       select: {
         ...cardSelect, description: true, howToPlay: true, controls: true, tips: true, features: true, engine: true,
-        ageRating: true, status: true, updatedAt: true, createdAt: true,
+        ageRating: true, status: true, contentUpdatedAt: true, createdAt: true,
         developer: { select: { slug: true, name: true } },
         categories: { select: { isPrimary: true, category: { select: { slug: true, name: true } } }, orderBy: { isPrimary: 'desc' } },
         tags: { select: { tag: { select: { slug: true, name: true } } } },
         sourceUrl: true, sdkIntegrated: true,
-        translations: { select: { locale: true, title: true, shortDescription: true, description: true, howToPlay: true, controls: true, tips: true, features: true } },
+        translations: { select: { locale: true, title: true, shortDescription: true, description: true, howToPlay: true, controls: true, tips: true, features: true, updatedAt: true } },
         license: { select: { attribution: true, copyrightOwner: true, spdx: true, assetSpdx: true } },
       },
     });
@@ -96,7 +96,8 @@ export class GamesService {
       categories: g.categories.map((c) => ({ ...c.category, isPrimary: c.isPrimary })),
       tags: g.tags.map((t) => t.tag),
       publishedAt: g.publishedAt,
-      updatedAt: g.updatedAt,
+      /** Last change of the texts in this language (see `contentDate`). */
+      updatedAt: tr && tr.updatedAt > contentDate(g) ? tr.updatedAt : contentDate(g),
     };
   }
 

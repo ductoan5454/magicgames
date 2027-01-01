@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased – Honest dates and fewer early images on game pages
+- `dateModified` in the structured data of a game follows real text changes, like the sitemap; it used to move with every play and rating. The API's `updatedAt` of a game now means the same.
+- Only the first grid of a page loads thumbnails at once (`GameGrid eager`). On a phone, a game page asks for 1 thumbnail on opening instead of 5.
 ## Unreleased – Links to every game, better list pages
 - Related games: five places by closeness and popularity, the other three first go to related games that few others link to (`apps/api/src/games/related.ts`). Before, about a quarter of the games had fewer than four such links.
 - `/popular`, `/new`, `/originals`, `/featured` and `/categories` have their own search titles, snippets and introductions in English and Vietnamese (`apps/web/lib/hub-copy.ts`); the first four also carry breadcrumb and list data and share one component.

@@ -71,7 +71,7 @@ export default async function GamePage({ params }: Props) {
     applicationCategory: 'GameApplication', operatingSystem: 'Any', playMode: g.multiplayer ? 'MultiPlayer' : 'SinglePlayer',
     author: g.developer ? { '@type': 'Organization', name: g.developer.name } : undefined,
     publisher: { '@type': 'Organization', name: 'Magic Games' },
-    datePublished: g.publishedAt ?? undefined, dateModified: g.updatedAt,
+    datePublished: g.publishedAt ?? undefined, dateModified: guide && guide.updated > g.updatedAt.slice(0, 10) ? guide.updated : g.updatedAt,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
   };
   if (g.rating && g.rating.count > 0) videoGame.aggregateRating = { '@type': 'AggregateRating', ratingValue: g.rating.average, ratingCount: g.rating.count, bestRating: 5, worstRating: 1 };

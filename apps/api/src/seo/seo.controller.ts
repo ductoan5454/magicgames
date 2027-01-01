@@ -2,10 +2,7 @@ import { Controller, Get, Inject } from '@nestjs/common';
 import { APP_CONFIG, type AppConfig } from '../config';
 import { ApiTags } from '@nestjs/swagger';
 import { PrismaService } from '../prisma/prisma.service';
-import { publicWhere } from '../games/presenter';
-
-/** Search engines trust lastmod only when it follows real changes of the page, so plays, ratings and deployments do not count. */
-const changed = (g: { contentUpdatedAt: Date; publishedAt: Date | null }) => (g.publishedAt && g.publishedAt > g.contentUpdatedAt ? g.publishedAt : g.contentUpdatedAt);
+import { contentDate, publicWhere } from '../games/presenter';
 
 /** Data for sitemap generation: only indexable canonical resources (published games, non-empty categories). */
 @ApiTags('seo')
@@ -25,9 +22,9 @@ export class SeoController {
     return {
       games: games.map((g) => {
         const thumb = g.versions[0]?.thumbPath;
-        return { slug: g.slug, title: g.title, lastModified: changed(g), locales: ['en', ...g.translations.map((t) => t.locale)], translated: Object.fromEntries(g.translations.map((t) => [t.locale, t.updatedAt])), imageUrl: thumb ? `${this.cfg.GAME_HOST_URL}/g/${thumb}` : null };
+        return { slug: g.slug, title: g.title, lastModified: contentDate(g), locales: ['en', ...g.translations.map((t) => t.locale)], translated: Object.fromEntries(g.translations.map((t) => [t.locale, t.updatedAt])), imageUrl: thumb ? `${this.cfg.GAME_HOST_URL}/g/${thumb}` : null };
       }),
-      categories: categories.map((c) => ({ slug: c.slug, gameCount: c.games.length, lastModified: c.games.map((x) => changed(x.game)).reduce((a, b) => (a > b ? a : b)) })),
+      categories: categories.map((c) => ({ slug: c.slug, gameCount: c.games.length, lastModified: c.games.map((x) => contentDate(x.game)).reduce((a, b) => (a > b ? a : b)) })),
     };
   }
 }
