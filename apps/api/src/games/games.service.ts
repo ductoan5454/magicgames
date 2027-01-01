@@ -1,8 +1,10 @@
+import { relatedSlugs } from './related';
 import { findLicense } from '../imports/licenses';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { APP_CONFIG, type AppConfig } from '../config';
-import { cardSelect, publicWhere, toCard, type GameCard } from './presenter';
+import { cardSelect, contentDate, publicWhere, toCard, type GameCard } from './presenter';
+import { pickTranslation } from '../common/locale';
 import type { Prisma } from '../generated/prisma/client';
 
 export type SortKey = 'newest' | 'popular' | 'rating' | 'title';
@@ -50,24 +52,30 @@ export class GamesService {
       where: opts.includeUnpublished ? { slug, deletedAt: null } : { ...publicWhere(), slug },
       select: {
         ...cardSelect, description: true, howToPlay: true, controls: true, tips: true, features: true, engine: true,
-        ageRating: true, status: true, updatedAt: true, createdAt: true,
+        ageRating: true, status: true, contentUpdatedAt: true, createdAt: true,
         developer: { select: { slug: true, name: true } },
         categories: { select: { isPrimary: true, category: { select: { slug: true, name: true } } }, orderBy: { isPrimary: 'desc' } },
         tags: { select: { tag: { select: { slug: true, name: true } } } },
         sourceUrl: true, sdkIntegrated: true,
+        translations: { select: { locale: true, title: true, shortDescription: true, description: true, howToPlay: true, controls: true, tips: true, features: true, updatedAt: true } },
         license: { select: { attribution: true, copyrightOwner: true, spdx: true, assetSpdx: true } },
       },
     });
     if (!g) throw new NotFoundException({ error: 'game_not_found' });
     const v = g.versions[0];
+    const tr = pickTranslation(g.translations);
     return {
       ...toCard(g, this.cfg.GAME_HOST_URL),
       id: g.id,
-      description: g.description,
-      howToPlay: g.howToPlay,
-      controls: g.controls as Record<string, string>,
-      tips: g.tips,
-      features: g.features,
+      /** Language of the text fields below: a translation when one exists for the requested locale, else English. */
+      contentLocale: tr ? tr.locale : 'en',
+      /** Locales with translated content (for hreflang); English is always available. */
+      locales: ['en', ...g.translations.map((t) => t.locale)],
+      description: tr?.description ?? g.description,
+      howToPlay: tr?.howToPlay.length ? tr.howToPlay : g.howToPlay,
+      controls: { ...(g.controls as Record<string, string>), ...((tr?.controls ?? {}) as Record<string, string>) },
+      tips: tr?.tips.length ? tr.tips : g.tips,
+      features: tr?.features.length ? tr.features : g.features,
       engine: g.engine,
       ageRating: g.ageRating,
       orientation: g.orientation,
@@ -88,25 +96,21 @@ export class GamesService {
       categories: g.categories.map((c) => ({ ...c.category, isPrimary: c.isPrimary })),
       tags: g.tags.map((t) => t.tag),
       publishedAt: g.publishedAt,
-      updatedAt: g.updatedAt,
+      /** Last change of the texts in this language (see `contentDate`). */
+      updatedAt: tr && tr.updatedAt > contentDate(g) ? tr.updatedAt : contentDate(g),
     };
   }
 
-  /** Content-based related games: shared categories/tags, then popularity. */
+  /** Content-based related games, see `relatedSlugs`. */
   async related(slug: string, limit = 8): Promise<GameCard[]> {
-    const g = await this.db.game.findFirst({ where: { ...publicWhere(), slug }, select: { id: true, categories: { select: { categoryId: true } }, tags: { select: { tagId: true } } } });
-    if (!g) throw new NotFoundException({ error: 'game_not_found' });
-    const catIds = g.categories.map((c) => c.categoryId), tagIds = g.tags.map((t) => t.tagId);
-    const candidates = await this.db.game.findMany({
-      where: { ...publicWhere(), id: { not: g.id } },
-      select: { ...cardSelect, categories: { select: { categoryId: true } }, tags: { select: { tagId: true } } },
-      orderBy: [{ playCount: 'desc' }, { id: 'asc' }], take: 200,
+    const rows = await this.db.game.findMany({
+      where: publicWhere(), orderBy: [{ playCount: 'desc' }, { id: 'asc' }],
+      select: { slug: true, categories: { select: { categoryId: true } }, tags: { select: { tagId: true } } },
     });
-    const scored = candidates.map((c) => ({
-      c, s: c.categories.filter((x) => catIds.includes(x.categoryId)).length * 2 + c.tags.filter((x) => tagIds.includes(x.tagId)).length,
-    }));
-    scored.sort((a, b) => b.s - a.s || b.c.playCount - a.c.playCount);
-    return this.cards(scored.slice(0, limit).map((x) => x.c));
+    if (!rows.some((g) => g.slug === slug)) throw new NotFoundException({ error: 'game_not_found' });
+    const slugs = relatedSlugs(rows.map((g) => ({ slug: g.slug, categories: g.categories.map((c) => c.categoryId), tags: g.tags.map((t) => t.tagId) })), limit).get(slug)!;
+    const found = await this.db.game.findMany({ where: { ...publicWhere(), slug: { in: slugs } }, select: cardSelect });
+    return this.cards(slugs.flatMap((s) => found.find((g) => g.slug === s) ?? []));
   }
 
   async randomSlug(): Promise<string | null> {

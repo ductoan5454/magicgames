@@ -1,0 +1,31 @@
+{
+  "slug": "gobble-hole",
+  "title": "Gobble Hole City",
+  "version": "1.0.0",
+  "shortDescription": "Steer a hungry hole through the city and swallow everything that fits: cones, cars, houses and towers. Grow bigger than three rival holes in two minutes.",
+  "description": "Gobble Hole is a fast, funny arcade game about a hole in the ground with an endless appetite. Drag to slide your hole around a busy city block and swallow anything smaller than you: traffic cones and benches at first, then trees, cars, buses, houses and finally whole towers. Every gulp makes the hole grow, and the camera zooms out as you get bigger. Three rival holes are hungry too. Get bigger than one of them and you can swallow it whole, but be careful, because a bigger rival can do the same to you. You have two minutes: plan a route through the streets, clear the small stuff fast and finish at the top of the leaderboard.",
+  "howToPlay": [
+    "Drag anywhere on the screen to move your hole (or use the arrow keys).",
+    "Anything smaller than the hole falls in and makes it grow.",
+    "Swallow rival holes that are clearly smaller than you, and avoid bigger ones.",
+    "Be the biggest hole when the two minutes are up."
+  ],
+  "controls": { "touch": "Drag to move", "keyboard": "Arrow keys or WASD" },
+  "tips": [
+    "Parks and markets are full of small things: great for an early growth spurt.",
+    "Don't waste time on things that are too big yet; come back later.",
+    "Watch the leaderboard and hunt a smaller rival for a big bonus."
+  ],
+  "features": ["Two-minute city swallowing rounds", "13 kinds of objects from cones to towers", "Three rival holes to outgrow and swallow", "Camera that zooms out as you grow"],
+  "categories": ["io-games", "arcade", "casual"],
+  "tags": ["hole", "io", "swallow", "city", "grow"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0F172A",
+  "motif": "hole",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

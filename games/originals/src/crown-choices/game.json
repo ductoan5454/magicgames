@@ -1,0 +1,40 @@
+{
+  "slug": "crown-choices",
+  "title": "Crown of Choices",
+  "version": "1.0.0",
+  "shortDescription": "Rule a magical kingdom one decision at a time: swipe yes or no and keep gold, people, army and magic in balance.",
+  "description": "Crown of Choices is a quick decision game about ruling a small magical kingdom. Every day a new visitor comes to court with a request: a farmer asking for lower taxes, a wizard who wants a tower of stars, a dragon offering to guard the walls for a pile of gold, pirates, fairies, inventors and more. Drag the card right to say yes or left to say no. Each choice moves four powers: gold in the treasury, the happiness of the people, the strength of the army and the magic of the land. Let any of them fall to nothing or grow out of control and your reign ends in one of eight different ways. As you hover a choice, dots show which powers it will touch, but not in which direction, so you have to think like a ruler. The longer you reign the bigger the consequences become. How many days can you keep the crown?",
+  "howToPlay": [
+    "Read the request on the card.",
+    "Drag the card right (or tap Yes) to accept, left (or tap No) to refuse.",
+    "Dots above show which powers a choice will change.",
+    "Keep gold, people, army and magic away from empty and from full: your score is the number of days you rule."
+  ],
+  "controls": {
+    "mouse": "Drag the card or click Yes / No",
+    "touch": "Swipe the card or tap Yes / No",
+    "keyboard": "Left arrow says no, right arrow says yes"
+  },
+  "tips": [
+    "A power that is too high is as dangerous as one that is too low.",
+    "If a meter turns red, look for choices that push it back toward the middle.",
+    "Generous choices cost gold: keep a little in the treasury."
+  ],
+  "features": [
+    "Forty court visitors with their own requests",
+    "Four powers to balance",
+    "Eight different endings",
+    "Played in seconds, on any device"
+  ],
+  "categories": ["strategy", "simulation", "casual", "management"],
+  "tags": ["kingdom", "decisions", "swipe", "story"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#D97706",
+  "motif": "crown",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

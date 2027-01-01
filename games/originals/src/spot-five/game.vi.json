@@ -1,0 +1,27 @@
+{
+  "title": "Spot Five – Tìm 5 điểm khác nhau",
+  "shortDescription": "So sánh hai bức tranh vui mắt và tìm năm điểm khác nhau, từ đồng cỏ đầy nắng tới đáy biển và vũ trụ.",
+  "description": "Spot Five là trò tìm điểm khác nhau quen thuộc, mỗi màn một bức tranh mới. Hai bức tranh thoạt nhìn giống hệt, nhưng có năm chỗ khác: thiếu một món, đổi màu, to nhỏ khác nhau, quay hướng khác hoặc đổi kiểu. Chạm vào chỗ khác ở bức nào cũng được. Bạn sẽ đi qua đồng cỏ, rạn san hô, vũ trụ và đồi tuyết, xong nhanh thì có điểm thưởng. Mỏi mắt quá thì dùng gợi ý để biết chỗ cần nhìn.",
+  "howToPlay": [
+    "So sánh hai bức tranh.",
+    "Chạm vào điểm khác nhau ở bất kỳ bức nào.",
+    "Tìm đủ năm điểm để qua màn.",
+    "Chạm sai ba lần là chơi lại màn. Bí thì dùng gợi ý."
+  ],
+  "controls": {
+    "touch": "Chạm vào điểm khác",
+    "mouse": "Nhấp vào điểm khác",
+    "keyboard": "Nên dùng chuột hoặc cảm ứng"
+  },
+  "tips": [
+    "Soát từng góc tranh một.",
+    "So màu trước, rồi tới kích thước, rồi tới hướng.",
+    "Đừng đoán bừa vì chạm sai sẽ bị trừ."
+  ],
+  "features": [
+    "Mỗi màn một tranh mới",
+    "Bốn thế giới tranh",
+    "Có gợi ý khi cần",
+    "Chơi thư giãn cho mọi lứa tuổi"
+  ]
+}

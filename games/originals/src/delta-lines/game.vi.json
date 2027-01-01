@@ -1,0 +1,29 @@
+{
+  "title": "Bến Đò Miền Sông – Nối tuyến đò",
+  "shortDescription": "Vẽ tuyến đò nối các làng nổi, canh dòng chảy và thuỷ triều, đừng để bến nào quá tải.",
+  "description": "Bến Đò Miền Sông trông hiền hoà nhưng càng chơi càng gấp. Trên khúc sông rộng, các làng nổi lần lượt xuất hiện, khách đứng đợi trên bến, mỗi người muốn tới một loại làng. Kéo từ làng này sang làng khác để vẽ tuyến và đò sẽ chạy ngay; khách tự biết đổi đò nếu mạng lưới của bạn hợp lý. Dòng sông cũng có tính nết riêng: đò xuôi dòng nhanh hơn ngược dòng, và khi nước ròng thì cồn cát làm chậm mọi chiếc đò băng qua. Mỗi tuần có một phiên chợ, bạn được thêm một chiếc đò và chọn một trong ba món quà như tuyến mới, đò dài hơn, máy khoẻ hơn hay bến lớn. Lúc nào cũng có thể dừng lại để vẽ lại toàn bộ mà không mất gì. Ván chơi kết thúc khi một bến quá đông quá lâu, vậy mạng lưới của bạn chở được bao nhiêu chuyến? Có ba khúc sông và một khúc sông hằng ngày chung cho mọi người.",
+  "howToPlay": [
+    "Kéo từ làng này sang làng khác để mở tuyến.",
+    "Kéo đầu tròn của tuyến để nối dài, hoặc kéo giữa tuyến vào một làng.",
+    "Kéo đầu tuyến về làng đầu tiên để khép vòng.",
+    "Chạm màu ở dưới để thêm bớt đò hoặc gỡ tuyến.",
+    "Đừng để bến quá đông tới khi vòng đỏ khép kín."
+  ],
+  "controls": {
+    "touch": "Kéo giữa các làng, chạm vào các màu",
+    "mouse": "Kéo giữa các làng, nhấp vào các màu",
+    "keyboard": "Phím cách để dừng, 1-3 đổi tốc độ"
+  },
+  "tips": [
+    "Tuyến nào cũng nên đi qua nhiều loại làng khác nhau.",
+    "Dừng lại rồi hãy vẽ lại, không mất gì cả.",
+    "Cho tuyến đông khách tránh cồn cát, hoặc canh theo con nước."
+  ],
+  "features": [
+    "Ba khúc sông, mỗi khúc có dòng chảy và cồn cát riêng",
+    "Thuỷ triều làm thay đổi tuyến nào nhanh nhất",
+    "Sáu món quà hằng tuần để xây mạng lưới",
+    "Dừng để tính toán, tua nhanh gấp ba",
+    "Khúc sông hằng ngày giống nhau cho mọi người"
+  ]
+}

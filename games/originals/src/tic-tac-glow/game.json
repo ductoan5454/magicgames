@@ -1,0 +1,52 @@
+{
+  "slug": "tic-tac-glow",
+  "title": "Tic Tac Glow – Classic and Super Tic Tac Toe",
+  "version": "1.0.0",
+  "shortDescription": "The classic three-in-a-row game with a neon look: play the computer or a friend, or try the clever 9×9 super board.",
+  "description": "Tic Tac Glow is the game everybody knows, with bright neon marks and quick rounds. Put three of your marks in a row, column or diagonal before your rival does. Play against the computer or pass the device to a friend. Ready for more? The super board joins nine small boards into one: the square you choose decides which small board your rival has to play in next. Win three small boards in a line to win the match. It takes a minute to learn and a lot longer to master.",
+  "howToPlay": [
+    "Tap an empty square to place your mark.",
+    "Three marks in a line win the round.",
+    "On the super board, your square sends your rival to the matching small board.",
+    "Win three small boards in a line to win the super game."
+  ],
+  "controls": {
+    "touch": "Tap a square",
+    "mouse": "Click a square",
+    "keyboard": "Mouse or touch recommended"
+  },
+  "tips": [
+    "The centre belongs to the most winning lines.",
+    "Make two threats at once and your rival can only block one.",
+    "On the super board, think about where you are sending your rival."
+  ],
+  "features": [
+    "Classic 3×3 and super 9×9",
+    "Computer rival or two players on one device",
+    "Neon design",
+    "Rounds under a minute"
+  ],
+  "categories": [
+    "board-games",
+    "classic-games",
+    "two-player",
+    "strategy",
+    "family"
+  ],
+  "tags": [
+    "tic tac toe",
+    "noughts and crosses",
+    "xo",
+    "board",
+    "2 player"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EC4899",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

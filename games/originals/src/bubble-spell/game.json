@@ -1,0 +1,41 @@
+{
+  "slug": "bubble-spell",
+  "title": "Bubble Spell",
+  "version": "1.0.0",
+  "shortDescription": "Aim and cast glowing orbs into the ceiling, link three of a colour to pop them and drop whole clusters before the ceiling reaches the line.",
+  "description": "Bubble Spell is an aim-and-shoot orb puzzle. Orbs hang from a magic ceiling; cast one from the bottom of the screen and it sticks where it lands. Link three or more orbs of the same colour to pop them, and every orb that was hanging only from them falls away for double points when five or more drop at once. Bounce shots off the side walls to reach tight gaps, and swap your loaded orb with the spare when the colour is wrong. Every six casts without a pop, the ceiling pushes a new row down; if orbs reach the red line, the spell is broken. Clear the board to finish the level; each new level adds rows and colours. Every colour also carries its own symbol, so it can be played without telling colours apart.",
+  "howToPlay": [
+    "Drag to aim (a dotted line shows the path) and release to cast the orb.",
+    "Link three or more orbs of the same colour to pop them.",
+    "Orbs left hanging from nothing fall and score double.",
+    "Tap the small spare orb, or press X, to swap it with the loaded one.",
+    "Six casts without a pop push the ceiling one row down. Keep orbs above the red line."
+  ],
+  "controls": {
+    "mouse": "Move to aim, click to cast; click the spare orb to swap",
+    "touch": "Drag to aim, lift your finger to cast; tap the spare orb to swap",
+    "keyboard": "Left and Right aim, Space or Up casts, X or Down swaps, P pauses"
+  },
+  "tips": [
+    "Drop shots beat pop shots: aim for the orbs that hold up big clusters.",
+    "Wall bounces reach gaps a straight shot cannot.",
+    "Watch the ceiling counter and save an easy pop for the last cast before it drops."
+  ],
+  "features": [
+    "Endless levels with more rows and colours",
+    "Wall bounces with an aiming guide",
+    "Colour-blind friendly symbols on every orb",
+    "Mouse, touch and keyboard controls"
+  ],
+  "categories": ["bubble-shooter", "puzzle", "casual"],
+  "tags": ["bubble shooter", "match 3", "aim", "orbs"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#3B82F6",
+  "motif": "bubbles",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

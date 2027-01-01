@@ -1,0 +1,54 @@
+{
+  "slug": "taffy-tides",
+  "title": "Taffy Tides Match 3 Sweets",
+  "version": "1.0.0",
+  "shortDescription": "Swap seaside sweets, line up three and wash the lagoon clean across 60 hand-tuned levels with waves, paper boats and rainbow pearls.",
+  "description": "Taffy Tides is a match-3 puzzle set in a sunny lagoon. Swap two neighbouring sweets to line up three or more starfish biscuits, scallop jellies, gummy fish, turtle mints, sun tarts or octopus puffs. Four in a row makes a wave that sweeps a whole line, a square of four folds into a paper boat that sails to something you still need, a corner of five blows a bubble bomb and five in a row makes a rainbow pearl. Swap two helpers with each other for an even bigger splash. Every level sets its own goal: collect certain sweets, wash away sea foam or crack open shells, always within a number of moves. There are 60 levels on a winding map, up to three stars on each, and no timer, so you can think as long as you like.",
+  "howToPlay": [
+    "Drag a sweet onto its neighbour, or tap one and then the other, to swap them.",
+    "Line up three or more of a kind, or make a two-by-two square, to clear them.",
+    "Reach the goals at the top before you run out of moves.",
+    "Match on top of foam to wash it away and next to shells to crack them.",
+    "Finish with moves to spare to earn three stars."
+  ],
+  "controls": {
+    "touch": "Drag a sweet, or tap two neighbours",
+    "mouse": "Drag a sweet, or click two neighbours"
+  },
+  "tips": [
+    "Matches near the bottom move more sweets and start longer chains.",
+    "A paper boat heads for a goal by itself, so save it for awkward corners.",
+    "Keep a rainbow pearl and swap it with a wave to turn a whole colour into waves."
+  ],
+  "features": [
+    "60 levels with a map and stars",
+    "Waves, paper boats, bubble bombs and rainbow pearls",
+    "Foam and shell obstacles",
+    "Spoon and mix boosters, earned by playing",
+    "No timer, no lives, no payments"
+  ],
+  "categories": [
+    "match-3",
+    "puzzle",
+    "casual",
+    "brain-games",
+    "family"
+  ],
+  "tags": [
+    "match 3",
+    "sweets",
+    "swap",
+    "levels",
+    "sea",
+    "combo"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#FF7F6B",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

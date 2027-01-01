@@ -1,0 +1,31 @@
+{
+  "slug": "hop-across",
+  "title": "Hop Across",
+  "version": "1.0.0",
+  "shortDescription": "Hop a little bunny across endless roads, rivers and railways: dodge cars, ride logs and don't stand still too long.",
+  "description": "Hop Across is an endless lane-crossing arcade game. Your bunny hops one square at a time across an ever-changing landscape of grassy fields, busy roads, rivers full of drifting logs and railway lines where trains thunder past after a flashing warning. Time your hops between cars, jump onto logs and ride them across the water, and watch the red light before you step onto the rails. You can hop sideways and back too, but don't wait around: the view keeps creeping forward, and a hungry hawk swoops on anyone who dawdles. Traffic and currents get faster the further you go. How many rows can you cross?",
+  "howToPlay": [
+    "Tap, press Up or Space to hop forward.",
+    "Swipe or use the arrow keys to hop left, right or back.",
+    "Dodge cars and trains; in rivers, land on the logs and ride them.",
+    "Keep moving: falling behind the screen or waiting too long ends the run."
+  ],
+  "controls": { "touch": "Tap to hop forward, swipe to hop sideways or back", "mouse": "Click to hop forward", "keyboard": "Arrow keys or WASD to hop, Space to hop forward" },
+  "tips": [
+    "Look at the next two rows before you hop, not just the next one.",
+    "A flashing red light means a train is coming.",
+    "On a log, hop sideways to line up with the next log before you jump."
+  ],
+  "features": ["Endless random lanes: roads, rivers and railways", "Cars, logs and trains that speed up", "One-tap controls", "Keyboard, touch and gamepad"],
+  "categories": ["arcade", "casual", "hyper-casual"],
+  "tags": ["crossing", "hop", "road", "endless", "animal"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22C55E",
+  "motif": "hop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

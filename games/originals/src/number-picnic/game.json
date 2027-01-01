@@ -1,0 +1,51 @@
+{
+  "slug": "number-picnic",
+  "title": "Number Picnic Counting for Kids",
+  "version": "1.0.0",
+  "shortDescription": "Count fruit, feed the rabbit and learn to add and take away. Five short lessons for ages 3 to 7, with no timer and no losing.",
+  "description": "Number Picnic turns first maths into a picnic with a hungry rabbit. Children tap each apple or strawberry to count it, put the right number on the plate, find the plate with more or fewer, and then move on to adding and taking away with fruit they can see. Fruit is laid out in rows of five, so bigger numbers are easy to read. A wrong answer only shakes the card, and the child tries again. On devices with a voice for the language, questions and numbers are read aloud.",
+  "howToPlay": [
+    "Choose a lesson, from counting to 5 up to taking away.",
+    "Tap the fruit to count it out loud.",
+    "Pick the right number, or put that many on the plate and press Done.",
+    "Answer right on the first try to earn three stars."
+  ],
+  "controls": {
+    "touch": "Tap fruit and answers",
+    "mouse": "Click fruit and answers",
+    "keyboard": "Number keys 1–3, arrow keys and Enter"
+  },
+  "tips": [
+    "Count together with your child the first time.",
+    "A full row is always five, so count on from there.",
+    "Repeat a lesson until it earns three stars before moving on."
+  ],
+  "features": [
+    "Five lessons from 5 to 20",
+    "Counting, comparing, adding and taking away",
+    "No timer and no game over",
+    "Read aloud where the device has a voice"
+  ],
+  "categories": [
+    "educational",
+    "kids",
+    "math-games",
+    "family"
+  ],
+  "tags": [
+    "counting",
+    "numbers",
+    "adding",
+    "preschool",
+    "kids"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F97316",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

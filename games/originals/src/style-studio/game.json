@@ -1,0 +1,51 @@
+{
+  "slug": "style-studio",
+  "title": "Style Studio Dress Up",
+  "version": "1.0.0",
+  "shortDescription": "Put together outfits from hair to shoes, match the theme of the day and earn up to five stars on the show stage.",
+  "description": "Style Studio is a cheerful dress-up game with room for every idea. Choose from thirty-six pieces of hair, tops, bottoms, shoes, extras and places, and give nearly everything its own colour. Each round brings a theme, such as a cosy day, a trip to the beach, a royal ball or magic school. Pick pieces that suit it and colours that go together, then step into the spotlight to see how many stars your look earns. Prefer no rules at all? Free style lets you create anything you like, and your last look is kept for next time.",
+  "howToPlay": [
+    "Choose a tab: hair, top, bottom, shoes, extras or place.",
+    "Tap a piece, then tap a colour.",
+    "Match the theme shown at the top.",
+    "Press Show! to see how many stars you earned."
+  ],
+  "controls": {
+    "touch": "Tap pieces and colours",
+    "mouse": "Click pieces and colours",
+    "keyboard": "Mouse or touch recommended"
+  },
+  "tips": [
+    "The place counts towards the theme too.",
+    "Warm colours go with warm ones, cool with cool; dark and white go with everything.",
+    "Press the shuffle button for a surprise idea."
+  ],
+  "features": [
+    "Thirty-six pieces and eight colours",
+    "Six themes with star ratings",
+    "Free style mode",
+    "Your last look is saved"
+  ],
+  "categories": [
+    "dress-up",
+    "fashion",
+    "casual",
+    "kids"
+  ],
+  "tags": [
+    "dress up",
+    "fashion",
+    "outfit",
+    "style",
+    "character"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F43F5E",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

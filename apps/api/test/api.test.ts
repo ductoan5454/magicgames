@@ -4,6 +4,9 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { createApp } from '../src/bootstrap';
@@ -78,8 +81,13 @@ describe('health & catalog', () => {
   });
 
   it('filters by category and returns category counts', async () => {
-    const r = await http.get('/v1/games?category=arcade');
-    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(['glow-serpent', 'spell-breaker', 'wisp-glide']);
+    const r = await http.get('/v1/games?category=arcade&limit=60');
+    // Expected list comes from the Originals' own game.json files, so adding a game does not break this test.
+    const src = join(__dirname, '../../../games/originals/src');
+    const arcade = readdirSync(src).map((d) => JSON.parse(readFileSync(join(src, d, 'game.json'), 'utf8')) as { slug: string; categories: string[] })
+      .filter((g) => g.categories.includes('arcade')).map((g) => g.slug).sort();
+    expect(arcade.length).toBeGreaterThanOrEqual(5);
+    expect(r.body.items.map((g: { slug: string }) => g.slug).sort()).toEqual(arcade);
     const cats = await http.get('/v1/categories');
     expect(cats.body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBeGreaterThanOrEqual(3);
     expect(cats.body.find((c: { slug: string }) => c.slug === 'horror').gameCount).toBe(0);
@@ -94,6 +102,69 @@ describe('health & catalog', () => {
     expect(r.body.originals.length).toBeGreaterThanOrEqual(5);
     expect(r.body.gameOfTheDay).not.toBeNull();
   });
+});
+
+describe('translated content', () => {
+  it('serves Vietnamese text for ?locale=vi or X-MG-Locale and English otherwise', async () => {
+    const en = await http.get('/v1/games/glow-serpent').expect(200);
+    expect(en.body.contentLocale).toBe('en');
+    expect(en.body.locales).toEqual(['en', 'vi']);
+    const vi = await http.get('/v1/games/glow-serpent?locale=vi').expect(200);
+    expect(vi.body.contentLocale).toBe('vi');
+    expect(vi.body.shortDescription).not.toBe(en.body.shortDescription);
+    expect(vi.body.howToPlay.length).toBeGreaterThan(0);
+    expect(vi.body.title).toBe(en.body.title);
+    const list = await http.get('/v1/games?limit=60').set('X-MG-Locale', 'vi').expect(200);
+    // Any listed game will do: which ones are on the first page changes as games are added.
+    const card = list.body.items[0], [cardEn, cardVi] = await Promise.all(['en', 'vi'].map(async (l) => (await http.get(`/v1/games/${card.slug}?locale=${l}`).expect(200)).body));
+    expect(card.shortDescription).toBe(cardVi.shortDescription);
+    expect(card.shortDescription).not.toBe(cardEn.shortDescription);
+    const unknown = await http.get('/v1/games/glow-serpent?locale=xx').expect(200);
+    expect(unknown.body.contentLocale).toBe('en');
+  });
+  it('lists language versions and thumbnails in the sitemap data', async () => {
+    const r = await http.get('/v1/seo/sitemap').expect(200);
+    const g = r.body.games.find((x: { slug: string }) => x.slug === 'glow-serpent');
+    expect(g.locales).toContain('vi');
+    expect(g.imageUrl).toMatch(/^https?:\/\/.+\/g\//);
+    expect(Date.parse(g.translated.vi)).toBeGreaterThan(0);
+    const listed = (await http.get('/v1/categories')).body.find((c: { slug: string }) => c.slug === 'puzzle').gameCount;
+    expect(r.body.categories.find((c: { slug: string }) => c.slug === 'puzzle').gameCount).toBe(listed);
+  });
+});
+
+describe('related games', () => {
+  it('fill every place and give every game several links from others', async () => {
+    const slugs = ((await http.get('/v1/seo/sitemap')).body.games as { slug: string }[]).map((g) => g.slug);
+    const inbound = new Map(slugs.map((s) => [s, 0]));
+    for (const s of slugs) {
+      const list = ((await http.get(`/v1/games/${s}/related`).expect(200)).body as { slug: string }[]).map((g) => g.slug);
+      expect(new Set(list).size).toBe(8);
+      expect(list).not.toContain(s);
+      for (const x of list) inbound.set(x, inbound.get(x)! + 1);
+    }
+    expect([...inbound].filter(([, n]) => n < 4)).toEqual([]);
+  }, 60_000);
+});
+
+describe('sitemap dates', () => {
+  const dates = async () => (await http.get('/v1/seo/sitemap').expect(200)).body as { games: { slug: string; lastModified: string; translated: Record<string, string> }[]; categories: unknown[] };
+  it('do not move with plays or a repeated seed, and move with new texts', async () => {
+    const seed = () => execFileSync('node', ['dist/scripts/seed.js'], { cwd: join(__dirname, '..'), env: { ...process.env, DATABASE_URL: DB } });
+    const before = await dates();
+    await db.game.update({ where: { slug: 'glow-serpent' }, data: { playCount: { increment: 1 } } });
+    seed();
+    expect(await dates()).toEqual(before);
+    const listed = before.games.find((g) => g.slug === 'glow-serpent')!;
+    expect((await http.get('/v1/games/glow-serpent')).body.updatedAt).toBe(listed.lastModified);
+    const { tips } = await db.game.findUniqueOrThrow({ where: { slug: 'glow-serpent' } });
+    await db.game.update({ where: { slug: 'glow-serpent' }, data: { tips: ['An old tip.'], playCount: { decrement: 1 } } });
+    seed();
+    const after = await dates(), of = (d: typeof before, s: string) => d.games.find((g) => g.slug === s)!;
+    expect((await db.game.findUniqueOrThrow({ where: { slug: 'glow-serpent' } })).tips).toEqual(tips);
+    expect(Date.parse(of(after, 'glow-serpent').lastModified)).toBeGreaterThan(Date.parse(of(before, 'glow-serpent').lastModified));
+    expect(of(after, 'spell-breaker')).toEqual(of(before, 'spell-breaker'));
+  }, 60_000);
 });
 
 describe('search', () => {

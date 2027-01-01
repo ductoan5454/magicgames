@@ -1,0 +1,40 @@
+{
+  "slug": "lantern-swing",
+  "title": "Lantern Swing",
+  "version": "1.0.0",
+  "shortDescription": "One-touch swinging: hold to hook the nearest lantern, release at the right moment and fly as far as you can.",
+  "description": "Lantern Swing is a one-button physics game about a little wisp crossing a festival sky. Hold anywhere to throw a glowing rope to the nearest lantern in reach, swing under it, and let go at the right moment to launch forward. Grab the next lantern before you fall into the pink mist below. A dashed line always shows which lantern your rope will catch, and each swing pumps a little extra speed, so a perfectly timed release sends you soaring. Collect blue gems along the way for bonus points. The lanterns spread further apart and hang at trickier heights the further you travel. Easy to learn in seconds, hard to master, and perfect for quick runs on a phone or computer.",
+  "howToPlay": [
+    "Hold the screen, mouse button or Space to hook the highlighted lantern.",
+    "Swing forward and release on the way up to fly.",
+    "Hook the next lantern before you fall into the mist.",
+    "Your score is the distance in metres plus 25 for each gem."
+  ],
+  "controls": {
+    "touch": "Hold to hook, release to fly",
+    "mouse": "Hold the button to hook, release to fly",
+    "keyboard": "Hold Space or Up to hook, release to fly"
+  },
+  "tips": [
+    "Release just after the lowest point of a swing for the longest flights.",
+    "Too early and you fly low; too late and you lose speed.",
+    "Grab gems only when it is safe: distance is worth more."
+  ],
+  "features": [
+    "One-touch rope swinging physics",
+    "Endless, ever-harder lantern trail",
+    "Gems for bonus points",
+    "Works with touch, mouse, keyboard and gamepad"
+  ],
+  "categories": ["arcade", "casual", "hyper-casual", "physics"],
+  "tags": ["swing", "rope", "one button", "endless"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F59E0B",
+  "motif": "swing",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

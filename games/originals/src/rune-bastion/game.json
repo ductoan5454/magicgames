@@ -1,0 +1,31 @@
+{
+  "slug": "rune-bastion",
+  "title": "Rune Bastion Tower Defense",
+  "version": "1.0.0",
+  "shortDescription": "Build archer, cannon, frost and storm towers along the road and hold the bastion against 15 waves of slimes, wolves, bats, golems and giants.",
+  "description": "Rune Bastion is a tower defense game for quick strategy sessions. Monsters march along a winding road toward your bastion, and every one that slips through costs you lives. Tap an empty tile beside the road to build a tower: Archers shoot fast and hit flyers, Cannons blast whole groups on the ground, Frost towers slow everything they touch, and Storm towers chain lightning from enemy to enemy. Earn gold for every monster you defeat and for every wave you clear, then upgrade your towers twice to make them far stronger, or sell them to rebuild elsewhere. Waves grow tougher, with fast wolves, flying bats that ignore cannons, armoured golems and a giant every fifth wave. Survive all 15 waves to win the map and unlock the next one: Green Meadow, Red Canyon and the Old Ruins. Speed the battle up to x2 or x3 when you are confident.",
+  "howToPlay": [
+    "Tap an empty tile next to the road and pick a tower to build.",
+    "Press Start wave when you are ready. Monsters follow the road to your bastion.",
+    "Tap a tower to upgrade it or sell it.",
+    "Survive all 15 waves to win the map and unlock the next one."
+  ],
+  "controls": { "touch": "Tap tiles and buttons", "keyboard": "Mouse: click tiles and buttons" },
+  "tips": [
+    "Build on bends: a tower there covers two stretches of road.",
+    "Cannons cannot hit bats, so keep a few Archers or a Storm tower.",
+    "Put a Frost tower in front of your strongest damage towers."
+  ],
+  "features": ["4 tower types with 3 levels each", "5 monster types including flyers and giants", "3 maps with 15 waves each", "Speed x1, x2, x3"],
+  "categories": ["tower-defense", "strategy", "casual"],
+  "tags": ["tower defense", "td", "strategy", "towers", "waves"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "towerdef",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

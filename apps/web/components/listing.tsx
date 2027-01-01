@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import type { GameCard, Paged } from '@/lib/types';
 import { GameGrid } from './game-card';
 import type { MessageKey } from '@/lib/i18n';
@@ -21,7 +21,7 @@ export function Listing({ basePath, data, sort, showSort, t, emptyText }: {
           ))}
         </nav>
       )}
-      {data.items.length === 0 ? <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">{emptyText}</p> : <GameGrid games={data.items} />}
+      {data.items.length === 0 ? <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">{emptyText}</p> : <GameGrid games={data.items} eager={4} />}
       {data.nextCursor && (
         <div className="mt-6 text-center">
           <Link href={`${basePath}?${new URLSearchParams({ ...(sort ? { sort } : {}), cursor: data.nextCursor })}`} className="btn-primary h-10 px-6">{t('list.loadMore')}</Link>

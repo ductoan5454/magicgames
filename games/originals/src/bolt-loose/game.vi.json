@@ -1,0 +1,18 @@
+{
+  "title": "Bolt Loose – Giải đố tháo ốc vít",
+  "shortDescription": "Giải đố tháo ốc: tháo những con ốc màu khỏi các tấm chồng nhau, bỏ vào hộp cùng màu, cho tấm rơi xuống và đừng để khay chờ đầy.",
+  "description": "Bolt Loose là game giải đố tháo ốc nhẹ nhàng nhưng khá mưu mẹo. Những tấm màu chồng lên nhau trên bảng và được ghim bằng ốc. Chạm vào một con ốc để tháo: ốc bay vào hộp đồ nghề cùng màu, hoặc nằm chờ ở khay nhỏ nếu chưa có hộp màu đó. Hộp nào gom đủ ba con ốc sẽ đóng lại và hộp tiếp theo trượt vào, những con ốc đang chờ cùng màu tự nhảy vào hộp. Tấm nào hết ốc sẽ rơi xuống, để lộ phần bên dưới. Ốc bị tấm khác đè lên thì chưa tháo được cho tới khi tấm đó rơi, nên hãy tính thứ tự và đừng để khay chờ đầy. Mọi màn đều được tạo ra để chắc chắn giải được, và màn sau có thêm tấm, thêm màu.",
+  "howToPlay": [
+    "Chạm vào con ốc không bị tấm phía trên che để tháo nó.",
+    "Ốc vào hộp đang mở cùng màu, nếu không có thì vào khay chờ.",
+    "Hộp đủ ba ốc sẽ đóng lại và hộp mới xuất hiện.",
+    "Tháo hết ốc là thắng; khay chờ đầy năm chỗ là thua."
+  ],
+  "controls": { "touch": "Chạm vào ốc", "mouse": "Nhấp vào ốc" },
+  "tips": [
+    "Nhìn màu của hai hộp đang mở trước khi chạm.",
+    "Gỡ các tấm trên cùng trước: tấm rơi sẽ lộ thêm ốc.",
+    "Chỉ để vào khay những ốc có hộp sắp tới, đừng để màu ngẫu nhiên."
+  ],
+  "features": ["Màn chơi vô tận, luôn giải được", "Tấm rơi xuống để lộ ốc mới", "Hai hộp đồ nghề và khay chờ năm chỗ", "Lưu tiến độ giữa các lần chơi"]
+}

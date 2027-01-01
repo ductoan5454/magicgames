@@ -1,0 +1,31 @@
+{
+  "slug": "jigsaw-joy",
+  "title": "Jigsaw Joy Puzzles",
+  "version": "1.0.0",
+  "shortDescription": "Relaxing jigsaw puzzles with real interlocking pieces: choose 12, 24 or 48 pieces and rebuild colourful scenes, from sunset lakes to coral reefs.",
+  "description": "Jigsaw Joy is a calm, cosy jigsaw puzzle game. Pick how many pieces you want, 12 for a quick break, 24 for a coffee or 48 for a proper challenge, and rebuild a colourful picture piece by piece. Every piece has proper tabs and blanks, and it clicks into place with a soft sound when you drop it near the right spot. Turn on the faint guide picture if you want help, or turn it off for the real thing. If the tray gets messy, tidy it with one tap. Six hand-crafted scenes rotate as you play: a sunset lake, a windmill meadow, city lights at night, a coral reef, a hot-air balloon festival and an autumn forest, each drawn a little differently every time. No timer pressure: just relax and enjoy the picture coming together.",
+  "howToPlay": [
+    "Choose 12, 24 or 48 pieces.",
+    "Drag pieces from the tray onto the board. A piece clicks in when it is close to its spot.",
+    "Use Guide to show a faint copy of the picture, and Tidy to spread out the tray.",
+    "Place every piece to complete the picture, then tap for the next one."
+  ],
+  "controls": { "touch": "Drag pieces", "keyboard": "Mouse: drag pieces" },
+  "tips": [
+    "Start with the edge pieces: they have one straight side.",
+    "Sort pieces by colour, sky at the top, ground at the bottom.",
+    "Use the guide picture to find tricky pieces quickly."
+  ],
+  "features": ["Real interlocking piece shapes", "12, 24 and 48 piece puzzles", "Six generated scenes that vary every time", "Guide picture and tray tidy-up"],
+  "categories": ["puzzle", "casual", "family"],
+  "tags": ["jigsaw", "puzzle", "pieces", "relaxing", "pictures"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#7C3AED",
+  "motif": "jigsaw",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

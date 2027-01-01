@@ -1,0 +1,26 @@
+{
+  "shortDescription": "Đỡ quả cầu ánh sáng bằng thanh chắn để phá vỡ những hàng gạch phù phép qua các màn ngày càng khó.",
+  "description": "Spell Breaker là game phá gạch kiểu arcade. Di chuyển thanh chắn để giữ quả cầu trong cuộc chơi và điều hướng nó: vị trí quả cầu chạm vào thanh quyết định góc bật. Mỗi viên gạch cần từ một đến ba lần trúng tuỳ theo màu, và mỗi màn có một mẫu đối xứng mới với nhiều hàng và gạch cứng hơn. Bạn có ba quả cầu; qua màn được thưởng điểm và quả cầu nhanh hơn sau mỗi màn.",
+  "howToPlay": [
+    "Di chuyển thanh chắn bằng chuột, ngón tay hoặc phím mũi tên.",
+    "Chạm, bấm hoặc nhấn Space để phóng quả cầu.",
+    "Đỡ cầu gần mép thanh chắn để nó bay theo góc xiên hơn.",
+    "Phá hết gạch để qua màn. Đừng để quả cầu rơi qua thanh chắn."
+  ],
+  "controls": {
+    "mouse": "Di chuột để điều khiển, bấm để phóng",
+    "touch": "Kéo để điều khiển, chạm để phóng",
+    "keyboard": "Trái/Phải hoặc A/D để điều khiển, Space để phóng, P tạm dừng"
+  },
+  "tips": [
+    "Gạch tím cần một lần trúng, gạch lam hai lần và gạch hổ phách ba lần.",
+    "Nhắm vào khe hở để đưa cầu lên phía trên hàng gạch, nơi nó phá được nhiều viên liên tiếp.",
+    "Quả cầu nhanh dần qua từng màn, nên hãy giữ thanh chắn ở ngay dưới nó."
+  ],
+  "features": [
+    "Màn chơi đối xứng được thiết kế tự động",
+    "Gạch cần nhiều lần trúng",
+    "Điều khiển góc bật theo vị trí thanh chắn",
+    "Hỗ trợ chuột, cảm ứng và bàn phím"
+  ]
+}

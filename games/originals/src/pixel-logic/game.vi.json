@@ -1,0 +1,18 @@
+{
+  "title": "Pixel Logic – Tô ô tìm hình",
+  "shortDescription": "Câu đố logic hình ảnh: dựa vào các con số để tô đúng ô và hiện ra bức tranh pixel ẩn giấu.",
+  "description": "Pixel Logic là câu đố logic hình ảnh, còn gọi là nonogram. Mỗi hàng và mỗi cột có các con số cho biết có bao nhiêu ô được tô và chia thành những nhóm nào, theo đúng thứ tự. Hãy dùng suy luận để tìm ô nào cần tô, ô nào để trống, và một bức tranh pixel nhỏ sẽ hiện ra: trái tim, con mèo, con thuyền, đèn lồng và nhiều hình khác. Câu đố bắt đầu từ 5×5 để làm quen luật chơi, lớn dần tới 10×10 rồi tiếp tục với các câu đố thêm không giới hạn. Câu nào cũng giải được mà không cần đoán. Tô sai sẽ được đánh dấu và tính lỗi, nên hoàn thành mà không sai ô nào mới là thử thách thật sự. Kéo để tô hoặc đánh dấu nhiều ô một lúc.",
+  "howToPlay": [
+    "Các số cạnh một hàng (hoặc trên một cột) là độ dài các nhóm ô được tô, theo thứ tự, giữa hai nhóm có ít nhất một ô trống.",
+    "Chọn Tô rồi chạm hoặc kéo để tô ô; chọn Đánh dấu X (hoặc bấm chuột phải) để đánh dấu ô chắc chắn trống.",
+    "Con số chuyển màu xanh nhạt khi hàng đó đã đúng.",
+    "Tô hết các ô của bức tranh để hoàn thành câu đố."
+  ],
+  "controls": { "touch": "Chạm hoặc kéo; chuyển giữa Tô và Đánh dấu X", "mouse": "Chuột trái để tô, chuột phải để đánh dấu X; kéo để tô nhiều ô" },
+  "tips": [
+    "Bắt đầu từ số lớn: số 7 trên hàng 10 ô luôn tô được 4 ô ở giữa.",
+    "Số 0 nghĩa là cả hàng đều trống.",
+    "Đánh dấu X ngay khi chắc chắn; các bước sau sẽ dễ hơn."
+  ],
+  "features": ["16 bức tranh vẽ tay cùng câu đố thêm không giới hạn", "Luôn giải được bằng suy luận, không cần đoán", "Kéo để tô, chuột phải để đánh dấu", "Lưu tiến độ"]
+}

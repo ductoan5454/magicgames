@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Ngắm và bắn những quả cầu phát sáng lên trần, nối ba quả cùng màu để làm nổ và thả rơi cả cụm trước khi trần chạm vạch đỏ.",
+  "description": "Bubble Spell là game bắn bóng giải đố. Các quả cầu treo trên trần ma thuật; bắn một quả từ cuối màn hình và nó dính lại nơi chạm tới. Nối ba quả cầu cùng màu trở lên để làm chúng nổ, và mọi quả cầu chỉ treo nhờ chúng sẽ rơi xuống, được nhân đôi điểm khi rơi từ năm quả trở lên. Bắn dội tường hai bên để lọt vào khe hẹp, và đổi quả đang nạp với quả dự phòng khi màu chưa hợp. Cứ sáu lần bắn mà không nổ quả nào, trần sẽ hạ thêm một hàng; nếu cầu chạm vạch đỏ, phép thuật bị phá vỡ. Dọn sạch bàn để qua màn; mỗi màn mới có thêm hàng và màu. Mỗi màu còn có ký hiệu riêng nên người mù màu vẫn chơi được.",
+  "howToPlay": [
+    "Kéo để ngắm (đường chấm chỉ hướng bay) rồi thả để bắn.",
+    "Nối ba quả cầu cùng màu trở lên để làm chúng nổ.",
+    "Quả cầu không còn chỗ treo sẽ rơi và được nhân đôi điểm.",
+    "Chạm vào quả dự phòng nhỏ, hoặc bấm X, để đổi với quả đang nạp.",
+    "Sáu lần bắn không nổ thì trần hạ xuống một hàng. Giữ cầu phía trên vạch đỏ."
+  ],
+  "controls": {
+    "mouse": "Di chuột để ngắm, bấm để bắn; bấm quả dự phòng để đổi",
+    "touch": "Kéo để ngắm, nhấc tay để bắn; chạm quả dự phòng để đổi",
+    "keyboard": "Trái/Phải ngắm, Space hoặc Lên để bắn, X hoặc Xuống để đổi, P tạm dừng"
+  },
+  "tips": [
+    "Bắn cho rơi hiệu quả hơn bắn cho nổ: nhắm vào những quả đang giữ cả cụm lớn.",
+    "Bắn dội tường tới được những khe mà bắn thẳng không tới.",
+    "Theo dõi bộ đếm trần và để dành một phát nổ dễ cho lượt cuối trước khi trần hạ."
+  ],
+  "features": [
+    "Màn chơi vô tận với thêm hàng và màu",
+    "Bắn dội tường có đường ngắm",
+    "Ký hiệu trên mỗi quả cầu, thân thiện với người mù màu",
+    "Điều khiển bằng chuột, cảm ứng và bàn phím"
+  ]
+}

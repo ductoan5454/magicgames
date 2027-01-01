@@ -1,0 +1,18 @@
+{
+  "title": "Deep Lure – Câu cá biển sâu",
+  "shortDescription": "Thả mồi xuống biển sâu, né cá khi chìm xuống, rồi kéo lên và móc mọi con cá trên đường. Bán cá và nâng cấp để tới những loài hiếm hơn.",
+  "description": "Deep Lure là game câu cá thư giãn nhưng cần khéo tay. Thả dây từ chiếc thuyền nhỏ và lái mồi khi nó chìm xuống: chạm vào con cá nào trên đường xuống là dây sẽ bị kéo lên sớm, nên hãy luồn lách qua các đàn cá để xuống càng sâu càng tốt. Khi hết dây, mồi quay đầu và lao lên thật nhanh, lúc này bạn cần chạm vào càng nhiều cá càng tốt để móc chúng, nhưng tránh sứa, vì bị sứa chích sẽ làm một con cá thoát mất. Về tới thuyền, mẻ cá được bán lấy xu. Dùng xu mua dây câu dài hơn để xuống sâu hơn, lưỡi câu lớn hơn để mang được nhiều cá hơn, và khiên mồi để chịu được vài lần va chạm. Càng xuống sâu cá càng hiếm: cá trích và cá rô gần mặt nước, cá hồng và cá ngừ trong làn nước xanh, cá đèn lồng, lươn phát sáng và cá chép vàng huyền thoại dưới vực tối. Tiến trình được lưu lại cho lần chơi sau.",
+  "howToPlay": [
+    "Bấm Thả câu. Kéo sang trái phải (hoặc dùng phím mũi tên) để lái mồi.",
+    "Khi mồi chìm xuống, hãy né cá: chạm vào cá là mồi bị kéo lên sớm.",
+    "Khi kéo lên, chạm vào cá để móc chúng. Tránh sứa.",
+    "Bán cá rồi nâng cấp dây câu, lưỡi câu và khiên mồi để câu sâu hơn."
+  ],
+  "controls": { "touch": "Kéo sang trái phải", "keyboard": "Phím mũi tên hoặc A / D" },
+  "tips": [
+    "Lúc đầu nên ưu tiên dây câu dài: cá ở sâu đáng giá hơn nhiều.",
+    "Nhìn trước khi chìm xuống và di chuyển sớm; mồi chìm ngày càng nhanh.",
+    "Khiên mồi giúp bạn lao qua vài con cá, rất có ích khi xuống sâu."
+  ],
+  "features": ["Câu cá kiểu né khi xuống, bắt khi lên", "8 loài sinh vật biển từ mặt nước tới vực sâu", "Ba hướng nâng cấp, lưu tiến trình", "Âm thanh nhẹ nhàng, điều khiển một ngón"]
+}

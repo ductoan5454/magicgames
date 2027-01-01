@@ -1,0 +1,18 @@
+{
+  "title": "Spiral Drop – Bóng rơi tháp xoắn",
+  "shortDescription": "Xoay tháp để quả bóng nảy rơi qua khe hở của từng tầng; tránh phần màu đỏ và phá xuyên tầng khi rơi liên tiếp.",
+  "description": "Spiral Drop là game rơi tự do chỉ cần một ngón tay. Một quả bóng nảy trên đỉnh tòa tháp gồm nhiều vòng màu, vòng nào cũng có một khe hở. Kéo ngang để xoay tháp sao cho khe hở nằm dưới quả bóng, bóng sẽ rơi xuống tầng tiếp theo. Cẩn thận phần màu đỏ: rơi trúng là thua. Rơi liên tiếp qua ba tầng trở lên mà không nảy, quả bóng nhanh tới mức phá xuyên luôn tầng kế tiếp, kể cả phần đỏ. Chạm tới bệ vàng dưới đáy là qua màn. Mỗi màn thêm nhiều tầng hơn, khe hẹp hơn và nhiều phần đỏ hơn, còn điểm của bạn cứ tăng mãi nếu bạn qua màn liên tục.",
+  "howToPlay": [
+    "Kéo sang trái hoặc phải (hoặc dùng phím mũi tên) để xoay tháp.",
+    "Đưa khe hở xuống dưới bóng để bóng rơi xuống tầng dưới.",
+    "Không bao giờ rơi trúng phần màu đỏ.",
+    "Rơi qua ba tầng liên tiếp để phá tầng tiếp theo. Tới bệ vàng là qua màn."
+  ],
+  "controls": { "touch": "Kéo ngang", "mouse": "Kéo ngang", "keyboard": "Phím mũi tên trái / phải" },
+  "tips": [
+    "Kéo nhẹ từng chút sẽ dễ kiểm soát hơn vuốt mạnh.",
+    "Nhìn trước một tầng: xoay sẵn khe tiếp theo khi bóng còn đang rơi.",
+    "Để dành chuỗi rơi liên tiếp cho những tầng nhiều phần đỏ."
+  ],
+  "features": ["Điều khiển kéo đơn giản", "Tháp xoay kiểu 3D", "Rơi liên tiếp để phá tầng", "Màn chơi vô tận, khó dần"]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Jigsaw Joy – Ghép hình",
+  "shortDescription": "Ghép hình thư giãn với những mảnh khớp nhau thật sự: chọn 12, 24 hoặc 48 mảnh và ghép lại những bức tranh rực rỡ, từ hồ hoàng hôn tới rạn san hô.",
+  "description": "Jigsaw Joy là game ghép hình nhẹ nhàng, ấm áp. Chọn số mảnh bạn muốn, 12 mảnh cho giờ nghỉ ngắn, 24 mảnh cho một tách cà phê hay 48 mảnh cho thử thách thật sự, rồi ghép lại bức tranh rực rỡ từng mảnh một. Mỗi mảnh đều có mấu lồi lõm như thật và sẽ khớp vào với tiếng tách nhẹ khi bạn thả gần đúng chỗ. Bật hình mờ nếu cần gợi ý, hoặc tắt đi để chơi thật sự. Khay bài bừa bộn thì chỉ cần một chạm để xếp gọn. Sáu khung cảnh được vẽ riêng sẽ luân phiên khi bạn chơi: hồ hoàng hôn, đồng cỏ cối xay gió, thành phố về đêm, rạn san hô, lễ hội khinh khí cầu và rừng mùa thu, mỗi lần lại được vẽ hơi khác đi. Không áp lực thời gian: cứ thư giãn và ngắm bức tranh dần hiện ra.",
+  "howToPlay": [
+    "Chọn 12, 24 hoặc 48 mảnh.",
+    "Kéo các mảnh từ khay lên bảng. Mảnh sẽ khớp vào khi ở gần đúng vị trí.",
+    "Dùng Hình mờ để hiện bản mờ của bức tranh, và Xếp gọn để trải đều khay.",
+    "Đặt hết các mảnh để hoàn thành bức tranh, rồi chạm để chơi bức tiếp theo."
+  ],
+  "controls": { "touch": "Kéo các mảnh", "keyboard": "Chuột: kéo các mảnh" },
+  "tips": [
+    "Bắt đầu với các mảnh viền: chúng có một cạnh thẳng.",
+    "Phân loại mảnh theo màu, bầu trời ở trên, mặt đất ở dưới.",
+    "Dùng hình mờ để nhanh chóng tìm những mảnh khó."
+  ],
+  "features": ["Mảnh ghép có mấu lồi lõm như thật", "Ghép 12, 24 và 48 mảnh", "Sáu khung cảnh được vẽ khác nhau mỗi lần", "Hình mờ gợi ý và xếp gọn khay"]
+}

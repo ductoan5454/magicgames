@@ -1,0 +1,18 @@
+{
+  "title": "Gobble Hole – Hố đen nuốt thành phố",
+  "shortDescription": "Điều khiển hố đen háu ăn đi khắp thành phố và nuốt mọi thứ vừa miệng: cọc giao thông, ô tô, nhà cửa và cả cao ốc. Lớn hơn ba hố đối thủ trong hai phút.",
+  "description": "Gobble Hole là game giải trí vui nhộn về một cái hố trên mặt đất có sức ăn vô tận. Kéo để trượt hố đen đi khắp khu phố đông đúc và nuốt mọi thứ nhỏ hơn bạn: lúc đầu là cọc giao thông và ghế đá, rồi tới cây, ô tô, xe buýt, nhà cửa và cuối cùng là cả tòa cao ốc. Mỗi lần nuốt hố lại lớn thêm, và camera lùi xa dần khi bạn to ra. Ba hố đối thủ cũng đang đói. Lớn hơn hẳn một hố đối thủ thì bạn có thể nuốt chửng nó, nhưng hãy cẩn thận, vì hố lớn hơn cũng có thể làm vậy với bạn. Bạn có hai phút: vạch đường đi qua các con phố, dọn nhanh đồ nhỏ và về đích ở ngôi đầu bảng xếp hạng.",
+  "howToPlay": [
+    "Kéo ở bất kỳ đâu trên màn hình để di chuyển hố (hoặc dùng phím mũi tên).",
+    "Mọi thứ nhỏ hơn hố sẽ rơi xuống và làm hố lớn thêm.",
+    "Nuốt các hố đối thủ nhỏ hơn hẳn bạn, và tránh các hố lớn hơn.",
+    "Trở thành hố lớn nhất khi hết hai phút."
+  ],
+  "controls": { "touch": "Kéo để di chuyển", "keyboard": "Phím mũi tên hoặc WASD" },
+  "tips": [
+    "Công viên và chợ có rất nhiều đồ nhỏ: tuyệt vời để lớn nhanh lúc đầu.",
+    "Đừng phí thời gian với đồ còn quá to; quay lại sau.",
+    "Theo dõi bảng xếp hạng và săn đối thủ nhỏ hơn để được thưởng lớn."
+  ],
+  "features": ["Lượt chơi hai phút nuốt trọn thành phố", "13 loại đồ vật từ cọc giao thông tới cao ốc", "Ba hố đối thủ để vượt mặt và nuốt chửng", "Camera lùi xa khi bạn lớn dần"]
+}

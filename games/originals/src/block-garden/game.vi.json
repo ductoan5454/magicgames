@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Trồng các luống hoa nhiều hình dạng trên mảnh vườn 8×8; lấp đầy hàng hoặc cột để hoa nở và xoá dòng.",
+  "description": "Block Garden là game xếp khối thư giãn, không giới hạn thời gian và không có khối rơi. Mỗi lượt bạn nhận ba luống hoa; kéo từng luống vào mảnh vườn 8×8. Khi một hàng hoặc một cột được trồng kín, hoa nở rộ và dòng đó được xoá, nhường chỗ cho luống mới. Xoá nhiều dòng cùng lúc bằng một luống để nhận thưởng lớn, và xoá liên tiếp qua nhiều lượt để tạo chuỗi nở hoa. Khi trồng hết ba luống, bạn nhận bộ ba mới. Trò chơi kết thúc khi không luống nào còn vừa chỗ, vì vậy hãy tính trước chỗ cho những luống lớn.",
+  "howToPlay": [
+    "Kéo một trong ba luống hoa từ khay vào mảnh vườn.",
+    "Lấp đầy cả một hàng hoặc một cột để hoa nở và dòng được xoá.",
+    "Trồng hết ba luống thì ba luống mới xuất hiện.",
+    "Không thể xoay luống, nên hãy chừa chỗ cho luống dài và luống vuông.",
+    "Trò chơi kết thúc khi không còn luống nào đặt vừa."
+  ],
+  "controls": {
+    "mouse": "Kéo luống vào vườn, hoặc bấm chọn luống rồi bấm vào vị trí",
+    "touch": "Kéo luống (luống nổi phía trên ngón tay), hoặc chạm chọn luống rồi chạm vào vị trí",
+    "keyboard": "1-3 hoặc Tab chọn luống, phím mũi tên di chuyển, Space để trồng, P tạm dừng"
+  },
+  "tips": [
+    "Luôn chừa một vùng 3×3 trống cho luống vuông lớn.",
+    "Xoá cùng lúc một hàng và một cột được nhiều điểm hơn hẳn hai lần xoá riêng.",
+    "Luống bị mờ trong khay là luống hiện không vừa chỗ nào."
+  ],
+  "features": [
+    "Không giới hạn thời gian, suy nghĩ thoải mái",
+    "Xem trước hàng và cột sắp nở hoa",
+    "Thưởng xoá nhiều dòng và chuỗi liên tiếp",
+    "Điều khiển bằng kéo thả, chạm và bàn phím"
+  ]
+}

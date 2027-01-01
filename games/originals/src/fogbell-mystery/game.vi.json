@@ -1,0 +1,27 @@
+{
+  "title": "Fogbell Mystery – Bí ẩn hải đăng",
+  "shortDescription": "Hải đăng tắt lịm, người gác đèn mất tích. Tìm manh mối, vạch trần từng lời nói dối và phá án trước bình minh.",
+  "description": "Một giờ sáng trên đảo Fogbell. Lần đầu tiên sau chín mươi năm, ngọn hải đăng tắt lịm, người gác đèn mất tích, mà sáu giờ sáng một con tàu chở sáu mươi người sẽ đi ngang bãi đá ngầm. Bạn là thám tử Juno. Hãy lục soát phòng đèn, quán trọ và bến thuyền, mở ngăn kéo khoá kín và ghi manh mối vào sổ tay. Sau đó thẩm vấn bốn người trên đảo. Ai cũng đang giấu điều gì đó, và chỉ cần đúng một manh mối là lời nói dối sụp đổ. Xâu chuỗi sự việc, tìm ra người gác đèn, xoay gương để thắp lại ngọn đèn, rồi đưa ra lựa chọn cuối cùng quyết định một trong ba kết thúc. Vụ án được lưu trên máy sau mỗi bước.",
+  "howToPlay": [
+    "Chạm vào vòng tròn phát sáng để xem xét và nhặt manh mối.",
+    "Chạm vào nhân vật để thẩm vấn, dùng mũi tên để xem từng lời khai.",
+    "Khi thấy lời khai không thể đúng, hãy đưa ra manh mối chứng minh.",
+    "Bí quá thì bấm Gợi ý để biết bước tiếp theo."
+  ],
+  "controls": {
+    "touch": "Chạm",
+    "mouse": "Bấm chuột",
+    "keyboard": "Phím cách để đọc tiếp, phím mũi tên để chọn câu trả lời hoặc lời khai"
+  },
+  "tips": [
+    "Đọc kỹ sổ tay trước khi buộc tội. Đưa sai bằng chứng sẽ mất lòng tin.",
+    "“Hỏi thêm” hay làm lộ chi tiết quan trọng cho đoạn sau.",
+    "Lựa chọn cuối cùng đổi kết thúc. Chơi lại để xem đủ cả ba."
+  ],
+  "features": [
+    "Truyện trinh thám trọn vẹn trong một lần chơi",
+    "Sáu nhân vật và mười một manh mối",
+    "Ba câu đố và ba kết thúc",
+    "Có tiếng Việt và tiếng Anh"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Bullseye Bow – Bắn cung hồng tâm",
+  "shortDescription": "Thử thách bắn cung: giữ để kéo cung, ngắm thật vững, tính đến sức gió và bắn trúng hồng tâm ở khoảng cách xa dần mỗi vòng.",
+  "description": "Bullseye Bow là game bắn cung nhẹ nhàng nhưng cần kỹ năng. Nhấn giữ để kéo cung, kéo để ngắm vào bia rồi thả tay để bắn. Tâm ngắm hơi lắc theo nhịp thở: giữ một chút thì tâm ngắm ổn định, nhưng giữ quá lâu tay sẽ bắt đầu run. Gió đẩy mũi tên lệch sang một bên, bia càng xa càng lệch nhiều, nên hãy xem chỉ báo gió và ngắm ngược chiều gió. Mỗi vòng có năm mũi tên và một mức điểm cần đạt. Đạt điểm thì bia lùi xa hơn và gió mạnh hơn; không đạt thì lượt chơi kết thúc. Bạn vượt được bao nhiêu vòng và bắn được bao nhiêu phát hồng tâm?",
+  "howToPlay": [
+    "Nhấn giữ để kéo cung, rồi kéo để di chuyển tâm ngắm.",
+    "Thả tay để bắn. Mũi tên rơi vào chỗ tâm ngắm cộng thêm độ lệch do gió.",
+    "Giữ yên khoảng một giây để tâm ngắm vững nhất; giữ quá lâu sẽ bị run.",
+    "Đạt đủ điểm với năm mũi tên để sang vòng tiếp theo."
+  ],
+  "controls": { "touch": "Giữ, kéo rồi thả", "mouse": "Giữ, kéo rồi thả", "keyboard": "Giữ Space, ngắm bằng phím mũi tên, thả Space" },
+  "tips": [
+    "Ngắm ngược chiều gió: gió càng mạnh, ngắm càng lệch khỏi tâm.",
+    "Thả tay khi thanh lực màu xanh đầy, trước khi chuyển sang màu cam.",
+    "Bia xa thì mũi tên hơi rơi thấp; hãy ngắm cao lên một chút."
+  ],
+  "features": ["Bắn cung giữ để kéo", "Tâm ngắm lắc theo nhịp thở và gió", "Vòng đấu năm mũi tên", "Bia xa dần qua từng vòng"]
+}

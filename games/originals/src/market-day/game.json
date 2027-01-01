@@ -1,0 +1,51 @@
+{
+  "slug": "market-day",
+  "title": "Market Day Money Game",
+  "version": "1.0.0",
+  "shortDescription": "Go shopping with play coins: read the price tags, add them up, pay exactly the right amount and learn to give change.",
+  "description": "Market Day lets children practise with money before they hold a real purse. Goods lie on the stall with a price tag, and coins of 1, 2, 5, 10 and 20 wait below. Lay coins on the mat until the total is right; there is always more than one way to pay. Lessons begin with one item, move on to adding two or three prices, and end with standing behind the counter and giving change. The coins are made-up play money, and nothing in the game costs anything.",
+  "howToPlay": [
+    "Read the price tags on the stall.",
+    "Tap coins to lay them on the mat.",
+    "Tap a coin on the mat to take it back.",
+    "Press Done when the total is right."
+  ],
+  "controls": {
+    "touch": "Tap coins and Done",
+    "mouse": "Click coins and Done",
+    "keyboard": "Keys 1–5 for coins, Backspace to take one back, arrows and Enter for Done"
+  },
+  "tips": [
+    "Start with the biggest coin that fits.",
+    "For change, count up from the price to what the customer paid.",
+    "Add the easy pairs first, such as 7 and 3."
+  ],
+  "features": [
+    "Paying, adding prices and giving change",
+    "Many right ways to pay",
+    "16 kinds of goods",
+    "Play money only, no purchases"
+  ],
+  "categories": [
+    "educational",
+    "kids",
+    "math-games",
+    "simulation"
+  ],
+  "tags": [
+    "money",
+    "shopping",
+    "coins",
+    "adding",
+    "change"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0D9488",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

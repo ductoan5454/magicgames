@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Điền lưới 9×9 sao cho mỗi hàng, cột và ô vuông đều có đủ số 1 đến 9. Đề mới mỗi ván, luôn có đúng một lời giải, với ba độ khó.",
+  "description": "Rune Sudoku là trò điền số kinh điển với giao diện bầu trời đêm. Điền lưới 9×9 sao cho mỗi hàng, mỗi cột và mỗi ô vuông 3×3 chứa mỗi chữ số từ 1 đến 9 đúng một lần. Mỗi lần chơi có một đề mới được tạo ra, và đề nào cũng được kiểm tra để có đúng một lời giải, nên bạn không bao giờ phải đoán mò. Chọn Dễ, Trung bình hoặc Khó. Ghi chú các số khả dĩ bằng chế độ Ghi chú; khi bạn điền một số, các ghi chú trùng trong cùng hàng, cột và ô vuông được tự động xoá. Điền sai tính là một lỗi và ba lỗi thì kết thúc ván. Gợi ý điền vào ô bị ràng buộc nhiều nhất, nên luôn chỉ ra bước suy luận tiếp theo. Điểm phụ thuộc vào độ khó, thời gian, số lỗi và số gợi ý.",
+  "howToPlay": [
+    "Chạm vào một ô, rồi chạm vào số bên dưới lưới (hoặc gõ 1 đến 9).",
+    "Mỗi hàng, cột và ô vuông 3×3 phải có đủ 1 đến 9, mỗi số đúng một lần.",
+    "Bật Ghi chú để điền nháp các số khả dĩ; chạm lại để xoá ghi chú.",
+    "Ba lần điền sai là kết thúc ván. Gợi ý điền một ô nhưng bị trừ điểm.",
+    "Giải nhanh hơn, ít lỗi và ít gợi ý hơn để được điểm cao hơn."
+  ],
+  "controls": {
+    "mouse": "Bấm vào ô rồi bấm số; bấm Ghi chú, Xoá, Gợi ý hoặc Menu",
+    "touch": "Chạm vào ô rồi chạm số; chạm Ghi chú, Xoá, Gợi ý hoặc Menu",
+    "keyboard": "Phím mũi tên di chuyển, 1 đến 9 để điền, Backspace xoá, N bật ghi chú, H gợi ý, P tạm dừng"
+  },
+  "tips": [
+    "Bắt đầu với chữ số đã xuất hiện nhiều nhất: nút số bị mờ là số đã điền đủ.",
+    "Tìm ô vuông mà một chữ số chỉ có thể nằm ở một ô duy nhất.",
+    "Dùng ghi chú cho ô có hai khả năng; các cặp số thường mở khoá cả một hàng."
+  ],
+  "features": [
+    "Đề tạo không giới hạn, mỗi đề có một lời giải",
+    "Ba độ khó Dễ, Trung bình và Khó",
+    "Chế độ ghi chú tự dọn dẹp",
+    "Gợi ý dạy bước suy luận tiếp theo"
+  ]
+}

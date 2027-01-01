@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, drawButton, hit, type Scene, type Button } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, drawButton, hit, type Scene, type Button } from '@magic-games/game-engine';
 import { clickTile, createPuzzle, isSolved, moveDir, type SlideState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"fewest": "Fewest moves ({size}): {n}", "solved": "Solved in {n} moves!", "again2": "Tap to shuffle a new crystal", "help": "Tap a tile next to the gap, or use arrow keys / swipe"},
+  vi: {"fewest": "Ít lượt nhất ({size}): {n}", "solved": "Giải xong sau {n} lượt!", "again2": "Chạm để xáo viên pha lê mới", "help": "Chạm ô cạnh chỗ trống, hoặc dùng phím mũi tên / vuốt"},
+});
+
 
 const W = 560, H = 680, TOP = 120, PAD = 30;
 const SIZES = [3, 4, 5];
@@ -39,10 +46,10 @@ new Game({
       },
       update(dt) { if (started && !done) time += dt; },
       render(ctx) {
-        text(ctx, `Moves ${s.moves}`, PAD, 30, 20, palette.text, 'left');
-        text(ctx, `Time ${time.toFixed(0)}s`, W - PAD, 30, 20, palette.muted, 'right');
+        text(ctx, tr('moves', { n: s.moves }), PAD, 30, 20, palette.text, 'left');
+        text(ctx, tr('time', { t: `${time.toFixed(0)}s` }), W - PAD, 30, 20, palette.muted, 'right');
         const best = game.getData<number>(`best-${size}`);
-        if (best) text(ctx, `Fewest moves (${size}×${size}): ${best}`, W / 2, 30, 15, palette.muted);
+        if (best) text(ctx, tr('fewest', { size: `${size}×${size}`, n: best }), W / 2, 30, 15, palette.muted);
         buttons.forEach((b) => drawButton(ctx, b, b.n === size ? palette.primary : palette.panel2));
         const cell = board / s.n;
         ctx.fillStyle = palette.panel; roundRect(ctx, PAD - 6, TOP - 6, board + 12, board + 12, 14); ctx.fill();
@@ -57,8 +64,8 @@ new Game({
           ctx.beginPath(); ctx.moveTo(x + 10, y + 10); ctx.lineTo(x + cell * 0.45, y + 10); ctx.lineTo(x + 10, y + cell * 0.45); ctx.fill();
           text(ctx, String(t), x + cell / 2, y + cell / 2, cell * 0.36, palette.text, 'center', 800);
         });
-        if (done) overlay(ctx, W, H, `Solved in ${s.moves} moves!`, 'Tap to shuffle a new crystal');
-        else if (!started) text(ctx, 'Tap a tile next to the gap, or use arrow keys / swipe', W / 2, H - 22, 15, palette.muted);
+        if (done) overlay(ctx, W, H, tr('solved', { n: s.moves }), tr('again2'));
+        else if (!started) text(ctx, tr('help'), W / 2, H - 22, 15, palette.muted);
       },
     };
   },

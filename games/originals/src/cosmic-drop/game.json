@@ -1,0 +1,40 @@
+{
+  "slug": "cosmic-drop",
+  "title": "Cosmic Drop",
+  "version": "1.0.0",
+  "shortDescription": "Drop space bodies into a jar: two of a kind fuse into something bigger, from stardust all the way to a galaxy.",
+  "description": "Cosmic Drop is a relaxing physics merge puzzle set among the stars. Aim along the top of a glass jar and let go: stardust, pebbles, moonlets and comets tumble, roll and settle with real physics. When two bodies of the same kind touch they fuse into the next one up, from tiny stardust to ice worlds, ringed worlds, gas giants, a blazing sun and finally a whole galaxy. Every fusion scores points, and bigger fusions score far more. Plan where each piece lands, set up chain reactions, and keep the pile below the red line: if anything stays above it for too long, the jar overflows and the game ends. A preview shows what comes next so you can plan ahead.",
+  "howToPlay": [
+    "Move the mouse or your finger to aim, then click, release or press Space to drop.",
+    "Two bodies of the same kind that touch fuse into the next, larger one.",
+    "Keep the pile below the dashed red line; staying above it for two seconds ends the game.",
+    "Use the Next preview to plan your drops and set up chains."
+  ],
+  "controls": {
+    "touch": "Drag to aim, lift your finger to drop",
+    "mouse": "Move to aim, click to drop",
+    "keyboard": "Left/Right to aim, Space or Down to drop"
+  },
+  "tips": [
+    "Keep the biggest bodies in one corner and build the smaller ones next to them.",
+    "Drop small pieces into gaps instead of on top of big ones.",
+    "A single fusion can trigger a whole chain if the right pieces are waiting."
+  ],
+  "features": [
+    "Smooth physics: bodies roll, stack and settle",
+    "Eleven cosmic bodies from stardust to galaxy",
+    "Chain reactions and growing points for bigger fusions",
+    "Mouse, touch, keyboard and gamepad"
+  ],
+  "categories": ["puzzle", "casual", "physics"],
+  "tags": ["merge", "drop", "space", "physics", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#818CF8",
+  "motif": "cosmicdrop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

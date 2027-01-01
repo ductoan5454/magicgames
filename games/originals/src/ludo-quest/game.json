@@ -1,0 +1,31 @@
+{
+  "slug": "ludo-quest",
+  "title": "Ludo Quest",
+  "version": "1.0.0",
+  "shortDescription": "The classic dice race board game: roll, bring your tokens out with a six, capture rivals and race all four tokens home first.",
+  "description": "Ludo Quest is the timeless dice race game loved by families around the world, part of the old Pachisi family of board games. Each player has four tokens waiting in their base. Roll a six to bring a token onto the track, then race it clockwise around the board and up your own coloured column into the centre. Land on a rival's token to send it back to base, but stars mark safe squares where nobody can be captured. Rolling a six, capturing or bringing a token home earns another roll, while three sixes in a row lose the turn. Play against two or three computer players, each of them chasing, blocking and running for safety, and be the first to bring all four tokens home.",
+  "howToPlay": [
+    "Tap the dice (or press Space) to roll on your turn.",
+    "A six brings a token out of your base. Tap a glowing token to move it by the number rolled.",
+    "Land on a rival token to send it back to its base. Tokens on star squares are safe.",
+    "Move all four tokens up your coloured column into the centre to win. The last steps need an exact roll."
+  ],
+  "controls": { "touch": "Tap the dice, then a token", "mouse": "Click the dice, then a token", "keyboard": "Space to roll" },
+  "tips": [
+    "Bring several tokens out early so every roll has a good use.",
+    "Stop on star squares when rivals are close behind you.",
+    "A token in your home column can no longer be captured."
+  ],
+  "features": ["Classic Ludo rules with safe squares and bonus rolls", "Play with 2, 3 or 4 players against the computer", "Smart computer players that chase and dodge", "Big, colourful board made for phones"],
+  "categories": ["board-games", "family", "casual"],
+  "tags": ["ludo", "dice", "board game", "pachisi", "family"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#7C3AED",
+  "motif": "ludo",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

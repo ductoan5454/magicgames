@@ -1,0 +1,26 @@
+{
+  "shortDescription": "Dọn sạch ngôi đền bốn tầng gồm các quân đá xếp chồng bằng cách ghép cặp ký hiệu tự do. Mọi ván đều chắc chắn giải được.",
+  "description": "Temple Tiles là game ghép cặp nhẹ nhàng kiểu mahjong, chơi trên ngôi đền xếp chồng gồm 68 quân đá trải qua bốn tầng: nền rộng, sảnh, điện thờ và một bệ thờ nhỏ trên cùng. Chọn hai quân tự do mang cùng ký hiệu để nhấc chúng đi. Một quân là tự do khi không có quân nào đè lên và cạnh trái hoặc phải của nó còn trống, vì vậy thứ tự dọn rất quan trọng: mở đúng hàng từ sớm sẽ mở khoá những cặp bạn cần về sau. Mỗi ván được dựng ngược từ một ván đã hoàn thành nên luôn có thể dọn sạch. Bí nước? Hãy xin gợi ý, hoàn tác cặp vừa đi, hoặc xáo lại các quân còn lại tối đa ba lần; lần xáo cũng được chia theo cách đó nên vẫn luôn giải được. Dọn đền nhanh để nhận thưởng thời gian. Cả 17 ký hiệu đều có hình dạng riêng bên cạnh màu sắc.",
+  "howToPlay": [
+    "Chạm hoặc bấm vào một quân tự do, rồi vào quân tự do khác có cùng ký hiệu.",
+    "Quân tự do là quân không bị đè và có cạnh trái hoặc phải còn trống. Quân bị mờ là chưa tự do.",
+    "Dọn hết 68 quân để thắng. Dọn đền càng nhanh, thưởng thời gian càng lớn.",
+    "Dùng Gợi ý để làm sáng một cặp khớp, Hoàn tác để lấy lại một cặp, và Xáo khi bí (ba lần mỗi ván)."
+  ],
+  "controls": {
+    "mouse": "Bấm vào hai quân tự do giống nhau; bấm các nút gợi ý, hoàn tác và xáo",
+    "touch": "Chạm vào hai quân tự do giống nhau; chạm các nút gợi ý, hoàn tác và xáo",
+    "keyboard": "H gợi ý, Z hoàn tác, R xáo, P tạm dừng"
+  },
+  "tips": [
+    "Ưu tiên dọn những quân mở khoá được nhiều quân khác nhất, thường là đầu các hàng dài và các tầng trên.",
+    "Khi có ba hoặc bốn quân cùng ký hiệu đang tự do, hãy cân nhắc cặp nào mở được nhiều bàn hơn.",
+    "Gợi ý bị trừ vài điểm; hoàn tác thì miễn phí."
+  ],
+  "features": [
+    "68 quân trên bốn tầng xếp chồng",
+    "Mọi ván và mọi lần xáo đều giải được",
+    "Gợi ý, hoàn tác và ba lần xáo mỗi ván",
+    "17 ký hiệu có hình dạng riêng cho người mù màu"
+  ]
+}

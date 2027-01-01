@@ -1,0 +1,27 @@
+{
+  "title": "Hue Clash – Bài đổi màu",
+  "shortDescription": "Game bài màu sôi động đấu với ba đối thủ máy: đánh lá cùng màu, cùng số hoặc cùng ký hiệu, ai hết bài trước là thắng.",
+  "description": "Hue Clash là phiên bản rực rỡ của trò bài gia đình: đánh lá khớp với lá trên cùng. Chọn lá cùng màu, cùng số hoặc cùng ký hiệu và cố gắng hết bài trước mọi người. Các lá chức năng làm ván bài đảo lộn: cho người kế mất lượt, đảo chiều, bắt người kế rút hai lá, hoặc lá đổi màu để bạn tự chọn màu. Bạn đấu với ba đối thủ máy. Thắng ván sẽ nhận điểm của những lá còn lại trên tay người khác, ai đạt đủ điểm trước là thắng cả trận.",
+  "howToPlay": [
+    "Chạm vào lá đang nhô lên để đánh: cùng màu, số hoặc ký hiệu.",
+    "Không có lá hợp? Chạm vào chồng bài để rút.",
+    "Lá đổi màu đánh lúc nào cũng được và bạn chọn màu mới.",
+    "Hết bài trước để thắng ván và nhận điểm."
+  ],
+  "controls": {
+    "touch": "Chạm vào lá bài hoặc chồng bài",
+    "mouse": "Nhấp vào lá bài hoặc chồng bài",
+    "keyboard": "Nên dùng chuột hoặc cảm ứng"
+  },
+  "tips": [
+    "Giữ một lá đổi màu cho cuối ván.",
+    "Đánh sớm các lá số lớn vì chúng tặng điểm cho người thắng.",
+    "Để ý ai còn một lá và dành lá chức năng cho người đó."
+  ],
+  "features": [
+    "Ba đối thủ máy",
+    "Lá chức năng và lá đổi màu",
+    "Mỗi ván vài phút",
+    "Không cần đăng ký, không phải chờ người chơi"
+  ]
+}

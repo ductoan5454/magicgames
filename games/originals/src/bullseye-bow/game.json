@@ -1,0 +1,31 @@
+{
+  "slug": "bullseye-bow",
+  "title": "Bullseye Bow Archery",
+  "version": "1.0.0",
+  "shortDescription": "Archery challenge: hold to draw the bow, steady your aim, allow for the wind and hit the bullseye from farther away each round.",
+  "description": "Bullseye Bow is a calm, skill-based archery game. Press and hold to draw your bow, drag to aim at the target and let go to shoot. Your aim sways a little with every breath: hold for a moment and it settles, but hold too long and your arms start to shake. The wind pushes every arrow sideways, more and more the farther the target is, so read the wind indicator and aim into it. Each round gives you five arrows and a qualifying score. Make the score and the target moves back with stronger wind; miss it and your archery run ends. How many rounds can you survive, and how many perfect bullseyes can you land?",
+  "howToPlay": [
+    "Press and hold to draw the bow, then drag to move the crosshair.",
+    "Let go to shoot. The arrow lands where the crosshair is, plus the wind drift.",
+    "Hold steady for about a second for the calmest aim; holding too long makes you shake.",
+    "Score the qualifying total with five arrows to reach the next round."
+  ],
+  "controls": { "touch": "Hold, drag and release", "mouse": "Hold, drag and release", "keyboard": "Hold Space, aim with arrow keys, release Space" },
+  "tips": [
+    "Aim against the wind: the stronger it is, the farther off-centre you aim.",
+    "Release when the green tension bar is full, before it turns orange.",
+    "The farther target also drops arrows slightly lower; aim a touch high."
+  ],
+  "features": ["Hold-to-draw archery", "Breathing sway and wind drift", "Five-arrow qualifying rounds", "Targets that get farther each round"],
+  "categories": ["sports", "shooting", "casual"],
+  "tags": ["archery", "bow", "arrow", "target", "bullseye", "aim"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EF4444",
+  "motif": "bullseyebow",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

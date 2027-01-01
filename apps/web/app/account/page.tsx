@@ -1,13 +1,14 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { useRouter } from 'next/navigation';
+import { localePath } from '@/lib/i18n';
 import { useState } from 'react';
 import { api } from '@/lib/client-api';
 import { useApp } from '@/components/providers';
 import { MfaSettings } from '@/components/mfa-settings';
 
 export default function AccountPage() {
-  const { t, user, sessionLoaded, refreshSession } = useApp();
+  const { t, user, sessionLoaded, refreshSession, locale } = useApp();
   const router = useRouter();
   const [confirm, setConfirm] = useState('');
   if (!sessionLoaded) return null;
@@ -30,7 +31,7 @@ export default function AccountPage() {
         <form className="space-y-2" onSubmit={async (e) => {
           e.preventDefault();
           await api('/v1/me/delete', { method: 'POST', body: { confirm } });
-          await refreshSession(); router.push('/');
+          await refreshSession(); router.push(localePath(locale, '/'));
         }}>
           <label className="block text-sm">{t('account.deleteConfirm')}
             <input value={confirm} onChange={(e) => setConfirm(e.target.value)} className="input mt-1" aria-label="Confirm deletion" />

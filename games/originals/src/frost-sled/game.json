@@ -1,0 +1,52 @@
+{
+  "slug": "frost-sled",
+  "title": "Frost Sled Downhill Rush",
+  "version": "1.0.0",
+  "shortDescription": "Ride a sled down an endless 3D snow hill: dodge trees and rocks, jump logs, fly off ramps and collect presents.",
+  "description": "Frost Sled is a fast and friendly winter ride. Your sled races down an endless snowy mountain that rolls and dips under you. Steer around pines, rocks and snowmen, hop over fallen logs, and hit the ramps for big air. Presents lie along the best line down the hill, and every one you pick up counts towards new sled colours. Passing very close to an obstacle earns a close call bonus. The hill keeps getting faster, but every row always leaves an open lane, so a good eye will always find a way through.",
+  "howToPlay": [
+    "Drag left or right, or use the arrow keys, to steer.",
+    "Flick up, tap or press Space to jump over logs.",
+    "Ride over ramps to fly and grab presents in the air.",
+    "Hitting a tree, rock, snowman or log ends the run."
+  ],
+  "controls": {
+    "touch": "Drag to steer, flick up or tap to jump",
+    "mouse": "Drag to steer, click to jump",
+    "keyboard": "Left / Right arrows or A / D, Space to jump"
+  },
+  "tips": [
+    "Look far down the hill, not at the sled.",
+    "You can still steer while you are in the air.",
+    "Pass close to trees for extra points, but only when the next lane is clear."
+  ],
+  "features": [
+    "Smooth 3D snow hill",
+    "One-thumb controls",
+    "Six sled styles to unlock by playing",
+    "Every run is different"
+  ],
+  "categories": [
+    "endless-runner",
+    "arcade",
+    "casual",
+    "3d-games"
+  ],
+  "tags": [
+    "sled",
+    "snow",
+    "winter",
+    "downhill",
+    "3d",
+    "jump"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#38BDF8",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

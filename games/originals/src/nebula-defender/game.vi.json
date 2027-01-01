@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Lái phi thuyền chiến đấu qua những đợt kẻ địch phát sáng bất tận. Súng tự bắn; bạn chỉ cần né, nhặt vật phẩm và sống sót.",
+  "description": "Nebula Defender là game bắn máy bay dọc màn hình, chơi chỉ bằng một ngón tay. Phi thuyền tự động bắn, việc của bạn chỉ là điều khiển: kéo ở bất kỳ đâu trên màn hình, hoặc dùng phím mũi tên, để lướt sang trái phải. Kẻ địch kéo đến theo từng đợt, ngày càng đông và nhanh hơn. Kẻ địch màu hồng bay thẳng, màu lam bay lượn sang hai bên, và từ đợt thứ tư có thêm kẻ địch vàng lao bổ về phía bạn. Kẻ địch bọc giáp có vòng trắng cần trúng ba phát. Kẻ địch bị hạ đôi khi rơi vật phẩm: Twin Fire nhân đôi súng trong mười giây, Shield chặn một phát trúng, còn Spark trả lại một mạng. Bạn có ba mạng, và mỗi đợt dọn sạch được thưởng điểm tăng dần theo đợt.",
+  "howToPlay": [
+    "Kéo sang trái phải ở bất kỳ đâu trên màn hình, hoặc giữ phím mũi tên, để điều khiển.",
+    "Phi thuyền tự bắn. Hãy đứng thẳng bên dưới kẻ địch.",
+    "Né đạn đỏ và kẻ địch. Mỗi lần trúng mất một mạng, trừ khi đang có khiên.",
+    "Nhặt vật phẩm: 2 là Twin Fire, S là Shield, + là thêm mạng.",
+    "Dọn sạch mỗi đợt để nhận thưởng. Trò chơi kết thúc khi hết mạng."
+  ],
+  "controls": {
+    "mouse": "Giữ chuột và di chuyển để điều khiển",
+    "touch": "Kéo ở bất kỳ đâu để điều khiển",
+    "keyboard": "Trái/Phải hoặc A/D để điều khiển, Space để bắt đầu, P tạm dừng"
+  },
+  "tips": [
+    "Ở thấp và luôn di chuyển: đạn ngắm bắn vào vị trí hiện tại của bạn.",
+    "Kẻ địch lao bổ đã chọn một phía khi lao xuống; hãy bước sang phía ngược lại.",
+    "Kẻ địch lọt qua chỉ trừ điểm, không mất mạng, nên né tránh không bao giờ là sai."
+  ],
+  "features": [
+    "Các đợt vô tận với ba loại kẻ địch",
+    "Tự động bắn, điều khiển một ngón tay",
+    "Vật phẩm Twin Fire, Shield và thêm mạng",
+    "Điều khiển bằng cảm ứng, chuột và bàn phím"
+  ]
+}

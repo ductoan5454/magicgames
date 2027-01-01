@@ -1,0 +1,18 @@
+{
+  "title": "Pocket Bakery – Tiệm bánh tí hon",
+  "shortDescription": "Chạm vào chiếc bánh quy khổng lồ, thuê người giúp và biến tiệm bánh tí hon thành tiệm bánh trên mặt trăng, kể cả khi bạn vắng mặt.",
+  "description": "Pocket Bakery là game nhàn rỗi (idle) ấm áp. Chạm vào chiếc bánh quy khổng lồ để nướng bánh, rồi dùng bánh để thuê người giúp nướng thay bạn: thợ học việc, máy trộn bột, lò gạch, quán cà phê góc phố, xe bánh lưu động, cả một nhà máy, tiệm bánh trên mây và cuối cùng là tiệm bánh trên mặt trăng. Các nâng cấp nhân số bánh mỗi người giúp làm ra và giá trị mỗi lần chạm. Tắt game đi, người giúp vẫn nướng bánh với nửa tốc độ trong tối đa tám giờ, chờ bạn quay lại nhận. Khi đã nướng được một triệu bánh, bạn có thể mở tiệm mới: chơi lại từ đầu nhưng nhận sao giúp mọi mẻ bánh nhanh hơn mãi mãi. Tiến độ được lưu tự động.",
+  "howToPlay": [
+    "Chạm vào chiếc bánh lớn để nướng bánh.",
+    "Mua người giúp ở thẻ Người giúp; mỗi người nướng bánh mỗi giây.",
+    "Mua nâng cấp để nhân số bánh từ lần chạm, từng loại người giúp hoặc tất cả.",
+    "Sau một triệu bánh, mở tiệm mới để nhận sao, mỗi sao tăng 10% tốc độ nướng."
+  ],
+  "controls": { "touch": "Chạm vào bánh và các món trong cửa hàng; kéo danh sách để cuộn", "mouse": "Bấm vào bánh và các món trong cửa hàng; kéo danh sách để cuộn" },
+  "tips": [
+    "Lúc đầu hãy chạm thật nhiều và mua thợ học việc.",
+    "Nâng cấp thường là món hời nhất ngay khi xuất hiện.",
+    "Quay lại sau vài giờ: tiệm vẫn nướng bánh khi bạn vắng mặt."
+  ],
+  "features": ["Tám loại người giúp từ thợ học việc tới tiệm trên mặt trăng", "Mười hai nâng cấp", "Nướng bánh khi vắng mặt tới 8 giờ", "Mở tiệm mới và sao thưởng vĩnh viễn", "Tự động lưu"]
+}

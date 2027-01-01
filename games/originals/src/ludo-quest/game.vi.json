@@ -1,0 +1,18 @@
+{
+  "title": "Ludo Quest – Cờ cá ngựa",
+  "shortDescription": "Trò đua xúc xắc cổ điển: gieo xúc xắc, ra quân bằng mặt 6, đá quân đối thủ và đưa cả bốn quân về chuồng trước tiên.",
+  "description": "Ludo Quest là trò cờ cá ngựa đua xúc xắc được các gia đình khắp thế giới yêu thích, thuộc họ trò chơi Pachisi lâu đời. Mỗi người có bốn quân đang chờ trong chuồng. Gieo được 6 thì đưa một quân ra đường đua, rồi cho quân chạy vòng quanh bàn cờ theo chiều kim đồng hồ và lên cột màu của mình để vào giữa. Đi trúng ô có quân đối thủ là đá quân đó về chuồng, còn các ô có ngôi sao là ô an toàn, không ai bị đá. Gieo được 6, đá quân hoặc đưa quân về đích đều được gieo thêm lượt, nhưng gieo ba lần 6 liên tiếp thì mất lượt. Chơi với hai hoặc ba người máy biết đuổi, chặn và chạy trốn, và hãy là người đầu tiên đưa cả bốn quân về đích.",
+  "howToPlay": [
+    "Chạm vào xúc xắc (hoặc nhấn Space) để gieo khi tới lượt.",
+    "Gieo được 6 thì ra quân. Chạm vào quân đang sáng để đi đúng số vừa gieo.",
+    "Đi vào ô có quân đối thủ để đá quân đó về chuồng. Quân đứng trên ô ngôi sao thì an toàn.",
+    "Đưa cả bốn quân lên cột màu của bạn vào giữa bàn để thắng. Những bước cuối phải gieo đúng số."
+  ],
+  "controls": { "touch": "Chạm xúc xắc, rồi chạm quân", "mouse": "Bấm xúc xắc, rồi bấm quân", "keyboard": "Space để gieo" },
+  "tips": [
+    "Ra nhiều quân sớm để lần gieo nào cũng có nước đi tốt.",
+    "Dừng ở ô ngôi sao khi đối thủ đang bám sát phía sau.",
+    "Quân đã vào cột màu của bạn thì không thể bị đá nữa."
+  ],
+  "features": ["Luật cờ cá ngựa cổ điển, có ô an toàn và lượt thưởng", "Chơi 2, 3 hoặc 4 người với máy", "Người máy biết đuổi và né", "Bàn cờ to, nhiều màu, hợp điện thoại"]
+}

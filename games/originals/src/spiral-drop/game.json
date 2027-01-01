@@ -1,0 +1,31 @@
+{
+  "slug": "spiral-drop",
+  "title": "Spiral Drop Tower Bounce",
+  "version": "1.0.0",
+  "shortDescription": "Turn the tower and let the bouncing ball drop through the gaps in each ring; avoid the red parts and smash through with a streak.",
+  "description": "Spiral Drop is a one-finger falling game. A bouncy ball hops on top of a tall tower made of coloured rings, and every ring has a gap. Drag sideways to turn the tower so a gap swings under the ball and it drops to the next ring. Watch out for the red sections: land on one and the run is over. Fall through three or more rings without bouncing and the ball gets so fast that it smashes straight through the next ring, red or not. Reach the golden platform at the bottom to finish the level. Every level adds more rings, narrower gaps and more red, and your score keeps climbing as long as you keep clearing levels.",
+  "howToPlay": [
+    "Drag left or right (or use the arrow keys) to turn the tower.",
+    "Line up a gap under the ball to drop to the next ring.",
+    "Never land on a red section.",
+    "Fall through three rings in a row to smash the next one. Reach the gold platform to win the level."
+  ],
+  "controls": { "touch": "Drag sideways", "mouse": "Drag sideways", "keyboard": "Left / Right arrows" },
+  "tips": [
+    "Small drags give you more control than big swipes.",
+    "Look one ring ahead: line up the next gap while the ball is still falling.",
+    "Save a streak for rings that are full of red."
+  ],
+  "features": ["Simple drag controls", "3D-style rotating tower", "Streak smash through rings", "Endless levels that get harder"],
+  "categories": ["hyper-casual", "arcade", "casual"],
+  "tags": ["helix", "tower", "ball", "bounce", "fall", "3d"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#06B6D4",
+  "motif": "spiraldrop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

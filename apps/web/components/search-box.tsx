@@ -3,12 +3,13 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { IconSearch } from './icons';
 import { useApp } from './providers';
+import { localePath } from '@/lib/i18n';
 
 interface Suggestion { slug: string; title: string }
 
 /** Instant search with debounced autocomplete (ARIA combobox pattern). */
 export function SearchBox({ initial = '' }: { initial?: string }) {
-  const { t } = useApp();
+  const { t, locale } = useApp();
   const router = useRouter();
   const [q, setQ] = useState(initial);
   const [items, setItems] = useState<Suggestion[]>([]);
@@ -33,9 +34,9 @@ export function SearchBox({ initial = '' }: { initial?: string }) {
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (active >= 0 && items[active]) { router.push(`/game/${items[active].slug}`); setOpen(false); return; }
+    if (active >= 0 && items[active]) { router.push(localePath(locale, `/game/${items[active].slug}`)); setOpen(false); return; }
     const term = q.trim();
-    if (term) { router.push(`/search?q=${encodeURIComponent(term)}`); setOpen(false); }
+    if (term) { router.push(localePath(locale, `/search?q=${encodeURIComponent(term)}`)); setOpen(false); }
   };
 
   return (
@@ -60,7 +61,7 @@ export function SearchBox({ initial = '' }: { initial?: string }) {
           {items.map((s, i) => (
             <li key={s.slug} id={`${listId}-${i}`} role="option" aria-selected={i === active}
               className={`menu-item cursor-pointer ${i === active ? 'bg-primary/15' : ''}`}
-              onMouseDown={(e) => { e.preventDefault(); router.push(`/game/${s.slug}`); setOpen(false); }}>
+              onMouseDown={(e) => { e.preventDefault(); router.push(localePath(locale, `/game/${s.slug}`)); setOpen(false); }}>
               <IconSearch size={14} /> {s.title}
             </li>
           ))}

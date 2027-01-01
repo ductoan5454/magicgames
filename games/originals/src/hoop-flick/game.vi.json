@@ -1,0 +1,18 @@
+{
+  "title": "Hoop Flick – Ném bóng rổ",
+  "shortDescription": "Kéo và búng quả bóng vào rổ: vào lưới sạch được điểm thưởng, ghi chuỗi liên tiếp, và đừng trượt ba lần.",
+  "description": "Hoop Flick là game bóng rổ nhanh chơi bằng một ngón tay. Kéo ngược từ quả bóng như kéo ná, xem đường ngắm ngắn rồi thả tay. Vật lý bóng thật lo phần còn lại: bóng nảy khỏi vành rổ, đập bảng hoặc rơi thẳng qua lưới. Cú vào lưới sạch được nhiều điểm hơn cú chạm vành, và mỗi lần ném trúng liên tiếp sẽ tăng hệ số chuỗi lên tới năm lần. Sau mỗi quả vào rổ, rổ và vị trí ném đều đổi chỗ, còn vành rổ hẹp dần, nên cú nào cũng phải ngắm lại. Trượt ba lần là hết lượt. Rất hợp để ném vài quả nhanh trên điện thoại hoặc săn điểm cao trên máy tính.",
+  "howToPlay": [
+    "Nhấn ở bất kỳ đâu, kéo ngược (ra xa rổ) rồi thả tay để ném.",
+    "Kéo càng xa ném càng mạnh; đường chấm cho thấy đoạn đầu của cú ném.",
+    "Vào lưới sạch được 3 điểm, vào rổ thường được 2 điểm, nhân với hệ số chuỗi (tối đa x5).",
+    "Trượt ba lần là kết thúc."
+  ],
+  "controls": { "touch": "Kéo ngược rồi thả", "mouse": "Bấm, kéo ngược rồi thả" },
+  "tips": [
+    "Đường bóng cao và nhẹ dễ vào hơn cú ném thẳng và mạnh.",
+    "Dùng bảng rổ khi rổ ở xa.",
+    "Giữ chuỗi liên tiếp: hệ số nhân đáng giá hơn một cú vào lưới sạch."
+  ],
+  "features": ["Vật lý bóng sống động, nảy vành và bảng rổ", "Thưởng vào lưới sạch và hệ số chuỗi", "Rổ di chuyển và khó dần", "Chơi bằng một ngón tay"]
+}

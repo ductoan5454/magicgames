@@ -3,7 +3,7 @@
 Read first: `docs/PROGRESS.md` (state), `docs/TASKS.md` (next work). Detailed docs live in `docs/`; open only what the task needs.
 
 ## Stack
-pnpm monorepo · `apps/api` NestJS 11 + Prisma 7 (PostgreSQL 16) · `apps/web` Next.js 16 App Router + Tailwind 4 · `apps/game-host` isolated static origin · `packages/game-sdk` (postMessage protocol) · `packages/game-engine` · `games/originals` (first-party games).
+pnpm monorepo · `apps/api` NestJS 11 + Prisma 7 (PostgreSQL 16) · `apps/web` Next.js 16 App Router + Tailwind 4 · `apps/game-host` isolated static origin · `packages/game-sdk` (postMessage protocol) · `packages/game-engine` · `games/originals` (first-party games) · `apps/realtime` + `packages/tro-bac` online RPG on its own machine (`docs/ONLINE-RPG.md`).
 
 ## Rules
 - Never hardcode domains, secrets, passwords or keys: everything comes from env (`.env.example`).

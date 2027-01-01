@@ -1,0 +1,51 @@
+{
+  "slug": "tower-time",
+  "title": "Tower Time – Learn the Clock",
+  "version": "1.0.0",
+  "shortDescription": "Learn to read a clock and turn its hands to the right time, from full hours to every five minutes, while day turns into night.",
+  "description": "Tower Time has one big clock on its tower and it needs your help. In half of the questions you read the time, in the other half you turn the hands yourself, and the hour hand moves along with the minute hand just like on a real clock. Lessons start with full hours, then half past, quarters and finally every five minutes, with small minute numbers around the rim. The sky over the town changes from morning to night with the time on the clock.",
+  "howToPlay": [
+    "Look at the short red hour hand first, then the long blue minute hand.",
+    "Tap the matching time.",
+    "When asked, drag the hands to the time shown.",
+    "Press Check when the clock is right."
+  ],
+  "controls": {
+    "touch": "Tap an answer or drag a hand",
+    "mouse": "Click an answer or drag a hand",
+    "keyboard": "Number keys, arrow keys to turn the hands, Enter to check"
+  },
+  "tips": [
+    "At half past, the hour hand is halfway to the next number.",
+    "Each big number is five minutes for the long hand.",
+    "Drag the short hand to change the hour quickly."
+  ],
+  "features": [
+    "Four lessons, from hours to 5 minutes",
+    "Reading and setting the clock",
+    "Hands that move together as on a real clock",
+    "Morning, evening and night skies"
+  ],
+  "categories": [
+    "educational",
+    "kids",
+    "math-games",
+    "family"
+  ],
+  "tags": [
+    "clock",
+    "telling time",
+    "hours",
+    "minutes",
+    "school"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0EA5E9",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

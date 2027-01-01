@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>Tro Bạc</title>
+<style>
+html,body{margin:0;height:100%;background:#0B1020;color:#F1F5FB;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+#enter,#end{position:fixed;inset:0;z-index:5;display:grid;align-content:center;justify-items:center;gap:12px;padding:20px;overflow:auto;background:radial-gradient(90% 60% at 50% 100%,#5a2410 0,#241a24 45%,#0B1020 100%)}
+#end{background:rgba(8,10,18,.86)}
+h1{margin:0;font-size:52px;line-height:1.05;letter-spacing:.01em}
+#enter>p{margin:0 0 6px;color:#FFC98A;text-align:center;max-width:26em}
+label{display:grid;gap:4px;width:min(300px,86vw);font-size:14px;color:#CBD5E1}
+input{font:inherit;color:#F8FAFC;background:#161b2c;border:1px solid #475069;border-radius:10px;padding:11px 12px;min-width:0}
+#jobs{border:0;margin:0;padding:0;width:min(300px,86vw);gap:6px}#jobs:not([hidden]){display:grid}#jobs legend{padding:0 0 4px;font-size:14px;color:#CBD5E1}
+#jobs label{grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;width:auto;font-size:13px;background:#161b2c;border:1px solid #475069;border-radius:10px;padding:9px 10px}#jobs label:has(:checked){border-color:#FFB45A;background:#4a1f10}#jobs b{color:#F8FAFC;white-space:nowrap}#jobs input{padding:0;accent-color:#FFB45A}
+button{font:inherit;font-weight:700;color:#fff;background:#C2410C;border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.55}
+#go,#again{width:min(300px,86vw)}
+#swap{background:none;color:#FFD27A;font-weight:600}
+:focus-visible{outline:2px solid #FFD27A;outline-offset:2px}
+#msg{min-height:1.5em;color:#FCA5A5;text-align:center;margin:0}
+#box{position:fixed;z-index:3;left:12px;bottom:44px;width:min(330px,52vw);pointer-events:none}
+@media(pointer:coarse){#box{bottom:178px}}
+#log{max-height:128px;overflow:hidden;font-size:13px;text-shadow:0 1px 2px #000,0 0 3px #000}
+#log p{margin:2px 0;overflow-wrap:anywhere;transition:opacity 1s}
+#log .old{opacity:.35}#log .sys{color:#FFD27A}#log .party{color:#7DD3FC}
+#chat{position:fixed;z-index:4;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;width:min(520px,94vw)}
+#say{flex:1}#to{background:#334155;padding:0 12px}
+</style>
+</head>
+<body>
+<form id="enter">
+  <h1>Tro Bạc</h1>
+  <p>Bản thử nội bộ. Cùng nhau đốt lại các đài lửa và hạ Vua Tro.</p>
+  <label>Tên nhân vật<input id="name" required minlength="3" maxlength="16" autocomplete="username"></label>
+  <label>Mật khẩu<input id="pass" type="password" required minlength="8" maxlength="100"></label>
+  <fieldset id="jobs" hidden><legend>Lớp nhân vật</legend>
+    <label><input type="radio" name="job" value="blade" checked><b>Kiếm Lửa</b>Xông vào giữa bầy, máu dày</label>
+    <label><input type="radio" name="job" value="bow"><b>Cung Than</b>Bắn từ xa, lùi nhanh, máu mỏng</label>
+    <label><input type="radio" name="job" value="lamp"><b>Giữ Đèn</b>Đèn nổ lan, hồi máu bạn bè</label>
+  </fieldset>
+  <label hidden>Mã mời<input id="invite" maxlength="60" autocomplete="off"></label>
+  <button id="go">Vào game</button>
+  <button id="swap" type="button">Tạo nhân vật</button>
+  <p id="msg" role="status"></p>
+</form>
+<div id="box" hidden><div id="log" role="log" aria-live="polite"></div></div>
+<form id="chat" hidden><button id="to" type="button">Kênh</button><input id="say" maxlength="120" aria-label="Tin nhắn" autocomplete="off" enterkeyhint="send"><button>Gửi</button></form>
+<div id="end" hidden><p id="why" role="alert"></p><button id="again">Vào lại</button></div>
+<script src="/app.js"></script>
+</body>
+</html>

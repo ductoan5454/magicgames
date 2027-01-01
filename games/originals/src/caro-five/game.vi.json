@@ -1,0 +1,28 @@
+{
+  "title": "Cờ Caro",
+  "shortDescription": "Cờ caro 5 con liên tiếp trên bàn 15×15: chơi với máy ở 3 cấp độ hoặc 2 người trên cùng một thiết bị, miễn phí, không cần tải.",
+  "description": "Cờ Caro (còn gọi là cờ ca rô, Gomoku) là trò chơi trí tuệ quen thuộc: hai người lần lượt đánh X và O trên bàn cờ 15×15, ai xếp được 5 quân liên tiếp theo hàng ngang, hàng dọc hoặc đường chéo trước sẽ thắng. Quân X luôn đi trước. Khi bật luật chặn 2 đầu, một hàng đúng 5 quân bị đối thủ chặn cả hai đầu sẽ không được tính thắng, đúng như cách chơi phổ biến ở Việt Nam. Bạn có thể chơi cờ caro với máy ở ba cấp Dễ, Thường và Khó, hoặc chơi 2 người trên cùng một máy. Có nút đi lại, đánh dấu hàng thắng và điều khiển bằng bàn phím. Thắng máy càng nhanh và ở cấp càng khó thì điểm càng cao.",
+  "howToPlay": [
+    "Chạm hoặc bấm vào một ô trống để đánh quân. X luôn đi trước.",
+    "Xếp 5 quân liên tiếp theo hàng ngang, dọc hoặc chéo để thắng.",
+    "Khi bật luật chặn 2 đầu, hàng 5 quân bị đối thủ chặn cả hai đầu sẽ không tính thắng.",
+    "Chặn các đường 3 và 4 quân còn trống đầu của đối thủ trước khi thành 5.",
+    "Chọn cấp Dễ, Thường, Khó để đánh với máy, hoặc chế độ 2 người."
+  ],
+  "controls": {
+    "mouse": "Bấm vào ô để đánh; bấm các nút để chọn chế độ, luật và đi lại",
+    "touch": "Chạm vào ô để đánh",
+    "keyboard": "Phím mũi tên di chuyển con trỏ, Space để đánh, U đi lại, N ván mới, P tạm dừng"
+  },
+  "tips": [
+    "Đường 3 quân trống hai đầu buộc đối thủ phải chặn: dùng nó để giữ thế chủ động.",
+    "Tạo hai đường đe doạ cùng lúc, ví dụ một đường 4 và một đường 3 trống, đối thủ không thể chặn cả hai.",
+    "Đánh gần giữa bàn ở đầu ván; quân sát mép có ít đường thắng hơn."
+  ],
+  "features": [
+    "Chơi cờ caro với máy ở 3 cấp độ",
+    "Chơi 2 người trên cùng một thiết bị",
+    "Tuỳ chọn luật chặn 2 đầu",
+    "Đi lại, đánh dấu hàng thắng và chơi bằng bàn phím"
+  ]
+}

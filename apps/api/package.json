@@ -12,6 +12,7 @@
     "start": "node dist/main.js",
     "seed": "node dist/scripts/seed.js",
     "create-admin": "node dist/scripts/create-admin.js",
+    "import-games": "node dist/scripts/import-games.js",
     "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },

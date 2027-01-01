@@ -1,0 +1,51 @@
+{
+  "slug": "letter-trace",
+  "title": "Trace and Write Letters and Numbers",
+  "version": "1.0.0",
+  "shortDescription": "Learn to write by following a star with your finger: lines and shapes, numbers 0 to 9 and capital letters, in the right stroke order.",
+  "description": "Trace and Write teaches the movement of writing, not just the look of a letter. A star shows where to start, an arrow shows which way to go and the colour follows your finger. Children begin with slopes, waves and simple shapes, go on to the numbers 0 to 9 and then to every capital letter. Lifting the finger never loses progress. Many finished letters show a picture and a word that starts with them. In Vietnamese the lessons use the full Vietnamese alphabet, including Ă, Â, Đ, Ê, Ô, Ơ and Ư.",
+  "howToPlay": [
+    "Choose lines and shapes, numbers or letters.",
+    "Put your finger on the star.",
+    "Follow the arrow along the dotted line.",
+    "Finish every stroke to complete the letter."
+  ],
+  "controls": {
+    "touch": "Trace with a finger or pen",
+    "mouse": "Hold the button and trace",
+    "keyboard": "Hold or press Space to follow the line"
+  },
+  "tips": [
+    "A tablet and a pen are closest to writing on paper.",
+    "Go slowly: there is no timer.",
+    "Start with lines and shapes if letters are still hard."
+  ],
+  "features": [
+    "Lines, shapes, numbers and capital letters",
+    "Stroke order and direction shown",
+    "English and Vietnamese alphabets",
+    "A picture word for many letters"
+  ],
+  "categories": [
+    "educational",
+    "kids",
+    "drawing",
+    "family"
+  ],
+  "tags": [
+    "tracing",
+    "alphabet",
+    "handwriting",
+    "numbers",
+    "preschool"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#8B5CF6",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

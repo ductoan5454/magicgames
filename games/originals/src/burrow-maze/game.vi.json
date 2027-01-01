@@ -1,0 +1,27 @@
+{
+  "title": "Burrow Maze – Mê cung thỏ",
+  "shortDescription": "Dẫn chú thỏ đói bụng chạy trong mê cung hàng rào: ăn hết hạt, tránh bầy cáo và lật ngược thế cờ nhờ cà rốt vàng.",
+  "description": "Burrow Maze là trò rượt đuổi mê cung kinh điển trong khu vườn xinh xắn. Chú thỏ của bạn chạy giữa các hàng rào cao và muốn ăn sạch từng hạt, nhưng bầy cáo đang đi tuần, mỗi con có một kiểu săn riêng. Ăn cà rốt vàng là bầy cáo hoảng sợ: trong vài giây bạn được đuổi ngược lại chúng để lấy điểm thưởng. Dọn sạch khu vườn để sang mê cung kế tiếp, nơi bầy cáo nhanh hơn một chút. Lối mở ở hai bên mê cung thông sang nhau, rất tiện để cắt đuôi cáo.",
+  "howToPlay": [
+    "Vuốt hoặc dùng phím mũi tên để chọn hướng.",
+    "Ăn hết hạt để qua mê cung.",
+    "Đừng để cáo bắt được. Bạn có ba mạng.",
+    "Ăn cà rốt vàng để đuổi cáo lấy điểm thưởng."
+  ],
+  "controls": {
+    "touch": "Vuốt theo hướng muốn chạy",
+    "mouse": "Kéo theo hướng muốn chạy",
+    "keyboard": "Phím mũi tên hoặc WASD"
+  },
+  "tips": [
+    "Chọn hướng rẽ sớm, thỏ sẽ rẽ ở ngã tiếp theo.",
+    "Để dành cà rốt vàng tới khi nhiều cáo lại gần.",
+    "Dùng lối mở hai bên để chạy thoát."
+  ],
+  "features": [
+    "Mê cung tự thiết kế",
+    "Mỗi con cáo một tính nết",
+    "Vuốt là chơi được",
+    "Khó dần theo từng màn"
+  ]
+}

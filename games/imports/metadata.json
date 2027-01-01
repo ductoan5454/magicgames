@@ -1,0 +1,387 @@
+[
+ {
+  "zip": "2048.zip",
+  "slug": "2048",
+  "title": "2048",
+  "version": "1.0.1",
+  "thumbnail": "meta/apple-touch-icon.png",
+  "shortDescription": "Slide numbered tiles on a 4×4 grid and merge equal numbers to build the 2048 tile before the board fills up.",
+  "description": "2048 is the classic open-source sliding puzzle by Gabriele Cirulli. Every move slides all tiles on the 4×4 board in one direction; two tiles with the same number merge into their sum, and a new 2 or 4 appears in an empty cell. Plan your moves so big numbers stay together in a corner, keep merging, and try to reach the 2048 tile. The game ends when no move is possible. Your best score is kept on this device. This copy is hosted by Magic Games under the MIT License, with credit to the original author.",
+  "howToPlay": [
+   "Use the arrow keys (or swipe on a touch screen) to slide every tile.",
+   "Two tiles with the same number merge into one when they touch.",
+   "A new tile appears after every move.",
+   "Reach the 2048 tile to win; keep going for a higher score."
+  ],
+  "controls": {
+   "keyboard": "Arrow keys or W A S D",
+   "touch": "Swipe in any direction",
+   "mouse": "Use the keyboard to move tiles"
+  },
+  "categories": [
+   "puzzle",
+   "number-games",
+   "brain-games"
+  ],
+  "tags": [
+   "2048",
+   "sliding",
+   "numbers",
+   "open source"
+  ],
+  "orientation": "PORTRAIT",
+  "mobileFriendly": true,
+  "developerName": "Gabriele Cirulli",
+  "developerWebsite": "https://gabrielecirulli.com",
+  "sourceUrl": "https://github.com/gabrielecirulli/2048",
+  "codeLicense": "MIT",
+  "assetLicense": "Apache-2.0",
+  "copyrightOwner": "Gabriele Cirulli",
+  "attribution": "2048 by Gabriele Cirulli (MIT License). Clear Sans font by Intel (Apache License 2.0). Hosted copy with a changed footer note.",
+  "confirmRights": true,
+  "vi": {
+   "shortDescription": "Trượt các ô số trên lưới 4×4, gộp hai ô cùng số để tạo ra ô 2048 trước khi bàn cờ bị lấp đầy.",
+   "description": "2048 là trò chơi giải đố số mã nguồn mở nổi tiếng của Gabriele Cirulli. Mỗi lượt, mọi ô trên bàn 4×4 trượt về cùng một hướng; hai ô có cùng số chạm nhau sẽ gộp thành tổng của chúng, rồi một ô 2 hoặc 4 mới xuất hiện ở chỗ trống. Hãy giữ các số lớn ở một góc, gộp liên tục và cố đạt ô 2048. Trò chơi kết thúc khi không còn nước đi. Điểm cao nhất được lưu trên máy của bạn. Bản này được Magic Games đặt trên web theo giấy phép MIT và ghi công tác giả gốc.",
+   "howToPlay": [
+    "Dùng phím mũi tên (hoặc vuốt trên màn hình cảm ứng) để trượt tất cả các ô.",
+    "Hai ô cùng số chạm nhau sẽ gộp làm một.",
+    "Sau mỗi lượt sẽ có một ô mới xuất hiện.",
+    "Đạt ô 2048 là thắng, chơi tiếp để lấy điểm cao hơn."
+   ],
+   "controls": {
+    "keyboard": "Phím mũi tên hoặc W A S D",
+    "touch": "Vuốt theo bất kỳ hướng nào",
+    "mouse": "Dùng bàn phím để di chuyển các ô"
+   }
+  }
+ },
+ {
+  "zip": "a-dark-room.zip",
+  "slug": "a-dark-room",
+  "title": "A Dark Room",
+  "version": "1.4.1",
+  "thumbnail": "img/adr.png",
+  "shortDescription": "A minimalist text adventure: light a fire, gather a village, and slowly uncover a much larger story in the dark.",
+  "description": "A Dark Room is an open-source minimalist text adventure by Doublespeak Games. It starts with a single choice in a cold, dark room: light the fire. From there the game grows step by step, from gathering wood and building huts to managing villagers, trading, crafting and finally exploring a dangerous world map. The story unfolds through short lines of text, so pay attention to what changes. Progress is saved automatically in your browser. This copy is hosted by Magic Games under the Mozilla Public License 2.0, with small technical changes so it runs in our secure player; the modified source is included in the game files.",
+  "howToPlay": [
+   "Click the buttons to act: start with lighting the fire.",
+   "Gather resources and build to unlock new options.",
+   "Assign villagers to jobs to keep the village running.",
+   "Equip yourself and explore the world beyond the village."
+  ],
+  "controls": {
+   "mouse": "Click buttons to choose actions",
+   "keyboard": "Arrow keys move on the world map"
+  },
+  "categories": [
+   "adventure",
+   "idle",
+   "rpg"
+  ],
+  "tags": [
+   "text adventure",
+   "incremental",
+   "story",
+   "open source"
+  ],
+  "orientation": "LANDSCAPE",
+  "mobileFriendly": false,
+  "developerName": "Doublespeak Games",
+  "developerWebsite": "https://www.doublespeakgames.com",
+  "sourceUrl": "https://github.com/doublespeakgames/adarkroom",
+  "codeLicense": "MPL-2.0",
+  "assetLicense": "MPL-2.0",
+  "copyrightOwner": "Michael Townsend / Doublespeak Games and contributors",
+  "attribution": "A Dark Room by Michael Townsend, Doublespeak Games and contributors (Mozilla Public License 2.0). Modified by Magic Games for a strict security policy; see NOTICE.txt in the game files.",
+  "confirmRights": true,
+  "vi": {
+   "shortDescription": "Phiêu lưu bằng chữ tối giản: nhóm lửa, gây dựng ngôi làng và dần khám phá một câu chuyện lớn hơn trong bóng tối.",
+   "description": "A Dark Room là trò phiêu lưu dạng chữ mã nguồn mở của Doublespeak Games. Mọi thứ bắt đầu trong một căn phòng tối và lạnh với một lựa chọn duy nhất: nhóm lửa. Từ đó trò chơi lớn dần: nhặt củi, dựng lều, quản lý dân làng, buôn bán, chế tạo và cuối cùng là khám phá bản đồ thế giới đầy nguy hiểm. Câu chuyện hé lộ qua từng dòng chữ ngắn nên hãy để ý những gì thay đổi. Tiến trình được tự động lưu trong trình duyệt. Trò chơi hiện có giao diện tiếng Anh. Bản này được Magic Games đặt trên web theo giấy phép Mozilla Public License 2.0.",
+   "howToPlay": [
+    "Bấm các nút để hành động, bắt đầu bằng việc nhóm lửa.",
+    "Thu thập tài nguyên và xây dựng để mở khóa lựa chọn mới.",
+    "Giao việc cho dân làng để ngôi làng vận hành.",
+    "Trang bị rồi khám phá thế giới bên ngoài ngôi làng."
+   ],
+   "controls": {
+    "mouse": "Bấm nút để chọn hành động",
+    "keyboard": "Phím mũi tên để đi trên bản đồ thế giới"
+   }
+  }
+ },
+ {
+  "zip": "astray.zip",
+  "slug": "astray",
+  "title": "Astray",
+  "version": "1.0.0",
+  "shortDescription": "Roll a metal ball through a 3D maze to the exit; every level adds more corridors and dead ends.",
+  "description": "Astray is a small open-source WebGL maze game by wwwtyro, built with three.js and Box2DWeb. You tilt the board to roll a heavy ball through a randomly generated stone maze lit by a moving light. Find the exit at the far corner to finish the level; each new level makes the maze bigger, with longer corridors and more dead ends. The physics are simple but satisfying, and every maze is different. This copy is hosted by Magic Games; Astray itself is public domain (Unlicense) and the bundled libraries keep their own MIT, zlib and BSD licenses.",
+  "howToPlay": [
+   "Use the arrow keys to tilt the maze and roll the ball.",
+   "Reach the exit at the opposite corner.",
+   "Each level generates a bigger maze.",
+   "Hold I to show the instructions."
+  ],
+  "controls": {
+   "keyboard": "Arrow keys (or H J K L) roll the ball; hold I for help"
+  },
+  "categories": [
+   "puzzle",
+   "3d-games",
+   "webgl-games"
+  ],
+  "tags": [
+   "maze",
+   "physics",
+   "3d",
+   "open source"
+  ],
+  "orientation": "LANDSCAPE",
+  "mobileFriendly": false,
+  "developerName": "wwwtyro",
+  "developerWebsite": "https://github.com/wwwtyro",
+  "sourceUrl": "https://github.com/wwwtyro/Astray",
+  "codeLicense": "Unlicense",
+  "assetLicense": "Unlicense",
+  "copyrightOwner": "wwwtyro (public domain)",
+  "attribution": "Astray by wwwtyro (public domain, Unlicense). Uses three.js (MIT), Box2DWeb (zlib), jQuery (MIT) and KeyboardJS (BSD); see THIRD-PARTY-NOTICES.txt.",
+  "confirmRights": true,
+  "thumbnail": "cover.jpg",
+  "vi": {
+   "title": "Astray – Mê cung 3D",
+   "shortDescription": "Lăn quả bóng kim loại qua mê cung 3D để tìm lối ra; mỗi màn mê cung lại rộng hơn, nhiều ngõ cụt hơn.",
+   "description": "Astray là trò mê cung WebGL mã nguồn mở của wwwtyro, làm bằng three.js và Box2DWeb. Bạn nghiêng mặt bàn để lăn một quả bóng nặng qua mê cung đá được tạo ngẫu nhiên, chiếu sáng bởi một ngọn đèn di chuyển theo bóng. Tìm lối ra ở góc xa để qua màn; mỗi màn mới mê cung lớn hơn, hành lang dài hơn và nhiều ngõ cụt hơn. Vật lý đơn giản nhưng rất đã tay và mỗi mê cung đều khác nhau. Astray thuộc phạm vi công cộng (Unlicense), các thư viện đi kèm giữ giấy phép MIT, zlib và BSD của chúng.",
+   "howToPlay": [
+    "Dùng phím mũi tên để nghiêng mê cung và lăn bóng.",
+    "Đi tới lối ra ở góc đối diện.",
+    "Mỗi màn tạo ra một mê cung lớn hơn.",
+    "Giữ phím I để xem hướng dẫn."
+   ],
+   "controls": {
+    "keyboard": "Phím mũi tên (hoặc H J K L) để lăn bóng; giữ I để xem hướng dẫn"
+   }
+  }
+ },
+ {
+  "zip": "tower-builder.zip",
+  "slug": "tower-builder",
+  "title": "Tower Builder",
+  "version": "1.0.1",
+  "thumbnail": "cover.jpg",
+  "shortDescription": "Tap at the right moment to drop each swinging floor and stack the tallest, straightest tower you can.",
+  "description": "Tower Builder is a one-tap stacking game based on the open-source tower_game by BMQB. A crane swings each new floor above your tower; tap to drop it. Land it squarely for a perfect drop and bonus points, land it off-centre and the overhang shakes your tower, miss completely and you lose a heart. After three misses the round is over. As the tower grows the swing gets faster and the city falls away below you, so timing matters more with every floor. Works great on phones. This copy is hosted by Magic Games under the MIT License, with a new title screen and without the original share and tracking code.",
+  "howToPlay": [
+   "Press Start, then tap or click anywhere to drop the swinging floor.",
+   "Drop floors right on top of the tower for perfect bonuses.",
+   "Missing the tower costs a heart; three misses end the game.",
+   "Keep stacking to climb higher and raise your score."
+  ],
+  "controls": {
+   "mouse": "Click to drop a floor",
+   "touch": "Tap to drop a floor"
+  },
+  "categories": [
+   "casual",
+   "hyper-casual",
+   "building",
+   "arcade"
+  ],
+  "tags": [
+   "stacking",
+   "one tap",
+   "tower",
+   "open source"
+  ],
+  "orientation": "PORTRAIT",
+  "mobileFriendly": true,
+  "developerName": "BMQB, Inc.",
+  "sourceUrl": "https://github.com/iamkun/tower_game",
+  "codeLicense": "MIT",
+  "assetLicense": "MIT",
+  "copyrightOwner": "BMQB, Inc.",
+  "attribution": "Tower Builder is based on tower_game by BMQB, Inc. (MIT License). Changed by Magic Games: new title image, new background music, removed logo, share and analytics code.",
+  "confirmRights": true,
+  "vi": {
+   "title": "Xây Tháp – Tower Builder",
+   "shortDescription": "Chạm đúng lúc để thả từng tầng nhà đang đung đưa và xây tòa tháp cao, thẳng nhất có thể.",
+   "description": "Xây Tháp là game một chạm dựa trên dự án mã nguồn mở tower_game của BMQB. Cần cẩu đung đưa từng tầng nhà mới phía trên tòa tháp, bạn chạm để thả xuống. Thả thật chuẩn để được thưởng điểm “perfect”; lệch tâm thì tháp sẽ rung lắc; trượt hẳn thì mất một trái tim. Mất ba trái tim là hết ván. Tháp càng cao, cần cẩu đung đưa càng nhanh nên mỗi tầng càng cần canh thời điểm chính xác. Chơi rất hợp trên điện thoại. Bản này được Magic Games đặt trên web theo giấy phép MIT, với màn hình tiêu đề mới.",
+   "howToPlay": [
+    "Bấm Start rồi chạm hoặc nhấp chuột bất kỳ đâu để thả tầng nhà.",
+    "Thả tầng nhà ngay trên đỉnh tháp để được thưởng perfect.",
+    "Thả trượt sẽ mất một trái tim, mất ba lần là hết ván.",
+    "Xây càng cao điểm càng lớn."
+   ],
+   "controls": {
+    "mouse": "Nhấp chuột để thả tầng",
+    "touch": "Chạm để thả tầng"
+   }
+  }
+ },
+ {
+  "zip": "catch-the-cat.zip",
+  "slug": "trap-the-cat",
+  "title": "Trap the Cat",
+  "version": "1.0.0",
+  "thumbnail": "cover.jpg",
+  "shortDescription": "Block dots on a honeycomb board one at a time and surround the clever cat before it runs off the edge.",
+  "description": "Trap the Cat is a quick strategy puzzle based on the open-source phaser-catch-the-cat by ganlvtech. The cat sits in the middle of an 11×11 honeycomb board with a few random walls. Each turn you block one dot, then the cat moves one step toward the nearest escape. If the cat reaches any edge it gets away; if every neighbouring dot is blocked, you win. Think a few moves ahead: block the cat's best path early instead of chasing it. Rounds take a minute, so it is perfect for a short break, and it plays well on phones. This copy is hosted by Magic Games under the MIT License, translated into English and Vietnamese.",
+  "howToPlay": [
+   "Tap a light dot to turn it into a wall.",
+   "After each wall, the cat moves one step.",
+   "Surround the cat so it has no free dot next to it.",
+   "If the cat reaches the edge of the board, you lose. Use Undo or New game to try again."
+  ],
+  "controls": {
+   "mouse": "Click a dot to block it",
+   "touch": "Tap a dot to block it"
+  },
+  "categories": [
+   "puzzle",
+   "strategy",
+   "brain-games",
+   "casual"
+  ],
+  "tags": [
+   "cat",
+   "hexagon",
+   "logic",
+   "open source"
+  ],
+  "orientation": "PORTRAIT",
+  "mobileFriendly": true,
+  "developerName": "ganlvtech",
+  "developerWebsite": "https://github.com/ganlvtech",
+  "sourceUrl": "https://github.com/ganlvtech/phaser-catch-the-cat",
+  "codeLicense": "MIT",
+  "assetLicense": "MIT",
+  "copyrightOwner": "Ganlv",
+  "attribution": "Trap the Cat is based on phaser-catch-the-cat by Ganlv (MIT License), built with Phaser (MIT License). Translated by Magic Games.",
+  "confirmRights": true,
+  "vi": {
+   "title": "Vây Mèo – Trap the Cat",
+   "shortDescription": "Lần lượt chặn từng ô trên bàn tổ ong để vây con mèo tinh ranh trước khi nó chạy ra mép bàn.",
+   "description": "Vây Mèo là trò giải đố chiến thuật nhanh, dựa trên dự án mã nguồn mở phaser-catch-the-cat của ganlvtech. Con mèo đứng giữa bàn tổ ong 11×11 với vài bức tường ngẫu nhiên. Mỗi lượt bạn chặn một ô, sau đó mèo đi một bước về phía lối thoát gần nhất. Mèo chạm mép bàn là thoát; nếu mọi ô quanh mèo đều bị chặn thì bạn thắng. Hãy tính trước vài nước: chặn sớm đường đi tốt nhất của mèo thay vì đuổi theo nó. Mỗi ván chỉ khoảng một phút, rất hợp để giải trí nhanh và chơi tốt trên điện thoại. Bản này được Magic Games dịch sang tiếng Việt và đặt trên web theo giấy phép MIT.",
+   "howToPlay": [
+    "Chạm vào một chấm sáng để biến nó thành tường.",
+    "Sau mỗi lần đặt tường, mèo đi một bước.",
+    "Vây kín để quanh mèo không còn ô trống nào.",
+    "Mèo chạy ra mép bàn là bạn thua. Bấm Đi lại hoặc Ván mới để chơi lại."
+   ],
+   "controls": {
+    "mouse": "Nhấp vào chấm để chặn",
+    "touch": "Chạm vào chấm để chặn"
+   }
+  }
+ },
+ {
+  "zip": "hexgl.zip",
+  "held": "Nine source files say CC BY-NC 3.0 (no commercial use) although the README says MIT; ask the author first",
+  "slug": "hexgl",
+  "title": "HexGL",
+  "version": "1.0.0",
+  "thumbnail": "cover.jpg",
+  "shortDescription": "Race an anti-gravity ship at breakneck speed around a futuristic 3D city track in this WebGL racer.",
+  "description": "HexGL is a fast futuristic racing game by Thibaut Despoulain (BKcore), built with HTML5, JavaScript and WebGL. You pilot an anti-gravity ship around the Cityscape track high above the clouds, boosting over speed pads, taking tight turns and keeping your shield up over three laps. Steer smoothly, use the air brakes on hairpins and avoid scraping the walls, which drains your shield. Choose the quality setting that suits your computer; a keyboard and a recent browser with WebGL give the best experience. This copy is hosted by Magic Games under the MIT License, with the analytics code removed.",
+  "howToPlay": [
+   "Press Start, choose your controls and click to continue.",
+   "Hold Up to accelerate and use Left and Right to steer.",
+   "Use the air brakes (A and D) to take sharp turns.",
+   "Finish three laps as fast as you can without losing your shield."
+  ],
+  "controls": {
+   "keyboard": "Up to accelerate, Left/Right to steer, A/D air brakes",
+   "touch": "Touch controls on supported devices"
+  },
+  "categories": [
+   "racing",
+   "3d-games",
+   "webgl-games",
+   "space"
+  ],
+  "tags": [
+   "racing",
+   "futuristic",
+   "3d",
+   "open source"
+  ],
+  "orientation": "LANDSCAPE",
+  "mobileFriendly": false,
+  "developerName": "Thibaut Despoulain (BKcore)",
+  "developerWebsite": "https://github.com/BKcore",
+  "sourceUrl": "https://github.com/BKcore/HexGL",
+  "codeLicense": "MIT",
+  "assetLicense": "MIT",
+  "copyrightOwner": "Thibaut Despoulain",
+  "attribution": "HexGL by Thibaut Despoulain (BKcore) and contributors (MIT License). Uses three.js (MIT). Analytics removed by Magic Games.",
+  "confirmRights": true,
+  "vi": {
+   "title": "HexGL – Đua phi thuyền 3D",
+   "shortDescription": "Lái phi thuyền phản trọng lực với tốc độ chóng mặt trên đường đua 3D giữa thành phố tương lai.",
+   "description": "HexGL là game đua xe tương lai tốc độ cao của Thibaut Despoulain (BKcore), làm bằng HTML5, JavaScript và WebGL. Bạn lái phi thuyền phản trọng lực trên đường đua Cityscape trên tầng mây, lướt qua các tấm tăng tốc, ôm cua gắt và giữ khiên bảo vệ qua ba vòng đua. Hãy lái thật mượt, dùng phanh hơi ở các khúc cua gấp và tránh quệt vào tường vì sẽ mất khiên. Chọn mức đồ họa phù hợp với máy; chơi bằng bàn phím trên trình duyệt có WebGL sẽ mượt nhất. Bản này được Magic Games đặt trên web theo giấy phép MIT.",
+   "howToPlay": [
+    "Bấm Start, chọn kiểu điều khiển rồi nhấp để tiếp tục.",
+    "Giữ phím Lên để tăng tốc, phím Trái/Phải để lái.",
+    "Dùng phanh hơi (A và D) để ôm cua gắt.",
+    "Hoàn thành ba vòng nhanh nhất mà không mất hết khiên."
+   ],
+   "controls": {
+    "keyboard": "Lên để tăng tốc, Trái/Phải để lái, A/D phanh hơi",
+    "touch": "Điều khiển cảm ứng trên thiết bị hỗ trợ"
+   }
+  }
+ },
+ {
+  "zip": "star-battle.zip",
+  "held": "The source of the artwork is not stated; confirm it is really MIT first",
+  "slug": "star-battle",
+  "title": "Star Battle",
+  "version": "1.0.0",
+  "thumbnail": "cover.jpg",
+  "shortDescription": "Fly a little spaceship, blast enemy ships and planets, grab fuel cans and survive as long as your fuel lasts.",
+  "description": "Star Battle is a small open-source space shooter by 4Ark. Your fuel starts at 15 and drops every second, so you must keep catching the fuel cans that fall from above while shooting enemy ships for points. Planets need two hits but are worth more, and friendly ships cost you points if you shoot or ram them. Crashing into enemies burns fuel. The round ends when the tank is empty; then enter your name for the local high-score table. Best played with a keyboard. This copy is hosted by Magic Games under the MIT License, translated into English and Vietnamese.",
+  "howToPlay": [
+   "Move with W A S D and shoot with Space.",
+   "Catch falling fuel cans to keep flying.",
+   "Shoot enemy ships and planets, but spare the friendly ships.",
+   "Press P to pause and M to mute."
+  ],
+  "controls": {
+   "keyboard": "W A S D to move, Space to shoot, P pause, M mute"
+  },
+  "categories": [
+   "shooting",
+   "space",
+   "arcade",
+   "2d-games"
+  ],
+  "tags": [
+   "space shooter",
+   "fuel",
+   "arcade",
+   "open source"
+  ],
+  "orientation": "LANDSCAPE",
+  "mobileFriendly": false,
+  "developerName": "4Ark",
+  "sourceUrl": "https://github.com/gd4Ark/star-battle",
+  "codeLicense": "MIT",
+  "assetLicense": "MIT",
+  "copyrightOwner": "4Ark",
+  "attribution": "Star Battle by 4Ark (MIT License). Translated to English and Vietnamese by Magic Games.",
+  "confirmRights": true,
+  "vi": {
+   "title": "Star Battle – Chiến binh vũ trụ",
+   "shortDescription": "Lái phi thuyền nhỏ bắn hạ tàu địch và hành tinh, nhặt bình nhiên liệu và sống sót lâu nhất có thể.",
+   "description": "Star Battle là game bắn phi thuyền mã nguồn mở của 4Ark. Nhiên liệu bắt đầu ở mức 15 và giảm mỗi giây, nên bạn phải liên tục nhặt các bình nhiên liệu rơi xuống trong khi bắn tàu địch để ghi điểm. Hành tinh cần bắn hai lần nhưng được nhiều điểm hơn, còn bắn hoặc đâm vào tàu bạn sẽ bị trừ điểm. Đâm vào tàu địch thì mất nhiên liệu. Hết nhiên liệu là kết thúc ván, sau đó nhập tên để lưu vào bảng điểm trên máy. Nên chơi bằng bàn phím. Bản này được Magic Games dịch sang tiếng Việt và đặt trên web theo giấy phép MIT.",
+   "howToPlay": [
+    "Di chuyển bằng W A S D, bắn bằng phím cách.",
+    "Nhặt bình nhiên liệu rơi xuống để tiếp tục bay.",
+    "Bắn tàu địch và hành tinh, nhưng tránh tàu bạn.",
+    "Phím P để tạm dừng, M để tắt tiếng."
+   ],
+   "controls": {
+    "keyboard": "W A S D di chuyển, phím cách để bắn, P tạm dừng, M tắt tiếng"
+   }
+  }
+ }
+]

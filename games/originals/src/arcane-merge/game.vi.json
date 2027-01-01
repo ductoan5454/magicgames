@@ -1,0 +1,26 @@
+{
+  "shortDescription": "Trượt và ghép các viên rune trên bàn 5×5, đồng thời phá những khối đá phong ấn xuất hiện sau mỗi tám lượt đi.",
+  "description": "Arcane Merge là game giải đố trượt và ghép số trên bàn 5×5. Mỗi lần vuốt, tất cả rune trượt hết cỡ về một hướng; hai rune cùng cấp chạm nhau sẽ ghép thành rune cấp kế tiếp, từ Spark (1) lên tới Archmage (11). Cứ sau tám lượt, một khối đá phong ấn xuất hiện ở một ô trống ngẫu nhiên. Đá không di chuyển và chặn đường trượt, nhưng mỗi lần ghép ngay cạnh đá sẽ làm đá vỡ và cộng điểm thưởng. Trò chơi kết thúc khi không còn nước đi nào làm thay đổi bàn cờ.",
+  "howToPlay": [
+    "Vuốt hoặc bấm phím mũi tên để trượt mọi rune theo hướng đó.",
+    "Hai rune cùng cấp va vào nhau sẽ ghép thành một rune cấp cao hơn.",
+    "Cứ 8 lượt lại có một khối đá xuất hiện. Ghép ngay cạnh đá để phá nó.",
+    "Đạt cấp Archmage (11) để thắng, rồi chơi tiếp để lấy điểm cao hơn."
+  ],
+  "controls": {
+    "keyboard": "Phím mũi tên hoặc WASD, P để tạm dừng",
+    "touch": "Vuốt lên, xuống, trái hoặc phải",
+    "gamepad": "D-pad hoặc cần trái"
+  },
+  "tips": [
+    "Giữ rune cấp cao nhất ở một góc và xây dần về phía đó.",
+    "Tính trước các lượt ghép cạnh đá trước khi đá chặn kín bàn.",
+    "Phá một khối đá được 25 điểm và giải phóng một ô."
+  ],
+  "features": [
+    "Bàn 5×5 với mười một cấp rune",
+    "Đá phong ấn thay đổi mỗi ván",
+    "Lưu điểm và điểm cao nhất trên thiết bị",
+    "Hỗ trợ vuốt, bàn phím và tay cầm"
+  ]
+}

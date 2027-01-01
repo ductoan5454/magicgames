@@ -1,0 +1,27 @@
+{
+  "title": "Bé Đi Chợ – Tập tính tiền",
+  "shortDescription": "Đi chợ bằng đồng xu đồ chơi: đọc bảng giá, cộng tiền, trả vừa đủ và tập trả lại tiền thừa cho khách.",
+  "description": "Bé Đi Chợ giúp bé làm quen với tiền trước khi cầm tiền thật. Hàng bày trên sạp có bảng giá, bên dưới là các đồng xu 1, 2, 5, 10 và 20 nghìn. Bé xếp xu lên tấm trải cho tới khi đủ tiền, và luôn có nhiều cách trả đúng. Các bài bắt đầu từ mua một món, tới cộng giá hai ba món, cuối cùng bé đứng bán và trả lại tiền thừa. Đồng xu là tiền đồ chơi tự vẽ, trong game không phải mua gì cả.",
+  "howToPlay": [
+    "Đọc bảng giá trên sạp hàng.",
+    "Chạm đồng xu để đặt lên tấm trải.",
+    "Chạm đồng xu trên tấm trải để lấy lại.",
+    "Đủ tiền thì bấm Xong."
+  ],
+  "controls": {
+    "touch": "Chạm đồng xu và nút Xong",
+    "mouse": "Nhấp đồng xu và nút Xong",
+    "keyboard": "Phím 1–5 chọn xu, Backspace lấy lại, mũi tên và Enter để bấm Xong"
+  },
+  "tips": [
+    "Bắt đầu bằng đồng xu lớn nhất vừa đủ.",
+    "Khi trả tiền thừa, đếm thêm từ giá món hàng tới số khách đưa.",
+    "Cộng cặp dễ trước, như 7 với 3."
+  ],
+  "features": [
+    "Trả tiền, cộng giá và trả tiền thừa",
+    "Nhiều cách trả đều đúng",
+    "16 món hàng khác nhau",
+    "Chỉ là tiền đồ chơi, không mua bán thật"
+  ]
+}

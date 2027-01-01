@@ -1,0 +1,26 @@
+{
+  "shortDescription": "Điều khiển con rắn phát sáng trên lưới, ăn các quả cầu hổ phách và chộp lấy quả cầu ngôi sao trước khi nó biến mất.",
+  "description": "Glow Serpent là phiên bản Magic Games Original của thể loại rắn săn mồi kinh điển. Con rắn di chuyển từng ô trên đấu trường 20×20. Mỗi quả cầu hổ phách ăn được làm rắn dài thêm một đốt và cộng 10 điểm, và cứ bốn quả thì rắn nhanh hơn một chút. Sau mỗi quả thứ năm, một quả cầu ngôi sao màu lam xuất hiện trong thời gian ngắn: tới càng sớm thì điểm thưởng càng cao. Đâm vào tường hoặc vào đuôi mình là kết thúc lượt chơi.",
+  "howToPlay": [
+    "Bấm phím mũi tên, WASD hoặc vuốt để bắt đầu di chuyển.",
+    "Lái rắn tới các quả cầu hổ phách để dài ra và được 10 điểm mỗi quả.",
+    "Ăn nhanh quả cầu ngôi sao màu lam: nó biến mất sau khoảng 40 bước và cho nhiều điểm hơn nếu ăn sớm.",
+    "Tránh tường đấu trường và thân của chính mình."
+  ],
+  "controls": {
+    "keyboard": "Phím mũi tên hoặc WASD để rẽ, P hoặc Esc để tạm dừng",
+    "touch": "Vuốt theo hướng muốn rẽ",
+    "gamepad": "D-pad hoặc cần trái để rẽ, Start để tạm dừng"
+  },
+  "tips": [
+    "Bạn có thể bấm trước tối đa hai lượt rẽ, giúp quay đầu gấp ngay cả khi tốc độ cao.",
+    "Giữ khoảng giữa đấu trường thông thoáng; bám sát tường làm bạn ít đường thoát hơn.",
+    "Tốc độ tăng sau mỗi bốn quả, nên hãy đi những đường dài khi còn chậm."
+  ],
+  "features": [
+    "Tốc độ tăng dần khi rắn dài ra",
+    "Thưởng quả cầu ngôi sao có giới hạn thời gian",
+    "Lưu kỷ lục cá nhân trên thiết bị",
+    "Hỗ trợ bàn phím, cảm ứng và tay cầm"
+  ]
+}

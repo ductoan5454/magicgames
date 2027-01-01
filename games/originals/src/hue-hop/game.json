@@ -1,0 +1,31 @@
+{
+  "slug": "hue-hop",
+  "title": "Hue Hop Color Jump",
+  "version": "1.0.0",
+  "shortDescription": "One-tap colour jumper: hop your glowing ball up through spinning rings, sliding bars and whirling crosses, but only through the parts that match its colour.",
+  "description": "Hue Hop is a simple, addictive one-tap game. Every tap makes your glowing ball hop upward; stop tapping and it falls. Spinning rings, sliding colour bars, whirling crosses and double rings block the way up, and your ball can only pass through the part that matches its own colour. Touch any other colour and it shatters. Wait for the right colour to come round, then tap your way through. Grab the stars for points, and watch out for the colour wheels: they switch your ball to a new colour, so the obstacle above suddenly needs a different plan. The higher you climb, the faster everything spins. How many stars can you collect?",
+  "howToPlay": [
+    "Tap (or press Space) to make the ball hop up. Stop tapping and it falls.",
+    "Pass only through parts of an obstacle that match your ball's colour.",
+    "Collect stars for points. Colour wheels change your ball's colour.",
+    "Touch a different colour, or fall off the bottom, and the run ends."
+  ],
+  "controls": { "touch": "Tap to hop", "keyboard": "Space or Enter" },
+  "tips": [
+    "Hover just below an obstacle with small taps while you wait for your colour.",
+    "Count the rhythm of a spinning ring before you commit.",
+    "Don't tap too hard after a colour wheel: the next obstacle may need a new timing."
+  ],
+  "features": ["One-tap controls", "Rings, bars, crosses and double rings", "Colour-switching wheels", "Endless climb that speeds up"],
+  "categories": ["hyper-casual", "arcade", "casual"],
+  "tags": ["color", "tap", "jump", "switch", "one tap"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F472B6",
+  "motif": "huehop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

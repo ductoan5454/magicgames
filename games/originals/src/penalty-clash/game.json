@@ -1,0 +1,31 @@
+{
+  "slug": "penalty-clash",
+  "title": "Penalty Clash Football",
+  "version": "1.0.0",
+  "shortDescription": "Football penalty shoot-outs: swipe to curl the ball past the keeper, then dive the right way to save. Win three rounds to lift the cup.",
+  "description": "Penalty Clash is a quick football game all about the penalty spot. Swipe the ball towards the goal: the direction of your swipe picks the side, a longer swipe lifts the ball higher, a faster swipe makes it harder to stop but less accurate, and a curved swipe bends it into the corner. Then swap gloves and stand in goal: watch the taker run up and tap where you want to dive. Guess early and you might be fooled, react late and you might not get there. Each shoot-out is five kicks each, with sudden death if it is level. Get through the quarter-final, the semi-final and the final, against keepers and takers who get sharper every round, to become champions. Every goal and every save adds to your score.",
+  "howToPlay": [
+    "Swipe from the ball towards the goal to shoot. Longer swipes go higher, curved swipes bend.",
+    "When the rivals shoot, tap the spot in the goal where you want to dive.",
+    "Five kicks each; if it is level, sudden death decides.",
+    "Win the quarter-final, semi-final and final to lift the cup."
+  ],
+  "controls": { "touch": "Swipe to shoot, tap to dive", "keyboard": "Mouse: drag to shoot, click to dive" },
+  "tips": [
+    "Corners are hardest to save, but aim too wide and you'll hit the post or miss.",
+    "A very fast swipe is hard to stop but less accurate.",
+    "In the first round, the taker's run-up gives away which side he is going."
+  ],
+  "features": ["Swipe shooting with curve and lift", "Goalkeeper mode with timing-based dives", "Three-round cup with sudden death", "Score and best saved"],
+  "categories": ["football", "sports", "casual"],
+  "tags": ["football", "soccer", "penalty", "goalkeeper", "shoot-out"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#16A34A",
+  "motif": "penalty",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "slice-stack",
+  "title": "Slice Stack Tower",
+  "version": "1.0.0",
+  "shortDescription": "One-tap stacking game: drop each sliding block onto the tower; whatever overhangs gets sliced off, so line it up perfectly to build higher.",
+  "description": "Slice Stack is a calm but tricky one-tap tower builder. A block slides back and forth above your tower; tap to drop it. Any part that hangs over the edge is sliced off and tumbles away, so the next block is smaller. Line a block up perfectly and it keeps its full size, and three perfect drops in a row make your block grow back a little. The blocks slide faster as the tower rises and the colours slowly shift with every level. Miss the tower completely and the run is over. How tall can you build?",
+  "howToPlay": [
+    "Tap (or press Space) to drop the sliding block onto the tower.",
+    "Anything that overhangs is cut off, so the next block is smaller.",
+    "Perfect drops keep the full size; three in a row grow the block back.",
+    "Miss the tower completely and the game ends."
+  ],
+  "controls": { "touch": "Tap to drop", "keyboard": "Space or Enter" },
+  "tips": [
+    "Watch the edge of the block, not the middle.",
+    "Blocks alternate direction: get ready for the switch.",
+    "Chain perfect drops to rebuild a narrow tower."
+  ],
+  "features": ["One-tap controls", "3D isometric tower", "Perfect-drop combos that regrow blocks", "Endless climb that speeds up"],
+  "categories": ["hyper-casual", "arcade", "casual"],
+  "tags": ["stack", "tower", "tap", "timing", "one tap", "3d"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#38BDF8",
+  "motif": "slicestack",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

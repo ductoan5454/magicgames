@@ -1,0 +1,28 @@
+{
+  "title": "Chợ Đêm Nối Món – Nối hình đồ ăn",
+  "shortDescription": "Nối các cặp món ăn đường phố giống nhau bằng đường rẽ tối đa 2 lần và phục vụ khách trước khi chợ đêm tan.",
+  "description": "Chợ Đêm Nối Món là game nối hình dưới ánh đèn lồng của phố ẩm thực. Trên bàn bày kín phở, bánh mì, xiên nướng, bánh bao, dừa tươi, bánh chưng và nhiều món khác. Chạm vào hai món giống nhau: nếu nối được bằng một đường rẽ tối đa hai lần mà không cắt qua món khác thì cả hai được dọn ra. Ba vị khách đứng chờ ở quầy, nối đúng món trong bong bóng của khách sẽ được cộng thêm giờ. Càng về khuya các quầy càng dịch chuyển: sau mỗi cặp, món ăn rơi xuống, dạt sang bên, dồn vào giữa hoặc tách ra, và có món bị đậy lồng bàn, phải dọn món bên cạnh mới mở được. Cả 24 món đều được vẽ riêng cho game này. Có 60 màn, mỗi màn tối đa 3 sao, và luôn có cặp để nối: khi hết cặp, bàn sẽ tự xáo lại.",
+  "howToPlay": [
+    "Chạm vào hai món giống nhau để nối.",
+    "Đường nối rẽ tối đa hai lần, không cắt qua món khác, và được đi vòng bên ngoài bàn.",
+    "Nối đúng món khách gọi để được thêm giờ.",
+    "Dọn món cạnh lồng bàn để mở món bị đậy.",
+    "Dọn sạch bàn trước khi hết giờ."
+  ],
+  "controls": {
+    "touch": "Chạm vào hai món giống nhau",
+    "mouse": "Nhấp vào hai món giống nhau"
+  },
+  "tips": [
+    "Bắt đầu từ các món ở rìa vì đường vòng bên ngoài dễ nối nhất.",
+    "Món có chấm cam là món khách đang gọi.",
+    "Để ý món dồn về hướng nào trước khi chọn cặp."
+  ],
+  "features": [
+    "60 màn chơi có bản đồ và sao",
+    "24 món ăn vẽ tay",
+    "Chín kiểu dồn món khác nhau",
+    "Khách gọi món, phục vụ đúng được thêm giờ",
+    "Có gợi ý và xáo bàn"
+  ]
+}

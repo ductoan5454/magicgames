@@ -1,0 +1,26 @@
+{
+  "shortDescription": "Lật các thẻ đá để tìm cặp rune phát sáng giống nhau qua năm bàn chơi ngày càng lớn.",
+  "description": "Rune Memory là game trí nhớ lật thẻ tìm cặp với năm màn, từ bàn 12 thẻ lên tới 30 thẻ. Mỗi rune là một ký hiệu riêng với màu sắc và hình dạng riêng. Mỗi lượt lật hai thẻ: nếu rune giống nhau, cả hai giữ nguyên mặt ngửa; nếu khác, chúng úp lại sau giây lát. Tìm đúng liên tiếp sẽ tăng hệ số combo, và hoàn thành màn với ít lượt sẽ được thưởng hiệu quả.",
+  "howToPlay": [
+    "Chạm hoặc bấm vào một thẻ để lật rune.",
+    "Lật thẻ thứ hai. Nếu hai rune giống nhau, cả hai giữ mặt ngửa.",
+    "Nếu không giống, hãy ghi nhớ chúng trước khi úp lại.",
+    "Tìm hết các cặp để qua màn; hoàn thành cả năm màn để có điểm cuối cùng."
+  ],
+  "controls": {
+    "mouse": "Bấm vào thẻ",
+    "touch": "Chạm vào thẻ",
+    "keyboard": "Phím mũi tên di chuyển ô chọn, Space hoặc Enter để lật, P tạm dừng"
+  },
+  "tips": [
+    "Mỗi cặp đúng liên tiếp tăng thưởng combo, nên hãy lật các cặp đã biết nối tiếp nhau.",
+    "Càng ít lượt mỗi màn thì thưởng hiệu quả càng lớn.",
+    "Lật các thẻ chưa biết theo một thứ tự cố định (ví dụ từng hàng) để dễ nhớ vị trí."
+  ],
+  "features": [
+    "Năm màn từ 12 đến 30 thẻ",
+    "Tính điểm combo và hiệu quả",
+    "Hình rune nguyên bản được tạo tự động",
+    "Hỗ trợ chuột, cảm ứng và bàn phím"
+  ]
+}

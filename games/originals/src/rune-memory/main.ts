@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
 import { createLevel, flip, hideMismatch, levelBonus, LEVELS, type MemoryState } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"begin": "Tap a card (or arrows + Space) to begin", "well": "Well remembered!", "allFound": "All runes found! {score}", "tapAgain": "Tap to play again"},
+  vi: {"begin": "Chạm một lá bài (hoặc mũi tên + Space) để bắt đầu", "well": "Nhớ giỏi lắm!", "allFound": "Đã tìm đủ rune! {score}", "tapAgain": "Chạm để chơi lại"},
+});
+
 
 const W = 600, H = 680, TOP = 70;
 const COLORS = ['#7C3AED', '#06B6D4', '#22C55E', '#F59E0B', '#EF4444', '#EC4899', '#3B82F6', '#A3E635', '#F97316', '#14B8A6', '#E879F9', '#FACC15', '#60A5FA', '#FB7185', '#34D399'];
@@ -56,7 +63,7 @@ new Game({
         if (s.level + 1 >= LEVELS.length) {
           finished = true; game.recordScore(s.score); game.sdk.gameOver(s.score);
         } else {
-          banner = `Level ${s.level + 2}`; bannerUntil = clock + 1.4;
+          banner = tr('level', { n: s.level + 2 }); bannerUntil = clock + 1.4;
           const next = s.level + 1, score = s.score;
           setTimeout(() => { s = createLevel(next, Date.now() & 0xffffffff, score); cursor = 0; game.sdk.levelStart(next + 1); }, 900);
         }
@@ -74,9 +81,9 @@ new Game({
       onAction() { doFlip(cursor); },
       update(dt) { clock += dt; if (hideAt && clock >= hideAt) { hideMismatch(s); hideAt = 0; } },
       render(ctx) {
-        text(ctx, `Level ${s.level + 1}/${LEVELS.length}`, 20, 34, 20, palette.text, 'left');
-        text(ctx, `Moves ${s.moves}`, W / 2, 34, 20, palette.muted);
-        text(ctx, `Score ${s.score}`, W - 20, 34, 20, palette.text, 'right');
+        text(ctx, tr('level', { n: `${s.level + 1}/${LEVELS.length}` }), 20, 34, 20, palette.text, 'left');
+        text(ctx, tr('moves', { n: s.moves }), W / 2, 34, 20, palette.muted);
+        text(ctx, tr('scoreN', { score: s.score }), W - 20, 34, 20, palette.text, 'right');
         const { def, gap, cw, ch, x0, y0 } = layout();
         s.cards.forEach((c, i) => {
           const x = x0 + (i % def.cols) * (cw + gap), y = y0 + Math.floor(i / def.cols) * (ch + gap);
@@ -92,9 +99,9 @@ new Game({
           }
           if (i === cursor) { ctx.strokeStyle = palette.secondary; ctx.lineWidth = 3; roundRect(ctx, x - 3, y - 3, cw + 6, ch + 6, 12); ctx.stroke(); }
         });
-        if (!started) overlay(ctx, W, H, 'Rune Memory', 'Tap a card (or arrows + Space) to begin');
-        if (banner && clock < bannerUntil) overlay(ctx, W, H, banner, 'Well remembered!');
-        if (finished) overlay(ctx, W, H, `All runes found! ${s.score}`, 'Tap to play again');
+        if (!started) overlay(ctx, W, H, 'Rune Memory', tr('begin'));
+        if (banner && clock < bannerUntil) overlay(ctx, W, H, banner, tr('well'));
+        if (finished) overlay(ctx, W, H, tr('allFound', { score: s.score }), tr('tapAgain'));
       },
     };
   },

@@ -1,0 +1,40 @@
+{
+  "slug": "potion-pour",
+  "title": "Potion Pour",
+  "version": "1.0.0",
+  "shortDescription": "Pour glowing potions between flasks until every flask holds a single colour. Hundreds of shuffled levels, each checked to be solvable.",
+  "description": "Potion Pour is a calm colour-sorting puzzle. Each flask holds up to four layers of potion in mixed colours. Tap a flask to pick it up, then tap another to pour: the top layers flow across if the other flask is empty or its top layer is the same colour, and only as many layers as fit. Sort every colour into its own flask to clear the level. Each level starts with two empty flasks, and new colours are added as you progress, from three colours up to eleven. Every level is shuffled fresh and checked by a solver before you see it, so it can always be cleared. Undo any pour, restart the level, or ask for a hint that shows the next pour toward a solution. Every colour also carries its own symbol.",
+  "howToPlay": [
+    "Tap a flask to pick it up, then tap the flask you want to pour into.",
+    "You can pour onto an empty flask or onto the same colour, and only as much as fits.",
+    "Fill each flask with four layers of one colour to clear the level.",
+    "Use Undo, Restart or Hint when you get stuck."
+  ],
+  "controls": {
+    "mouse": "Click a flask, then click where to pour",
+    "touch": "Tap a flask, then tap where to pour",
+    "keyboard": "Left/Right choose a flask, Space picks up and pours, U undoes, R restarts, H shows a hint, P pauses"
+  },
+  "tips": [
+    "Keep an empty flask free as long as you can: it is your most useful tool.",
+    "Pour onto matching colours first, before you fill an empty flask.",
+    "Fewer pours per level mean a higher score; hints cost a few points."
+  ],
+  "features": [
+    "Endless levels from 3 to 11 colours",
+    "Every level checked to be solvable",
+    "Undo, restart and hints",
+    "Colour-blind friendly symbols"
+  ],
+  "categories": ["puzzle", "brain-games", "casual", "hyper-casual"],
+  "tags": ["sort", "colour", "water sort", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#06B6D4",
+  "motif": "flasks",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

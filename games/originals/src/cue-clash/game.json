@@ -1,0 +1,31 @@
+{
+  "slug": "cue-clash",
+  "title": "Cue Clash 8-Ball Pool",
+  "version": "1.0.0",
+  "shortDescription": "Classic 8-ball pool on a glowing table: break, claim solids or stripes, clear your group and sink the black 8 to win. Play the CPU or a friend.",
+  "description": "Cue Clash is an 8-ball pool game built for quick matches on phone and desktop. Break the rack, then pot a ball to claim your group: solids (1 to 7) or stripes (9 to 15). Clear all of your group, then call the game by sinking the black 8. Real ball physics with cushions, cuts and rebounds make every shot feel right. Touch the table to aim, follow the guide line to see where the object ball will travel, then pull the power bar and let go. Fouls such as missing, hitting the wrong ball first or potting the white ball give your opponent ball in hand anywhere on the table. Sink the 8 too early and you lose the frame. Challenge the computer on Easy, Medium or Hard, or pass the device for a two-player match.",
+  "howToPlay": [
+    "Touch or drag on the table to aim the cue.",
+    "Pull the power bar under the table to the right and let go to shoot.",
+    "Pot a ball to claim solids or stripes, then clear your whole group.",
+    "Sink the black 8 last to win. After a foul your opponent places the white ball anywhere."
+  ],
+  "controls": { "touch": "Drag to aim, pull the power bar", "keyboard": "Mouse: click to aim, drag the power bar" },
+  "tips": [
+    "The yellow line shows where the object ball goes; red means you are aiming at the wrong ball.",
+    "Softer shots keep the white ball under control for the next pot.",
+    "With ball in hand, place the white ball straight behind an easy ball."
+  ],
+  "features": ["Realistic ball physics and cushions", "8-ball rules with fouls and ball in hand", "CPU opponent with 3 levels", "Local two-player mode"],
+  "categories": ["billiards", "sports", "two-player"],
+  "tags": ["pool", "8 ball", "billiards", "snooker", "cue"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#0E7C6B",
+  "motif": "pool",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

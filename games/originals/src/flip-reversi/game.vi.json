@@ -1,0 +1,18 @@
+{
+  "title": "Flip Reversi – Cờ lật",
+  "shortDescription": "Trò chiến thuật lật quân kinh điển trên bàn 8×8: kẹp quân đối thủ giữa hai quân của bạn để lật chúng, kết thúc với nhiều quân hơn là thắng.",
+  "description": "Flip Reversi là trò chiến thuật hai màu kinh điển (còn gọi là cờ lật). Đen và trắng lần lượt đặt quân lên bàn 8×8. Mỗi quân mới phải kẹp được ít nhất một quân đối thủ nằm thẳng hàng giữa nó và một quân khác của bạn, theo hàng ngang, dọc hoặc chéo, và mọi quân bị kẹp đều lật sang màu của bạn. Không có nước đi hợp lệ thì mất lượt. Khi cả hai bên đều không đi được, ai nhiều quân hơn sẽ thắng. Chơi với máy ở mức dễ, vừa hoặc khó, hoặc chơi với bạn bè trên cùng một máy. Các nước đi hợp lệ được đánh dấu sẵn và nước vừa đi được tô sáng, nên dễ học mà khó giỏi.",
+  "howToPlay": [
+    "Chạm vào ô được đánh dấu để đặt quân.",
+    "Quân của bạn phải kẹp quân đối thủ thẳng hàng giữa nó và một quân khác của bạn.",
+    "Mọi quân bị kẹp lật sang màu của bạn. Không có nước hợp lệ thì mất lượt.",
+    "Khi không ai đi được nữa, ai nhiều quân hơn thì thắng."
+  ],
+  "controls": { "touch": "Chạm vào ô", "mouse": "Nhấp vào ô" },
+  "tips": [
+    "Quân ở góc không bao giờ bị lật: đó là những ô quý nhất.",
+    "Tránh các ô sát cạnh một góc còn trống.",
+    "Đầu ván, có nhiều nước đi quan trọng hơn có nhiều quân."
+  ],
+  "features": ["Ba mức độ máy", "Chế độ hai người trên một máy", "Gợi ý nước đi hợp lệ", "Hiệu ứng lật quân và đánh dấu nước vừa đi"]
+}

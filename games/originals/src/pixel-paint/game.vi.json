@@ -1,0 +1,18 @@
+{
+  "title": "Pixel Paint – Tô màu theo số",
+  "shortDescription": "Tô màu theo số thư giãn: chọn màu và tô các ô đánh số để hiện ra bức tranh pixel vui mắt.",
+  "description": "Pixel Paint là trò tô màu theo số nhẹ nhàng. Chọn một bức tranh pixel, rồi chọn một màu ở bảng màu phía dưới: mọi ô mang số của màu đó sẽ sáng lên. Chạm vào các ô, hoặc kéo ngón tay qua chúng, để tô màu. Mỗi màu đều hiển thị còn bao nhiêu ô chưa tô, và có dấu tích khi tô xong. Tô sai màu chỉ nháy đỏ một chút, nên hoàn toàn không có áp lực. Tô hết mọi ô là bức tranh hiện ra trọn vẹn và được lưu vào bộ sưu tập. Trái tim, ngôi nhà nhỏ, tên lửa, cá vàng, hoa hướng dương và cây thông đang chờ bạn tô.",
+  "howToPlay": [
+    "Chọn một bức tranh trong bộ sưu tập.",
+    "Chọn một màu trong bảng màu; các ô của màu đó sẽ sáng lên.",
+    "Chạm hoặc kéo qua các ô có số đó để tô.",
+    "Tô hết mọi ô để hoàn thành bức tranh."
+  ],
+  "controls": { "touch": "Chạm hoặc kéo", "mouse": "Nhấp hoặc kéo" },
+  "tips": [
+    "Kéo dọc theo các hàng dài để tô nhanh.",
+    "Tô màu có nhiều ô nhất trước.",
+    "Tranh đã hoàn thành được lưu trong bộ sưu tập."
+  ],
+  "features": ["Sáu bức tranh pixel nguyên bản", "Chạm hoặc kéo để tô", "Đếm số ô còn lại", "Bộ sưu tập tranh đã tô"]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Bé Phân Loại Rác – Cứu công viên xanh",
+  "shortDescription": "Phân loại chai nhựa, vỏ chuối, vỏ kẹo, pin cũ vào đúng thùng và xem công viên xám xịt xanh trở lại, có giải thích ngắn.",
+  "description": "Công viên đã mất hết màu sắc và chỉ có phân loại rác đúng mới đưa màu xanh trở lại. Bé kéo từng món vào thùng: tái chế, thực phẩm, rác khác hoặc nguy hại. Sau mỗi câu đúng có một dòng ngắn giải thích vì sao, và công viên xanh thêm một chút, cây, hoa và các con vật lần lượt quay về. Bé bắt đầu với hai thùng rồi lên bốn thùng. Ba nhóm đầu theo cách phân loại rác sinh hoạt trong Luật Bảo vệ môi trường 2020; mỗi địa phương có thể hướng dẫn khác nhau, nên bé nhớ xem nhãn thùng rác nơi mình ở.",
+  "howToPlay": [
+    "Nhìn món rác ở giữa màn hình.",
+    "Kéo vào thùng đúng, hoặc chạm vào thùng.",
+    "Đọc lý do món đó thuộc thùng này.",
+    "Phân loại mười món để công viên xanh trở lại."
+  ],
+  "controls": {
+    "touch": "Kéo vào thùng hoặc chạm vào thùng",
+    "mouse": "Kéo vào thùng hoặc nhấp vào thùng",
+    "keyboard": "Phím số 1–4, hoặc phím mũi tên và Enter"
+  },
+  "tips": [
+    "Thức ăn thừa bỏ vào thùng thực phẩm, còn vỏ hộp sạch thường tái chế được.",
+    "Pin và bình xịt không bao giờ bỏ chung với rác thường.",
+    "Ở nhà, bé tráng sạch chai lọ trước khi bỏ vào thùng tái chế."
+  ],
+  "features": [
+    "19 món rác quen thuộc",
+    "Hai, ba hoặc bốn thùng",
+    "Có giải thích sau mỗi câu",
+    "Công viên xanh dần theo từng câu đúng"
+  ]
+}

@@ -1,10 +1,11 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/local-link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { IconClock, IconFlame, IconGrid, IconHeart, IconHome, IconSparkles, IconStar, IconTrophy, IconWand, IconX } from './icons';
 import { useApp } from './providers';
 import type { MessageKey } from '@/lib/i18n';
+import { categoryName } from '@/lib/category-names';
 
 const ITEMS: Array<{ href: string; key: MessageKey; Icon: typeof IconHome }> = [
   { href: '/', key: 'nav.home', Icon: IconHome },
@@ -28,7 +29,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
         return (
           <li key={href}>
             <Link href={href} onClick={onNavigate} aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${active ? 'bg-primary/15 text-accent' : 'text-fg/80 hover:bg-surface-2 hover:text-fg'}`}>
+              className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${active ? 'bg-gradient-to-r from-primary/35 via-primary/10 to-transparent text-fg shadow-[inset_3px_0_0_#A78BFA]' : 'text-fg/80 hover:bg-surface-2 hover:text-fg'}`}>
               <Icon size={18} /> {t(key)}
             </Link>
           </li>
@@ -39,16 +40,16 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function Sidebar({ categories }: { categories: Array<{ slug: string; name: string }> }) {
-  const { t } = useApp();
+  const { t, locale } = useApp();
   return (
-    <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 overflow-y-auto border-r border-line px-3 py-4 lg:block" aria-label="Main">
+    <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 overflow-y-auto border-r border-line bg-surface/30 px-3 py-4 lg:block" aria-label="Main">
       <nav aria-label="Primary"><NavList /></nav>
       {categories.length > 0 && (
         <nav aria-label={t('nav.categories')} className="mt-6">
           <h2 className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted">{t('nav.categories')}</h2>
           <ul className="space-y-0.5">
             {categories.map((c) => (
-              <li key={c.slug}><Link href={`/category/${c.slug}`} className="block rounded-lg px-3 py-1.5 text-sm text-fg/80 hover:bg-surface-2 hover:text-fg">{c.name}</Link></li>
+              <li key={c.slug}><Link href={`/category/${c.slug}`} className="block rounded-lg px-3 py-1.5 text-sm text-fg/80 hover:bg-surface-2 hover:text-fg">{categoryName(locale, c.name)}</Link></li>
             ))}
           </ul>
         </nav>

@@ -1,0 +1,53 @@
+{
+  "slug": "sky-drift",
+  "title": "Sky Drift One Touch Racing",
+  "version": "1.0.0",
+  "shortDescription": "Drift a little car along a zigzag road above the clouds with a single button: hold to go right, let go to go left.",
+  "description": "Sky Drift is a driving game with only one control. Your car never stops, and the road floats high above the clouds, turning right and left without warning. Hold to swing the car to the right, let go to swing it back to the left, and time each switch so the tyres slide around the corner instead of over the edge. Coins sit on the road and unlock new cars. A tidy line through a corner earns bonus points. As you pass more corners the road gets narrower and the car gets quicker, so a good run is all about rhythm.",
+  "howToPlay": [
+    "Hold the screen, mouse button or Space to drift right.",
+    "Let go to drift left.",
+    "Switch direction just before each corner.",
+    "Leaving the road ends the run."
+  ],
+  "controls": {
+    "touch": "Hold and release",
+    "mouse": "Hold and release",
+    "keyboard": "Hold and release Space"
+  },
+  "tips": [
+    "Switch a little early: the car keeps sliding for a moment.",
+    "Aim for the inside of the corner to earn the clean line bonus.",
+    "Listen to the rhythm of the corners instead of rushing."
+  ],
+  "features": [
+    "One-button driving",
+    "3D road in the sky",
+    "Six cars to unlock",
+    "Quick runs, instant restart"
+  ],
+  "categories": [
+    "drift",
+    "racing",
+    "car",
+    "hyper-casual",
+    "3d-games"
+  ],
+  "tags": [
+    "drift",
+    "car",
+    "one touch",
+    "zigzag",
+    "3d",
+    "road"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F97316",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

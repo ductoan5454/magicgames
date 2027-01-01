@@ -1,0 +1,51 @@
+{
+  "slug": "planet-sums",
+  "title": "Planet Sums Practice",
+  "version": "1.0.0",
+  "shortDescription": "Every right answer pushes the rocket closer to its planet. Practise plus, minus, times tables and division, then learn a space fact.",
+  "description": "Planet Sums is mental arithmetic with a destination. Ten questions take the rocket to the Moon, Mars, Jupiter, Saturn or Neptune, and each arrival brings a true fact about that place. Lessons go from adding to 10, through plus and minus to 20 and 100, to the times tables and division. When an answer is wrong the sum appears as coloured dots, so children can count and see why. Wrong choices are typical slips, which makes guessing less useful than thinking.",
+  "howToPlay": [
+    "Pick a lesson that fits your school year.",
+    "Work out the sum in your head.",
+    "Tap the right answer to fire the rocket.",
+    "Stuck? After a wrong try, count the dots."
+  ],
+  "controls": {
+    "touch": "Tap an answer",
+    "mouse": "Click an answer",
+    "keyboard": "Number keys 1–4, or arrow keys and Enter"
+  },
+  "tips": [
+    "Aim for three stars: nine of ten right on the first try.",
+    "For minus, count up from the smaller number.",
+    "Learn the 2, 5 and 10 times tables first."
+  ],
+  "features": [
+    "Five lessons, from 1 + 1 to division",
+    "Dots that explain the answer",
+    "Five destinations with space facts",
+    "No timer, so no stress"
+  ],
+  "categories": [
+    "educational",
+    "math-games",
+    "kids",
+    "brain-games"
+  ],
+  "tags": [
+    "math",
+    "times tables",
+    "addition",
+    "mental math",
+    "space"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#6366F1",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

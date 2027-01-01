@@ -1,0 +1,31 @@
+{
+  "slug": "flip-reversi",
+  "title": "Flip Reversi Board Game",
+  "version": "1.0.0",
+  "shortDescription": "The classic disc-flipping strategy game on an 8×8 board: trap your opponent's discs between yours to flip them, and finish with the most.",
+  "description": "Flip Reversi is the classic two-colour strategy game. Black and white take turns placing discs on an 8×8 board. Each new disc must trap one or more of the opponent's discs in a straight line between itself and another disc of yours, horizontally, vertically or diagonally, and every trapped disc flips to your colour. If you have no legal move you must pass. When neither side can move, the player with more discs wins. Play the computer on easy, medium or hard, or play a friend on the same device. Legal moves are marked for you, and the last move is highlighted, so it is easy to learn and hard to master.",
+  "howToPlay": [
+    "Tap a marked square to place your disc.",
+    "Your disc must trap opponent discs in a line between it and another of your discs.",
+    "All trapped discs flip to your colour. No legal move means you pass.",
+    "When nobody can move, whoever has more discs wins."
+  ],
+  "controls": { "touch": "Tap a square", "mouse": "Click a square" },
+  "tips": [
+    "Corners can never be flipped: they are the most valuable squares.",
+    "Avoid the squares right next to an empty corner.",
+    "Having more moves available often matters more than having more discs early on."
+  ],
+  "features": ["Three computer levels", "Two-player mode on one device", "Legal-move hints", "Flip animation and last-move marker"],
+  "categories": ["board-games", "strategy", "two-player"],
+  "tags": ["reversi", "flip", "discs", "strategy", "classic", "board game"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#15803D",
+  "motif": "flipreversi",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

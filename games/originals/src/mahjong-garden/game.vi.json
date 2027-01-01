@@ -1,0 +1,18 @@
+{
+  "title": "Mahjong Garden – Mạt chược ghép cặp",
+  "shortDescription": "Mạt chược solitaire thư giãn: ghép từng cặp quân trống cạnh và dọn sạch năm khu vườn xếp tầng. Ván nào cũng giải được.",
+  "description": "Mahjong Garden là phiên bản nhẹ nhàng của mạt chược solitaire, trò ghép quân bài được chơi khắp thế giới. Các quân được xếp thành nhiều tầng tạo nên hình một khu vườn. Chọn hai quân giống nhau đang trống, tức là không bị quân nào đè lên và còn trống cạnh trái hoặc cạnh phải, để dọn chúng khỏi bàn. Dọn hết quân là xong khu vườn và sang khu tiếp theo: Đồng Cỏ, Cây Cầu, Pháo Đài, Hoa Sen và Bậc Thang, mỗi khu lại nhiều tầng và nhiều quân hơn. Quân bài có chấm tròn, thanh tre, chữ số và các biểu tượng khu vườn như mặt trời, mặt trăng, cá, đèn lồng, hoa, tất cả đều to rõ khi chơi trên điện thoại. Mỗi ván đều được tạo để có thể dọn sạch, và nếu bí bạn có thể hoàn tác, xem gợi ý hoặc xáo trộn các quân còn lại thành thế mới vẫn giải được. Màn chơi và kỷ lục được lưu lại.",
+  "howToPlay": [
+    "Chạm một quân trống, rồi chạm một quân trống khác có cùng hình để dọn cả hai.",
+    "Quân trống là quân không bị đè và còn trống cạnh trái hoặc phải. Quân bị chặn trông tối hơn một chút.",
+    "Dọn hết các quân để hoàn thành khu vườn.",
+    "Dùng Gợi ý để xem một cặp, Hoàn tác để đi lại và Xáo trộn khi hết cặp."
+  ],
+  "controls": { "touch": "Chạm vào quân", "mouse": "Bấm vào quân" },
+  "tips": [
+    "Ưu tiên dọn các chồng cao: chúng che nhiều quân nhất.",
+    "Khi cả bốn quân cùng hình đều trống, dọn theo thứ tự nào cũng được.",
+    "Nếu có hai cặp cùng hình, hãy chọn cặp giải phóng được nhiều quân hơn."
+  ],
+  "features": ["Năm kiểu xếp tầng tự thiết kế", "Ván nào cũng dọn sạch được", "Gợi ý, hoàn tác và xáo trộn", "Quân bài to, rõ, hợp điện thoại"]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Traffic Out – Giải cứu bãi xe",
+  "shortDescription": "Giải tỏa bãi xe kẹt cứng: chạm từng xe để lái ra, nhưng xe chỉ chạy theo hướng mũi tên.",
+  "description": "Traffic Out là game giải đố logic gọn gàng về một bãi đỗ xe đang kẹt cứng. Mỗi chiếc xe có một mũi tên và chỉ chạy thẳng theo hướng đó. Chạm vào xe có đường trống, nó sẽ phóng ra khỏi bãi; chạm vào xe bị chặn, nó chỉ va nhẹ và bóp còi. Hãy tìm thứ tự đúng để dọn sạch bãi với ít lần va chạm nhất và giành ba sao. Bãi xe lúc đầu nhỏ rồi lớn dần tới 8×8 với xe tải dài và làn đường chật chội. Màn nào cũng được tạo để luôn giải được, nút Gợi ý chỉ ra một xe có thể đi, và tiến độ cùng số sao được lưu lại để bạn chơi vài màn mỗi lần.",
+  "howToPlay": [
+    "Chạm vào xe để lái nó ra theo hướng mũi tên.",
+    "Xe chỉ ra được khi không có gì chắn đường; xe bị chặn sẽ va và tính là một lỗi.",
+    "Đưa hết xe ra để qua màn. Không va lần nào được ba sao.",
+    "Bí quá? Nhấn Gợi ý để biết xe nào ra được."
+  ],
+  "controls": { "touch": "Chạm vào xe", "mouse": "Bấm vào xe", "keyboard": "R để chơi lại màn, Space để sang màn tiếp" },
+  "tips": [
+    "Bắt đầu với các xe sát mép và hướng ra ngoài.",
+    "Dõi theo mũi tên của từng xe trước khi chạm.",
+    "Xe tải dài thường chặn nhiều xe cùng lúc: hãy dọn đường cho nó trước."
+  ],
+  "features": ["Màn chơi vô tận từ 5×5 tới 8×8", "Luôn giải được, mỗi màn được tạo riêng", "Chấm ba sao và lưu tiến độ", "Có gợi ý khi cần"]
+}

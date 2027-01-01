@@ -18,6 +18,8 @@ COPY apps/web/package.json apps/web/
 COPY apps/game-host/package.json apps/game-host/
 COPY packages/game-sdk/package.json packages/game-sdk/
 COPY packages/game-engine/package.json packages/game-engine/
+COPY packages/tro-bac/package.json packages/tro-bac/
+COPY apps/realtime/package.json apps/realtime/
 COPY games/originals/package.json games/originals/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store --mount=type=secret,id=ca_bundle,required=false \
     NODE_EXTRA_CA_CERTS=/run/secrets/ca_bundle pnpm install --frozen-lockfile
@@ -76,3 +78,26 @@ USER node
 EXPOSE 4100
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 CMD wget -qO- http://127.0.0.1:4100/healthz || exit 1
 CMD ["node", "server.mjs"]
+
+# ─── Realtime server for online RPGs (runs on its own machine, see infrastructure/realtime) ───
+# Built from its own stages: it needs neither Next.js nor Prisma.
+FROM base AS realtime-builder
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc tsconfig.base.json ./
+COPY apps/realtime apps/realtime
+COPY packages packages
+COPY games/originals games/originals
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store --mount=type=secret,id=ca_bundle,required=false \
+    NODE_EXTRA_CA_CERTS=/run/secrets/ca_bundle pnpm install --frozen-lockfile --filter @magic-games/realtime... --filter @magic-games/originals...
+RUN node apps/realtime/build.mjs
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store --mount=type=secret,id=ca_bundle,required=false \
+    NODE_EXTRA_CA_CERTS=/run/secrets/ca_bundle pnpm --filter @magic-games/realtime deploy --prod --legacy /out/realtime \
+ && rm -rf /out/realtime/src /out/realtime/test /out/realtime/load && cp -r apps/realtime/dist /out/realtime/dist
+
+FROM ${NODE_IMAGE} AS realtime
+ENV NODE_ENV=production PORT=4200 PUBLIC_DIR=/app/dist/public
+WORKDIR /app
+COPY --from=realtime-builder --chown=node:node /out/realtime ./
+USER node
+EXPOSE 4200
+HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 CMD wget -qO- http://127.0.0.1:4200/readyz || exit 1
+CMD ["node", "dist/server.mjs"]

@@ -1,0 +1,54 @@
+{
+  "slug": "mini-mart",
+  "title": "Mini Mart 3D Shop Tycoon",
+  "version": "1.0.0",
+  "shortDescription": "Run your own little supermarket in 3D: pick goods, stock the shelves, serve the queue and grow into a five-star shop.",
+  "description": "Mini Mart 3D starts with one apple stand and an empty floor. Walk to the apples, carry them to the shelf and take the money at the till. Every coin can go straight back into the shop: stand on a pad to unlock corn, eggs, milk, bread and ice cream, buy a bigger bag and faster shoes, and hire a cashier and helpers who do the running for you. Customers show what they want above their heads, so a quick look tells you which shelf needs filling. The shop is saved on your device, and you can come back any time to keep building it.",
+  "howToPlay": [
+    "Drag anywhere or use the arrow keys to walk.",
+    "Stand next to goods to pick them up, and next to their shelf to put them down.",
+    "Stand behind the till to serve the queue, then collect the cash.",
+    "Stand on a coloured pad to pay for the next upgrade."
+  ],
+  "controls": {
+    "touch": "Drag to walk",
+    "mouse": "Drag to walk",
+    "keyboard": "Arrow keys or WASD"
+  },
+  "tips": [
+    "Hire the cashier early so you are free to fill shelves.",
+    "Carry two kinds of goods at once to save trips.",
+    "Picked up the wrong goods? Drop them in the bin near the door."
+  ],
+  "features": [
+    "Cute 3D shop",
+    "Six products and many upgrades",
+    "Staff who work by themselves",
+    "Progress is saved on your device"
+  ],
+  "categories": [
+    "tycoon",
+    "management",
+    "simulation",
+    "idle",
+    "casual",
+    "3d-games"
+  ],
+  "tags": [
+    "shop",
+    "supermarket",
+    "store",
+    "tycoon",
+    "3d",
+    "cashier"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#22C55E",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

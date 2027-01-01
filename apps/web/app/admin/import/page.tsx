@@ -6,7 +6,15 @@ import { useApp } from '@/components/providers';
 import { Notice, useAdminData } from '@/components/admin/ui';
 
 interface Problem { code: string; path?: string; detail?: string }
-interface Report { ok: boolean; errors: Problem[]; warnings: Problem[]; files: Array<{ path: string; size: number }>; totalBytes: number; licenseFiles: string[] }
+interface Suggested {
+  title?: string; slug?: string; version?: string; thumbnail?: string; shortDescription?: string; description?: string; howToPlay?: string[];
+  controls?: { mouse?: string; touch?: string; keyboard?: string };
+  inputs?: { keys: Array<'arrows' | 'wasd' | 'space' | 'enter'>; mouse: boolean; touch: boolean };
+  tags?: string[]; categoryHints?: string[]; categories?: string[]; orientation?: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; mobileFriendly?: boolean;
+  developerName?: string; developerWebsite?: string; sourceUrl?: string; codeLicense?: string; assetLicense?: string; copyrightOwner?: string; attribution?: string;
+  licenseMixed?: boolean; sources: string[];
+}
+interface Report { ok: boolean; errors: Problem[]; warnings: Problem[]; files: Array<{ path: string; size: number }>; totalBytes: number; licenseFiles: string[]; suggested?: Suggested }
 interface UploadResult { uploadId: string; sha256: string; sizeBytes: number; report: Report }
 interface LicenseRule { spdx: string; name: string; scope: 'code' | 'assets' | 'both'; attribution: boolean }
 interface Category { slug: string; name: string }
@@ -14,6 +22,22 @@ interface Category { slug: string; name: string }
 const fmtSize = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const problemText = (p: Problem) => [p.code.replaceAll('_', ' '), p.path, p.detail].filter(Boolean).join(' · ');
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
+/** Too broad to pick from a package's words. */
+const GENERIC_CATEGORIES = new Set(['html5-games', 'webgl-games', '2d-games', '3d-games', 'classic-games', 'casual', 'family', 'kids']);
+
+/** Categories whose words all appear in the package's keywords, title or description (explicit ones first). */
+function matchCategories(sug: Suggested | undefined, categories: Category[]): string[] {
+  if (!sug) return [];
+  const known = new Set(categories.map((c) => c.slug));
+  const explicit = (sug.categories ?? []).filter((c) => known.has(c));
+  if (explicit.length) return explicit.slice(0, 5);
+  const hints = new Set((sug.categoryHints ?? []).flatMap((h) => [h, h.replace(/s$/, '')]));
+  return categories
+    .filter((c) => !GENERIC_CATEGORIES.has(c.slug))
+    .filter((c) => { const words = c.slug.split('-').filter((w) => w !== 'games' && w !== 'game'); return words.length > 0 && words.every((w) => hints.has(w) || hints.has(w.replace(/s$/, ''))); })
+    .map((c) => c.slug)
+    .slice(0, 3);
+}
 
 export default function AdminImport() {
   const { t } = useApp();
@@ -38,7 +62,9 @@ export default function AdminImport() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
-      setUpload(data as UploadResult);
+      const result = data as UploadResult;
+      setUpload(result);
+      setCats(matchCategories(result.report.suggested, categories.data ?? []));
     } catch (err) { setMsg({ kind: 'err', text: (err as Error).message }); }
     finally { setBusy(false); }
   }
@@ -72,7 +98,18 @@ export default function AdminImport() {
   }
 
   const rep = upload?.report;
+  const sug = rep?.ok ? rep.suggested : undefined;
   const field = 'block text-sm';
+  const licenseIds = new Set((licenses.data ?? []).map((l) => l.spdx));
+  // Controls from the package, else described from the input the code listens for.
+  const keyNames = sug?.inputs?.keys.map((k) => t(`imp.key.${k}`)) ?? [];
+  const controls = {
+    keyboard: sug?.controls?.keyboard ?? (keyNames.length ? keyNames.join(', ') : undefined),
+    mouse: sug?.controls?.mouse ?? (sug?.inputs?.mouse ? t('imp.input.mouse') : undefined),
+    touch: sug?.controls?.touch ?? (sug?.inputs?.touch ? t('imp.input.touch') : undefined),
+  };
+  /** Pre-filled fields get an amber outline so the admin knows to review them. */
+  const auto = (v: unknown) => (v !== undefined && v !== '' ? ' ring-2 ring-amber-400/70' : '');
   return (
     <div className="max-w-3xl space-y-6" data-testid="admin-import">
       <p className="text-sm text-muted">{t('imp.intro')}</p>
@@ -105,26 +142,32 @@ export default function AdminImport() {
       )}
 
       {rep?.ok && (
-        <form onSubmit={submit} className="space-y-3 rounded-2xl border border-line bg-surface p-5" data-testid="import-form">
+        <form key={upload!.uploadId} onSubmit={submit} className="space-y-3 rounded-2xl border border-line bg-surface p-5" data-testid="import-form">
           <h2 className="text-lg font-bold">{t('imp.step2')}</h2>
+          {sug && sug.sources.length > 0 && (
+            <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-900/20 dark:text-amber-200" data-testid="import-autofill">
+              {t('imp.autofilled', { files: sug.sources.join(', ') })}
+              {sug.licenseMixed && <><br /><strong>{t('imp.licenseMixed')}</strong></>}
+            </p>
+          )}
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className={field}>{t('imp.title')}<input name="title" className="input mt-1 w-full" required minLength={2} maxLength={120} /></label>
-            <label className={field}>{t('imp.slug')}<input name="slug" className="input mt-1 w-full" required pattern="[a-z0-9][a-z0-9-]{1,79}" /></label>
-            <label className={field}>{t('imp.version')}<input name="version" className="input mt-1 w-full" defaultValue="1.0.0" pattern="[0-9A-Za-z][0-9A-Za-z.+-]{0,39}" /></label>
+            <label className={field}>{t('imp.title')}<input name="title" defaultValue={sug?.title} className={`input mt-1 w-full${auto(sug?.title)}`} required minLength={2} maxLength={120} /></label>
+            <label className={field}>{t('imp.slug')}<input name="slug" defaultValue={sug?.slug} className={`input mt-1 w-full${auto(sug?.slug)}`} required pattern="[a-z0-9][a-z0-9-]{1,79}" /></label>
+            <label className={field}>{t('imp.version')}<input name="version" className={`input mt-1 w-full${auto(sug?.version)}`} defaultValue={sug?.version ?? '1.0.0'} pattern="[0-9A-Za-z][0-9A-Za-z.+-]{0,39}" /></label>
           </div>
           <label className={field}>{t('imp.thumbnail')}
-            <select name="thumbnail" className="input mt-1 w-full">
+            <select name="thumbnail" className={`input mt-1 w-full${auto(sug?.thumbnail)}`} defaultValue={sug?.thumbnail ?? ''}>
               <option value="">—</option>
               {rep.files.filter((x) => /\.(png|jpe?g|webp|avif|svg|gif)$/i.test(x.path)).map((x) => <option key={x.path} value={x.path}>{x.path}</option>)}
             </select>
           </label>
-          <label className={field}>{t('imp.short')}<input name="shortDescription" className="input mt-1 w-full" required minLength={50} maxLength={300} /></label>
-          <label className={field}>{t('imp.description')}<textarea name="description" className="input mt-1 h-32 w-full" required minLength={200} maxLength={5000} /></label>
-          <label className={field}>{t('imp.howTo')}<textarea name="howToPlay" className="input mt-1 h-24 w-full" required /></label>
+          <label className={field}>{t('imp.short')}<input name="shortDescription" defaultValue={sug?.shortDescription} className={`input mt-1 w-full${auto(sug?.shortDescription)}`} required minLength={50} maxLength={300} /></label>
+          <label className={field}>{t('imp.description')}<textarea name="description" defaultValue={sug?.description} className={`input mt-1 h-32 w-full${auto(sug?.description)}`} required minLength={200} maxLength={5000} /></label>
+          <label className={field}>{t('imp.howTo')}<textarea name="howToPlay" defaultValue={sug?.howToPlay?.join('\n')} className={`input mt-1 h-24 w-full${auto(sug?.howToPlay?.length)}`} required /></label>
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className={field}>{t('imp.controlsMouse')}<input name="controls_mouse" className="input mt-1 w-full" maxLength={200} /></label>
-            <label className={field}>{t('imp.controlsTouch')}<input name="controls_touch" className="input mt-1 w-full" maxLength={200} /></label>
-            <label className={field}>{t('imp.controlsKeyboard')}<input name="controls_keyboard" className="input mt-1 w-full" maxLength={200} /></label>
+            <label className={field}>{t('imp.controlsMouse')}<input name="controls_mouse" defaultValue={controls.mouse} className={`input mt-1 w-full${auto(controls.mouse)}`} maxLength={200} /></label>
+            <label className={field}>{t('imp.controlsTouch')}<input name="controls_touch" defaultValue={controls.touch} className={`input mt-1 w-full${auto(controls.touch)}`} maxLength={200} /></label>
+            <label className={field}>{t('imp.controlsKeyboard')}<input name="controls_keyboard" defaultValue={controls.keyboard} className={`input mt-1 w-full${auto(controls.keyboard)}`} maxLength={200} /></label>
           </div>
           <fieldset className="text-sm">
             <legend>{t('imp.categories')}</legend>
@@ -141,33 +184,33 @@ export default function AdminImport() {
             </div>
           </fieldset>
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className={field}>{t('imp.tags')}<input name="tags" className="input mt-1 w-full" /></label>
+            <label className={field}>{t('imp.tags')}<input name="tags" defaultValue={sug?.tags?.join(', ')} className={`input mt-1 w-full${auto(sug?.tags?.length)}`} /></label>
             <label className={field}>{t('imp.orientation')}
-              <select name="orientation" className="input mt-1 w-full" defaultValue="ANY"><option>ANY</option><option>PORTRAIT</option><option>LANDSCAPE</option></select>
+              <select name="orientation" className={`input mt-1 w-full${auto(sug?.orientation)}`} defaultValue={sug?.orientation ?? 'ANY'}><option>ANY</option><option>PORTRAIT</option><option>LANDSCAPE</option></select>
             </label>
-            <label className="flex items-center gap-2 pt-6 text-sm"><input type="checkbox" name="mobileFriendly" />{t('imp.mobile')}</label>
+            <label className="flex items-center gap-2 pt-6 text-sm"><input type="checkbox" name="mobileFriendly" defaultChecked={sug?.mobileFriendly ?? false} />{t('imp.mobile')}</label>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className={field}>{t('imp.developer')}<input name="developerName" className="input mt-1 w-full" required minLength={2} maxLength={120} /></label>
-            <label className={field}>{t('imp.developerSite')}<input name="developerWebsite" type="url" pattern="https://.*" className="input mt-1 w-full" /></label>
+            <label className={field}>{t('imp.developer')}<input name="developerName" defaultValue={sug?.developerName} className={`input mt-1 w-full${auto(sug?.developerName)}`} required minLength={2} maxLength={120} /></label>
+            <label className={field}>{t('imp.developerSite')}<input name="developerWebsite" type="url" pattern="https://.*" defaultValue={sug?.developerWebsite} className={`input mt-1 w-full${auto(sug?.developerWebsite)}`} /></label>
           </div>
-          <label className={field}>{t('imp.source')}<input name="sourceUrl" type="url" pattern="https://.*" className="input mt-1 w-full" required /></label>
+          <label className={field}>{t('imp.source')}<input name="sourceUrl" type="url" pattern="https://.*" defaultValue={sug?.sourceUrl} className={`input mt-1 w-full${auto(sug?.sourceUrl)}`} required /></label>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className={field}>{t('imp.codeLicense')}
-              <select name="codeLicense" className="input mt-1 w-full" required defaultValue="">
+              <select name="codeLicense" className={`input mt-1 w-full${auto(sug?.codeLicense)}`} required defaultValue={sug?.codeLicense && licenseIds.has(sug.codeLicense) ? sug.codeLicense : ''}>
                 <option value="" disabled>—</option>
                 {(licenses.data ?? []).filter((l) => l.scope !== 'assets').map((l) => <option key={l.spdx} value={l.spdx}>{l.name} ({l.spdx})</option>)}
               </select>
             </label>
             <label className={field}>{t('imp.assetLicense')}
-              <select name="assetLicense" className="input mt-1 w-full" required defaultValue="">
+              <select name="assetLicense" className={`input mt-1 w-full${auto(sug?.assetLicense)}`} required defaultValue={sug?.assetLicense && licenseIds.has(sug.assetLicense) ? sug.assetLicense : ''}>
                 <option value="" disabled>—</option>
                 {(licenses.data ?? []).filter((l) => l.scope !== 'code').map((l) => <option key={l.spdx} value={l.spdx}>{l.name} ({l.spdx})</option>)}
               </select>
             </label>
           </div>
-          <label className={field}>{t('imp.owner')}<input name="copyrightOwner" className="input mt-1 w-full" required minLength={2} maxLength={200} /></label>
-          <label className={field}>{t('imp.attribution')}<input name="attribution" className="input mt-1 w-full" maxLength={1000} /></label>
+          <label className={field}>{t('imp.owner')}<input name="copyrightOwner" defaultValue={sug?.copyrightOwner} className={`input mt-1 w-full${auto(sug?.copyrightOwner)}`} required minLength={2} maxLength={200} /></label>
+          <label className={field}>{t('imp.attribution')}<input name="attribution" defaultValue={sug?.attribution} className={`input mt-1 w-full${auto(sug?.attribution)}`} maxLength={1000} /></label>
           <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="confirmRights" required className="mt-1" />{t('imp.confirm')}</label>
           <button type="submit" className="btn-primary" disabled={busy || cats.length === 0}>{t('imp.submit')}</button>
         </form>

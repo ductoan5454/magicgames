@@ -1,0 +1,51 @@
+{
+  "slug": "letter-wagons",
+  "title": "Letter Wagons Spelling",
+  "version": "1.0.0",
+  "shortDescription": "Look at the picture, load the letters onto the wagons in the right order and send the train on its way. Spelling from 3 letters up.",
+  "description": "In Letter Wagons every picture is a word waiting to be spelled. Tap the letter tiles in order to load the wagons; when the word is complete the train puffs away. The first lesson shows faint letters to copy, and later lessons use longer words and more tiles to choose from. Extra letters are picked from ones that are easy to mix up, so children look carefully. Players in Vietnamese spell Vietnamese words with tone marks, and have two extra lessons with English words.",
+  "howToPlay": [
+    "Look at the picture and say the word.",
+    "Tap the letters in the right order.",
+    "A wrong letter shakes and stays, so try another one.",
+    "Complete eight words to finish the lesson."
+  ],
+  "controls": {
+    "touch": "Tap a letter",
+    "mouse": "Click a letter",
+    "keyboard": "Type the letters, or use arrow keys and Enter"
+  },
+  "tips": [
+    "Say the word slowly and listen for the first sound.",
+    "Tap the speaker to hear the word again, if your device has a voice.",
+    "Begin with 3-letter words even if they look easy."
+  ],
+  "features": [
+    "More than 40 pictures and words",
+    "From 3-letter to long words",
+    "Letters to copy in the first lesson",
+    "Vietnamese and English lessons"
+  ],
+  "categories": [
+    "educational",
+    "kids",
+    "word-games",
+    "family"
+  ],
+  "tags": [
+    "spelling",
+    "words",
+    "letters",
+    "learn english",
+    "kids"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#EF4444",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

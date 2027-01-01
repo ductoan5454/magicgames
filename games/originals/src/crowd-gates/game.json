@@ -1,0 +1,31 @@
+{
+  "slug": "crowd-gates",
+  "title": "Crowd Gates",
+  "version": "1.0.0",
+  "shortDescription": "Lead a growing crowd up the road: pick the best math gates, dodge saw blades, beat rival squads and storm the fortress at the end.",
+  "description": "Crowd Gates is a quick runner where numbers matter. You start as a single person running up a road, and every few steps you reach a pair of gates. Each gate does a little math to your crowd: plus, minus, times or divide. Slide left or right to pick the better one, and watch your crowd grow from one runner into a huge blue army. Rival red squads block the road and fight your crowd one for one, and spinning saw blades cut a quarter of it if you run into them. At the end of every level a fortress waits with its guard: arrive with more people than the guard to take it. Every level is built so the best choices always win, and the levels get longer and tougher as you go. Play with one finger on a phone or with the arrow keys on a computer.",
+  "howToPlay": [
+    "Drag left and right (or use the arrow keys / A and D) to steer the crowd.",
+    "Run through the gate with the better math: + and × grow your crowd, − and ÷ shrink it.",
+    "Red squads fight your crowd one for one. Steer around the spinning saw blades.",
+    "Reach the fortress with more people than its guard to win the level."
+  ],
+  "controls": { "touch": "Drag left and right", "mouse": "Click and drag", "keyboard": "Arrow keys or A / D" },
+  "tips": [
+    "×2 is not always better than +: with a small crowd, a big plus can win.",
+    "Look at the next gates early; you need a moment to cross the road.",
+    "Saw blades swing side to side. Hug the far edge of the road to pass safely."
+  ],
+  "features": ["Satisfying crowd that grows to hundreds", "Math gates, rival squads and saw blades", "Fortress finale on every level", "Every level winnable with the right choices"],
+  "categories": ["casual", "hyper-casual", "math-games"],
+  "tags": ["crowd", "runner", "gates", "math", "count"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#2563EB",
+  "motif": "crowd",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

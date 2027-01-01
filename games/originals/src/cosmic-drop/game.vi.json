@@ -1,0 +1,27 @@
+{
+  "title": "Cosmic Drop – Hợp nhất vũ trụ",
+  "shortDescription": "Thả các thiên thể vào bình: hai vật giống nhau hợp thành vật lớn hơn, từ bụi sao cho tới cả thiên hà.",
+  "description": "Cosmic Drop là game giải đố hợp nhất có vật lý, nhẹ nhàng giữa các vì sao. Ngắm dọc miệng bình thủy tinh rồi thả: bụi sao, sỏi đá, mặt trăng nhỏ và sao chổi lăn, va và nằm yên như thật. Khi hai thiên thể cùng loại chạm nhau, chúng hợp thành thiên thể lớn hơn một bậc, từ bụi sao tí hon tới hành tinh băng, hành tinh có vành, hành tinh khí, mặt trời rực rỡ và cuối cùng là cả một thiên hà. Mỗi lần hợp nhất đều được điểm, hợp nhất càng lớn điểm càng cao. Hãy tính chỗ rơi của từng vật, tạo phản ứng dây chuyền và giữ đống thiên thể dưới vạch đỏ: nếu có vật nằm trên vạch quá lâu, bình sẽ tràn và trò chơi kết thúc. Ô xem trước cho biết vật tiếp theo để bạn tính trước.",
+  "howToPlay": [
+    "Di chuột hoặc ngón tay để ngắm, rồi bấm, nhấc tay hoặc nhấn Space để thả.",
+    "Hai thiên thể cùng loại chạm nhau sẽ hợp thành thiên thể lớn hơn.",
+    "Giữ đống thiên thể dưới vạch đỏ nét đứt; nằm trên vạch quá hai giây là thua.",
+    "Dùng ô Tiếp theo để tính trước và tạo chuỗi hợp nhất."
+  ],
+  "controls": {
+    "touch": "Kéo để ngắm, nhấc tay để thả",
+    "mouse": "Di chuột để ngắm, bấm để thả",
+    "keyboard": "Trái/Phải để ngắm, Space hoặc Xuống để thả"
+  },
+  "tips": [
+    "Dồn các thiên thể lớn nhất vào một góc và xếp vật nhỏ cạnh chúng.",
+    "Thả vật nhỏ vào khe trống thay vì chồng lên vật lớn.",
+    "Một lần hợp nhất có thể kéo theo cả chuỗi nếu các vật phù hợp nằm sẵn."
+  ],
+  "features": [
+    "Vật lý mượt mà: thiên thể lăn, chồng và nằm yên",
+    "Mười một thiên thể từ bụi sao tới thiên hà",
+    "Phản ứng dây chuyền, hợp nhất càng lớn điểm càng cao",
+    "Chơi bằng chuột, cảm ứng, bàn phím và tay cầm"
+  ]
+}

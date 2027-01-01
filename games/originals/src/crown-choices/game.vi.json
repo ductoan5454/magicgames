@@ -1,0 +1,27 @@
+{
+  "title": "Vương Miện Lựa Chọn",
+  "shortDescription": "Làm vua một vương quốc phép thuật: vuốt đồng ý hoặc từ chối để giữ cân bằng ngân khố, dân chúng, quân đội và phép thuật.",
+  "description": "Vương Miện Lựa Chọn là game ra quyết định nhanh, nơi bạn trị vì một vương quốc phép thuật nhỏ. Mỗi ngày lại có một người tới triều đình xin việc: nông dân xin giảm thuế, pháp sư muốn xây tháp ngắm sao, con rồng nhận canh tường thành đổi lấy vàng, rồi hải tặc, tiên nữ, nhà phát minh và nhiều người khác. Kéo lá bài sang phải để đồng ý, sang trái để từ chối. Mỗi lựa chọn làm thay đổi bốn sức mạnh: vàng trong ngân khố, lòng dân, sức mạnh quân đội và phép thuật của vùng đất. Để bất kỳ chỉ số nào cạn kiệt hoặc vượt tầm kiểm soát, triều đại sẽ kết thúc theo một trong tám kết cục khác nhau. Khi đang kéo, các chấm sẽ cho biết chỉ số nào bị ảnh hưởng nhưng không cho biết tăng hay giảm, nên bạn phải suy nghĩ như một vị vua thực thụ. Trị vì càng lâu, hậu quả càng lớn. Bạn giữ được vương miện bao nhiêu ngày?",
+  "howToPlay": [
+    "Đọc lời thỉnh cầu trên lá bài.",
+    "Kéo lá bài sang phải (hoặc chạm Đồng ý) để chấp thuận, sang trái (hoặc Từ chối) để bác bỏ.",
+    "Các chấm phía trên cho biết chỉ số nào sẽ thay đổi.",
+    "Giữ bốn chỉ số không cạn và không đầy: điểm là số ngày bạn trị vì."
+  ],
+  "controls": {
+    "mouse": "Kéo lá bài hoặc bấm Đồng ý / Từ chối",
+    "touch": "Vuốt lá bài hoặc chạm Đồng ý / Từ chối",
+    "keyboard": "Mũi tên trái để từ chối, mũi tên phải để đồng ý"
+  },
+  "tips": [
+    "Chỉ số quá cao cũng nguy hiểm như quá thấp.",
+    "Khi một chỉ số chuyển đỏ, hãy chọn những quyết định kéo nó về giữa.",
+    "Hào phóng thì tốn vàng: luôn để dành một ít trong ngân khố."
+  ],
+  "features": [
+    "40 vị khách với những lời thỉnh cầu riêng",
+    "Bốn sức mạnh cần cân bằng",
+    "Tám kết cục khác nhau",
+    "Chơi nhanh trên mọi thiết bị"
+  ]
+}

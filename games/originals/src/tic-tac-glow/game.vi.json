@@ -1,0 +1,27 @@
+{
+  "title": "Tic Tac Glow – Cờ ca-rô 3×3",
+  "shortDescription": "Cờ ba ô thẳng hàng quen thuộc với giao diện neon: đấu với máy hoặc bạn bè, hoặc thử bàn siêu cấp 9×9 hại não.",
+  "description": "Tic Tac Glow là trò ai cũng biết chơi, nay có quân cờ neon sáng rực và ván đấu thật nhanh. Xếp ba quân thẳng hàng ngang, dọc hoặc chéo trước đối thủ là thắng. Bạn có thể đấu với máy hoặc hai người chơi chung một thiết bị. Muốn khó hơn? Bàn siêu cấp ghép chín bàn nhỏ thành một: ô bạn đánh sẽ quyết định đối thủ phải đánh ở bàn nhỏ nào. Thắng ba bàn nhỏ thẳng hàng là thắng cả ván. Học một phút, chơi hay thì cần nhiều hơn thế.",
+  "howToPlay": [
+    "Chạm vào ô trống để đánh.",
+    "Ba quân thẳng hàng là thắng ván.",
+    "Ở bàn siêu cấp, ô bạn đánh đưa đối thủ tới bàn nhỏ tương ứng.",
+    "Thắng ba bàn nhỏ thẳng hàng là thắng ván siêu cấp."
+  ],
+  "controls": {
+    "touch": "Chạm vào ô",
+    "mouse": "Nhấp vào ô",
+    "keyboard": "Nên dùng chuột hoặc cảm ứng"
+  },
+  "tips": [
+    "Ô giữa nằm trên nhiều đường thắng nhất.",
+    "Tạo hai đường thắng cùng lúc, đối thủ chỉ chặn được một.",
+    "Ở bàn siêu cấp, hãy nghĩ xem mình đang đưa đối thủ tới bàn nào."
+  ],
+  "features": [
+    "Cổ điển 3×3 và siêu cấp 9×9",
+    "Đấu với máy hoặc hai người một máy",
+    "Giao diện neon",
+    "Mỗi ván chưa tới một phút"
+  ]
+}

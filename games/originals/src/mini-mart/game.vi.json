@@ -1,0 +1,27 @@
+{
+  "title": "Mini Mart – Siêu thị mini 3D",
+  "shortDescription": "Tự tay mở siêu thị nhỏ 3D: lấy hàng, xếp lên kệ, tính tiền cho khách và phát triển thành siêu thị 5 sao.",
+  "description": "Mini Mart 3D bắt đầu với một quầy táo và mặt bằng trống. Đi tới chỗ táo, mang táo ra kệ rồi thu tiền ở quầy. Tiền kiếm được lại đổ vào cửa hàng: đứng lên ô để mở thêm bắp, trứng, sữa, bánh mì và kem, mua túi to hơn, giày nhanh hơn, thuê thu ngân và nhân viên chạy hàng giúp bạn. Khách hiện món cần mua ngay trên đầu, nhìn qua là biết kệ nào sắp hết. Cửa hàng được lưu trên máy của bạn, lúc nào quay lại cũng xây tiếp được.",
+  "howToPlay": [
+    "Kéo ở bất kỳ đâu hoặc dùng phím mũi tên để đi.",
+    "Đứng cạnh nguồn hàng để lấy, đứng cạnh kệ của món đó để xếp.",
+    "Đứng sau quầy thu ngân để tính tiền, rồi nhặt tiền.",
+    "Đứng lên ô màu để trả tiền nâng cấp tiếp theo."
+  ],
+  "controls": {
+    "touch": "Kéo để đi",
+    "mouse": "Kéo để đi",
+    "keyboard": "Phím mũi tên hoặc WASD"
+  },
+  "tips": [
+    "Thuê thu ngân sớm để rảnh tay xếp hàng.",
+    "Mang hai loại hàng một lần cho đỡ tốn công đi.",
+    "Lỡ lấy nhầm hàng? Bỏ vào thùng gần cửa."
+  ],
+  "features": [
+    "Cửa hàng 3D dễ thương",
+    "Sáu mặt hàng và nhiều nâng cấp",
+    "Nhân viên tự làm việc",
+    "Tiến trình được lưu trên máy"
+  ]
+}

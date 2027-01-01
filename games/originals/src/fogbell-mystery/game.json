@@ -1,0 +1,53 @@
+{
+  "slug": "fogbell-mystery",
+  "title": "Fogbell Mystery Detective Story",
+  "version": "1.0.0",
+  "shortDescription": "The lighthouse is dark and its keeper has vanished. Search for clues, catch each lie and solve the case before dawn.",
+  "description": "One in the morning on Fogbell Island. For the first time in ninety years the lighthouse is dark, the keeper is missing, and a steamer with sixty people on board passes the reef at six. You are Juno, the detective. Search the lamp room, the inn and the pier, open locked drawers, and fill your notebook with clues. Then question four islanders. Each of them is hiding something, and one clue is enough to break each lie. Put the facts together, find the keeper, turn the mirrors to light the lamp again, and make one last choice that decides which of three endings you see. Your case is saved on your device after every step.",
+  "howToPlay": [
+    "Tap the glowing circles to examine things and collect clues.",
+    "Tap a person to question them. Read each statement with the arrows.",
+    "When a statement cannot be true, show the clue that proves it.",
+    "Stuck? The Hint button points to the next step."
+  ],
+  "controls": {
+    "touch": "Tap",
+    "mouse": "Click",
+    "keyboard": "Space to continue, arrow keys to choose an answer or a statement"
+  },
+  "tips": [
+    "Read the notebook before you accuse anyone. Wrong evidence costs trust.",
+    "“Ask more” often gives away a detail that matters later.",
+    "The last choice changes the ending. Play again to see all three."
+  ],
+  "features": [
+    "A complete detective story in one sitting",
+    "Six characters and eleven clues",
+    "Three puzzles and three endings",
+    "English and Vietnamese"
+  ],
+  "categories": [
+    "detective",
+    "mystery",
+    "adventure",
+    "puzzle",
+    "escape"
+  ],
+  "tags": [
+    "detective",
+    "story",
+    "mystery",
+    "clues",
+    "lighthouse",
+    "investigation"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#D97706",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

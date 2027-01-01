@@ -1,5 +1,12 @@
-import { Game, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
+import { Game, createI18n, palette, text, overlay, roundRect, type Scene } from '@magic-games/game-engine';
 import { adjacent, createBoard, findHint, levelGoal, swap, type MatchState, type Piece, type Step } from './logic';
+
+/** In-game text: this game's own lines; Score, Best, Level and the like come from the engine in every portal language. */
+const tr = createI18n({
+  en: {"goal": "Goal {a} / {b}", "help": "Swap neighbouring potions to line up 3 or more", "lvDone": "Level {n} complete!", "next": "Tap for the next level", "outMoves": "Out of moves · {score} points", "tapAgain": "Tap to play again", "moveBonus": "+{n} move bonus"},
+  vi: {"goal": "Mục tiêu {a} / {b}", "help": "Đổi chỗ hai lọ cạnh nhau để xếp 3 lọ trở lên", "lvDone": "Hoàn thành màn {n}!", "next": "Chạm để sang màn tiếp", "outMoves": "Hết lượt · {score} điểm", "tapAgain": "Chạm để chơi lại", "moveBonus": "+{n} thưởng lượt dư"},
+});
+
 
 const W = 640, H = 860, N = 8, PAD = 16, CELL = (W - PAD * 2) / N, X0 = PAD, Y0 = 170;
 const COLORS = ['#EF4444', '#3B82F6', '#22C55E', '#F59E0B', '#A855F7', '#EC4899'];
@@ -45,6 +52,7 @@ type Anim =
 new Game({
   id: 'potion-match', title: 'Potion Match', width: W, height: H,
   capabilities: { gamepad: false },
+  singleTouch: true,
   createScene(game): Scene {
     let s: MatchState = createBoard(Date.now() & 0xffffffff);
     let level = 1, goal = levelGoal(1), movesLeft = goal.moves, levelScore = 0, total = 0;
@@ -81,7 +89,7 @@ new Game({
         // Unused moves become bonus points, then the next level starts.
         const bonus = movesLeft * 100;
         levelScore += bonus; total += bonus;
-        if (bonus) popups.push({ x: W / 2, y: Y0 - 30, text: `+${bonus} move bonus`, t: 0 });
+        if (bonus) popups.push({ x: W / 2, y: Y0 - 30, text: tr('moveBonus', { n: bonus }), t: 0 });
         state = 'levelup'; game.recordScore(total); game.sound.chord([523, 659, 784]);
       } else if (movesLeft <= 0) {
         state = 'over'; game.recordScore(total); game.sdk.gameOver(total); game.sound.tone(180, 450, 'sawtooth', 0.15, 60);
@@ -180,13 +188,13 @@ new Game({
         }
       },
       render(ctx) {
-        text(ctx, `Level ${level}`, PAD, 30, 22, palette.text, 'left', 800);
-        text(ctx, `Score ${total}`, W - PAD, 30, 22, palette.text, 'right', 800);
-        text(ctx, `Moves ${movesLeft}`, PAD, 66, 18, movesLeft <= 3 ? palette.warn : palette.muted, 'left');
-        text(ctx, `Goal ${Math.min(levelScore, goal.target)} / ${goal.target}`, W - PAD, 66, 18, palette.muted, 'right');
+        text(ctx, tr('level', { n: level }), PAD, 30, 22, palette.text, 'left', 800);
+        text(ctx, tr('scoreN', { score: total }), W - PAD, 30, 22, palette.text, 'right', 800);
+        text(ctx, tr('moves', { n: movesLeft }), PAD, 66, 18, movesLeft <= 3 ? palette.warn : palette.muted, 'left');
+        text(ctx, tr('goal', { a: Math.min(levelScore, goal.target), b: goal.target }), W - PAD, 66, 18, palette.muted, 'right');
         ctx.fillStyle = palette.panel2; roundRect(ctx, PAD, 92, W - PAD * 2, 16, 8); ctx.fill();
         ctx.fillStyle = palette.success; roundRect(ctx, PAD, 92, Math.max(16, (W - PAD * 2) * Math.min(1, levelScore / goal.target)), 16, 8); ctx.fill();
-        text(ctx, 'Swap neighbouring potions to line up 3 or more', W / 2, 140, 15, palette.muted);
+        text(ctx, tr('help'), W / 2, 140, 15, palette.muted);
 
         ctx.fillStyle = palette.panel; roundRect(ctx, X0 - 6, Y0 - 6, CELL * N + 12, CELL * N + 12, 14); ctx.fill();
         for (let i = 0; i < N * N; i++) {
@@ -217,8 +225,8 @@ new Game({
         { const x = X0 + (cursor % N) * CELL, y = Y0 + Math.floor(cursor / N) * CELL; ctx.strokeStyle = 'rgba(6,182,212,0.7)'; ctx.lineWidth = 2; roundRect(ctx, x + 4, y + 4, CELL - 8, CELL - 8, 8); ctx.stroke(); }
         popups.forEach((q) => text(ctx, q.text, q.x, q.y - q.t * 40, 22, `rgba(254,243,199,${1 - q.t})`, 'center', 800));
         text(ctx, '4 in a line: Streak · L or T: Burst · 5 in a line: Prism', W / 2, H - 22, 14, palette.muted);
-        if (state === 'levelup') overlay(ctx, W, H, `Level ${level} complete!`, 'Tap for the next level');
-        if (state === 'over') overlay(ctx, W, H, `Out of moves · ${total} points`, 'Tap to play again');
+        if (state === 'levelup') overlay(ctx, W, H, tr('lvDone', { n: level }), tr('next'));
+        if (state === 'over') overlay(ctx, W, H, tr('outMoves', { score: total }), tr('tapAgain'));
       },
     };
   },

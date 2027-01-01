@@ -1,0 +1,18 @@
+{
+  "title": "Double Out Darts – Phi tiêu 501",
+  "shortDescription": "Phi tiêu 501 kiểu quán rượu Anh đấu với máy: nhắm ô ba lần 20, trừ dần từ 501 và kết thúc bằng một ô đôi.",
+  "description": "Double Out Darts đưa trò phi tiêu 501 kinh điển lên màn hình của bạn. Hai bên bắt đầu từ 501 điểm và lần lượt ném ba phi tiêu mỗi lượt. Điểm của mỗi phi tiêu bị trừ khỏi tổng: ô đơn, ô đôi ở vòng ngoài, ô ba ở vòng trong, 25 điểm cho vòng hồng tâm ngoài và 50 điểm cho hồng tâm. Muốn thắng ván, bạn phải về đúng 0 bằng một ô đôi (hoặc hồng tâm). Trừ quá 0, còn lại 1 điểm, hoặc về 0 bằng ô đơn đều là quá điểm: toàn bộ điểm của lượt đó bị hủy. Nhấn giữ để ngắm, kéo để chỉnh, thả tay để ném, nhưng tay hơi rung nên hãy chờ lúc vững nhất. Game sẽ gợi ý ô nên nhắm để kết thúc. Hãy đánh bại máy ở mức dễ, vừa hoặc khó trong trận ba ván thắng hai.",
+  "howToPlay": [
+    "Nhấn giữ để ngắm, kéo để di chuyển tâm ngắm, thả tay để ném.",
+    "Mỗi lượt ném ba phi tiêu; điểm trừ dần từ 501.",
+    "Kết thúc đúng 0 bằng ô đôi hoặc hồng tâm.",
+    "Trừ quá 0, còn 1 điểm hoặc kết thúc bằng ô đơn là quá điểm. Thắng hai ván trước là thắng trận."
+  ],
+  "controls": { "touch": "Giữ, kéo rồi thả", "mouse": "Giữ, kéo rồi thả" },
+  "tips": [
+    "Ô ba lần 20 được 60 điểm: hãy nhắm vào đó khi còn nhiều điểm.",
+    "Để lại số chẵn dưới 40 để chỉ cần một ô đôi là kết thúc.",
+    "Giữ khoảng một giây rồi mới thả: đó là lúc tay vững nhất."
+  ],
+  "features": ["Luật 501 kết thúc bằng ô đôi đầy đủ", "Ba mức đối thủ máy", "Gợi ý ô kết thúc", "Trận ba ván thắng hai"]
+}

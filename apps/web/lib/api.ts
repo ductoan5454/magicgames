@@ -1,5 +1,6 @@
 import 'server-only';
 import { serverEnv } from './env';
+import { getPathLocale } from './i18n-server';
 
 export class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
 
@@ -9,7 +10,10 @@ export const CATALOG_TAG = 'catalog';
 /** Server-side API fetch with ISR-style data caching. */
 export async function apiGet<T>(path: string, revalidate = 60): Promise<T> {
   const env = serverEnv();
-  const res = await fetch(`${env.apiInternalUrl}${path}`, { next: { revalidate, tags: [CATALOG_TAG] }, headers: { Accept: 'application/json', ...(env.internalToken ? { 'X-MG-Internal': env.internalToken } : {}) } });
+  // Translated game content for /vi/ pages; the locale is part of the URL, so it is part of the cache key.
+  const locale = await getPathLocale().catch(() => null);
+  const url = locale ? `${path}${path.includes('?') ? '&' : '?'}locale=${locale}` : path;
+  const res = await fetch(`${env.apiInternalUrl}${url}`, { next: { revalidate, tags: [CATALOG_TAG] }, headers: { Accept: 'application/json', ...(env.internalToken ? { 'X-MG-Internal': env.internalToken } : {}) } });
   if (!res.ok) throw new ApiError(res.status, `API ${res.status} for ${path}`);
   return res.json() as Promise<T>;
 }

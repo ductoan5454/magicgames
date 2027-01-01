@@ -1,0 +1,18 @@
+{
+  "title": "Rune Bastion – Thủ thành",
+  "shortDescription": "Xây tháp cung thủ, đại bác, băng giá và sấm sét dọc con đường để giữ pháo đài trước 15 đợt slime, sói, dơi, người đá và quái khổng lồ.",
+  "description": "Rune Bastion là game thủ thành chiến thuật chơi nhanh. Quái vật diễu hành theo con đường quanh co tiến về pháo đài của bạn, và mỗi con lọt qua sẽ làm bạn mất mạng. Chạm vào ô trống cạnh đường để xây tháp: Cung thủ bắn nhanh và bắn được quái bay, Đại bác nổ tung cả đám quái mặt đất, tháp Băng giá làm chậm mọi thứ, còn tháp Sấm sét phóng tia chớp lan từ quái này sang quái khác. Nhận vàng khi hạ quái và khi qua mỗi đợt, rồi nâng cấp tháp hai lần để mạnh hơn hẳn, hoặc bán tháp để xây chỗ khác. Các đợt càng về sau càng khó, có sói chạy nhanh, dơi bay không sợ đại bác, người đá bọc giáp và quái khổng lồ cứ mỗi năm đợt. Trụ vững cả 15 đợt để thắng bản đồ và mở khóa bản đồ tiếp theo: Đồng cỏ xanh, Hẻm núi đỏ và Phế tích cổ. Tăng tốc trận đấu lên x2 hoặc x3 khi bạn đã tự tin.",
+  "howToPlay": [
+    "Chạm vào ô trống cạnh đường và chọn loại tháp để xây.",
+    "Bấm Bắt đầu đợt khi sẵn sàng. Quái đi theo đường tiến về pháo đài.",
+    "Chạm vào tháp để nâng cấp hoặc bán.",
+    "Trụ vững cả 15 đợt để thắng bản đồ và mở khóa bản đồ tiếp theo."
+  ],
+  "controls": { "touch": "Chạm vào ô và nút", "keyboard": "Chuột: bấm vào ô và nút" },
+  "tips": [
+    "Xây ở khúc cua: tháp ở đó bao được hai đoạn đường.",
+    "Đại bác không bắn được dơi, hãy giữ vài Cung thủ hoặc tháp Sấm sét.",
+    "Đặt tháp Băng giá phía trước các tháp gây sát thương mạnh nhất."
+  ],
+  "features": ["4 loại tháp, mỗi loại 3 cấp", "5 loại quái, có cả quái bay và quái khổng lồ", "3 bản đồ, mỗi bản đồ 15 đợt", "Tốc độ x1, x2, x3"]
+}

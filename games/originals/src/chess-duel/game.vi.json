@@ -1,0 +1,26 @@
+{
+  "title": "Cờ Vua",
+  "shortDescription": "Chơi cờ vua online miễn phí với máy ở 3 mức độ hoặc với bạn bè: đầy đủ luật, gợi ý nước đi, đi lại và cảnh báo chiếu.",
+  "description": "Cờ Vua là trò cờ vua cổ điển ngay trên trình duyệt, không cần đăng ký hay tải về. Bạn cầm quân trắng đấu với máy ở ba mức độ, từ Dễ cho người mới tới Khó biết tính trước nhiều nước, hoặc đưa máy cho bạn bè để chơi hai người. Trò chơi có đầy đủ luật chính thức: nhập thành hai bên, bắt tốt qua đường, phong cấp tốt thành hậu, chiếu, chiếu hết, hết nước đi và các luật hòa thông dụng. Chạm vào một quân để thấy mọi ô có thể đi, các ô ăn quân được khoanh tròn, và nước đi cuối luôn được tô sáng để bạn dễ theo dõi. Lỡ tay? Nút Hoàn tác sẽ lùi lại nước của bạn và nước đáp của máy. Đây là cách tuyệt vời để học cờ vua, luyện khai cuộc hoặc giải trí nhanh.",
+  "howToPlay": [
+    "Chạm vào một quân trắng để xem các ô nó có thể đi.",
+    "Chạm vào ô được đánh dấu để đi; ô có vòng tròn là ô ăn quân.",
+    "Chiếu và chiếu hết vua đối phương để thắng.",
+    "Dùng Hoàn tác để đi lại, hoặc chọn 2 người để chơi với bạn bè."
+  ],
+  "controls": {
+    "mouse": "Bấm vào quân, rồi bấm vào ô được đánh dấu",
+    "touch": "Chạm vào quân, rồi chạm vào ô được đánh dấu"
+  },
+  "tips": [
+    "Kiểm soát trung tâm bằng tốt và mã ngay từ đầu.",
+    "Nhập thành sớm để vua an toàn.",
+    "Trước mỗi nước, xem quân nào của mình đang bị tấn công."
+  ],
+  "features": [
+    "Đầy đủ luật cờ vua: nhập thành, bắt tốt qua đường, phong cấp",
+    "Đấu với máy ở 3 mức độ",
+    "Hai người chơi trên một thiết bị",
+    "Gợi ý nước đi, tô sáng nước cuối và hoàn tác"
+  ]
+}

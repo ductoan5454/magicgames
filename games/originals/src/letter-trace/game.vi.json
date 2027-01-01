@@ -1,0 +1,27 @@
+{
+  "title": "Bé Tập Viết – Tô chữ cái và số",
+  "shortDescription": "Tập viết bằng cách đưa ngón tay theo ngôi sao: nét cơ bản, số 0 đến 9 và đủ 29 chữ cái tiếng Việt in hoa.",
+  "description": "Bé Tập Viết dạy cách đưa tay khi viết, không chỉ nhận mặt chữ. Ngôi sao cho biết điểm bắt đầu, mũi tên chỉ hướng đi và màu tô chạy theo ngón tay. Bé làm quen với nét xiên, làn sóng và các hình đơn giản, sau đó tới số 0 đến 9 và đủ 29 chữ cái tiếng Việt in hoa, có cả Ă, Â, Đ, Ê, Ô, Ơ, Ư. Nhấc tay lên cũng không mất phần đã tô. Nhiều chữ khi viết xong hiện hình và một từ bắt đầu bằng chữ đó, như B với bò, C với cá.",
+  "howToPlay": [
+    "Chọn nét và hình, số hoặc chữ cái.",
+    "Đặt ngón tay lên ngôi sao.",
+    "Đi theo mũi tên dọc đường nét đứt.",
+    "Tô hết các nét để hoàn thành chữ."
+  ],
+  "controls": {
+    "touch": "Tô bằng ngón tay hoặc bút cảm ứng",
+    "mouse": "Giữ chuột và tô theo nét",
+    "keyboard": "Nhấn phím cách để đi theo nét"
+  },
+  "tips": [
+    "Máy tính bảng và bút cảm ứng cho cảm giác gần với viết giấy nhất.",
+    "Cứ viết chậm vì game không tính giờ.",
+    "Nếu chữ còn khó, bé tập nét và hình trước."
+  ],
+  "features": [
+    "Nét, hình, số và chữ in hoa",
+    "Chỉ rõ thứ tự và hướng của từng nét",
+    "Đủ 29 chữ cái tiếng Việt",
+    "Nhiều chữ có hình và từ minh hoạ"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Free Cells – Xếp bài FreeCell",
+  "shortDescription": "Trò xếp bài lật ngửa kinh điển: cả 52 lá đều ngửa, bốn ô trống và bốn ô đích. Ván nào cũng được kiểm tra là có lời giải.",
+  "description": "Free Cells Solitaire là phiên bản gọn gàng, mượt mà của trò xếp bài lật ngửa được yêu thích. Cả 52 lá được chia ngửa vào tám cột, nên đây là trò chơi thuần kỹ năng: không còn may rủi một khi bài đã chia. Xếp giảm dần trên mỗi cột với màu xen kẽ, gửi tạm bài vào bốn ô trống khi cần đào sâu, và đưa từng chất về ô đích từ A đến K. Các dây bài đã xếp được di chuyển cùng lúc nếu bạn có đủ ô trống và cột trống. Chạm vào lá bài để tự chuyển tới chỗ tốt nhất, hoặc kéo thả tùy ý; các lá an toàn sẽ tự bay về đích. Mỗi ván đều được bộ giải kiểm tra trước khi chia, nên ván nào cũng thắng được, và gợi ý luôn sẵn sàng.",
+  "howToPlay": [
+    "Đặt lá bài lên lá lớn hơn một bậc và khác màu.",
+    "Dùng bốn ô trống để giữ tạm từng lá. Lá nào cũng đặt được vào cột trống.",
+    "Dây bài di chuyển được cùng lúc nếu có đủ ô trống và cột trống.",
+    "Đưa hết bài về ô đích, từ A đến K theo chất, để thắng."
+  ],
+  "controls": { "touch": "Chạm hoặc kéo lá bài", "keyboard": "Chuột: bấm hoặc kéo" },
+  "tips": [
+    "Giữ các ô trống càng lâu càng tốt.",
+    "Giải phóng các lá A và 2 thật sớm.",
+    "Một cột trống giá trị hơn một ô trống: nó nhân đôi số lá bạn có thể chuyển."
+  ],
+  "features": ["Ván nào cũng có lời giải", "Chạm để chuyển, kéo thả và tự động về đích", "Hoàn tác không giới hạn và gợi ý từ bộ giải", "Số nước, thời gian và điểm cao nhất"]
+}

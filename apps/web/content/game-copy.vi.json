@@ -1,0 +1,1652 @@
+{
+  "alley-eatery": {
+    "title": "Game nấu ăn Quán Nhỏ Đầu Hẻm – Bán phở, bánh mì",
+    "description": "Game nấu ăn bán hàng miễn phí: trụng phở, nướng bánh mì, làm cơm tấm phục vụ khách quán vỉa hè Việt Nam. 30 ngày bán, 3 quán, nâng cấp bếp.",
+    "faq": [
+      {
+        "q": "Trong game nấu những món gì?",
+        "a": "Phở bò, phở gà, bánh mì và cơm tấm sườn nướng than. Bạn trụng, nướng, thêm rau rồi đưa món khi còn nóng."
+      },
+      {
+        "q": "Chạm nhầm nguyên liệu có hỏng món không?",
+        "a": "Không. Nguyên liệu chỉ vào đúng món đang có khách gọi, cái khó nằm ở canh giờ và sắp xếp thứ tự."
+      },
+      {
+        "q": "Hết 30 ngày bán thì còn gì để chơi?",
+        "a": "Bạn có thể chơi ca bán đêm không giới hạn, kéo dài tới khi ba khách bỏ đi, hoặc quay lại ngày cũ để lấy đủ sao."
+      }
+    ]
+  },
+  "aqua-pipes": {
+    "title": "Game nối ống nước Aqua Pipes – Xoay ống giải đố",
+    "description": "Chơi game nối ống nước online miễn phí: xoay từng đoạn ống để nước từ máy bơm chảy tới mọi luống hoa. Bảng từ 4×4 đến 9×9, luôn có lời giải.",
+    "faq": [
+      {
+        "q": "Cách chơi game nối ống nước này thế nào?",
+        "a": "Chạm vào một đoạn ống để xoay một phần tư vòng. Khi mọi ống được nối liền với máy bơm và tất cả hoa đều nở là qua bảng."
+      },
+      {
+        "q": "Có bảng nào không giải được không?",
+        "a": "Không. Mỗi bảng được tạo từ một mạng ống liền mạch rồi mới xoay lộn xộn, nên lúc nào cũng có lời giải."
+      },
+      {
+        "q": "Bị bí thì làm gì?",
+        "a": "Bấm gợi ý để khoá một đoạn ống vào đúng vị trí. Nên bắt đầu từ mép và góc vì ống ở đó có ít hướng hơn."
+      }
+    ]
+  },
+  "arcane-merge": {
+    "title": "Arcane Merge – Game ghép số rune 5×5 online",
+    "description": "Game ghép số online miễn phí trên bàn 5×5: vuốt để ghép hai rune cùng cấp, phá đá phong ấn và lên tới cấp 11 Archmage. Chơi trên điện thoại, máy tính.",
+    "faq": [
+      {
+        "q": "Arcane Merge khác game ghép số thông thường ở điểm nào?",
+        "a": "Bàn rộng 5×5 và cứ sau tám lượt lại có một khối đá phong ấn chặn đường. Ghép rune ngay cạnh đá thì đá vỡ và bạn được cộng điểm."
+      },
+      {
+        "q": "Cấp cao nhất là cấp mấy?",
+        "a": "Có mười một cấp rune, bắt đầu từ Spark (cấp 1) và cao nhất là Archmage (cấp 11)."
+      }
+    ]
+  },
+  "arrow-duel": {
+    "title": "Game bắn cung Arrow Duel – Đấu cung theo lượt",
+    "description": "Game bắn cung đối kháng miễn phí: kéo để giương cung, tính gió và trọng lực rồi hạ đối thủ trên cột đá. Trúng đầu mất gấp đôi máu, càng đấu càng khó.",
+    "faq": [
+      {
+        "q": "Làm sao bắn trúng khi có gió?",
+        "a": "Mũi tên trượt vẫn cắm lại trên sân, hãy nhìn vào đó để chỉnh phát sau. Khi ngược gió thì ngắm cao hơn và kéo mạnh hơn một chút."
+      },
+      {
+        "q": "Bắn trúng đầu được bao nhiêu sát thương?",
+        "a": "Trúng đầu làm đối thủ mất 50 máu, còn trúng người mất 25 máu."
+      }
+    ]
+  },
+  "beaconfall-tactics": {
+    "title": "Vệ Binh Giữ Lửa – Game chiến thuật theo lượt",
+    "description": "Game chiến thuật theo lượt miễn phí: thấy trước mọi đòn địch, đẩy chúng đánh trúng nhau và giữ ngọn lửa qua 12 đêm. 10 kỹ năng, 2 trùm, 5 mức thử thách.",
+    "faq": [
+      {
+        "q": "Game có yếu tố may rủi không?",
+        "a": "Không có may rủi giấu kín. Kẻ địch cho thấy trước ô sẽ đánh và sức đánh, và bạn xem được dự báo chính xác trước khi kết thúc lượt."
+      },
+      {
+        "q": "Một lượt chơi dài bao lâu?",
+        "a": "Mỗi lượt chơi có mười hai đêm, với hai trùm ở đêm thứ sáu và mười hai. Game tự lưu nên bạn nghỉ lúc nào cũng được."
+      },
+      {
+        "q": "Người mới nên chơi thế nào?",
+        "a": "Hãy đẩy hoặc xoay kẻ địch để chúng đánh trúng nhau, và đẩy địch xuống hố khi có thể. Nên xong đêm trong bảy lượt, trước khi viện binh tới."
+      }
+    ]
+  },
+  "block-drop": {
+    "title": "Game xếp khối rơi – Khối Rơi online miễn phí",
+    "description": "Chơi game xếp khối rơi online miễn phí với bộ khối ngọc riêng: xoay khối, lấp kín hàng, xoá nhiều hàng để nối combo. Có xem trước và giữ khối.",
+    "faq": [
+      {
+        "q": "Cách chơi game Khối Rơi?",
+        "a": "Di chuyển và xoay từng khối trước khi chạm đáy. Lấp kín một hàng từ tường này sang tường kia thì hàng đó biến mất và bạn được điểm."
+      },
+      {
+        "q": "Giữ khối dùng để làm gì?",
+        "a": "Bạn cất một khối để dùng sau. Nên giữ đốm sáng một viên vì nó lấp được mọi lỗ trống."
+      },
+      {
+        "q": "Khi nào khối rơi nhanh hơn?",
+        "a": "Cứ xoá được 8 hàng là lên một cấp và khối rơi nhanh hơn."
+      }
+    ]
+  },
+  "block-garden": {
+    "title": "Block Garden – Game xếp khối 8×8 không giới hạn giờ",
+    "description": "Game xếp khối 8×8 miễn phí, không giới hạn thời gian: kéo luống hoa vào vườn, lấp kín hàng hoặc cột để hoa nở và nhận thưởng liên tiếp.",
+    "faq": [
+      {
+        "q": "Block Garden có giới hạn thời gian không?",
+        "a": "Không. Các khối cũng không tự rơi, nên bạn cứ thong thả tính chỗ đặt."
+      },
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Trò chơi kết thúc khi không luống nào trong khay còn vừa chỗ. Luôn chừa một vùng trống 3×3 cho luống vuông lớn."
+      },
+      {
+        "q": "Làm sao được điểm cao?",
+        "a": "Xoá cùng lúc nhiều hàng và cột bằng một luống, rồi tiếp tục xoá ở các lượt sau để tạo chuỗi nở hoa."
+      }
+    ]
+  },
+  "bolt-loose": {
+    "title": "Game tháo ốc vít Bolt Loose – Giải đố xếp ốc",
+    "description": "Chơi game tháo ốc vít online miễn phí: tháo ốc theo đúng màu vào hộp đồ nghề, gỡ từng tấm chồng nhau. Màn chơi vô tận, màn nào cũng giải được.",
+    "faq": [
+      {
+        "q": "Vì sao có con ốc không tháo được?",
+        "a": "Ốc đó đang bị một tấm khác đè lên. Hãy tháo hết ốc của tấm phía trên để tấm rơi xuống."
+      },
+      {
+        "q": "Khay chờ dùng để làm gì?",
+        "a": "Khay có năm chỗ để giữ ốc chưa có hộp cùng màu. Chỉ nên để vào khay màu sắp có hộp, vì khay đầy là hết đường đi."
+      }
+    ]
+  },
+  "bubble-spell": {
+    "title": "Game bắn bóng Bubble Spell – Bắn bóng màu",
+    "description": "Game bắn bóng miễn phí trên trình duyệt: nối 3 quả cùng màu để nổ, bắn dội tường, làm rơi cả cụm để nhân đôi điểm. Có ký hiệu cho người mù màu.",
+    "faq": [
+      {
+        "q": "Mẹo bắn bóng điểm cao là gì?",
+        "a": "Nhắm vào những quả đang giữ cả cụm lớn. Khi từ năm quả rơi xuống cùng lúc, điểm được nhân đôi."
+      },
+      {
+        "q": "Vì sao trần bóng hạ xuống?",
+        "a": "Cứ sáu lần bắn mà không nổ quả nào, trần hạ thêm một hàng. Bóng chạm vạch đỏ là thua."
+      }
+    ]
+  },
+  "bullseye-bow": {
+    "title": "Game bắn cung Bullseye Bow – Bắn hồng tâm",
+    "description": "Game bắn cung thể thao miễn phí: giữ để kéo cung, canh gió và nhịp thở rồi thả tay bắn trúng hồng tâm. Mỗi vòng 5 mũi tên, bia xa dần.",
+    "faq": [
+      {
+        "q": "Ngắm thế nào khi có gió?",
+        "a": "Xem chỉ báo gió rồi ngắm lệch về phía ngược chiều gió. Gió càng mạnh, bia càng xa thì phải lệch càng nhiều."
+      },
+      {
+        "q": "Nên giữ cung bao lâu?",
+        "a": "Giữ một chút cho tâm ngắm ổn định, rồi thả khi thanh lực màu xanh đầy. Giữ quá lâu tay sẽ run."
+      }
+    ]
+  },
+  "burrow-maze": {
+    "title": "Game mê cung thỏ Burrow Maze – Ăn hạt, né cáo",
+    "description": "Game mê cung miễn phí: giúp chú thỏ ăn hết hạt trong vườn và né bầy cáo. Ăn cà rốt vàng để đuổi ngược lại cáo, lấy điểm thưởng.",
+    "faq": [
+      {
+        "q": "Cà rốt vàng có tác dụng gì?",
+        "a": "Trong vài giây bầy cáo hoảng sợ và bạn được đuổi bắt chúng để lấy điểm thưởng. Nên để dành tới khi nhiều cáo lại gần."
+      },
+      {
+        "q": "Bị cáo đuổi thì thoát thế nào?",
+        "a": "Chạy qua lối mở ở hai bên mê cung, hai lối này thông với nhau nên rất tiện để cắt đuôi."
+      }
+    ]
+  },
+  "caro-five": {
+    "title": "Cờ caro online – Chơi với máy hoặc 2 người",
+    "description": "Chơi cờ caro online miễn phí trên bàn 15×15: đấu với máy 3 cấp độ hoặc 2 người trên một máy. Có luật chặn 2 đầu và nút đi lại khi lỡ tay.",
+    "faq": [
+      {
+        "q": "Luật chặn 2 đầu trong cờ caro là gì?",
+        "a": "Khi bật luật này, một hàng đúng 5 quân bị đối thủ chặn cả hai đầu sẽ không được tính thắng. Bạn có thể tắt nếu quen chơi luật tự do."
+      },
+      {
+        "q": "Làm sao để thắng cờ caro?",
+        "a": "Tạo hai đường đe doạ cùng lúc, ví dụ một đường 4 và một đường 3 trống hai đầu. Đối thủ chỉ chặn được một đường mỗi lượt."
+      },
+      {
+        "q": "Ai được đi trước?",
+        "a": "Quân X luôn đi trước. Đầu ván nên đánh gần giữa bàn vì quân ở mép có ít đường thắng hơn."
+      },
+      {
+        "q": "Có chơi cờ caro 2 người được không?",
+        "a": "Có. Chọn chế độ 2 người rồi hai bạn thay phiên đánh trên cùng một máy tính hoặc điện thoại."
+      }
+    ]
+  },
+  "checkers-duel": {
+    "title": "Cờ đam online – Chơi với máy hoặc 2 người",
+    "description": "Chơi cờ đam (checkers) online miễn phí trên bàn 8×8: đấu máy 3 mức độ hoặc 2 người một máy. Bắt buộc ăn quân, phong vua, có hoàn tác.",
+    "faq": [
+      {
+        "q": "Cờ đam có bắt buộc ăn quân không?",
+        "a": "Có. Khi có thể ăn thì bạn phải ăn, và có thể ăn liên tiếp nhiều quân trong một lượt. Quân bắt buộc phải đi được đánh dấu sẵn."
+      },
+      {
+        "q": "Quân vua đi khác gì quân thường?",
+        "a": "Quân thường chỉ đi chéo về phía trước. Khi tới hàng cuối bên kia, quân được phong vua và đi được cả tiến lẫn lùi."
+      }
+    ]
+  },
+  "chess-duel": {
+    "title": "Cờ vua online – Chơi với máy, không cần tải",
+    "description": "Chơi cờ vua online miễn phí với máy ở 3 mức độ hoặc 2 người trên một máy. Đủ luật nhập thành, bắt tốt qua đường, phong cấp; có gợi ý nước đi.",
+    "faq": [
+      {
+        "q": "Người mới học cờ vua chơi được không?",
+        "a": "Được. Chọn mức Dễ, chạm vào một quân để thấy mọi ô có thể đi, và dùng nút Hoàn tác khi lỡ tay."
+      },
+      {
+        "q": "Nhập thành là gì?",
+        "a": "Là nước đi đặc biệt đưa vua về phía xe và xe nhảy qua bên kia vua trong cùng một lượt. Nên nhập thành sớm để vua an toàn."
+      },
+      {
+        "q": "Game có đủ luật chính thức không?",
+        "a": "Có nhập thành hai bên, bắt tốt qua đường, phong cấp, chiếu hết, hết nước đi và các luật hoà thông dụng."
+      }
+    ]
+  },
+  "clockwork-echoes": {
+    "title": "Tiếng Vọng Thời Gian – Game giải đố tua thời gian",
+    "description": "Game giải đố hay miễn phí: tua lại thời gian để bản sao lặp lại bước đi và mở cửa giúp bạn. 40 màn, hoàn tác không giới hạn, có gợi ý.",
+    "faq": [
+      {
+        "q": "Bản sao hoạt động thế nào?",
+        "a": "Khi bấm Tua lại, thời gian quay về đầu màn. Bản sao lặp lại đúng những gì bạn vừa làm, còn bạn đi những bước mới bên cạnh."
+      },
+      {
+        "q": "Có bao nhiêu màn?",
+        "a": "Có 40 màn, màn nào cũng chắc chắn giải được. Số bước ít nhất hiện trên màn hình là kết quả tìm hết mọi phương án."
+      },
+      {
+        "q": "Bí quá thì làm sao?",
+        "a": "Hãy nghĩ ngược xem cánh cửa nào phải mở sau cùng. Bạn cũng có thể hoàn tác không giới hạn hoặc bật dấu chân gợi ý."
+      }
+    ]
+  },
+  "co-tuong": {
+    "title": "Cờ tướng online – Chơi với máy hoặc 2 người",
+    "description": "Chơi cờ tướng online miễn phí: đấu với máy 3 mức độ hoặc 2 người trên cùng màn hình. Đủ luật, gợi ý nước đi, báo chiếu tướng, được đi lại.",
+    "faq": [
+      {
+        "q": "Lộ mặt tướng là gì?",
+        "a": "Hai tướng không được đối mặt nhau trên cùng một cột trống. Nước đi làm lộ mặt tướng là không hợp lệ."
+      },
+      {
+        "q": "Vì sao mã không đi được?",
+        "a": "Mã đi chữ L nhưng bị cản nếu có quân đứng ngay ô sát cạnh theo hướng đi, gọi là cản chân mã."
+      },
+      {
+        "q": "Hết nước đi thì hoà hay thua?",
+        "a": "Trong cờ tướng, bên hết nước đi hợp lệ bị xử thua, khác với cờ vua."
+      },
+      {
+        "q": "Quân nào mạnh nhất?",
+        "a": "Xe là quân mạnh nhất nên hãy ra xe sớm. Pháo mạnh hơn khi bàn cờ còn nhiều quân để làm ngòi."
+      }
+    ]
+  },
+  "comet-courier": {
+    "title": "Comet Courier – Game chạy vô tận 3 làn",
+    "description": "Game chạy vô tận 3 làn miễn phí: đổi làn né tường tím, nhảy qua rào đỏ và nhặt sao vàng giữa vũ trụ neon. Chơi bằng vuốt hoặc bàn phím.",
+    "faq": [
+      {
+        "q": "Chướng ngại nào nhảy qua được?",
+        "a": "Rào đỏ thấp thì nhảy qua được, còn tường tím cao phải tránh bằng cách đổi làn."
+      },
+      {
+        "q": "Điểm được tính thế nào?",
+        "a": "Điểm là số mét đã chạy cộng thêm 10 điểm cho mỗi ngôi sao nhặt được."
+      }
+    ]
+  },
+  "comet-pinball": {
+    "title": "Game bắn bi Comet Pinball – Pinball online",
+    "description": "Chơi pinball online miễn phí ngay trên trình duyệt: kéo lò xo, giữ bi bằng hai cần gạt, hạ hết dãy bia để tăng hệ số nhân. Chơi được trên điện thoại.",
+    "faq": [
+      {
+        "q": "Một ván pinball có mấy quả bóng?",
+        "a": "Có ba quả. Nếu bóng rơi ngay trong những giây đầu thì được trả lại."
+      },
+      {
+        "q": "Làm sao giữ bóng lâu hơn?",
+        "a": "Đừng gạt cả hai cần cùng lúc vì sẽ hở ở giữa. Giữ một cần lên để đỡ bóng rồi mới ngắm cú tiếp theo."
+      }
+    ]
+  },
+  "commute-rush": {
+    "title": "Commute Rush – Game giải đố xếp xe đón khách",
+    "description": "Game giải đố bãi đỗ xe miễn phí: mở đường cho ô tô, xe buýt ra bến và đón đúng khách theo màu áo. Màn nào cũng có lời giải, hợp điện thoại.",
+    "faq": [
+      {
+        "q": "Vì sao bị tắc bến?",
+        "a": "Khi cả bốn bến đều kín xe mà khách đầu hàng không lên được chiếc nào thì bến tắc và phải chơi lại. Hãy cố giữ một bến trống."
+      },
+      {
+        "q": "Xe buýt chở được mấy khách?",
+        "a": "Xe buýt lớn chở sáu khách nên có thể chiếm bến khá lâu, hãy gọi khi hàng có nhiều khách cùng màu."
+      }
+    ]
+  },
+  "cosmic-drop": {
+    "title": "Cosmic Drop – Game thả và hợp nhất hành tinh",
+    "description": "Game hợp nhất hành tinh miễn phí: thả thiên thể vào bình, hai cái cùng loại chạm nhau thì lớn lên một bậc, từ bụi sao tới thiên hà. Vật lý vui mắt.",
+    "faq": [
+      {
+        "q": "Có bao nhiêu loại thiên thể?",
+        "a": "Mười một loại, nhỏ nhất là bụi sao và lớn nhất là cả một thiên hà."
+      },
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Khi có vật nằm trên vạch đỏ quá lâu. Hãy dồn vật lớn vào một góc và xếp vật nhỏ cạnh chúng."
+      }
+    ]
+  },
+  "creekspan": {
+    "title": "Game xây cầu Cầu Qua Suối – Mô phỏng vật lý",
+    "description": "Game xây cầu miễn phí: dựng cầu gỗ, dây và thép trong ngân sách rồi cho xe chạy thử. 30 con suối, có cầu mẫu, chơi được trên điện thoại.",
+    "faq": [
+      {
+        "q": "Làm sao để cầu không bị sập?",
+        "a": "Dựng bằng các hình tam giác vì hình vuông dễ sập. Thanh nào chuyển đỏ khi thử tải là chỗ cần gia cố."
+      },
+      {
+        "q": "Nên dùng gỗ, dây hay thép?",
+        "a": "Gỗ rẻ. Dây kéo dài được nhưng chỉ chịu kéo. Thép chắc gần gấp ba nhưng đắt hơn, chỉ nên dùng ở chỗ chịu tải nặng."
+      },
+      {
+        "q": "Không qua được màn thì sao?",
+        "a": "Màn nào cũng có cầu mẫu để xem, và mốc ba sao được lấy từ những cây cầu đứng vững thật."
+      }
+    ]
+  },
+  "crowd-gates": {
+    "title": "Crowd Gates – Game chạy qua cổng nhân quân",
+    "description": "Game chạy đám đông miễn phí: chọn cổng cộng, nhân có lợi, né lưỡi cưa và đánh chiếm pháo đài cuối màn. Chơi bằng một ngón tay.",
+    "faq": [
+      {
+        "q": "Nên chọn cổng nhân hay cổng cộng?",
+        "a": "Tuỳ số người đang có. Khi đám đông còn ít, cộng một số lớn có thể lợi hơn nhân đôi."
+      },
+      {
+        "q": "Làm sao thắng pháo đài cuối màn?",
+        "a": "Tới nơi với số người nhiều hơn lính gác. Màn nào cũng được tạo để chọn đúng cổng là thắng."
+      }
+    ]
+  },
+  "crown-choices": {
+    "title": "Vương Miện Lựa Chọn – Game làm vua ra quyết định",
+    "description": "Game làm vua miễn phí: kéo lá bài để đồng ý hay từ chối, giữ cân bằng vàng, lòng dân, quân đội và phép thuật. 40 vị khách, 8 kết cục.",
+    "faq": [
+      {
+        "q": "Vì sao triều đại kết thúc?",
+        "a": "Khi một trong bốn chỉ số cạn kiệt hoặc vượt tầm kiểm soát. Chỉ số quá cao cũng nguy hiểm như quá thấp."
+      },
+      {
+        "q": "Game có bao nhiêu kết cục?",
+        "a": "Có tám kết cục khác nhau, tuỳ chỉ số nào làm triều đại sụp đổ."
+      }
+    ]
+  },
+  "crystal-slide": {
+    "title": "Crystal Slide – Game xếp hình trượt số",
+    "description": "Chơi game trượt số online miễn phí: đẩy các ô vào chỗ trống để xếp đúng thứ tự từ 1. Ba cỡ bàn 3×3 đến 5×5, luôn giải được.",
+    "faq": [
+      {
+        "q": "Có khi nào bàn không giải được không?",
+        "a": "Không. Bàn được xáo bằng các nước đi hợp lệ nên câu đố nào cũng giải được."
+      },
+      {
+        "q": "Người mới nên chọn cỡ nào?",
+        "a": "Bắt đầu với 3×3, làm xong hàng trên cùng trước rồi tới các hàng dưới. Ô đúng chỗ sẽ sáng màu lam."
+      }
+    ]
+  },
+  "cue-clash": {
+    "title": "Game bi-a 8 bóng Cue Clash – Chơi với máy, 2 người",
+    "description": "Chơi bi-a 8 bóng online miễn phí: ngắm, chỉnh lực và đưa bi vào lỗ với vật lý chân thực. Đấu máy 3 mức độ hoặc 2 người trên một máy.",
+    "faq": [
+      {
+        "q": "Luật bi-a 8 bóng thế nào?",
+        "a": "Bi đầu tiên vào lỗ quyết định nhóm của bạn: bi trơn 1 đến 7 hoặc bi sọc 9 đến 15. Ăn hết nhóm rồi mới được đánh bi số 8."
+      },
+      {
+        "q": "Đưa bi 8 vào lỗ sớm thì sao?",
+        "a": "Bạn thua ván ngay. Hãy tránh để bi 8 gần lỗ khi còn bi của nhóm mình."
+      },
+      {
+        "q": "Phạm lỗi bị phạt thế nào?",
+        "a": "Đối thủ được đặt bi trắng ở bất cứ đâu. Các lỗi thường gặp là đánh trượt, chạm sai bi trước và để bi trắng rơi lỗ."
+      }
+    ]
+  },
+  "deep-lure": {
+    "title": "Game câu cá Deep Lure – Câu cá biển sâu",
+    "description": "Chơi game câu cá miễn phí: lái mồi né cá khi xuống, móc thật nhiều cá khi lên rồi bán lấy xu nâng cấp dây câu. Tìm cá chép vàng dưới vực sâu.",
+    "faq": [
+      {
+        "q": "Vì sao dây bị kéo lên sớm?",
+        "a": "Vì mồi chạm vào cá khi đang chìm xuống. Hãy lách qua các đàn cá để xuống sâu hơn, chỉ móc cá khi mồi đã quay lên."
+      },
+      {
+        "q": "Nên nâng cấp gì trước?",
+        "a": "Có ba hướng: dây dài hơn để xuống sâu, lưỡi câu lớn hơn để mang nhiều cá và khiên để chịu va chạm. Càng xuống sâu cá càng hiếm."
+      }
+    ]
+  },
+  "delta-lines": {
+    "title": "Bến Đò Miền Sông – Game nối tuyến đò chiến thuật",
+    "description": "Game chiến thuật nhẹ nhàng miễn phí: vẽ tuyến đò nối các làng nổi, tính dòng chảy và thuỷ triều để đưa khách đi. 3 khúc sông và thử thách mỗi ngày.",
+    "faq": [
+      {
+        "q": "Vì sao đò chạy chậm?",
+        "a": "Đò ngược dòng chậm hơn xuôi dòng, và khi nước ròng thì cồn cát làm chậm mọi chiếc đò băng qua."
+      },
+      {
+        "q": "Vẽ sai tuyến có mất gì không?",
+        "a": "Không. Bạn có thể dừng lại bất cứ lúc nào để vẽ lại toàn bộ mạng lưới."
+      },
+      {
+        "q": "Khi nào ván chơi kết thúc?",
+        "a": "Khi một bến quá đông trong thời gian quá lâu. Mỗi tuần bạn được thêm một chiếc đò và một món quà để mở rộng."
+      }
+    ]
+  },
+  "domino-duel": {
+    "title": "Chơi domino online – Domino Duel với máy",
+    "description": "Chơi cờ domino online miễn phí với máy ở 3 mức độ: ghép số trùng ở hai đầu, bốc thêm khi bí, ai đạt 100 điểm trước là thắng.",
+    "faq": [
+      {
+        "q": "Không có quân để đi thì làm sao?",
+        "a": "Bốc thêm quân cho tới khi đi được. Bạn chỉ bỏ lượt khi đã hết quân để bốc."
+      },
+      {
+        "q": "Ván bị chặn thì ai thắng?",
+        "a": "Khi không bên nào đi được nữa, bên còn ít chấm hơn trên tay thắng ván."
+      }
+    ]
+  },
+  "double-out-darts": {
+    "title": "Game phi tiêu 501 – Double Out Darts online",
+    "description": "Chơi phi tiêu 501 online miễn phí: ném 3 phi tiêu mỗi lượt, trừ điểm về đúng 0 bằng ô đôi. Đấu máy 3 mức độ, có gợi ý ô kết thúc.",
+    "faq": [
+      {
+        "q": "Luật phi tiêu 501 là gì?",
+        "a": "Mỗi bên bắt đầu với 501 điểm và trừ dần điểm ném được. Muốn thắng phải về đúng 0 bằng một ô đôi hoặc hồng tâm."
+      },
+      {
+        "q": "Quá điểm là gì?",
+        "a": "Là khi trừ quá 0, còn lại 1 điểm hoặc về 0 bằng ô đơn. Toàn bộ điểm của lượt đó bị huỷ."
+      }
+    ]
+  },
+  "dragon-bay-drift": {
+    "title": "Game đua xe 3D Vịnh Rồng Drift – Đua xe kart",
+    "description": "Game đua xe 3D miễn phí, không cần tải: drift tích nitro qua 4 đường đua cảnh đẹp Việt Nam, 7 xe kart, 6 đối thủ, 3 mức khó.",
+    "faq": [
+      {
+        "q": "Làm sao có nhiều nitro?",
+        "a": "Giữ drift thật lâu khi qua khúc cua. Thanh nitro đầy dần, bạn có thể dùng ngay hoặc để dành hai bình cho đoạn đường thẳng."
+      },
+      {
+        "q": "Game có những đường đua nào?",
+        "a": "Bốn đường lấy cảm hứng từ Việt Nam: vịnh đá vôi, đồi thông phủ sương, đồi cát đỏ và phố cổ đèn lồng."
+      },
+      {
+        "q": "Mở xe mới bằng cách nào?",
+        "a": "Nhặt xu và về đích thứ hạng cao để mua thêm sáu chiếc xe. Mỗi xe có tốc độ, tăng tốc, vào cua và nitro riêng."
+      }
+    ]
+  },
+  "eco-sort": {
+    "title": "Bé Phân Loại Rác – Game học cho bé bảo vệ môi trường",
+    "description": "Game phân loại rác miễn phí cho bé: kéo từng món vào thùng tái chế, thực phẩm, rác khác hoặc nguy hại và xem công viên xanh trở lại.",
+    "faq": [
+      {
+        "q": "Bé học được gì?",
+        "a": "Bé nhận biết 19 món rác quen thuộc thuộc thùng nào. Sau mỗi câu đúng có một dòng ngắn giải thích vì sao."
+      },
+      {
+        "q": "Cách phân loại trong game dựa vào đâu?",
+        "a": "Ba nhóm đầu theo cách phân loại rác sinh hoạt trong Luật Bảo vệ môi trường 2020. Mỗi địa phương có thể hướng dẫn khác, bé nhớ xem nhãn thùng nơi mình ở."
+      }
+    ]
+  },
+  "emberwren": {
+    "title": "Emberwren – Game nhập vai cốt truyện tiếng Việt",
+    "description": "Game nhập vai cốt truyện miễn phí có tiếng Việt: cùng Wren và chú cáo lửa đi qua 4 vùng đất, đánh theo lượt và chọn một trong ba kết thúc.",
+    "faq": [
+      {
+        "q": "Có bắt buộc phải đánh không?",
+        "a": "Không. Bạn có thể đánh các linh hồn đóng băng hoặc sưởi ấm cho tới khi họ tan băng. Kết bạn sẽ mở ra một kết thúc khác."
+      },
+      {
+        "q": "Trận đánh chơi thế nào?",
+        "a": "Theo lượt, có canh nhịp: chạm khi vòng tròn khép lại để đánh mạnh hơn hoặc né đòn."
+      },
+      {
+        "q": "Tắt trình duyệt có mất tiến trình không?",
+        "a": "Không, tiến trình được lưu trên máy của bạn, miễn là bạn không xoá dữ liệu trình duyệt."
+      }
+    ]
+  },
+  "fleet-strike": {
+    "title": "Game bắn tàu chiến Fleet Strike – Hải chiến 10×10",
+    "description": "Chơi game bắn tàu online miễn phí trên lưới 10×10: đoán vị trí, đánh chìm 5 tàu của máy trước. Ba mức độ khó, bắn trúng được bắn tiếp.",
+    "faq": [
+      {
+        "q": "Mỗi bên có bao nhiêu tàu?",
+        "a": "Năm tàu: một tàu 5 ô, một tàu 4 ô, hai tàu 3 ô và một tàu 2 ô."
+      },
+      {
+        "q": "Mẹo tìm tàu nhanh?",
+        "a": "Các tàu không bao giờ nằm sát nhau, nên khi một tàu chìm, vùng nước xung quanh được loại bỏ sẵn. Hãy dồn phát bắn vào những khoảng trống rộng."
+      }
+    ]
+  },
+  "flip-reversi": {
+    "title": "Cờ lật Reversi online – Chơi với máy, 2 người",
+    "description": "Chơi cờ lật (Reversi) online miễn phí trên bàn 8×8: kẹp quân đối thủ để lật màu, đấu máy 3 mức độ hoặc 2 người một máy. Có gợi ý nước đi.",
+    "faq": [
+      {
+        "q": "Luật chơi cờ lật thế nào?",
+        "a": "Mỗi quân mới phải kẹp được ít nhất một quân đối thủ theo hàng ngang, dọc hoặc chéo. Mọi quân bị kẹp lật sang màu của bạn."
+      },
+      {
+        "q": "Không có nước đi thì sao?",
+        "a": "Bạn mất lượt. Khi cả hai bên đều không đi được, ai nhiều quân hơn là thắng."
+      }
+    ]
+  },
+  "fogbell-mystery": {
+    "title": "Bí ẩn hải đăng Fogbell – Game trinh thám phá án",
+    "description": "Game trinh thám phá án miễn phí có tiếng Việt: tìm manh mối, thẩm vấn 4 người trên đảo, vạch trần lời nói dối và mở 3 kết thúc.",
+    "faq": [
+      {
+        "q": "Phá án trong game như thế nào?",
+        "a": "Lục soát từng nơi để ghi manh mối, rồi thẩm vấn và đưa đúng manh mối để bác bỏ lời nói dối."
+      },
+      {
+        "q": "Game có mấy kết thúc?",
+        "a": "Có ba kết thúc, do lựa chọn cuối cùng của bạn quyết định. Vụ án được lưu sau mỗi bước."
+      }
+    ]
+  },
+  "four-drop": {
+    "title": "Game thả 4 quân thẳng hàng Four Drop – 2 người",
+    "description": "Chơi game thả đĩa 4 quân thẳng hàng miễn phí: đấu với máy 3 mức độ hoặc 2 người trên một máy. Ván nhanh, luật dễ, chiến thuật sâu.",
+    "faq": [
+      {
+        "q": "Mẹo thắng là gì?",
+        "a": "Chiếm cột giữa sớm vì nó nằm trên nhiều đường thắng nhất, và luôn nhìn xem ô ngay phía trên quân mình có giúp đối thủ không."
+      },
+      {
+        "q": "Máy ở mức khó mạnh thế nào?",
+        "a": "Máy khó tính trước sáu nước đi, vì vậy bạn cần tạo hai hướng thắng cùng lúc."
+      }
+    ]
+  },
+  "frost-sled": {
+    "title": "Game trượt tuyết 3D Frost Sled – Vô tận",
+    "description": "Game trượt tuyết 3D miễn phí: lách cây thông, nhảy qua gỗ đổ, bay trên dốc và nhặt hộp quà để mở màu xe. Chơi bằng một ngón tay.",
+    "faq": [
+      {
+        "q": "Làm sao được nhiều điểm?",
+        "a": "Lướt sát chướng ngại vật để lấy điểm thưởng và nhặt hộp quà dọc đường trượt."
+      },
+      {
+        "q": "Mở màu xe trượt mới thế nào?",
+        "a": "Hộp quà nhặt được sẽ cộng dồn qua các lượt chơi. Có sáu kiểu xe trượt để mở khoá."
+      }
+    ]
+  },
+  "gem-lines": {
+    "title": "Game Line Ngọc – Xếp 5 viên cùng màu 9×9",
+    "description": "Chơi game line online miễn phí trên bàn 9×9: di chuyển ngọc, xếp 5 viên cùng màu thẳng hàng để ăn điểm. Xem trước 3 viên sắp ra, có hoàn tác.",
+    "faq": [
+      {
+        "q": "Vì sao viên ngọc không đi tới ô mình chọn?",
+        "a": "Ngọc chỉ đi được khi có đường trống nối hai ô theo hướng lên, xuống, trái, phải. Hãy giữ lối đi thoáng giữa bàn."
+      },
+      {
+        "q": "Khi nào không bị thêm ngọc mới?",
+        "a": "Khi lượt đi của bạn tạo được hàng và ăn điểm. Lượt không ăn sẽ có thêm 3 viên."
+      },
+      {
+        "q": "Có hàng chéo không?",
+        "a": "Có. Từ 5 viên cùng màu theo hàng ngang, dọc hoặc chéo đều được tính."
+      }
+    ]
+  },
+  "glow-serpent": {
+    "title": "Game rắn săn mồi Glow Serpent – Online miễn phí",
+    "description": "Chơi game rắn săn mồi cổ điển online miễn phí: ăn cầu sáng để dài ra, săn cầu ngôi sao lấy điểm thưởng, đừng đâm vào tường hay đuôi mình.",
+    "faq": [
+      {
+        "q": "Cầu ngôi sao màu lam là gì?",
+        "a": "Là quả thưởng xuất hiện trong thời gian ngắn sau mỗi quả thứ năm. Tới càng sớm thì điểm càng cao."
+      },
+      {
+        "q": "Rắn có nhanh dần không?",
+        "a": "Có, cứ ăn bốn quả thì rắn nhanh hơn một chút."
+      }
+    ]
+  },
+  "gobble-hole": {
+    "title": "Game hố đen nuốt thành phố – Gobble Hole",
+    "description": "Game hố đen miễn phí: kéo chiếc hố đi khắp phố, nuốt cọc giao thông, ô tô rồi cả cao ốc, và vượt 3 hố đối thủ trong 2 phút.",
+    "faq": [
+      {
+        "q": "Làm sao để hố to nhanh?",
+        "a": "Lúc đầu dọn các khu có nhiều đồ nhỏ như cọc giao thông, ghế đá, rồi mới tới cây và ô tô."
+      },
+      {
+        "q": "Hố đối thủ có nuốt được mình không?",
+        "a": "Có, nếu nó lớn hơn hẳn bạn. Ngược lại, bạn cũng nuốt được hố nhỏ hơn hẳn mình."
+      }
+    ]
+  },
+  "hex-stack": {
+    "title": "Hex Stack – Game xếp lục giác theo màu",
+    "description": "Game xếp lục giác miễn phí, không giới hạn thời gian: đặt chồng ô lên bàn tổ ong, gom 10 ô cùng màu để nổ và tạo liên hoàn.",
+    "faq": [
+      {
+        "q": "Khi nào các ô lục giác biến mất?",
+        "a": "Khi có đủ mười ô cùng màu trên đỉnh một chồng. Màu mới lộ ra bên dưới có thể đổ dồn tiếp thành liên hoàn."
+      },
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Khi cả bàn tổ ong đã kín chỗ. Hãy luôn giữ vài ô trống để xoay xở."
+      }
+    ]
+  },
+  "hoop-flick": {
+    "title": "Game ném bóng rổ Hoop Flick – Chơi một ngón",
+    "description": "Chơi game ném bóng rổ miễn phí: kéo, ngắm và thả tay để đưa bóng vào lưới, ném trúng liên tiếp để nhân điểm tới 5 lần.",
+    "faq": [
+      {
+        "q": "Cú ném nào được nhiều điểm nhất?",
+        "a": "Cú vào lưới sạch, không chạm vành. Ném trúng liên tiếp còn tăng hệ số lên tới năm lần."
+      },
+      {
+        "q": "Được trượt mấy lần?",
+        "a": "Trượt ba lần là hết lượt. Sau mỗi quả vào, vị trí ném và rổ đều đổi chỗ."
+      }
+    ]
+  },
+  "hop-across": {
+    "title": "Hop Across – Game thỏ băng qua đường vô tận",
+    "description": "Game băng qua đường miễn phí: giúp chú thỏ né xe, nhảy khúc gỗ qua sông và tránh tàu hoả. Càng đi xa càng nhanh.",
+    "faq": [
+      {
+        "q": "Qua đường ray an toàn thế nào?",
+        "a": "Nhìn đèn tín hiệu. Đèn đỏ nhấp nháy là tàu sắp tới, hãy đợi tàu qua rồi mới bước."
+      },
+      {
+        "q": "Vì sao đứng yên lại thua?",
+        "a": "Đứng quá lâu thì diều hâu sẽ sà xuống bắt, và màn hình cũng luôn tiến lên phía trước."
+      }
+    ]
+  },
+  "hue-hop": {
+    "title": "Hue Hop – Game bóng nhảy qua vòng màu",
+    "description": "Game một chạm miễn phí: giữ bóng nảy lên và chỉ đi qua phần vòng xoay cùng màu với bóng. Nhặt sao, đổi màu và leo cao vô tận.",
+    "faq": [
+      {
+        "q": "Bánh xe màu dùng để làm gì?",
+        "a": "Nó đổi màu quả bóng, nên bạn phải tìm phần có màu mới ở chướng ngại phía trên."
+      },
+      {
+        "q": "Mẹo chơi lâu hơn?",
+        "a": "Chạm nhẹ để giữ bóng ngay dưới chướng ngại, đợi đúng màu xoay tới rồi mới lách qua."
+      }
+    ]
+  },
+  "ink-territory": {
+    "title": "Game chiếm đất Ink Territory – Phong cách .io",
+    "description": "Chơi game chiếm đất .io miễn phí: vẽ vệt mực khép vòng để mở rộng lãnh thổ, cắt vệt của 6 đối thủ và chiếm nửa bản đồ để thắng.",
+    "faq": [
+      {
+        "q": "Vì sao mình bị loại?",
+        "a": "Khi ở ngoài đất nhà, vệt mực là điểm yếu. Đối thủ chạm vào vệt hoặc bạn tự cắt qua vệt của mình là bị loại."
+      },
+      {
+        "q": "Có cần mạng với người chơi khác không?",
+        "a": "Không. Bạn đấu với sáu đối thủ do máy điều khiển, nên vào là chơi ngay."
+      }
+    ]
+  },
+  "jigsaw-joy": {
+    "title": "Game ghép hình Jigsaw Joy – 12, 24, 48 mảnh",
+    "description": "Chơi game ghép hình online miễn phí với mảnh ghép như thật: 12, 24 hoặc 48 mảnh, 6 khung cảnh, có hình mờ gợi ý, không giới hạn giờ.",
+    "faq": [
+      {
+        "q": "Nên chọn bao nhiêu mảnh?",
+        "a": "Trẻ nhỏ và người mới nên chọn 12 mảnh. 24 mảnh vừa sức, còn 48 mảnh dành cho ai thích thử thách."
+      },
+      {
+        "q": "Ghép hình bắt đầu từ đâu?",
+        "a": "Tìm các mảnh có cạnh thẳng để ghép viền trước, rồi gom mảnh theo màu. Có thể bật hình mờ để nhìn theo."
+      }
+    ]
+  },
+  "lantern-swing": {
+    "title": "Lantern Swing – Game đu dây đèn lồng",
+    "description": "Game đu dây miễn phí chơi bằng một nút: móc dây vào đèn lồng, đu người rồi thả đúng lúc để bay xa. Nhặt ngọc xanh lấy thêm điểm.",
+    "faq": [
+      {
+        "q": "Khi nào nên thả dây?",
+        "a": "Thả khi đang đu lên phía trước để bay vút lên cao. Thả quá sớm thì rơi xuống lớp sương hồng."
+      },
+      {
+        "q": "Dây sẽ móc vào đèn nào?",
+        "a": "Vào chiếc đèn có đường nét đứt nối tới, thường là chiếc gần nhất."
+      }
+    ]
+  },
+  "letter-trace": {
+    "title": "Bé Tập Viết chữ cái tiếng Việt và số – Miễn phí",
+    "description": "Game cho bé tập viết 29 chữ cái tiếng Việt in hoa và số 0 đến 9: tô theo mũi tên, đúng thứ tự nét. Miễn phí, chơi trên điện thoại, máy tính bảng.",
+    "faq": [
+      {
+        "q": "Bé tập được những chữ nào?",
+        "a": "Đủ 29 chữ cái tiếng Việt in hoa, có cả Ă, Â, Đ, Ê, Ô, Ơ, Ư, cùng các số từ 0 đến 9."
+      },
+      {
+        "q": "Bé chưa biết cầm bút có chơi được không?",
+        "a": "Được. Bé bắt đầu với nét xiên, làn sóng và hình đơn giản, dùng ngón tay tô theo ngôi sao và mũi tên."
+      },
+      {
+        "q": "Bé nhấc tay giữa chừng có phải tô lại không?",
+        "a": "Không, phần đã tô vẫn được giữ nguyên."
+      }
+    ]
+  },
+  "letter-wagons": {
+    "title": "Đoàn Tàu Ghép Chữ – Game bé học vần, tiếng Anh",
+    "description": "Game học chữ miễn phí cho bé: nhìn tranh, ghép đúng chữ và dấu lên toa tàu. Hơn 30 từ tiếng Việt và hai bài từ vựng tiếng Anh.",
+    "faq": [
+      {
+        "q": "Game có dạy dấu thanh không?",
+        "a": "Có. Các chữ gây nhiễu là những chữ hay nhầm như a với á, ạ, ă, nên bé tập nhìn kỹ dấu."
+      },
+      {
+        "q": "Có phần tiếng Anh không?",
+        "a": "Có hai bài cuối là từ tiếng Anh quen thuộc về con vật, đồ vật và món ăn."
+      }
+    ]
+  },
+  "ludo-quest": {
+    "title": "Cờ cá ngựa online – Chơi với máy miễn phí",
+    "description": "Chơi cờ cá ngựa online miễn phí, bàn cờ to rõ trên điện thoại: gieo 6 để ra quân, đá ngựa đối thủ và đưa cả 4 quân về đích trước.",
+    "faq": [
+      {
+        "q": "Gieo được bao nhiêu thì ra quân?",
+        "a": "Gieo được 6 thì đưa một quân ra khỏi chuồng, và bạn còn được gieo thêm lượt."
+      },
+      {
+        "q": "Gieo ba lần 6 liên tiếp thì sao?",
+        "a": "Bạn mất lượt. Đây là luật để không ai đi mãi một mình."
+      },
+      {
+        "q": "Ô ngôi sao có tác dụng gì?",
+        "a": "Là ô an toàn, quân đứng ở đó không bị đá về chuồng."
+      }
+    ]
+  },
+  "mahjong-garden": {
+    "title": "Mạt chược ghép cặp Mahjong Garden – Miễn phí",
+    "description": "Chơi mạt chược solitaire online miễn phí: ghép cặp quân giống nhau, dọn sạch 5 khu vườn nhiều tầng. Có gợi ý, hoàn tác và xáo quân.",
+    "faq": [
+      {
+        "q": "Quân nào được chọn?",
+        "a": "Quân không bị quân khác đè lên và còn trống cạnh trái hoặc cạnh phải."
+      },
+      {
+        "q": "Có ván nào không dọn sạch được không?",
+        "a": "Mỗi ván đều được tạo để dọn sạch được. Nếu đi sai và bí, hãy hoàn tác hoặc xáo trộn các quân còn lại."
+      }
+    ]
+  },
+  "mana-sweeper": {
+    "title": "Game dò mìn Mana Sweeper – 3 độ khó",
+    "description": "Chơi dò mìn online miễn phí: suy luận từ các con số để tìm ô an toàn và cắm cờ ô có bẫy. Lần mở đầu luôn an toàn, có 3 độ khó.",
+    "faq": [
+      {
+        "q": "Con số trong ô có nghĩa là gì?",
+        "a": "Là số bẫy nằm trong tám ô xung quanh ô đó."
+      },
+      {
+        "q": "Lần mở đầu có trúng bẫy không?",
+        "a": "Không. Lần lật đầu tiên luôn an toàn và mở ra cả một vùng."
+      },
+      {
+        "q": "Ba độ khó khác nhau thế nào?",
+        "a": "Apprentice là bàn 9×9 có 10 bẫy, Adept là 12×12 có 24 bẫy và Master là 16×14 có 44 bẫy."
+      }
+    ]
+  },
+  "market-day": {
+    "title": "Bé Đi Chợ – Game tập tính tiền cho bé",
+    "description": "Game dạy bé tính tiền miễn phí: xếp đồng xu cho đủ giá, cộng tiền nhiều món và trả lại tiền thừa. Chỉ dùng tiền đồ chơi, không mua bán thật.",
+    "faq": [
+      {
+        "q": "Bé học được gì khi chơi?",
+        "a": "Bé tập trả đúng tiền, cộng giá hai ba món và tính tiền thừa khi đóng vai người bán."
+      },
+      {
+        "q": "Trong game có phải mua gì không?",
+        "a": "Không. Đồng xu là tiền đồ chơi tự vẽ, hoàn toàn không có mua bán thật."
+      }
+    ]
+  },
+  "melody-tiles": {
+    "title": "Game chạm phím piano Melody Tiles – Miễn phí",
+    "description": "Game đánh đàn piano miễn phí: chạm đúng phím đen để tự tay chơi 6 giai điệu quen thuộc như Für Elise, Ode to Joy. Mỗi vòng lại nhanh hơn.",
+    "faq": [
+      {
+        "q": "Game có những bài nhạc nào?",
+        "a": "Sáu bài không còn bản quyền: Twinkle Twinkle, Ode to Joy, When the Saints, Greensleeves, giai điệu Canon và chủ đề Für Elise."
+      },
+      {
+        "q": "Mẹo để không trượt phím?",
+        "a": "Nhìn trước một phím, dùng hai ngón cái cho hai bên và ngân nga theo giai điệu."
+      }
+    ]
+  },
+  "mini-mart": {
+    "title": "Game siêu thị mini 3D – Mini Mart quản lý cửa hàng",
+    "description": "Game quản lý siêu thị 3D miễn phí: xếp hàng lên kệ, thu tiền, thuê nhân viên và mở rộng cửa hàng với 6 mặt hàng. Tiến trình tự lưu.",
+    "faq": [
+      {
+        "q": "Nên thuê ai trước?",
+        "a": "Nên thuê thu ngân sớm để bạn rảnh tay đi lấy hàng và xếp kệ."
+      },
+      {
+        "q": "Lấy nhầm hàng thì làm sao?",
+        "a": "Bỏ vào thùng gần cửa rồi đi lấy món khác."
+      },
+      {
+        "q": "Có lưu cửa hàng không?",
+        "a": "Có, cửa hàng được lưu trên máy của bạn để lần sau xây tiếp."
+      }
+    ]
+  },
+  "mochi-burst": {
+    "title": "Mochi Burst – Game chạm nổ bánh mochi 60 màn",
+    "description": "Game chạm nổ miễn phí: chạm nhóm mochi giống nhau, tạo cây cán bột, nồi hấp, quạt giấy để dọn bàn. 60 màn, không giới hạn thời gian.",
+    "faq": [
+      {
+        "q": "Làm sao tạo món đặc biệt?",
+        "a": "Nổ nhóm 5 bánh tạo cây cán bột, 7 bánh tạo nồi hấp và từ 9 bánh tạo quạt giấy."
+      },
+      {
+        "q": "Có bị giới hạn thời gian không?",
+        "a": "Không. Mỗi màn chỉ giới hạn số lượt, nên hãy gom nhóm lớn trước khi chạm."
+      }
+    ]
+  },
+  "mole-patch": {
+    "title": "Game đập chuột chũi Mole Patch – 60 giây",
+    "description": "Chơi game đập chuột miễn phí: 60 giây, 9 cái hang, đập chuột vàng để cộng thêm giờ và tránh gà con. Hợp cho cả bé và người lớn.",
+    "faq": [
+      {
+        "q": "Con nào không được đập?",
+        "a": "Gà con. Đập trúng gà con ba lần là kết thúc ván."
+      },
+      {
+        "q": "Chuột vàng có gì đặc biệt?",
+        "a": "Được nhiều điểm hơn và cộng thêm hai giây. Chuột đội mũ thì phải đập hai lần."
+      }
+    ]
+  },
+  "moonlit-vigil": {
+    "title": "Moonlit Vigil – Game sinh tồn diệt quái đêm trăng",
+    "description": "Game sinh tồn diệt quái miễn phí: di chuyển né bầy quái, phép tự tấn công, chọn phước lành khi lên cấp và trụ đủ 6 phút tới bình minh.",
+    "faq": [
+      {
+        "q": "Mình có phải bấm để đánh không?",
+        "a": "Không, phép thuật tự động tấn công. Bạn chỉ cần di chuyển và nhặt tia sáng để lên cấp."
+      },
+      {
+        "q": "Nên chọn phước lành nào?",
+        "a": "Có Cầu Trăng sớm thì mấy phút đầu dễ hơn. Nên lấy máu hoặc hồi máu trước phút thứ tư."
+      }
+    ]
+  },
+  "nebula-defender": {
+    "title": "Game bắn máy bay Nebula Defender – Một ngón tay",
+    "description": "Game bắn máy bay miễn phí trên trình duyệt: phi thuyền tự bắn, bạn chỉ cần lướt né và nhặt vật phẩm. Các đợt địch vô tận, có 3 mạng.",
+    "faq": [
+      {
+        "q": "Các vật phẩm có tác dụng gì?",
+        "a": "Twin Fire nhân đôi súng trong mười giây, Shield chặn một phát trúng và Spark trả lại một mạng."
+      },
+      {
+        "q": "Để lọt kẻ địch có mất mạng không?",
+        "a": "Không, chỉ bị trừ điểm. Khi nguy hiểm cứ ưu tiên né tránh."
+      }
+    ]
+  },
+  "neon-puck": {
+    "title": "Neon Puck – Game khúc côn cầu bàn, đấu với máy",
+    "description": "Chơi khúc côn cầu trên bàn miễn phí: đánh đĩa dội tường vào khung thành, ai ghi 7 bàn trước là thắng. Ba đối thủ máy từ dễ tới khó.",
+    "faq": [
+      {
+        "q": "Ghi bao nhiêu bàn thì thắng?",
+        "a": "Bên nào ghi đủ bảy bàn trước sẽ thắng trận."
+      },
+      {
+        "q": "Mẹo ghi bàn?",
+        "a": "Đánh dội thành bên vì máy khó đoán, và đánh khi chày đang di chuyển để cú đánh mạnh hơn."
+      }
+    ]
+  },
+  "neon-rally": {
+    "title": "Game đua xe Neon Rally – Lái một ngón, 3 đường đua",
+    "description": "Game đua xe nhìn từ trên xuống miễn phí: lái bằng một ngón, vượt 3 đối thủ qua 3 vòng trên 3 đường đua neon. Lưu thời gian tốt nhất.",
+    "faq": [
+      {
+        "q": "Điều khiển xe thế nào?",
+        "a": "Xe tự tăng tốc. Giữ bên trái hoặc bên phải màn hình để lái, camera xoay theo xe nên không bị ngược hướng."
+      },
+      {
+        "q": "Vì sao xe chạy chậm lại?",
+        "a": "Lấn ra lề tối làm xe chậm hẳn, còn va vào rào chắn mất tốc độ nhiều hơn."
+      }
+    ]
+  },
+  "neon-tumble": {
+    "title": "Game bóng lăn dốc 3D Neon Tumble – Miễn phí",
+    "description": "Game bóng lăn 3D tốc độ cao miễn phí: lái bóng xuống dốc neon, né khối đỏ, dùng bệ phóng bay qua khoảng trống. Mỗi lượt một đường mới.",
+    "faq": [
+      {
+        "q": "Không biết đi hướng nào thì sao?",
+        "a": "Cứ đi theo ngọc vì ngọc chỉ đường an toàn."
+      },
+      {
+        "q": "Ngọc dùng để làm gì nữa?",
+        "a": "Dùng để mở sáu kiểu bóng khác nhau."
+      }
+    ]
+  },
+  "night-market-link": {
+    "title": "Chợ Đêm Nối Món – Game nối hình đồ ăn 60 màn",
+    "description": "Game nối hình đồ ăn miễn phí: nối hai món giống nhau bằng đường rẽ tối đa 2 lần, phục vụ khách để thêm giờ. 60 màn, 24 món vẽ tay.",
+    "faq": [
+      {
+        "q": "Hai món nối được với nhau khi nào?",
+        "a": "Khi có đường nối rẽ tối đa hai lần mà không cắt qua món khác. Đường vòng bên ngoài bàn là dễ nối nhất."
+      },
+      {
+        "q": "Hết cặp để nối thì sao?",
+        "a": "Bàn sẽ tự xáo lại nên bạn luôn có cặp để đi tiếp."
+      },
+      {
+        "q": "Khách đứng ở quầy để làm gì?",
+        "a": "Nối đúng món trong bong bóng của khách, tức món có chấm cam, thì bạn được cộng thêm giờ."
+      }
+    ]
+  },
+  "number-picnic": {
+    "title": "Đếm Quả Cùng Thỏ – Game bé học đếm, cộng trừ",
+    "description": "Game toán cho bé miễn phí: tập đếm từ 5 đến 20, so sánh, cộng và trừ bằng quả nhìn thấy được. Không tính giờ, không có thua.",
+    "faq": [
+      {
+        "q": "Game dạy bé những gì?",
+        "a": "Đếm từng quả, xếp đúng số lượng, so sánh nhiều hơn hay ít hơn, rồi tập cộng và trừ."
+      },
+      {
+        "q": "Bé chưa biết đọc có chơi được không?",
+        "a": "Được nếu máy có giọng đọc tiếng Việt, khi đó câu hỏi và con số được đọc thành tiếng. Lần đầu ba mẹ nên chơi cùng."
+      }
+    ]
+  },
+  "o-an-quan": {
+    "title": "Ô ăn quan online – Trò chơi dân gian, 2 người",
+    "description": "Chơi ô ăn quan online miễn phí đúng luật dân gian: rải quân, ăn dân, ăn quan 10 điểm. Đấu với máy 3 mức độ hoặc 2 người trên một máy.",
+    "faq": [
+      {
+        "q": "Luật chơi ô ăn quan thế nào?",
+        "a": "Bốc hết quân ở một ô dân bên mình rồi rải mỗi ô một quân. Khi ô kế tiếp trống và ô sau đó có quân thì bạn được ăn ô đó."
+      },
+      {
+        "q": "Quan được tính bao nhiêu điểm?",
+        "a": "Mỗi viên quan tính 10 điểm. Bạn không được bốc quân ở ô quan, chỉ có thể ăn."
+      },
+      {
+        "q": "Khi nào ván kết thúc?",
+        "a": "Khi cả hai ô quan đều hết quân, gọi là hết quan tàn dân. Ai nhiều điểm hơn là thắng."
+      },
+      {
+        "q": "Bên mình hết quân thì làm sao?",
+        "a": "Bạn lấy 5 quân đã ăn rải lại mỗi ô dân một quân rồi chơi tiếp."
+      }
+    ]
+  },
+  "pair-link": {
+    "title": "Game nối thú cổ điển – Nối Thú Phép Thuật",
+    "description": "Chơi game nối thú online miễn phí: nối hai con vật giống nhau bằng đường gấp khúc tối đa 2 lần, dọn 80 ô trước khi hết giờ. Có gợi ý, đổi chỗ.",
+    "faq": [
+      {
+        "q": "Cách chơi nối thú là gì?",
+        "a": "Chạm hai con thú giống nhau. Nếu nối được bằng đường gấp khúc tối đa hai lần qua ô trống thì cả hai biến mất."
+      },
+      {
+        "q": "Có được nối vòng ra ngoài mép bàn không?",
+        "a": "Có. Vì vậy nên ăn các ô ở mép ngoài trước để mở đường."
+      },
+      {
+        "q": "Các màn sau khác gì?",
+        "a": "Từ màn 2, các ô rơi xuống sau mỗi lần nối, rồi dồn sang trái, lên trên và sang phải ở những màn tiếp theo."
+      }
+    ]
+  },
+  "penalty-clash": {
+    "title": "Game đá bóng sút phạt đền Penalty Clash",
+    "description": "Game sút luân lưu miễn phí: vuốt để sút xoáy vào góc, rồi làm thủ môn cản phá. Vượt tứ kết, bán kết, chung kết để vô địch.",
+    "faq": [
+      {
+        "q": "Làm sao sút xoáy?",
+        "a": "Vuốt theo đường cong. Vuốt dài hơn thì bóng bay cao hơn, vuốt nhanh thì khó cản nhưng kém chính xác."
+      },
+      {
+        "q": "Hoà sau năm lượt thì sao?",
+        "a": "Hai đội đá tiếp theo kiểu cái chết bất ngờ cho tới khi có bên thắng."
+      }
+    ]
+  },
+  "picture-words": {
+    "title": "Bắt Chữ – Game nhìn hình đoán chữ tiếng Việt",
+    "description": "Game nhìn hình đoán chữ miễn phí: ghép nghĩa 2–3 hình để đoán từ, thành ngữ, tục ngữ Việt Nam. Hơn 50 câu đố, có gợi ý, chơi trên điện thoại.",
+    "faq": [
+      {
+        "q": "Cách đoán chữ thế nào?",
+        "a": "Đọc các hình từ trái sang phải rồi ghép nghĩa lại. Số ô trống cho biết đáp án có mấy chữ và mấy từ."
+      },
+      {
+        "q": "Đáp án có viết dấu không?",
+        "a": "Không. Đáp án tiếng Việt được viết không dấu."
+      },
+      {
+        "q": "Bí thì làm sao?",
+        "a": "Dùng gợi ý để mở một chữ đúng (bị trừ ít điểm), hoặc bỏ qua sang câu khác."
+      }
+    ]
+  },
+  "pixel-logic": {
+    "title": "Game nonogram Pixel Logic – Tô ô theo số tìm hình",
+    "description": "Chơi nonogram online miễn phí: suy luận từ các con số để tô ô và tìm ra tranh pixel. Từ 5×5 đến 10×10, không cần đoán mò.",
+    "faq": [
+      {
+        "q": "Nonogram là gì?",
+        "a": "Là câu đố tô ô theo số. Số ở đầu mỗi hàng và cột cho biết các nhóm ô liền nhau cần tô, theo đúng thứ tự."
+      },
+      {
+        "q": "Nên bắt đầu từ đâu?",
+        "a": "Từ những số lớn. Ví dụ số 7 trên hàng 10 ô thì bốn ô ở giữa chắc chắn được tô."
+      }
+    ]
+  },
+  "pixel-paint": {
+    "title": "Game tô màu theo số Pixel Paint – Miễn phí",
+    "description": "Game tô màu theo số miễn phí, nhẹ nhàng cho cả bé và người lớn: chọn màu, chạm hoặc kéo để tô, hoàn thành 6 bức tranh pixel.",
+    "faq": [
+      {
+        "q": "Tô sai màu có sao không?",
+        "a": "Không sao, ô chỉ nháy đỏ một chút rồi bạn tô lại."
+      },
+      {
+        "q": "Tranh tô xong có được lưu không?",
+        "a": "Có, tranh hoàn thành được lưu trong bộ sưu tập trên máy của bạn."
+      }
+    ]
+  },
+  "planet-sums": {
+    "title": "Tên Lửa Tính Nhẩm – Game toán cộng trừ nhân chia",
+    "description": "Game luyện tính nhẩm miễn phí cho bé: cộng, trừ, bảng nhân và phép chia, mười câu đưa tên lửa tới một hành tinh. Không tính giờ.",
+    "faq": [
+      {
+        "q": "Game phù hợp với phép tính nào?",
+        "a": "Từ cộng trong phạm vi 10, cộng trừ đến 20 và 100, tới bảng nhân và phép chia."
+      },
+      {
+        "q": "Bé trả lời sai thì sao?",
+        "a": "Phép tính hiện thành các chấm màu để bé đếm và hiểu vì sao, rồi chơi tiếp."
+      }
+    ]
+  },
+  "pocket-bakery": {
+    "title": "Game làm bánh Pocket Bakery – Tiệm bánh tí hon",
+    "description": "Game tiệm bánh nhàn rỗi miễn phí: chạm để nướng bánh, thuê 8 loại người giúp, nâng cấp và nhận bánh cả khi bạn vắng mặt tới 8 giờ.",
+    "faq": [
+      {
+        "q": "Tắt game tiệm có nướng bánh tiếp không?",
+        "a": "Có, người giúp vẫn nướng với nửa tốc độ trong tối đa tám giờ."
+      },
+      {
+        "q": "Khi nào nên mở tiệm mới?",
+        "a": "Khi đã nướng được một triệu bánh. Bạn chơi lại từ đầu nhưng nhận sao giúp nướng nhanh hơn mãi mãi."
+      }
+    ]
+  },
+  "potion-match": {
+    "title": "Potion Match – Game xếp 3 lọ thuốc phép",
+    "description": "Game xếp 3 miễn phí chủ đề giả kim: đổi chỗ lọ thuốc, tạo Streak, Burst, Prism và combo dây chuyền để đạt mục tiêu mỗi màn.",
+    "faq": [
+      {
+        "q": "Tạo lọ đặc biệt thế nào?",
+        "a": "Bốn lọ thẳng hàng tạo Streak, hình chữ L hoặc T tạo Burst và năm lọ thẳng hàng tạo Prism."
+      },
+      {
+        "q": "Còn dư lượt có lợi gì?",
+        "a": "Lượt chưa dùng được đổi thành điểm thưởng khi qua màn."
+      }
+    ]
+  },
+  "potion-pour": {
+    "title": "Game đổ nước xếp màu Potion Pour – Miễn phí",
+    "description": "Chơi game xếp màu nước online miễn phí: rót thuốc để mỗi bình chỉ còn một màu. Từ 3 đến 11 màu, màn nào cũng giải được, có gợi ý, hoàn tác.",
+    "faq": [
+      {
+        "q": "Khi nào rót được sang bình khác?",
+        "a": "Khi bình kia còn chỗ và đang trống, hoặc lớp trên cùng có cùng màu."
+      },
+      {
+        "q": "Mẹo để không bị bí?",
+        "a": "Giữ một bình rỗng càng lâu càng tốt và ưu tiên rót lên lớp cùng màu trước."
+      },
+      {
+        "q": "Có màn nào không giải được không?",
+        "a": "Không. Màn nào cũng được kiểm tra bằng thuật toán giải trước khi đến tay bạn."
+      }
+    ]
+  },
+  "pulse-cube": {
+    "title": "Pulse Cube – Game khối vuông nhảy né chông",
+    "description": "Game nhảy né chông một nút miễn phí: khối vuông tự chạy, bạn chỉ cần chạm đúng lúc để nhảy. Thử lại tức thì, lưu phần trăm tốt nhất.",
+    "faq": [
+      {
+        "q": "Nên nhảy lúc nào?",
+        "a": "Nhảy sớm một chút trước chông để đáp ngay sau nó. Với nhóm nhiều chông, đỉnh cú nhảy nên nằm giữa nhóm."
+      },
+      {
+        "q": "Bệ màu vàng là gì?",
+        "a": "Là bệ bật, phóng khối vuông bay qua cả hàng chông dài."
+      }
+    ]
+  },
+  "putt-party": {
+    "title": "Game golf mini Putt Party – 9 lỗ miễn phí",
+    "description": "Chơi golf mini online miễn phí: kéo ngắm, canh lực và đánh dội thành qua 9 lỗ có nấm nảy, bẫy cát và hồ nước. Có đường một gậy bí mật.",
+    "faq": [
+      {
+        "q": "Vì sao bóng tới lỗ mà không vào?",
+        "a": "Vì đánh quá mạnh nên bóng văng ra. Cú đánh nhẹ vừa tới lỗ sẽ luôn lọt vào."
+      },
+      {
+        "q": "Rơi xuống nước bị phạt thế nào?",
+        "a": "Bị cộng một gậy và phải đánh lại từ chỗ cũ."
+      }
+    ]
+  },
+  "robot-stars": {
+    "title": "Robot Nhặt Sao – Game bé tập lập trình miễn phí",
+    "description": "Game dạy bé tư duy lập trình miễn phí: xếp thẻ lệnh cho robot đi nhặt sao, tập rẽ hướng và dùng vòng lặp. Không cần biết đọc hay gõ chữ.",
+    "faq": [
+      {
+        "q": "Bé cần biết đọc không?",
+        "a": "Không. Bé chỉ xếp các thẻ hình mũi tên rồi bấm chạy."
+      },
+      {
+        "q": "Bé học được khái niệm gì?",
+        "a": "Thứ tự lệnh, rẽ hướng và vòng lặp. Khi robot đi sai, bé tập tìm và sửa chỗ sai."
+      }
+    ]
+  },
+  "rune-bastion": {
+    "title": "Game thủ thành Rune Bastion – 3 bản đồ, 4 tháp",
+    "description": "Game thủ thành miễn phí: xây tháp cung, đại bác, băng giá, sấm sét chặn 15 đợt quái trên 3 bản đồ. Nâng cấp tháp, tăng tốc x3.",
+    "faq": [
+      {
+        "q": "Tháp nào bắn được quái bay?",
+        "a": "Cung thủ bắn được quái bay, còn đại bác thì chỉ đánh quái mặt đất. Hãy có sẵn cung thủ trước khi dơi xuất hiện."
+      },
+      {
+        "q": "Mở bản đồ mới thế nào?",
+        "a": "Trụ vững cả 15 đợt của bản đồ hiện tại. Có ba bản đồ: Đồng cỏ xanh, Hẻm núi đỏ và Phế tích cổ."
+      }
+    ]
+  },
+  "rune-blades": {
+    "title": "Game phóng dao Rune Blades – Canh thời điểm",
+    "description": "Game phóng dao miễn phí: cắm hết dao vào chiếc khiên đang xoay mà không chạm dao đã cắm. Năm kiểu xoay, mỗi 5 màn gặp một Khiên Hộ Vệ.",
+    "faq": [
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Khi dao phóng ra trúng một con dao đã cắm sẵn trên khiên."
+      },
+      {
+        "q": "Ngọc xanh trên khiên để làm gì?",
+        "a": "Phóng trúng ngọc được điểm thưởng, và số ngọc được lưu lại sau mỗi lượt."
+      }
+    ]
+  },
+  "rune-memory": {
+    "title": "Game lật thẻ Rune Memory – Luyện trí nhớ",
+    "description": "Chơi game lật thẻ tìm cặp miễn phí để luyện trí nhớ: 5 màn từ 12 đến 30 thẻ, tìm đúng liên tiếp để tăng combo.",
+    "faq": [
+      {
+        "q": "Làm sao nhớ thẻ tốt hơn?",
+        "a": "Lật theo một thứ tự cố định, ví dụ từ trái sang phải, và gắn mỗi ký hiệu với vị trí của nó."
+      },
+      {
+        "q": "Điểm được tính thế nào?",
+        "a": "Tìm đúng liên tiếp tăng hệ số combo, còn hoàn thành màn với ít lượt thì được thưởng hiệu quả."
+      }
+    ]
+  },
+  "rune-sudoku": {
+    "title": "Sudoku online miễn phí – Rune Sudoku 3 mức độ",
+    "description": "Chơi sudoku online miễn phí: đề mới không giới hạn, mỗi đề đúng một lời giải, 3 mức Dễ, Trung bình, Khó. Có ghi chú và gợi ý từng bước.",
+    "faq": [
+      {
+        "q": "Luật chơi sudoku là gì?",
+        "a": "Điền số 1 đến 9 sao cho mỗi hàng, mỗi cột và mỗi ô vuông 3×3 có đủ các số, không số nào lặp lại."
+      },
+      {
+        "q": "Có phải đoán mò không?",
+        "a": "Không. Đề nào cũng được kiểm tra để có đúng một lời giải."
+      },
+      {
+        "q": "Sai mấy lần thì thua?",
+        "a": "Ba lỗi là kết thúc ván. Nếu chưa chắc, hãy dùng chế độ Ghi chú trước khi điền."
+      }
+    ]
+  },
+  "shelf-sort": {
+    "title": "Game xếp hàng lên kệ Shelf Sort – Ghép 3 món",
+    "description": "Game sắp xếp siêu thị miễn phí: kéo ba món giống nhau về cùng một kệ để bán, dọn trống từng kệ. Màn chơi vô tận, có gợi ý, xáo trộn.",
+    "faq": [
+      {
+        "q": "Vì sao kệ vừa dọn lại có hàng?",
+        "a": "Có những kệ sâu, phía sau còn cả hàng khác đang chờ. Hãy để ý trước khi hết chỗ trống."
+      },
+      {
+        "q": "Làm sao có liên hoàn?",
+        "a": "Bán các bộ ba nhanh và liên tiếp nhau."
+      }
+    ]
+  },
+  "sky-drift": {
+    "title": "Game drift xe Sky Drift – Lái xe một nút trên mây",
+    "description": "Game drift xe 3D miễn phí chơi bằng một nút: giữ để rẽ phải, thả để rẽ trái, đừng lao khỏi con đường trên mây. Có 6 xe để mở khoá.",
+    "faq": [
+      {
+        "q": "Điều khiển thế nào?",
+        "a": "Giữ thì xe văng sang phải, thả ra thì xe quay về bên trái. Xe không bao giờ dừng."
+      },
+      {
+        "q": "Xu dùng để làm gì?",
+        "a": "Xu nhặt trên đường dùng để mở xe mới, có tất cả sáu chiếc."
+      }
+    ]
+  },
+  "sky-hopper": {
+    "title": "Sky Hopper – Game nhảy lên cao vô tận",
+    "description": "Game nhảy vô tận miễn phí: lái chú mầm nhỏ nhảy từng bậc lên trời, dùng lò xo, né chim và xem bạn leo được bao nhiêu mét.",
+    "faq": [
+      {
+        "q": "Các màu bậc khác nhau thế nào?",
+        "a": "Bậc xanh lá chắc chắn, bậc xanh dương trượt qua lại, bậc nâu vỡ khi chạm vào, còn lò xo đỏ bắn bạn lên cao."
+      },
+      {
+        "q": "Gặp chim thì làm gì?",
+        "a": "Đáp lên đầu chim từ phía trên để bật tiếp. Tông vào chim khi đang bay lên là thua."
+      }
+    ]
+  },
+  "slice-stack": {
+    "title": "Game xếp tháp Slice Stack – Một chạm, vô tận",
+    "description": "Game xếp chồng khối miễn phí: chạm đúng lúc để thả khối, phần chìa ra sẽ bị cắt. Ba lần hoàn hảo liên tiếp giúp khối to trở lại.",
+    "faq": [
+      {
+        "q": "Khối bị nhỏ dần thì cứu được không?",
+        "a": "Được. Thả khớp hoàn hảo ba lần liên tiếp thì khối to lại một chút."
+      },
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Khi thả khối trượt hẳn ra ngoài tháp."
+      }
+    ]
+  },
+  "snack-dash-karts": {
+    "title": "Kart Bánh Kẹo – Game đua xe đạo cụ 3D miễn phí",
+    "description": "Game đua xe kart đạo cụ 3D miễn phí: lái donut, dâu tây, burger qua 3 thế giới đồ ăn, dùng 6 đạo cụ vượt 6 đối thủ.",
+    "faq": [
+      {
+        "q": "Sáu đạo cụ có tác dụng gì?",
+        "a": "Ớt tăng tốc, mứt làm xe sau xoay vòng, kẹo đuổi xe trước, bong bóng chặn đòn, nam châm kéo bạn lên và bão soda làm chậm xe dẫn trước."
+      },
+      {
+        "q": "Đang ở cuối đoàn có thắng được không?",
+        "a": "Có. Xe ở cuối nhận được đạo cụ mạnh hơn, nên thứ hạng có thể đảo tới khúc cua cuối."
+      },
+      {
+        "q": "Có mấy mức khó?",
+        "a": "Có 3 mức khó và 7 chiếc xe đồ ăn để sưu tầm."
+      }
+    ]
+  },
+  "spell-breaker": {
+    "title": "Game phá gạch Spell Breaker – Miễn phí",
+    "description": "Chơi game phá gạch online miễn phí: điều khiển thanh chắn đỡ quả cầu, phá hết gạch để qua màn. Chơi bằng chuột, cảm ứng hoặc bàn phím.",
+    "faq": [
+      {
+        "q": "Làm sao điều khiển hướng bóng?",
+        "a": "Vị trí quả cầu chạm vào thanh chắn quyết định góc bật: chạm gần mép thì bật xiên hơn."
+      },
+      {
+        "q": "Vì sao có gạch không vỡ ngay?",
+        "a": "Mỗi viên gạch cần trúng từ một đến ba lần, tuỳ theo màu."
+      }
+    ]
+  },
+  "spiral-drop": {
+    "title": "Game bóng rơi tháp xoắn Spiral Drop – Miễn phí",
+    "description": "Game bóng rơi miễn phí: xoay tháp để bóng lọt qua khe, tránh phần đỏ và rơi liên tiếp để phá xuyên tầng. Màn chơi vô tận.",
+    "faq": [
+      {
+        "q": "Phá xuyên tầng bằng cách nào?",
+        "a": "Để bóng rơi liền qua ba tầng trở lên mà không nảy. Khi đó bóng phá luôn tầng kế tiếp, kể cả phần đỏ."
+      },
+      {
+        "q": "Chạm phần đỏ thì sao?",
+        "a": "Rơi trúng phần đỏ là thua, trừ khi bóng đang rơi đủ nhanh để phá tầng."
+      }
+    ]
+  },
+  "spot-five": {
+    "title": "Game tìm điểm khác nhau Spot Five – 2 bức tranh",
+    "description": "Chơi game tìm 5 điểm khác nhau giữa 2 bức tranh miễn phí. Mỗi màn một tranh mới, 4 thế giới, có gợi ý, hợp mọi lứa tuổi.",
+    "faq": [
+      {
+        "q": "Các điểm khác nhau thường là gì?",
+        "a": "Thiếu một món, đổi màu, khác kích thước, quay hướng khác hoặc đổi kiểu."
+      },
+      {
+        "q": "Mẹo tìm nhanh?",
+        "a": "Chia tranh thành từng góc và so từng góc một. Bí thì dùng gợi ý để biết chỗ cần nhìn."
+      }
+    ]
+  },
+  "strike-lane": {
+    "title": "Game bowling Strike Lane – Ném bóng 10 ki",
+    "description": "Chơi bowling online miễn phí: vuốt để ném bóng xoáy, đổ ki theo vật lý thật, tính điểm chuẩn 10 frame. Săn strike và ván 300 điểm.",
+    "faq": [
+      {
+        "q": "Làm sao ném bóng xoáy?",
+        "a": "Vuốt theo đường cong, bóng sẽ bẻ cong ở cuối đường lăn."
+      },
+      {
+        "q": "Strike và spare khác nhau thế nào?",
+        "a": "Strike là đổ hết 10 ki ngay lần ném đầu. Spare là đổ hết sau hai lần ném trong cùng một frame."
+      }
+    ]
+  },
+  "style-studio": {
+    "title": "Game thời trang Style Studio – Phối đồ, đổi màu",
+    "description": "Game phối đồ thời trang miễn phí: 36 món tóc, áo, váy, giày, phụ kiện, đổi màu tuỳ ý theo 6 chủ đề hoặc phối tự do.",
+    "faq": [
+      {
+        "q": "Làm sao được nhiều sao?",
+        "a": "Chọn món hợp chủ đề của lượt đó và phối màu cho ăn ý."
+      },
+      {
+        "q": "Có thể phối đồ tự do không?",
+        "a": "Có, chế độ phối tự do không chấm điểm, và bộ gần nhất được lưu lại."
+      }
+    ]
+  },
+  "taffy-tides": {
+    "title": "Game xếp kẹo Biển Kẹo – Xếp 3 online, 60 màn",
+    "description": "Chơi game xếp kẹo online miễn phí: đổi chỗ kẹo để xếp 3, tạo sóng, thuyền giấy, bom và ngọc trai cầu vồng. 60 màn, không giới hạn giờ, không nạp tiền.",
+    "faq": [
+      {
+        "q": "Tạo kẹo đặc biệt thế nào?",
+        "a": "Xếp 4 viên thẳng hàng tạo con sóng, ô vuông 4 viên tạo thuyền giấy, hình góc tạo bom và 5 viên thẳng hàng tạo ngọc trai cầu vồng."
+      },
+      {
+        "q": "Hết mạng có phải chờ không?",
+        "a": "Không. Game không có mạng, không giới hạn thời gian và không phải nạp tiền."
+      },
+      {
+        "q": "Có bao nhiêu màn?",
+        "a": "Có 60 màn trên bản đồ, mỗi màn tối đa ba sao với mục tiêu riêng như gom kẹo, rửa bọt biển hoặc đập vỏ sò."
+      }
+    ]
+  },
+  "temple-tiles": {
+    "title": "Temple Tiles – Game xếp bài mahjong ghép cặp",
+    "description": "Game mahjong ghép cặp miễn phí: dọn 68 quân đá trên ngôi đền 4 tầng, ván nào cũng giải được. Có gợi ý, hoàn tác và ba lần xáo quân.",
+    "faq": [
+      {
+        "q": "Quân nào là quân tự do?",
+        "a": "Quân không có gì đè lên và cạnh trái hoặc cạnh phải còn trống."
+      },
+      {
+        "q": "Có mấy lần xáo quân?",
+        "a": "Tối đa ba lần mỗi ván, và sau khi xáo ván vẫn chắc chắn giải được."
+      }
+    ]
+  },
+  "tic-tac-glow": {
+    "title": "Cờ ca-rô 3×3 Tic Tac Glow – Chơi 2 người",
+    "description": "Chơi cờ 3 quân thẳng hàng miễn phí với máy hoặc 2 người một máy. Có bàn siêu cấp ghép 9 bàn nhỏ cho ai thích thử thách.",
+    "faq": [
+      {
+        "q": "Bàn siêu cấp chơi thế nào?",
+        "a": "Chín bàn nhỏ ghép thành một bàn lớn. Ô bạn đánh quyết định đối thủ phải đánh ở bàn nhỏ nào, thắng ba bàn nhỏ thẳng hàng là thắng."
+      },
+      {
+        "q": "Muốn chơi bàn lớn 5 quân thì sao?",
+        "a": "Bạn có thể chơi game Cờ Caro trên bàn 15×15 cũng ở Magic Games."
+      }
+    ]
+  },
+  "tile-trio": {
+    "title": "Tile Trio – Game ghép 3 ô giống nhau xếp tầng",
+    "description": "Game ghép 3 ô miễn phí: chọn ô trái cây, hoa, con vật đưa vào khay 7 chỗ, đủ ba ô giống nhau là biến mất. Màn nào cũng thắng được.",
+    "faq": [
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Khi khay bảy chỗ đầy mà không có bộ ba nào."
+      },
+      {
+        "q": "Bí thì có cách nào không?",
+        "a": "Có ba lần hoàn tác và nút gợi ý. Nên ưu tiên ô giúp hoàn thành bộ ba đang có sẵn hai ô."
+      }
+    ]
+  },
+  "tower-time": {
+    "title": "Bé Học Xem Đồng Hồ Kim – Game dạy xem giờ",
+    "description": "Game dạy bé xem đồng hồ miễn phí: đọc giờ và tự vặn kim, từ giờ đúng, giờ rưỡi, 15 phút tới từng 5 phút.",
+    "faq": [
+      {
+        "q": "Bé nên bắt đầu từ bài nào?",
+        "a": "Từ bài giờ đúng, rồi tới giờ rưỡi, mỗi 15 phút và cuối cùng là mỗi 5 phút."
+      },
+      {
+        "q": "Hai kim có chạy giống đồng hồ thật không?",
+        "a": "Có, khi bé vặn kim phút thì kim giờ đi theo y như đồng hồ thật."
+      }
+    ]
+  },
+  "traffic-out": {
+    "title": "Game giải cứu bãi xe Traffic Out – Xếp xe thoát",
+    "description": "Game giải đố đỗ xe miễn phí: tìm đúng thứ tự cho từng chiếc xe chạy ra khỏi bãi kẹt. Bãi từ 5×5 đến 8×8, luôn giải được, có gợi ý.",
+    "faq": [
+      {
+        "q": "Chạm vào xe bị chặn thì sao?",
+        "a": "Xe chỉ va nhẹ và bóp còi, nhưng càng ít va chạm thì càng dễ được ba sao."
+      },
+      {
+        "q": "Nên chạm xe nào trước?",
+        "a": "Tìm xe ở rìa bãi có mũi tên hướng ra ngoài và đường trống, rồi lần ngược vào trong."
+      }
+    ]
+  },
+  "trickster-tower": {
+    "title": "Tháp Lừa Trickster Tower – Game đi cảnh bẫy hài",
+    "description": "Game đi cảnh đầy bẫy lừa miễn phí: 12 căn phòng nhìn thì dễ nhưng sàn sụp, cửa bỏ chạy, gai bật lên. Ngã là chơi lại ngay.",
+    "faq": [
+      {
+        "q": "Vì sao cánh cửa lại chạy mất?",
+        "a": "Đó là một trong những mánh của toà tháp. Hãy để ý phản ứng của bẫy ở lần thử đầu rồi đổi cách đi ở lần sau."
+      },
+      {
+        "q": "Phòng nào cũng qua được chứ?",
+        "a": "Có, cả mười hai phòng đều đã được kiểm chứng là qua được. Tiến độ được lưu sau mỗi phòng."
+      }
+    ]
+  },
+  "vine-ladders": {
+    "title": "Cờ cầu thang Vines & Ladders – 2 đến 4 người",
+    "description": "Chơi cờ cầu thang online miễn phí cho cả nhà: gieo xúc xắc, leo thang, tránh dây leo và về ô 100. Chơi với máy hoặc 2, 4 người một máy.",
+    "faq": [
+      {
+        "q": "Phải gieo đúng số mới về đích à?",
+        "a": "Đúng vậy. Gieo dư thì quân bị bật ngược lại từ ô 100."
+      },
+      {
+        "q": "Chơi được mấy người?",
+        "a": "Hai hoặc bốn người trên cùng một máy, hoặc một mình với một hay ba người máy."
+      }
+    ]
+  },
+  "wiggle-arena": {
+    "title": "Game rắn săn mồi .io Wiggle Arena – Miễn phí",
+    "description": "Chơi game rắn săn mồi .io miễn phí, vào là chơi: ăn chấm sáng để dài ra, chặn đầu 11 con rắn đối thủ và leo lên đầu bảng.",
+    "faq": [
+      {
+        "q": "Làm sao hạ rắn lớn hơn mình?",
+        "a": "Tăng tốc cắt mặt để đầu nó đâm vào thân bạn. Rắn nhỏ vẫn hạ được rắn lớn theo cách này."
+      },
+      {
+        "q": "Tăng tốc có mất gì không?",
+        "a": "Có, bạn mất một chút độ dài khi tăng tốc."
+      }
+    ]
+  },
+  "wisp-glide": {
+    "title": "Wisp Glide – Game bay hang động một nút",
+    "description": "Game bay vô tận một nút miễn phí: giữ để bay lên, thả để hạ xuống, lách qua hang pha lê và thu thập tia sáng. Mỗi lượt một hang mới.",
+    "faq": [
+      {
+        "q": "Điểm được tính thế nào?",
+        "a": "Điểm là quãng đường bay cộng 25 điểm cho mỗi tia sáng thu được."
+      },
+      {
+        "q": "Mẹo bay ổn định?",
+        "a": "Giữ và thả thật ngắn để đốm sáng đi gần giữa hang, đừng giữ lâu một lần."
+      }
+    ]
+  },
+  "wobble-wheels": {
+    "title": "Game lái xe leo đồi Wobble Wheels – Vật lý vui",
+    "description": "Game lái xe leo đồi miễn phí: giữ ga, canh phanh để xe không lật, nhặt xăng và lộn vòng lấy điểm. Mỗi lượt là một con đường mới.",
+    "faq": [
+      {
+        "q": "Làm sao để xe không bị lật?",
+        "a": "Nhả ga trước khi lên tới đỉnh dốc. Khi xe đang bay, dùng ga và phanh để nghiêng xe rồi đáp cả hai bánh."
+      },
+      {
+        "q": "Hết xăng thì sao?",
+        "a": "Lượt chơi kết thúc. Can xăng càng về sau càng thưa nên đừng bỏ lỡ can nào."
+      }
+    ]
+  },
+  "word-guess": {
+    "title": "Đoán Chữ – Game đoán từ tiếng Việt mỗi ngày",
+    "description": "Game đoán từ 5 chữ cái miễn phí bằng tiếng Việt và tiếng Anh: 6 lượt đoán, mỗi ngày một từ mới, thêm chế độ luyện tập không giới hạn.",
+    "faq": [
+      {
+        "q": "Màu của các ô có nghĩa gì?",
+        "a": "Xanh ngọc là đúng chữ đúng chỗ, cam là có chữ đó nhưng ở chỗ khác, xám là từ không có chữ đó."
+      },
+      {
+        "q": "Từ tiếng Việt được viết thế nào?",
+        "a": "Mỗi từ là một âm tiết viết không dấu, ví dụ nguoi là người."
+      },
+      {
+        "q": "Đoán xong từ hôm nay có chơi tiếp được không?",
+        "a": "Được. Chế độ Luyện tập cho bạn từ mới bao nhiêu lần cũng được."
+      }
+    ]
+  },
+  "word-hunt": {
+    "title": "Game tìm từ ẩn Word Hunt – Tiếng Việt, tiếng Anh",
+    "description": "Chơi game tìm chữ miễn phí: khoanh các từ ẩn theo chủ đề con vật, trái cây, món ăn. Bảng 8×8 đến 12×12, có tiếng Việt và tiếng Anh.",
+    "faq": [
+      {
+        "q": "Từ có thể nằm theo hướng nào?",
+        "a": "Ngang, dọc và chéo. Ở các màn sau, từ còn có thể viết ngược."
+      },
+      {
+        "q": "Từ tiếng Việt viết ra sao?",
+        "a": "Viết liền không dấu, ví dụ DUAHAU là dưa hấu."
+      }
+    ]
+  },
+  "2048": {
+    "title": "Game 2048 online tiếng Việt – Chơi miễn phí",
+    "description": "Chơi game 2048 online miễn phí bản tiếng Việt: vuốt để gộp các ô cùng số trên bàn 4×4 cho tới khi có ô 2048. Lưu điểm cao nhất trên máy.",
+    "faq": [
+      {
+        "q": "Mẹo chơi 2048 là gì?",
+        "a": "Giữ ô lớn nhất cố định ở một góc và chủ yếu trượt theo hai hướng, chỉ đổi hướng khi không còn nước khác."
+      },
+      {
+        "q": "Đạt 2048 rồi có chơi tiếp được không?",
+        "a": "Được, bạn có thể chơi tiếp để lấy điểm cao hơn."
+      }
+    ]
+  },
+  "a-dark-room": {
+    "title": "A Dark Room – Game phiêu lưu bằng chữ",
+    "description": "Chơi A Dark Room online miễn phí: nhóm lửa trong căn phòng tối, dựng làng, chế tạo rồi khám phá thế giới bên ngoài. Tiến trình tự lưu.",
+    "faq": [
+      {
+        "q": "Bắt đầu chơi thế nào?",
+        "a": "Bấm nhóm lửa và chờ. Game mở dần các lựa chọn mới như nhặt củi, dựng lều và giao việc cho dân làng."
+      },
+      {
+        "q": "Game có lưu tiến trình không?",
+        "a": "Có, tiến trình tự lưu trong trình duyệt của bạn."
+      }
+    ]
+  },
+  "astray": {
+    "title": "Astray – Game mê cung 3D lăn bóng miễn phí",
+    "description": "Chơi game mê cung 3D miễn phí: lăn quả bóng kim loại tìm lối ra, mỗi màn mê cung lại rộng hơn và nhiều ngõ cụt hơn. Mê cung tạo ngẫu nhiên.",
+    "faq": [
+      {
+        "q": "Lối ra nằm ở đâu?",
+        "a": "Ở góc xa, đối diện với chỗ bạn bắt đầu."
+      },
+      {
+        "q": "Điều khiển bằng gì?",
+        "a": "Dùng phím mũi tên hoặc H, J, K, L để lăn bóng. Giữ phím I để xem hướng dẫn."
+      }
+    ]
+  },
+  "tower-builder": {
+    "title": "Game xây tháp Tower Builder – Thả nhà đúng nhịp",
+    "description": "Chơi game xây tháp miễn phí: chạm đúng lúc để thả từng tầng nhà đang đung đưa, xếp thật thẳng để được thưởng. Hợp chơi trên điện thoại.",
+    "faq": [
+      {
+        "q": "Được thả trượt mấy lần?",
+        "a": "Bạn có ba trái tim, mỗi lần trượt hẳn mất một trái tim."
+      },
+      {
+        "q": "Làm sao được thưởng perfect?",
+        "a": "Thả tầng nhà ngay chính giữa đỉnh tháp. Lệch tâm thì tháp rung lắc và khó thả hơn."
+      }
+    ]
+  },
+  "trap-the-cat": {
+    "title": "Game vây mèo Trap the Cat – Giải đố tổ ong",
+    "description": "Chơi game vây mèo miễn phí: chặn từng ô trên bàn tổ ong 11×11 để nhốt chú mèo trước khi nó chạy ra mép. Mỗi ván khoảng một phút.",
+    "faq": [
+      {
+        "q": "Mẹo vây được mèo?",
+        "a": "Đừng chặn sát mèo ngay. Hãy chặn sớm ở phía xa trên đường thoát ngắn nhất của nó, rồi mới khép dần vòng vây."
+      },
+      {
+        "q": "Khi nào thì thua?",
+        "a": "Khi mèo chạm tới mép bàn. Bạn có thể bấm Đi lại hoặc Ván mới để thử lại."
+      }
+    ]
+  }
+}

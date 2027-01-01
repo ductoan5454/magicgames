@@ -1,0 +1,28 @@
+{
+  "title": "Mochi Burst – Chạm nổ bánh mochi",
+  "shortDescription": "Chạm vào nhóm bánh mochi mềm mịn để nổ, tạo cây cán bột, nồi hấp, quạt giấy và vượt 60 màn trong căn bếp vui nhộn.",
+  "description": "Mochi Burst là game chạm và nổ thật nhanh trong một căn bếp nhỏ bận rộn. Chạm vào từ hai bánh mochi giống nhau nằm cạnh nhau là chúng nổ tung, các bánh phía trên rơi xuống lấp chỗ. Nhóm càng to càng có thưởng: 5 bánh tạo cây cán bột quét cả hàng hoặc cả cột, 7 bánh tạo nồi hấp dọn sạch xung quanh, từ 9 bánh mở ra chiếc quạt giấy thổi bay loại mochi nhiều nhất trên bàn. Chạm vào hai món đặc biệt đứng cạnh nhau thì chúng hợp sức. Mỗi màn trong 60 màn có yêu cầu riêng như gom đủ mochi, mở giỏ tre hoặc gỡ lá gói bánh, với số lượt nhất định. Không giới hạn thời gian, nên hãy tìm nhóm lớn trước khi chạm.",
+  "howToPlay": [
+    "Chạm vào nhóm từ 2 bánh mochi giống nhau nằm cạnh nhau.",
+    "Nổ 5 bánh được cây cán, 7 bánh được nồi hấp, từ 9 bánh được quạt giấy.",
+    "Chạm vào món đặc biệt để dùng. Hai món cạnh nhau sẽ kết hợp.",
+    "Nổ cạnh giỏ tre để mở giỏ, bánh gói lá cần nổ hai lần.",
+    "Đạt đủ mục tiêu trước khi hết lượt."
+  ],
+  "controls": {
+    "touch": "Chạm vào nhóm bánh",
+    "mouse": "Nhấp vào nhóm bánh"
+  },
+  "tips": [
+    "Nổ nhóm nhỏ trước để gom một màu lại với nhau.",
+    "Tạo món đặc biệt gần giỏ tre rồi hãy kích nổ.",
+    "Cây cán cạnh nồi hấp sẽ dọn 3 hàng và 3 cột."
+  ],
+  "features": [
+    "60 màn chơi có bản đồ và sao",
+    "Ba món đặc biệt, kết hợp cực mạnh",
+    "Giỏ tre và bánh gói lá",
+    "Chỉ cần một chạm, hợp mọi lứa tuổi",
+    "Không giới hạn thời gian, không mạng, không nạp tiền"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "spot-five",
+  "title": "Spot Five – Find the Differences",
+  "version": "1.0.0",
+  "shortDescription": "Compare two cheerful pictures and find the five differences between them, from sunny meadows to the deep sea and outer space.",
+  "description": "Spot Five is the classic picture puzzle with a new picture every time. Two scenes look the same at first, but five things are different: something is missing, has another colour, is bigger, faces the other way or has changed its look. Tap a difference in either picture to mark it. Travel through meadows, coral reefs, space and snowy hills, and finish quickly for a time bonus. If your eyes need help, a hint shows where to look.",
+  "howToPlay": [
+    "Compare the two pictures.",
+    "Tap a difference in either picture.",
+    "Find all five to finish the level.",
+    "Three wrong taps restart the level. Use a hint if you are stuck."
+  ],
+  "controls": {
+    "touch": "Tap a difference",
+    "mouse": "Click a difference",
+    "keyboard": "Mouse or touch recommended"
+  },
+  "tips": [
+    "Go through the picture corner by corner.",
+    "Compare colours first, then sizes, then directions.",
+    "Do not guess: wrong taps cost you."
+  ],
+  "features": [
+    "New pictures every level",
+    "Four picture worlds",
+    "Hints when you need them",
+    "Relaxed play for all ages"
+  ],
+  "categories": [
+    "puzzle",
+    "hidden-objects",
+    "brain-games",
+    "kids",
+    "family"
+  ],
+  "tags": [
+    "spot the difference",
+    "find",
+    "picture",
+    "observation",
+    "kids"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#14B8A6",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "night-market-link",
+  "title": "Night Market Link Food Connect",
+  "version": "1.0.0",
+  "shortDescription": "Link pairs of street-food dishes with a path of no more than two turns and serve hungry customers before the night market closes.",
+  "description": "Night Market Link is a tile-connecting puzzle under the lanterns of a busy food street. The board is covered with noodle bowls, dumplings, skewers, coconuts and other dishes. Tap two that are the same: if a line with at most two turns can run between them without crossing other dishes, both are served and disappear. Three customers wait at the counter, and linking the dish in their speech bubble adds time to the clock. As the evening goes on the stalls start to move, so after every pair the dishes slide down, sideways, into the middle or apart, and some are hidden under silver covers that lift when you clear the dish next to them. All 24 dishes are drawn for this game, and there are 60 levels with up to three stars each. You always have a pair to find: when none is left, the board reshuffles by itself.",
+  "howToPlay": [
+    "Tap two equal dishes to link them.",
+    "The path between them may turn at most twice and cannot cross other dishes. It may run around the outside of the board.",
+    "Link the dishes customers ask for to win extra time.",
+    "Clear a dish next to a silver cover to lift it.",
+    "Clear the whole board before time runs out."
+  ],
+  "controls": {
+    "touch": "Tap two equal dishes",
+    "mouse": "Click two equal dishes"
+  },
+  "tips": [
+    "Start at the edges: outside paths are the easiest.",
+    "Dishes with an orange dot are on order right now.",
+    "Read which way the dishes slide before you choose a pair."
+  ],
+  "features": [
+    "60 levels with a map and stars",
+    "24 hand-drawn dishes",
+    "Nine ways the stalls slide",
+    "Customers whose orders add time",
+    "Hints and reshuffles"
+  ],
+  "categories": [
+    "puzzle",
+    "mahjong",
+    "brain-games",
+    "casual",
+    "cooking"
+  ],
+  "tags": [
+    "connect",
+    "pairs",
+    "matching",
+    "food",
+    "link",
+    "levels"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#FF8A4C",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

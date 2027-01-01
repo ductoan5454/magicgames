@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Dẫn đốm sáng bay qua hang pha lê quanh co chỉ với một nút: giữ để bay lên, thả để hạ xuống.",
+  "description": "Wisp Glide là game bay vô tận chỉ dùng một nút bấm. Đốm sáng của bạn trôi qua một hang động quanh co, ngày càng nhanh và hẹp hơn khi bạn bay xa. Giữ để bay lên và thả để hạ xuống, lách giữa vách hang và vòng qua những khối pha lê lơ lửng. Thu thập tia sáng vàng trên đường để nhận điểm thưởng. Mỗi lượt chơi tạo ra một hang mới nên không có hai chuyến bay nào giống nhau. Điểm của bạn là quãng đường bay được cộng 25 điểm cho mỗi tia sáng.",
+  "howToPlay": [
+    "Nhấn giữ ở bất kỳ đâu (hoặc giữ Space) để đốm sáng bay lên.",
+    "Thả ra để nó hạ xuống.",
+    "Tránh vách hang và các khối pha lê lơ lửng.",
+    "Thu thập tia sáng vàng để được thêm 25 điểm mỗi tia.",
+    "Hang nhanh dần và hẹp dần khi bạn bay xa hơn."
+  ],
+  "controls": {
+    "mouse": "Giữ chuột để bay lên, thả để hạ xuống",
+    "touch": "Giữ ngón tay trên màn hình để bay lên, nhấc tay để hạ xuống",
+    "keyboard": "Giữ Space, mũi tên Lên hoặc W để bay lên; P tạm dừng"
+  },
+  "tips": [
+    "Dùng những cú chạm ngắn để chỉnh nhẹ thay vì giữ lâu.",
+    "Nhìn xa phía trước: pha lê luôn chừa lối đi ở một bên.",
+    "Đừng cố đuổi theo mọi tia sáng gần khúc cua hẹp."
+  ],
+  "features": [
+    "Điều khiển một nút bấm",
+    "Hang động vô tận được tạo tự động",
+    "Tốc độ và độ khó tăng dần",
+    "Chơi được bằng chuột, cảm ứng và bàn phím"
+  ]
+}

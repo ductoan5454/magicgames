@@ -1,0 +1,41 @@
+{
+  "slug": "nebula-defender",
+  "title": "Nebula Defender",
+  "version": "1.0.0",
+  "shortDescription": "Steer a starfighter through endless waves of glowing raiders. Your guns fire on their own; dodge, grab power-ups and survive.",
+  "description": "Nebula Defender is a vertical space shooter built for one thumb. Your starfighter fires automatically, so all you do is steer: drag anywhere on the screen, or use the arrow keys, to slide left and right. Raiders arrive in waves that grow bigger and faster. Pink raiders fly straight, cyan ones weave from side to side, and from wave four gold divers swoop toward your position. Armoured raiders with a white ring take three hits. Destroyed raiders sometimes leave power-ups: Twin Fire doubles your guns for ten seconds, a Shield absorbs one hit, and a Spark gives back a life. You have three lives, and clearing a wave scores a bonus that grows with every wave.",
+  "howToPlay": [
+    "Drag left and right anywhere on the screen, or hold the arrow keys, to steer.",
+    "Your ship fires on its own. Line up under the raiders.",
+    "Dodge red shots and raiders. Each hit costs a life unless your shield is up.",
+    "Collect power-ups: 2 for Twin Fire, S for a Shield, + for an extra life.",
+    "Clear each wave for a bonus. The game ends when you run out of lives."
+  ],
+  "controls": {
+    "mouse": "Hold the button and move to steer",
+    "touch": "Drag anywhere to steer",
+    "keyboard": "Left/Right or A/D to steer, Space to start, P to pause"
+  },
+  "tips": [
+    "Stay low and keep moving: aimed shots are fired at where you are now.",
+    "Divers commit to a side when they swoop; step the other way.",
+    "Raiders that slip past cost points, not lives, so dodging is never wrong."
+  ],
+  "features": [
+    "Endless waves with three raider types",
+    "Auto-fire, one-thumb controls",
+    "Twin Fire, Shield and extra-life power-ups",
+    "Touch, mouse and keyboard controls"
+  ],
+  "categories": ["shooting", "arcade", "space"],
+  "tags": ["shooter", "space", "waves", "one thumb"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#8B5CF6",
+  "motif": "nebula",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

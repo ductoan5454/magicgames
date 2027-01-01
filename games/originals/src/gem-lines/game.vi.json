@@ -1,0 +1,27 @@
+{
+  "title": "Line Ngọc – Gem Lines",
+  "shortDescription": "Game line: di chuyển viên ngọc trên bàn 9×9 để xếp 5 viên cùng màu thành hàng. Mỗi lượt không ăn được hàng sẽ có thêm 3 viên mới.",
+  "description": "Line Ngọc là game line cổ điển, nhẹ nhàng nhưng cần tính toán, chơi trên bàn 9×9. Chọn một viên ngọc rồi chọn ô trống: viên ngọc chỉ đi tới được nếu có đường trống nối hai ô, đi lên, xuống, trái, phải vòng qua các viên khác. Xếp từ 5 viên cùng màu trở lên thành hàng ngang, hàng dọc hoặc đường chéo để ăn điểm; hàng càng dài điểm càng cao. Mỗi lượt đi không tạo được hàng sẽ có thêm 3 viên ngọc mới xuất hiện, và bạn luôn thấy trước màu của 3 viên sắp ra. Bàn đầy là kết thúc, nên hãy tính trước, chừa đường đi thoáng và xây nhiều hàng cùng lúc. Bạn được hoàn tác một lượt khi lỡ tay. Mỗi màu ngọc còn có ký hiệu riêng, dễ nhìn cho người mù màu.",
+  "howToPlay": [
+    "Chạm vào một viên ngọc để chọn, rồi chạm vào ô trống để di chuyển tới đó.",
+    "Viên ngọc chỉ đi được nếu có đường trống tới ô đích.",
+    "Xếp từ 5 viên cùng màu trở lên (kể cả đường chéo) để ăn điểm.",
+    "Lượt nào không ăn được hàng sẽ có thêm 3 viên mới. Bàn đầy là hết ván."
+  ],
+  "controls": {
+    "mouse": "Bấm vào viên ngọc, rồi bấm vào ô trống",
+    "touch": "Chạm vào viên ngọc, rồi chạm vào ô trống",
+    "keyboard": "Phím mũi tên di chuyển con trỏ, Space để chọn và đặt, U hoàn tác, N ván mới, P tạm dừng"
+  },
+  "tips": [
+    "Giữ khu giữa bàn thông thoáng để ngọc dễ di chuyển.",
+    "Xem trước 3 màu sắp ra trước khi đi.",
+    "Xây hai hàng chung một viên: một nước đi có thể ăn cả hai và được thưởng lớn."
+  ],
+  "features": [
+    "Bàn 9×9 cổ điển với 7 màu ngọc",
+    "Tự tìm đường, chỉ cho đi nước hợp lệ",
+    "Xem trước 3 viên sắp ra và hoàn tác một lượt",
+    "Ký hiệu riêng cho người mù màu"
+  ]
+}

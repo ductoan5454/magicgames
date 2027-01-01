@@ -1,0 +1,41 @@
+{
+  "slug": "rune-sudoku",
+  "title": "Rune Sudoku",
+  "version": "1.0.0",
+  "shortDescription": "Fill the 9×9 grid so every row, column and box holds 1 to 9. Fresh puzzles every game, each with exactly one solution, in three difficulties.",
+  "description": "Rune Sudoku is the classic number-placement puzzle with a night-sky look. Fill the 9×9 grid so that every row, every column and every 3×3 box contains each digit from 1 to 9 exactly once. A new puzzle is generated every time you play, and every puzzle is checked to have exactly one solution, so you never need to guess. Choose Easy, Medium or Hard. Pencil in candidates with Notes mode; when you place a digit, matching notes in the same row, column and box are cleared for you. A wrong digit counts as a mistake and three mistakes end the game. Hints fill the most constrained cell, so they point at the next logical step. Your score depends on difficulty, time, mistakes and hints.",
+  "howToPlay": [
+    "Tap a cell, then tap a number below the grid (or type 1 to 9).",
+    "Each row, column and 3×3 box must hold 1 to 9 exactly once.",
+    "Turn on Notes to pencil in candidates; tap a note again to remove it.",
+    "Three wrong digits end the game. Hint fills one cell but costs points.",
+    "Solve faster, with fewer mistakes and hints, for a higher score."
+  ],
+  "controls": {
+    "mouse": "Click a cell, then a number; click Notes, Erase, Hint or Menu",
+    "touch": "Tap a cell, then a number; tap Notes, Erase, Hint or Menu",
+    "keyboard": "Arrow keys move, 1 to 9 enter, Backspace erases, N toggles notes, H gives a hint, P pauses"
+  },
+  "tips": [
+    "Start with the digit that already appears most often: the dimmed pad buttons show which digits are finished.",
+    "Look for a box where a digit can only go in one cell.",
+    "Use notes for cells with two candidates; pairs often unlock a whole row."
+  ],
+  "features": [
+    "Unlimited generated puzzles, each with one solution",
+    "Easy, Medium and Hard",
+    "Notes mode with automatic tidy-up",
+    "Hints that teach the next logical step"
+  ],
+  "categories": ["number-games", "puzzle", "brain-games"],
+  "tags": ["sudoku", "logic", "numbers", "relaxing"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": false,
+  "accent": "#06B6D4",
+  "motif": "sudoku",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

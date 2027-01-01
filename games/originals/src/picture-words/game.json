@@ -1,0 +1,40 @@
+{
+  "slug": "picture-words",
+  "title": "Picture Words",
+  "version": "1.0.0",
+  "shortDescription": "Look at the pictures, guess the word or saying they make together, and spell it with the letter tiles.",
+  "description": "Picture Words is a cheerful guessing game where every puzzle is a little rebus. Two or three pictures sit side by side: put their meanings together to find the hidden word, compound word or well-known saying, then spell it out with the letter tiles below. Tiles drop into the answer boxes in order, and tapping a box sends its letter back. When every box is filled the answer turns green if it is right, or red so you can try again. Stuck? A hint fills in one correct letter for a few points, or you can skip to the next puzzle. Choose between Vietnamese puzzles, made of everyday words and folk sayings written without tone marks, and English puzzles built from compound words like sunflower and starfish. Your progress and score are saved on your device.",
+  "howToPlay": [
+    "Look at the pictures and think about what they mean together.",
+    "Tap letter tiles to fill the answer boxes; tap a box to remove its letter.",
+    "Fill every box with the right word to solve the puzzle and move on.",
+    "Use a hint to reveal one letter (costs 20 points), or skip a puzzle."
+  ],
+  "controls": {
+    "mouse": "Click letter tiles and answer boxes",
+    "touch": "Tap letter tiles and answer boxes",
+    "keyboard": "Type letters, Backspace removes, Enter goes to the next puzzle"
+  },
+  "tips": [
+    "Read the pictures from left to right, like a sentence.",
+    "Count the boxes: the gaps show how many words the answer has.",
+    "Vietnamese answers are written without tone marks."
+  ],
+  "features": [
+    "More than 50 picture puzzles",
+    "Vietnamese and English puzzle sets",
+    "Hints and skips",
+    "Progress saved on your device"
+  ],
+  "categories": ["word-games", "puzzle", "brain-games", "family"],
+  "tags": ["rebus", "picture puzzle", "guess the word", "emoji"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F59E0B",
+  "motif": "picturewords",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

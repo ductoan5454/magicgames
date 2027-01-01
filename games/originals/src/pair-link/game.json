@@ -1,0 +1,40 @@
+{
+  "slug": "pair-link",
+  "title": "Pair Link",
+  "version": "1.0.0",
+  "shortDescription": "Link matching animal tiles with a path of no more than two turns and clear the whole board before time runs out.",
+  "description": "Pair Link is a classic tile-matching connect puzzle with a board full of cute animals. Tap two identical animals to remove them, but only if they can be joined by a line with at most two turns that passes through empty space; the line may also run around the outside of the board. Clear all eighty tiles before the timer bar runs out to finish the level and earn a time bonus. Every new level brings more animal kinds, a shorter timer and a new twist: from level two the tiles fall down after each match, then slide left, rise up and slide right, so the board keeps changing under your fingers. Stuck? Ask for a hint or shuffle the tiles, and if no move is left at all the board reshuffles by itself. Animals are drawn with your device's built-in emoji.",
+  "howToPlay": [
+    "Tap an animal, then tap the same animal somewhere else.",
+    "The pair disappears if a path with at most two turns joins them through empty cells or around the edge.",
+    "Clear the whole board before the timer ends to finish the level.",
+    "Use Hint or Shuffle when you are stuck; later levels make tiles slide after each match."
+  ],
+  "controls": {
+    "mouse": "Click two matching tiles",
+    "touch": "Tap two matching tiles",
+    "keyboard": "H shows a hint, S shuffles, P pauses"
+  },
+  "tips": [
+    "Clear the tiles on the outside first: the edge is a free lane for paths.",
+    "Look for pairs that are already next to each other.",
+    "Save your shuffles for the end of a level, when moves get rare."
+  ],
+  "features": [
+    "Eighty tiles and twenty animal kinds",
+    "Paths with up to two turns, including around the edge",
+    "Sliding tiles that change direction every level",
+    "Hints, shuffles and an automatic reshuffle when stuck"
+  ],
+  "categories": ["puzzle", "mahjong", "brain-games", "classic-games", "animal"],
+  "tags": ["connect", "pairs", "animals", "matching"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F59E0B",
+  "motif": "pairlink",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

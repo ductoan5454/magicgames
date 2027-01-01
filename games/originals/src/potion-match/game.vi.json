@@ -1,0 +1,27 @@
+{
+  "shortDescription": "Đổi chỗ các lọ thuốc cạnh nhau để xếp ba lọ trở lên, pha chế lọ thuốc đặc biệt và đạt mục tiêu mỗi màn trước khi hết lượt.",
+  "description": "Potion Match là game xếp ba (match-3) lấy bối cảnh xưởng giả kim. Đổi chỗ hai lọ thuốc cạnh nhau để xếp thành hàng ba lọ cùng loại trở lên; các lọ khớp biến mất, lọ mới rơi xuống, và phản ứng dây chuyền nhân điểm combo. Tạo lọ thuốc đặc biệt bằng những lần ghép lớn hơn: bốn lọ thẳng hàng tạo Streak xoá cả hàng hoặc cột, hình chữ L hoặc T tạo Burst xoá vùng xung quanh, và năm lọ thẳng hàng tạo Prism xoá mọi lọ cùng màu với lọ bạn đổi. Mỗi màn có mục tiêu điểm và số lượt đi giới hạn; lượt chưa dùng được đổi thành điểm thưởng. Mỗi lọ thuốc có hình dạng riêng bên cạnh màu sắc riêng.",
+  "howToPlay": [
+    "Vuốt một lọ về phía lọ bên cạnh, hoặc chạm vào hai lọ cạnh nhau, để đổi chỗ.",
+    "Lượt đổi chỉ được tính nếu tạo thành hàng từ ba lọ giống nhau trở lên.",
+    "Đạt mục tiêu điểm của màn trước khi hết lượt.",
+    "Ghép nhiều lọ hơn để tạo lọ Streak, Burst và Prism.",
+    "Phản ứng dây chuyền nhân điểm cho mỗi lần xoá thêm."
+  ],
+  "controls": {
+    "mouse": "Kéo lọ sang lọ bên cạnh, hoặc bấm vào hai lọ cạnh nhau",
+    "touch": "Vuốt lọ về phía lọ bên cạnh, hoặc chạm vào hai lọ cạnh nhau",
+    "keyboard": "Phím mũi tên di chuyển, Space để chọn, rồi mũi tên để đổi; H gợi ý; P tạm dừng"
+  },
+  "tips": [
+    "Ghép ở phía dưới bàn: lọ rơi xuống có thể tạo phản ứng dây chuyền miễn phí.",
+    "Để dành Prism cho màu đang chiếm nhiều ô nhất.",
+    "Nếu bí, chờ vài giây sẽ có gợi ý phát sáng."
+  ],
+  "features": [
+    "Màn chơi vô tận với mục tiêu tăng dần",
+    "Ba loại lọ đặc biệt và combo dây chuyền",
+    "Hình dạng riêng, thân thiện với người mù màu",
+    "Điều khiển bằng vuốt, chạm và bàn phím"
+  ]
+}

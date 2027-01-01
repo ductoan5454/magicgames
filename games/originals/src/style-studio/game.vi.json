@@ -1,0 +1,27 @@
+{
+  "title": "Style Studio – Tiệm thời trang",
+  "shortDescription": "Phối đồ từ tóc tới giày, chọn đúng chủ đề trong ngày và giành tối đa năm sao trên sân khấu trình diễn.",
+  "description": "Style Studio là game phối đồ vui tươi cho mọi ý tưởng. Có ba mươi sáu món gồm tóc, áo, quần váy, giày, phụ kiện và bối cảnh, gần như món nào cũng đổi màu được. Mỗi lượt là một chủ đề như ngày ấm áp, đi biển, dạ hội hoàng gia hay trường phép thuật. Chọn món hợp chủ đề, phối màu cho ăn ý rồi bước ra ánh đèn xem bộ đồ được mấy sao. Không thích luật lệ? Chế độ phối tự do cho bạn mặc gì cũng được, và bộ đồ gần nhất được giữ lại cho lần sau.",
+  "howToPlay": [
+    "Chọn mục: tóc, áo, quần váy, giày, phụ kiện hoặc bối cảnh.",
+    "Chạm vào món đồ rồi chọn màu.",
+    "Phối theo chủ đề ghi ở phía trên.",
+    "Bấm Trình diễn! để xem được mấy sao."
+  ],
+  "controls": {
+    "touch": "Chạm vào món đồ và màu",
+    "mouse": "Nhấp vào món đồ và màu",
+    "keyboard": "Nên dùng chuột hoặc cảm ứng"
+  },
+  "tips": [
+    "Bối cảnh cũng được tính theo chủ đề.",
+    "Màu nóng đi với màu nóng, màu lạnh đi với màu lạnh; màu tối và trắng hợp với mọi màu.",
+    "Bấm nút ngẫu nhiên để có ý tưởng bất ngờ."
+  ],
+  "features": [
+    "Ba mươi sáu món đồ, tám màu",
+    "Sáu chủ đề có chấm sao",
+    "Chế độ phối tự do",
+    "Lưu lại bộ đồ gần nhất"
+  ]
+}

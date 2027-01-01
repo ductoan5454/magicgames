@@ -1,0 +1,18 @@
+{
+  "title": "Hop Across – Thỏ băng qua đường",
+  "shortDescription": "Đưa chú thỏ nhỏ nhảy qua những con đường, dòng sông và đường ray bất tận: né xe, cưỡi khúc gỗ và đừng đứng yên quá lâu.",
+  "description": "Hop Across là game vượt làn đường vô tận. Chú thỏ của bạn nhảy từng ô một qua khung cảnh luôn thay đổi: bãi cỏ, đường xe đông đúc, dòng sông với những khúc gỗ trôi và đường ray nơi tàu hỏa lao qua sau tín hiệu đèn nhấp nháy. Canh thời điểm nhảy giữa các xe, nhảy lên khúc gỗ để vượt sông, và nhìn đèn đỏ trước khi bước lên đường ray. Bạn có thể nhảy sang ngang hoặc lùi lại, nhưng đừng chần chừ: màn hình cứ tiến dần lên, và một chú diều hâu đói sẽ sà xuống bắt ai đứng yên quá lâu. Xe cộ và dòng nước càng đi càng nhanh. Bạn vượt được bao nhiêu hàng?",
+  "howToPlay": [
+    "Chạm, nhấn phím Lên hoặc Space để nhảy lên trước.",
+    "Vuốt hoặc dùng phím mũi tên để nhảy sang trái, phải hoặc lùi lại.",
+    "Né xe và tàu hỏa; ở sông, hãy nhảy lên khúc gỗ và cưỡi nó.",
+    "Luôn di chuyển: tụt lại sau màn hình hoặc đứng yên quá lâu là thua."
+  ],
+  "controls": { "touch": "Chạm để nhảy lên, vuốt để nhảy ngang hoặc lùi", "mouse": "Bấm để nhảy lên", "keyboard": "Phím mũi tên hoặc WASD để nhảy, Space để nhảy lên" },
+  "tips": [
+    "Nhìn trước hai hàng phía trước, không chỉ hàng kế tiếp.",
+    "Đèn đỏ nhấp nháy nghĩa là tàu sắp tới.",
+    "Đang trên khúc gỗ, nhảy ngang để thẳng hàng với khúc gỗ tiếp theo rồi mới nhảy lên."
+  ],
+  "features": ["Làn đường ngẫu nhiên vô tận: đường xe, sông và đường ray", "Xe, khúc gỗ và tàu hỏa nhanh dần", "Điều khiển một chạm", "Bàn phím, cảm ứng và tay cầm"]
+}

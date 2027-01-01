@@ -1,0 +1,27 @@
+{
+  "title": "Shelf Sort – Xếp hàng lên kệ",
+  "shortDescription": "Dọn cửa hàng bằng cách kéo hàng giữa các kệ: xếp ba món giống nhau cạnh nhau để bán và dọn sạch mọi kệ.",
+  "description": "Shelf Sort là game xếp hàng cực đã mắt. Trên kệ lẫn lộn đủ thứ nào sữa, trái cây, đồ chơi, bánh kẹo và việc của bạn là sắp lại cho gọn. Kéo món hàng sang chỗ trống ở kệ khác; ba món giống nhau đứng cạnh nhau là bán được và kệ trống trở lại. Có những kệ sâu hơn bạn tưởng, phía sau còn cả hàng khác đang chờ. Xếp nhanh liên tiếp để có liên hoàn, bí quá thì dùng gợi ý hoặc xáo trộn. Màn chơi lớn dần từ vài kệ tới cả cửa hàng.",
+  "howToPlay": [
+    "Kéo món hàng sang chỗ trống ở kệ khác.",
+    "Xếp ba món giống nhau trên một kệ để bán.",
+    "Dọn hàng phía trước để hàng phía sau tiến ra.",
+    "Bán hết trước khi hết giờ."
+  ],
+  "controls": {
+    "touch": "Kéo món hàng",
+    "mouse": "Kéo món hàng",
+    "keyboard": "Nên dùng chuột hoặc cảm ứng"
+  },
+  "tips": [
+    "Cố giữ một kệ trống để tạm đặt hàng.",
+    "Hàng mờ phía sau cho biết món gì sắp tới.",
+    "Bán nhanh liên tiếp để tăng liên hoàn."
+  ],
+  "features": [
+    "Mười tám món hàng khác nhau",
+    "Có hàng giấu phía sau",
+    "Gợi ý và xáo trộn",
+    "Màn chơi vô tận"
+  ]
+}

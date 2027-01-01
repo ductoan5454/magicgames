@@ -1,0 +1,26 @@
+{
+  "title": "Kart Bánh Kẹo – Đua xe đạo cụ 3D",
+  "shortDescription": "Lái xe đồ ăn qua xứ sở bánh kẹo: nhặt hộp quà, thả mứt, bắn kẹo, núp trong bong bóng và về nhất sau ba vòng.",
+  "description": "Kart Bánh Kẹo là game đua xe đạo cụ 3D, nơi thứ hạng có thể đảo lộn tới tận khúc cua cuối. Bạn lái donut, dâu tây hay burger gắn bánh xe qua ba thế giới đồ ăn: Thung Lũng Kẹo, dốc kem của Đỉnh Kem Tuyết và Quán Ăn Đêm rực đèn neon. Chạy qua hộp bí ẩn để nhận một trong sáu đạo cụ. Ớt giúp tăng tốc, mứt làm xe phía sau xoay vòng, kẹo đuổi theo xe phía trước, bong bóng chặn một lần trúng đòn, nam châm kéo bạn lên và bão soda làm chậm mọi xe đang dẫn trước. Xe ở cuối đoàn nhận được đạo cụ mạnh hơn, nên cuộc đua luôn gay cấn tới vạch đích. Giữ drift khi vào cua để được đẩy thêm, nhặt xu và mua thêm sáu chiếc xe.",
+  "howToPlay": [
+    "Xe tự tăng tốc. Lái bằng phím mũi tên hoặc hai nút bên trái.",
+    "Chạy qua hộp bí ẩn để nhặt đạo cụ. Giữ được tối đa hai món.",
+    "Bấm nút đạo cụ để dùng món đầu tiên.",
+    "Vào top 3 sau ba vòng để mở đường đua tiếp theo."
+  ],
+  "controls": {
+    "touch": "Nút trái để lái, nút phải để drift và dùng đạo cụ",
+    "keyboard": "Phím mũi tên hoặc A / D để lái, Space để drift, X để dùng đạo cụ, mũi tên xuống để phanh"
+  },
+  "tips": [
+    "Khi đang dẫn đầu, hãy để dành một bong bóng.",
+    "Thả mứt ở phía trong khúc cua, nơi ai cũng chạy qua.",
+    "Drift càng lâu thì cú đẩy khi thả ra càng dài."
+  ],
+  "features": [
+    "6 đạo cụ đồ ăn",
+    "3 thế giới bánh kẹo và neon",
+    "7 chiếc xe đồ ăn để sưu tầm",
+    "6 đối thủ, 3 mức khó"
+  ]
+}

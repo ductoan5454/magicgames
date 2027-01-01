@@ -1,0 +1,18 @@
+{
+  "title": "Cue Clash – Bi-a 8 bóng",
+  "shortDescription": "Bi-a 8 bóng kinh điển: phá bi, nhận bi trơn hoặc bi sọc, ăn hết nhóm của mình rồi đưa bi số 8 vào lỗ để thắng. Đấu với máy hoặc với bạn bè.",
+  "description": "Cue Clash là game bi-a 8 bóng chơi nhanh trên điện thoại và máy tính. Phá bộ bi, rồi đưa một bi vào lỗ để nhận nhóm của mình: bi trơn (1 đến 7) hoặc bi sọc (9 đến 15). Ăn hết nhóm của bạn, sau đó kết thúc ván bằng bi đen số 8. Vật lý bi thật với băng, góc cắt và độ nảy giúp từng cú đánh có cảm giác chân thực. Chạm lên bàn để ngắm, nhìn đường dẫn để biết bi mục tiêu sẽ chạy đi đâu, rồi kéo thanh lực và thả tay. Phạm lỗi như đánh trượt, chạm sai bi trước hay để bi trắng rơi lỗ sẽ cho đối thủ quyền đặt bi trắng ở bất cứ đâu. Đưa bi 8 vào lỗ quá sớm là thua ván. Thách đấu máy ở mức Dễ, Vừa, Khó, hoặc chơi hai người trên cùng một máy.",
+  "howToPlay": [
+    "Chạm hoặc kéo trên mặt bàn để ngắm gậy.",
+    "Kéo thanh lực dưới bàn sang phải rồi thả tay để đánh.",
+    "Đưa một bi vào lỗ để nhận bi trơn hoặc bi sọc, rồi ăn hết nhóm của mình.",
+    "Đưa bi đen số 8 vào lỗ cuối cùng để thắng. Sau khi đối thủ phạm lỗi, bạn được đặt bi trắng ở bất cứ đâu."
+  ],
+  "controls": { "touch": "Kéo để ngắm, kéo thanh lực", "keyboard": "Chuột: bấm để ngắm, kéo thanh lực" },
+  "tips": [
+    "Đường vàng cho biết bi mục tiêu sẽ đi đâu; màu đỏ nghĩa là bạn đang ngắm sai bi.",
+    "Đánh nhẹ hơn giúp giữ bi trắng ở vị trí tốt cho cú tiếp theo.",
+    "Khi được đặt bi, hãy đặt bi trắng thẳng phía sau một bi dễ ăn."
+  ],
+  "features": ["Vật lý bi và băng chân thực", "Luật 8 bóng có phạm lỗi và đặt bi", "Đấu máy với 3 mức độ", "Chế độ 2 người trên một máy"]
+}

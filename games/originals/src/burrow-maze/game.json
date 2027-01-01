@@ -1,0 +1,53 @@
+{
+  "slug": "burrow-maze",
+  "title": "Burrow Maze Bunny Chase",
+  "version": "1.0.0",
+  "shortDescription": "Guide a hungry bunny through a hedge maze: eat every seed, dodge the foxes and turn the tables with a golden carrot.",
+  "description": "Burrow Maze is a cosy garden take on the classic maze chase. Your bunny runs through tall hedges and wants every last seed, but a family of foxes is on patrol, and each one hunts in its own way. Grab a golden carrot and the foxes lose their nerve: for a few seconds you can chase them for bonus points. Clear the garden to move on to the next maze, where the foxes are a little faster. Openings at the side of the maze lead to the other side, which is a great way to shake off a fox.",
+  "howToPlay": [
+    "Swipe or use the arrow keys to choose a direction.",
+    "Eat every seed to clear the maze.",
+    "Do not let a fox catch you. You have three lives.",
+    "Eat a golden carrot to chase the foxes for bonus points."
+  ],
+  "controls": {
+    "touch": "Swipe in the direction to run",
+    "mouse": "Drag in the direction to run",
+    "keyboard": "Arrow keys or WASD"
+  },
+  "tips": [
+    "Choose your turn early; the bunny takes it at the next opening.",
+    "Save a golden carrot until several foxes are close.",
+    "Use the side openings to escape."
+  ],
+  "features": [
+    "Original hedge mazes",
+    "Foxes with different habits",
+    "Easy swipe controls",
+    "Gets harder level by level"
+  ],
+  "categories": [
+    "arcade",
+    "classic-games",
+    "retro-games",
+    "animal",
+    "casual"
+  ],
+  "tags": [
+    "maze",
+    "bunny",
+    "rabbit",
+    "chase",
+    "retro",
+    "arcade"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#84CC16",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

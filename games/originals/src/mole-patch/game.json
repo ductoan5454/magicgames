@@ -1,0 +1,52 @@
+{
+  "slug": "mole-patch",
+  "title": "Mole Patch Whack Party",
+  "version": "1.0.0",
+  "shortDescription": "Bonk the cheeky moles as they pop up in the vegetable patch, crack the helmets, catch the golden one and spare the chicks.",
+  "description": "Mole Patch is sixty seconds of quick taps. Nine holes, one mallet and a garden full of cheeky moles. Bonk them as they pop up, hit the ones with helmets twice, and never miss a golden mole: it is worth a lot of points and adds two seconds to the clock. Baby chicks pop up too, so look before you tap, because three bonked chicks end the round. Bonk without missing to build a combo that multiplies every hit. Easy enough for small children, and hard to put down for everyone else.",
+  "howToPlay": [
+    "Tap a mole when it pops up.",
+    "Moles with helmets need two hits.",
+    "Golden moles give bonus points and extra time.",
+    "Do not bonk the baby chicks. Three mistakes end the round."
+  ],
+  "controls": {
+    "touch": "Tap the holes",
+    "mouse": "Click the holes",
+    "keyboard": "Number keys or numpad 1–9"
+  },
+  "tips": [
+    "Rest your eyes on the middle hole to see all nine.",
+    "A miss resets the combo, so be precise.",
+    "On a computer, the numpad matches the layout of the holes."
+  ],
+  "features": [
+    "Sixty-second rounds",
+    "Combo multiplier",
+    "Numpad play on computers",
+    "Friendly for all ages"
+  ],
+  "categories": [
+    "arcade",
+    "casual",
+    "kids",
+    "family",
+    "classic-games"
+  ],
+  "tags": [
+    "whack",
+    "mole",
+    "reflex",
+    "tap",
+    "kids"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#65A30D",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Nối Thú Phép Thuật",
+  "shortDescription": "Game nối thú: nối hai con thú giống nhau bằng đường gấp khúc không quá 2 lần và dọn sạch bàn trước khi hết giờ.",
+  "description": "Nối Thú Phép Thuật là game nối thú cổ điển với cả bàn đầy những con vật đáng yêu. Chạm hai con thú giống nhau để xóa chúng, nhưng chỉ khi nối được bằng một đường gấp khúc tối đa hai lần đi qua ô trống; đường nối cũng có thể chạy vòng ra ngoài mép bàn. Dọn sạch cả 80 ô trước khi thanh thời gian hết để qua màn và nhận điểm thưởng thời gian. Mỗi màn mới có thêm loại thú, thời gian ngắn hơn và một kiểu biến hóa mới: từ màn 2 các ô rơi xuống sau mỗi lần nối, rồi dồn sang trái, dồn lên trên và dồn sang phải, nên bàn chơi luôn thay đổi. Bí quá thì dùng Gợi ý hoặc Đổi chỗ, và khi không còn nước đi nào bàn sẽ tự đổi chỗ. Các con thú được vẽ bằng emoji có sẵn trên thiết bị của bạn.",
+  "howToPlay": [
+    "Chạm một con thú, rồi chạm con thú giống hệt ở chỗ khác.",
+    "Cặp thú biến mất nếu nối được bằng đường gấp khúc tối đa 2 lần qua ô trống hoặc vòng ngoài mép bàn.",
+    "Dọn sạch bàn trước khi hết giờ để qua màn.",
+    "Dùng Gợi ý hoặc Đổi chỗ khi bí; các màn sau thú sẽ dồn sau mỗi lần nối."
+  ],
+  "controls": {
+    "mouse": "Bấm vào hai ô giống nhau",
+    "touch": "Chạm vào hai ô giống nhau",
+    "keyboard": "H gợi ý, S đổi chỗ, P tạm dừng"
+  },
+  "tips": [
+    "Ăn các ô ở mép ngoài trước: mép bàn là đường đi tự do.",
+    "Tìm các cặp đang nằm sát nhau trước.",
+    "Để dành lượt Đổi chỗ cho cuối màn, khi nước đi hiếm dần."
+  ],
+  "features": [
+    "80 ô với 20 loại thú",
+    "Đường nối gấp khúc tối đa 2 lần, đi vòng được ngoài mép",
+    "Thú dồn theo hướng khác nhau ở mỗi màn",
+    "Gợi ý, đổi chỗ và tự đổi chỗ khi hết nước"
+  ]
+}

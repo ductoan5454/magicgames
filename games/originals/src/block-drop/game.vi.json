@@ -1,0 +1,27 @@
+{
+  "title": "Khối Rơi – Xếp khối ngọc",
+  "shortDescription": "Xoay và thả các khối ngọc đang rơi để lấp kín từng hàng. Xóa hàng, nối combo và trụ vững khi tốc độ tăng dần.",
+  "description": "Khối Rơi là game xếp khối tốc độ cao với bộ khối riêng của Magic Games. Các khối từ một đến năm viên ngọc tròn (đốm sáng, cặp đôi, thanh ngắn, góc, chiếc cốc, lá cờ) rơi xuống giếng rộng 9 cột; hãy di chuyển và xoay từng khối trước khi chạm đáy để khớp với phần đã xếp. Lấp kín một hàng từ tường bên này sang tường bên kia thì hàng đó biến mất, mọi thứ phía trên rơi xuống và bạn được cộng điểm. Xóa nhiều hàng cùng lúc được nhiều điểm hơn hẳn, xóa liên tiếp thì nối combo. Cứ 8 hàng là lên một cấp và khối rơi nhanh hơn. Luồng sáng cho biết khối sẽ rơi vào cột nào, các khối kế tiếp luôn hiện sẵn và bạn có thể giữ lại một khối để dùng khi cần. Ván chơi kết thúc khi khối chạm đỉnh giếng. Chơi bằng bàn phím, tay cầm, vuốt màn hình hoặc các nút lớn.",
+  "howToPlay": [
+    "Di chuyển khối đang rơi sang trái, phải và xoay để khớp với phần đã xếp.",
+    "Lấp kín cả hàng để xóa hàng; xóa nhiều hàng một lúc được nhiều điểm hơn.",
+    "Thả ngay bằng phím Space hoặc nút ⤓, hoặc cho rơi nhanh hơn bằng ▼.",
+    "Giữ một khối để đổi ra dùng sau. Gạch chạm đỉnh là thua."
+  ],
+  "controls": {
+    "keyboard": "Trái/Phải di chuyển, Lên hoặc X để xoay, Z xoay ngược, Xuống rơi nhanh, Space thả, C hoặc Shift để giữ, P tạm dừng",
+    "touch": "Vuốt trái/phải để di chuyển, vuốt xuống để thả, vuốt lên để giữ, hoặc dùng các nút dưới bàn chơi",
+    "mouse": "Bấm các nút dưới bàn chơi"
+  },
+  "tips": [
+    "Giữ phần đã xếp thấp và phẳng, để dành thanh ngắn cho khe sâu.",
+    "Nhìn luồng sáng để biết khối sẽ rơi vào đâu.",
+    "Đốm sáng một viên lấp được mọi lỗ trống. Hãy giữ nó cho lúc nguy cấp."
+  ],
+  "features": [
+    "Bảy khối riêng, từ một đến năm viên ngọc",
+    "Luồng sáng chỉ chỗ rơi, xem trước và giữ khối",
+    "Combo và thưởng xóa nhiều hàng",
+    "Bàn phím, tay cầm, vuốt và nút trên màn hình"
+  ]
+}

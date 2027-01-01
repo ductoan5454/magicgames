@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { api } from '@/lib/client-api';
+import { LOCALE_TAGS } from '@/lib/i18n';
 import { useApp } from './providers';
 
 interface Status { enabled: boolean; enabledAt: string | null; recoveryCodesRemaining: number }
@@ -36,7 +37,7 @@ export function MfaSettings() {
         </div>
       ) : status.enabled ? (
         <>
-          <p className="text-sm" data-testid="mfa-on">{t('mfa.on', { date: new Date(status.enabledAt!).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US') })} {t('mfa.remaining', { n: status.recoveryCodesRemaining })}</p>
+          <p className="text-sm" data-testid="mfa-on">{t('mfa.on', { date: new Date(status.enabledAt!).toLocaleDateString(LOCALE_TAGS[locale]) })} {t('mfa.remaining', { n: status.recoveryCodesRemaining })}</p>
           <form className="flex flex-wrap items-end gap-2" onSubmit={async (e) => {
             e.preventDefault(); setError(null);
             const f = new FormData(e.currentTarget);

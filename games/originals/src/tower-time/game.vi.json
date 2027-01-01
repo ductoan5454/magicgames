@@ -1,0 +1,27 @@
+{
+  "title": "Bé Học Xem Đồng Hồ Kim",
+  "shortDescription": "Tập xem giờ và tự tay vặn kim đồng hồ, từ giờ đúng, giờ rưỡi tới từng 5 phút, trong lúc trời chuyển từ sáng sang tối.",
+  "description": "Thị trấn có một chiếc đồng hồ lớn trên tháp và đang cần bé giúp. Một nửa số câu bé đọc giờ, nửa còn lại bé tự vặn kim, kim giờ đi theo kim phút y như đồng hồ thật. Các bài bắt đầu từ giờ đúng, tới giờ rưỡi, mỗi 15 phút rồi mỗi 5 phút, có số phút nhỏ quanh viền để nhìn theo. Bầu trời trên thị trấn đổi từ sáng sang tối theo giờ trên đồng hồ.",
+  "howToPlay": [
+    "Nhìn kim giờ ngắn màu đỏ trước, rồi tới kim phút dài màu xanh.",
+    "Chạm vào giờ đúng.",
+    "Khi được yêu cầu, kéo kim tới giờ cho sẵn.",
+    "Vặn đúng rồi thì bấm Kiểm tra."
+  ],
+  "controls": {
+    "touch": "Chạm đáp án hoặc kéo kim",
+    "mouse": "Nhấp đáp án hoặc kéo kim",
+    "keyboard": "Phím số, phím mũi tên để vặn kim, Enter để kiểm tra"
+  },
+  "tips": [
+    "Lúc giờ rưỡi, kim giờ nằm giữa hai số.",
+    "Kim dài đi qua mỗi số lớn là thêm 5 phút.",
+    "Kéo kim ngắn để đổi giờ cho nhanh."
+  ],
+  "features": [
+    "Bốn bài, từ giờ đúng tới từng 5 phút",
+    "Vừa đọc giờ vừa vặn kim",
+    "Hai kim chạy cùng nhau như đồng hồ thật",
+    "Trời sáng, chiều, tối theo giờ"
+  ]
+}

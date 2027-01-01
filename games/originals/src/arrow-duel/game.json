@@ -1,0 +1,31 @@
+{
+  "slug": "arrow-duel",
+  "title": "Arrow Duel",
+  "version": "1.0.0",
+  "shortDescription": "Turn-based archery duels: draw your bow, judge the wind and the distance, and land a headshot before your rival does.",
+  "description": "Arrow Duel is a turn-based archery battle on rocky pillars. Drag back to draw your bow: the direction sets the angle and the length sets the power, and a short dotted line shows how the arrow leaves the bow. The rest is up to you, because gravity and the wind bend every shot. A body hit takes 25 health, a headshot takes 50. Then your rival takes aim and fires back. Win the duel and the next rival waits further away, with more health, stronger wind and a steadier hand. How many rivals can you beat in a row? Your arrows stay where they land, so you can learn from each miss.",
+  "howToPlay": [
+    "When it is your turn, press and drag backwards (away from your rival) to draw the bow.",
+    "Drag further for more power; the angle follows your drag. Let go to shoot.",
+    "Watch the wind arrow at the top: it pushes the arrow sideways in flight.",
+    "Head hits deal 50 damage, body hits 25. Bring your rival's health to zero to win."
+  ],
+  "controls": { "touch": "Drag back and release", "mouse": "Click, drag back and release" },
+  "tips": [
+    "Your missed arrows stay on the field: use them to correct your next shot.",
+    "Against the wind, aim a little higher and pull a little harder.",
+    "High lobs are less affected by small aiming errors at long range."
+  ],
+  "features": ["Turn-based archery duels with wind", "Headshots and health bars", "Rivals that get tougher each round", "One-finger controls"],
+  "categories": ["shooting", "action", "sports"],
+  "tags": ["archery", "bow", "arrow", "duel", "stickman"],
+  "orientation": "landscape",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#B45309",
+  "motif": "archery",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

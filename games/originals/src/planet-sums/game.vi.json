@@ -1,0 +1,27 @@
+{
+  "title": "Tên Lửa Tính Nhẩm – Cộng trừ nhân chia",
+  "shortDescription": "Mỗi câu đúng đẩy tên lửa tới gần hành tinh hơn. Luyện cộng, trừ, bảng nhân, phép chia và biết thêm một điều về vũ trụ.",
+  "description": "Tên Lửa Tính Nhẩm là bài luyện tính nhẩm có đích đến. Mười câu hỏi đưa tên lửa tới Mặt Trăng, Sao Hoả, Sao Mộc, Sao Thổ hoặc Sao Hải Vương, tới nơi bé biết thêm một điều có thật về nơi đó. Các bài đi từ cộng trong phạm vi 10, cộng trừ đến 20 và 100, tới bảng nhân và phép chia. Trả lời sai thì phép tính hiện thành các chấm màu để bé đếm và hiểu vì sao. Đáp án sai là những lỗi hay gặp, nên đoán mò không bằng tính thật.",
+  "howToPlay": [
+    "Chọn bài hợp với lớp của bé.",
+    "Nhẩm kết quả trong đầu.",
+    "Chạm đáp án đúng để tên lửa bay.",
+    "Nếu sai, hãy đếm các chấm màu rồi thử lại."
+  ],
+  "controls": {
+    "touch": "Chạm vào đáp án",
+    "mouse": "Nhấp vào đáp án",
+    "keyboard": "Phím số 1–4, hoặc phím mũi tên và Enter"
+  },
+  "tips": [
+    "Muốn ba sao thì cần đúng ngay lần đầu chín trên mười câu.",
+    "Với phép trừ, thử đếm thêm từ số bé lên số lớn.",
+    "Học bảng nhân 2, 5 trước cho dễ."
+  ],
+  "features": [
+    "Năm bài, từ 1 + 1 tới phép chia",
+    "Chấm màu giải thích kết quả",
+    "Năm điểm đến kèm kiến thức vũ trụ",
+    "Không tính giờ nên không áp lực"
+  ]
+}

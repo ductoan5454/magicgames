@@ -1,0 +1,54 @@
+{
+  "slug": "delta-lines",
+  "title": "Delta Lines Boat Network",
+  "version": "1.0.0",
+  "shortDescription": "Draw boat routes between floating villages, read the current and the tide, and keep every pier from overflowing.",
+  "description": "Delta Lines is a calm-looking network game that gets hectic fast. Villages appear one by one on a wide river, and travellers gather on the piers, each looking for a certain kind of place. Drag from village to village to draw a route and a boat sets off at once; travellers change boats on their own if your network makes sense. The river has a will of its own: boats run faster with the current than against it, and at low water the sandbanks slow down anyone crossing them. Every week is market day, with a new boat and a choice of three gifts such as another route, longer boats, better motors or a big pier. Pause at any moment and redraw everything at no cost. The game ends when one pier stays overcrowded for too long, so how many trips can your network carry? Three rivers and a shared river of the day are waiting.",
+  "howToPlay": [
+    "Drag from one village to another to open a route.",
+    "Drag the round end of a route to extend it, or pull its middle to a village.",
+    "Drag the end back to the first village to close a loop.",
+    "Tap a colour at the bottom to add or remove boats, or to remove the route.",
+    "Do not let a pier stay overcrowded until its red ring closes."
+  ],
+  "controls": {
+    "touch": "Drag between villages, tap the colours",
+    "mouse": "Drag between villages, click the colours",
+    "keyboard": "Space to pause, 1-3 for speed"
+  },
+  "tips": [
+    "Mix different kinds of villages on every route.",
+    "Pause first, then redraw: it costs nothing.",
+    "Lead busy routes around sandbanks, or time them with the tide."
+  ],
+  "features": [
+    "Three rivers with their own current and sandbanks",
+    "Tides that change which route is fastest",
+    "Six weekly gifts to shape your network",
+    "Pause, plan and triple speed",
+    "River of the day, the same for everyone"
+  ],
+  "categories": [
+    "strategy",
+    "simulation",
+    "management",
+    "puzzle"
+  ],
+  "tags": [
+    "network",
+    "boats",
+    "river",
+    "routes",
+    "minimal",
+    "daily"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#2F9FC9",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

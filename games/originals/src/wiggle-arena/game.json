@@ -1,0 +1,31 @@
+{
+  "slug": "wiggle-arena",
+  "title": "Wiggle Arena .io",
+  "version": "1.0.0",
+  "shortDescription": "A neon worm battle in the style of .io games: eat glowing dots to grow, speed past rivals and make them crash into your tail.",
+  "description": "Wiggle Arena is a fast .io-style worm game. Steer your glowing worm around a big round arena and gobble up the dots to grow longer. Eleven rival worms are hunting the same dots, and the rules are simple: if a head touches another worm's body, that worm is out and bursts into a pile of tasty dots. So cut in front of rivals, circle around them, and let them crash into you, while making sure you never run into anyone else, or into the edge of the arena. Drag far from the centre to speed up, at the cost of a little length. The leaderboard shows the five longest worms, and the minimap shows where the big ones are. How long can you grow, and can you take the top spot?",
+  "howToPlay": [
+    "Touch and drag to steer your worm toward your finger (or use the mouse or arrow keys).",
+    "Eat the glowing dots to grow longer.",
+    "Make rivals run into your body; never let your head touch anyone else.",
+    "Drag far from the centre (or hold Space) to speed up. It costs a little length."
+  ],
+  "controls": { "touch": "Drag to steer, drag far to boost", "keyboard": "Mouse or arrow keys, Space to boost" },
+  "tips": [
+    "Boost in front of a rival and turn across its path.",
+    "Big worms turn slower, so give yourself room.",
+    "Follow a fight from a safe distance and grab the dots it leaves behind."
+  ],
+  "features": ["Endless .io-style arena with 11 rival worms", "Grow, boost and cut off opponents", "Live leaderboard and minimap", "Smooth neon visuals on any device"],
+  "categories": ["io-games", "arcade", "action"],
+  "tags": ["io", "worm", "snake", "arena", "multiplayer style"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#8B5CF6",
+  "motif": "wiggle",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

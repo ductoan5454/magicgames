@@ -1,0 +1,52 @@
+{
+  "slug": "neon-tumble",
+  "title": "Neon Tumble Slope Ball",
+  "version": "1.0.0",
+  "shortDescription": "Steer a glowing ball down a steep neon track in 3D: jump the gaps, dodge the red blocks and hold on as it speeds up.",
+  "description": "Neon Tumble is a pure speed test. A glowing ball rolls down a steep track through a neon city night, and it only gets faster. Steer from platform to platform, slip between the red blocks and use the boost pads to fly over the wide gaps. Gems mark a safe line and unlock new looks for the ball. The track is built fresh for every run and there is always a way through, so each fall is a reason to try once more.",
+  "howToPlay": [
+    "Drag left or right, or use the arrow keys, to steer.",
+    "Stay on the platforms; the edges are open.",
+    "Avoid every red block.",
+    "Roll over the glowing pads to leap across big gaps."
+  ],
+  "controls": {
+    "touch": "Drag to steer",
+    "mouse": "Drag to steer",
+    "keyboard": "Left / Right arrows or A / D"
+  },
+  "tips": [
+    "Steer early and gently, the ball is heavier than it looks.",
+    "Line up with the next platform while you are in the air.",
+    "Follow the gems when you are not sure where to go."
+  ],
+  "features": [
+    "Fast 3D slope",
+    "Track changes every run",
+    "Six ball styles to unlock",
+    "Works with one finger"
+  ],
+  "categories": [
+    "endless-runner",
+    "arcade",
+    "hyper-casual",
+    "3d-games"
+  ],
+  "tags": [
+    "ball",
+    "slope",
+    "neon",
+    "speed",
+    "3d",
+    "reflex"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#A855F7",
+  "motif": "grid",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

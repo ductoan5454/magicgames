@@ -1,0 +1,51 @@
+{
+  "slug": "snack-dash-karts",
+  "title": "Snack Dash Karts Item Racing",
+  "version": "1.0.0",
+  "shortDescription": "Race food karts through candy worlds: grab boxes, drop jam, fire gumballs, hide in a bubble and be first after three laps.",
+  "description": "Snack Dash Karts is a 3D item racing game where anything can happen before the last bend. Drive a donut, a strawberry or a burger on wheels through three snack worlds: Candy Valley, the ice cream slopes of Sundae Peak and the neon Midnight Diner. Drive through a mystery box to get one of six items. Chili gives a hot boost, jam makes the kart behind you spin, a gumball chases the racer ahead, a bubble blocks one hit, a magnet pulls you forward and the soda storm slows everybody in front. Racers at the back draw stronger items, so the race stays open to the finish line. Hold drift in bends for an extra push, collect coins and buy six more karts.",
+  "howToPlay": [
+    "The kart accelerates by itself. Steer with the arrow keys or the left buttons.",
+    "Drive through the mystery boxes to pick up items. You can hold two.",
+    "Press the item button to use the first one.",
+    "Finish in the top 3 after three laps to open the next track."
+  ],
+  "controls": {
+    "touch": "Left buttons to steer, right buttons to drift and use items",
+    "keyboard": "Arrow keys or A / D to steer, Space to drift, X to use an item, down to brake"
+  },
+  "tips": [
+    "Keep a bubble ready when you are in the lead.",
+    "Drop jam on the inside of a bend, where everybody drives.",
+    "A longer drift gives a longer push when you let go."
+  ],
+  "features": [
+    "6 snack items",
+    "3 candy and neon worlds",
+    "7 food karts to collect",
+    "6 rivals and 3 levels"
+  ],
+  "categories": [
+    "racing",
+    "car",
+    "action",
+    "3d-games"
+  ],
+  "tags": [
+    "kart",
+    "racing",
+    "items",
+    "candy",
+    "3d",
+    "cars"
+  ],
+  "orientation": "any",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#DB2777",
+  "motif": "rally",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

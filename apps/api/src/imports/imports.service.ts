@@ -156,4 +156,48 @@ export class ImportsService {
       throw err;
     }
   }
+
+  /**
+   * Adds a new build of an imported game that already exists (for example a fix to its layout) and makes it the active
+   * version. The archive checks are the same as for a new import; the license record is left as it is.
+   */
+  async addVersion(input: { slug: string; version: string; entry: string; thumbnail?: string; uploadId: string }, req: AppRequest) {
+    const game = await this.db.game.findUnique({ where: { slug: input.slug }, select: { id: true, isOriginal: true, versions: { select: { version: true } } } });
+    if (!game) throw new NotFoundException({ error: 'game_not_found' });
+    if (game.isOriginal) throw new ConflictException({ error: 'not_an_imported_game' });
+    if (game.versions.some((v) => v.version === input.version)) throw new ConflictException({ error: 'version_exists' });
+    const zipPath = joinSafe(this.staging, `${input.uploadId}.zip`);
+    const buf = await readFile(zipPath).catch(() => null);
+    if (!buf) throw new NotFoundException({ error: 'upload_not_found' });
+    const report = await inspectArchive(buf, input.entry, this.limits());
+    if (!report.ok) throw new UnprocessableEntityException({ error: 'archive_rejected', failures: report.errors.map((e) => e.code), report });
+    if (input.thumbnail && !report.files.some((f) => f.path === input.thumbnail)) throw new UnprocessableEntityException({ error: 'thumbnail_missing' });
+    const finalDir = joinSafe(this.root, input.slug, input.version);
+    if (await stat(finalDir).catch(() => null)) throw new ConflictException({ error: 'build_exists' });
+    const tmpDir = joinSafe(this.root, '.staging', `x-${input.uploadId}`);
+    await rm(tmpDir, { recursive: true, force: true });
+    await mkdir(tmpDir, { recursive: true, mode: 0o755 });
+    try {
+      await extractArchive(buf, report, tmpDir);
+      await rename(tmpDir, finalDir);
+    } catch (err) {
+      await rm(tmpDir, { recursive: true, force: true });
+      throw err;
+    }
+    const sha256 = createHash('sha256').update(buf).digest('hex');
+    try {
+      await this.db.$transaction(async (tx) => {
+        await tx.gameVersion.updateMany({ where: { gameId: game.id, isActive: true }, data: { isActive: false } });
+        await tx.gameVersion.create({
+          data: { gameId: game.id, version: input.version, entryPath: `${input.slug}/${input.version}/${input.entry}`, thumbPath: input.thumbnail ? `${input.slug}/${input.version}/${input.thumbnail}` : null, sha256, sizeBytes: report.totalBytes, isActive: true },
+        });
+        await this.audit.log(req, 'game.version_add', 'game', game.id, undefined, { slug: input.slug, version: input.version, sha256 }, tx);
+      });
+      await rm(zipPath, { force: true });
+      return { id: game.id, version: input.version, warnings: report.warnings };
+    } catch (err) {
+      await rm(finalDir, { recursive: true, force: true });
+      throw err;
+    }
+  }
 }

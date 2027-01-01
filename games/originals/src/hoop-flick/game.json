@@ -1,0 +1,31 @@
+{
+  "slug": "hoop-flick",
+  "title": "Hoop Flick",
+  "version": "1.0.0",
+  "shortDescription": "Pull back and flick the ball into the hoop: swish for bonus points, build streaks, and don't miss three times.",
+  "description": "Hoop Flick is a quick one-finger basketball game. Pull back from the ball like a slingshot, watch the short aiming arc, and let go. Real ball physics handle the rest: shots bounce off the rim, kiss off the backboard or drop straight through the net. A clean swish is worth more than a rim-in, and every make in a row raises your streak multiplier up to five times. After each basket the hoop and your shooting spot move, and the rim slowly gets narrower, so every shot needs fresh aim. Three misses and the game is over. Perfect for a few quick throws on a phone or a long high-score chase on the computer.",
+  "howToPlay": [
+    "Press anywhere, drag backwards (away from the hoop) and let go to shoot.",
+    "The further you pull, the harder the throw; the dotted arc shows the start of the shot.",
+    "Swishes score 3, other baskets 2, multiplied by your streak (up to x5).",
+    "The game ends after three misses."
+  ],
+  "controls": { "touch": "Drag back and release", "mouse": "Click, drag back and release" },
+  "tips": [
+    "High, soft arcs drop in more often than flat, hard shots.",
+    "Use the backboard when the hoop is far away.",
+    "Keep the streak going: the multiplier is worth more than a single swish."
+  ],
+  "features": ["Satisfying ball physics with rim and backboard bounces", "Swish bonus and streak multiplier", "Moving hoop that gets harder", "Made for one finger"],
+  "categories": ["sports", "casual", "arcade"],
+  "tags": ["basketball", "shooting", "flick", "physics", "one touch"],
+  "orientation": "portrait",
+  "mobileFriendly": true,
+  "ageRating": "everyone",
+  "featured": true,
+  "accent": "#F97316",
+  "motif": "hoop",
+  "developer": "magic-games-studio",
+  "engine": "canvas",
+  "multiplayer": false
+}

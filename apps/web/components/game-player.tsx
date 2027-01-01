@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseGameMessage, wrap, type GameCapabilities, type HostToGameMessage } from '@magic-games/game-sdk/protocol';
 import { api } from '@/lib/client-api';
 import { guest } from '@/lib/guest-store';
+import { setPlaying } from '@/lib/presence';
 import { IconExpand, IconMute, IconPause, IconPlay, IconRestart, IconTheater, IconVolume } from './icons';
 import { useApp } from './providers';
 
@@ -17,7 +18,7 @@ const SANDBOX = 'allow-scripts allow-same-origin allow-pointer-lock';
 const ALLOW = 'fullscreen; gamepad; autoplay; accelerometer; gyroscope; clipboard-write \'none\'; camera \'none\'; microphone \'none\'; geolocation \'none\'; payment \'none\'';
 
 export function GamePlayer(props: { slug: string; title: string; playUrl: string; gameOrigin: string; thumbnailUrl: string | null; orientation: 'ANY' | 'PORTRAIT' | 'LANDSCAPE'; accent: string | null; sdk: boolean }) {
-  const { t, user } = useApp();
+  const { t, user, locale } = useApp();
   const [phase, setPhase] = useState<Phase>('idle');
   const [progress, setProgress] = useState(0);
   const [caps, setCaps] = useState<GameCapabilities | null>(null);
@@ -25,6 +26,7 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(0.8);
   const [theater, setTheater] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [score, setScore] = useState<number | null>(null);
   const [rotateHint, setRotateHint] = useState(false);
   const [frameKey, setFrameKey] = useState(0);
@@ -105,6 +107,12 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     timer.current = setTimeout(() => setPhase((p) => (p === 'loading' ? 'error' : p)), LOAD_TIMEOUT_MS);
   };
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // "Playing now" in the admin statistics: from the moment the game is open until the player leaves the page.
+  useEffect(() => {
+    if (phase !== 'ready') return;
+    setPlaying(props.slug);
+    return () => setPlaying(null);
+  }, [phase, props.slug]);
 
   /** Games without the SDK cannot say "ready": treat the loaded page as started. Host pause/mute controls stay hidden. */
   const onPlainLoad = () => {
@@ -115,8 +123,40 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
     frame.current?.focus();
   };
 
-  const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}`;
-  const fullscreen = () => { const el = wrapper.current; if (!el) return; if (document.fullscreenElement) void document.exitFullscreen(); else void el.requestFullscreen?.().catch(() => undefined); };
+  // Our own games, and the imported ones we localised (2048, A Dark Room, Star Battle, Trap the Cat), read ?lang=
+  // to show their in-game text in the visitor's language; other games ignore it.
+  const src = `${props.playUrl}?host=${encodeURIComponent(typeof window === 'undefined' ? '' : location.origin)}&lang=${locale}`;
+  /**
+   * Real fullscreen where the browser allows it on an element (desktop, Android, iPad with the webkit prefix).
+   * iPhone Safari only allows fullscreen for videos, so there (or when the request is refused) the player fills
+   * the window instead, which is the theater view.
+   */
+  const fullscreen = () => {
+    const el = wrapper.current as (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void }) | null;
+    const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> | void };
+    if (!el) return;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) { void Promise.resolve((doc.exitFullscreen ?? doc.webkitExitFullscreen)?.call(doc)).catch(() => undefined); return; }
+    if (theater) { setTheater(false); return; }
+    const request = el.requestFullscreen ?? el.webkitRequestFullscreen;
+    if (!request) { setTheater(true); return; }
+    try {
+      void Promise.resolve(request.call(el)).then(() => frame.current?.focus()).catch(() => setTheater(true));
+    } catch { setTheater(true); }
+  };
+  useEffect(() => {
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    const onChange = () => setIsFullscreen(!!(doc.fullscreenElement || doc.webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    document.addEventListener('webkitfullscreenchange', onChange);
+    return () => { document.removeEventListener('fullscreenchange', onChange); document.removeEventListener('webkitfullscreenchange', onChange); };
+  }, []);
+  useEffect(() => {
+    if (!theater) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setTheater(false); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [theater]);
 
   return (
     <div className={theater ? 'fixed inset-0 z-50 flex flex-col bg-black p-2 sm:p-4' : ''} data-testid="player">
@@ -126,6 +166,10 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
           <iframe key={frameKey} ref={frame} src={src} title={props.title} sandbox={SANDBOX} allow={ALLOW} referrerPolicy="no-referrer"
             loading="eager" className="absolute inset-0 h-full w-full border-0" data-testid="game-frame"
             onLoad={props.sdk ? undefined : onPlainLoad} />
+        )}
+        {(isFullscreen || theater) && (
+          <button type="button" onClick={fullscreen} className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-xl text-white hover:bg-black/80"
+            aria-label={t('game.exitFullscreen')} title={t('game.exitFullscreen')} data-testid="exit-fullscreen">✕</button>
         )}
         {phase === 'idle' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-4 text-center">
@@ -176,10 +220,10 @@ export function GamePlayer(props: { slug: string; title: string; playUrl: string
             </>
           )}
           <span className="flex-1" />
-          <button type="button" className="btn-ghost" onClick={() => setTheater((x) => !x)} aria-pressed={theater}>
+          <button type="button" className="btn-ghost" onClick={() => setTheater((x) => !x)} aria-pressed={theater} aria-label={theater ? t('game.exitTheater') : t('game.theater')}>
             <IconTheater size={18} /><span className="hidden sm:inline">{theater ? t('game.exitTheater') : t('game.theater')}</span>
           </button>
-          <button type="button" className="btn-ghost" onClick={fullscreen}><IconExpand size={18} /><span className="hidden sm:inline">{t('game.fullscreen')}</span></button>
+          <button type="button" className="btn-ghost" onClick={fullscreen} aria-label={t('game.fullscreen')} title={t('game.fullscreen')} data-testid="fullscreen-button"><IconExpand size={18} /><span className="hidden sm:inline">{t('game.fullscreen')}</span></button>
         </div>
       )}
     </div>

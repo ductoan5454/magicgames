@@ -1,0 +1,29 @@
+{
+  "title": "Vệ Binh Giữ Lửa – Chiến thuật theo lượt",
+  "shortDescription": "Giữ ngọn lửa cháy suốt mười hai đêm. Địch luôn để lộ đòn sắp đánh: hãy đẩy, kéo, xoay cho chúng đánh trúng nhau.",
+  "description": "Vệ Binh Giữ Lửa là game chiến thuật theo lượt không có may rủi giấu kín. Bạn và một ngọn lửa đứng giữa sân đá nhỏ, bóng tối kéo tới từ mọi phía. Trước khi ra tay, kẻ địch nào cũng cho thấy nó sẽ đánh ô nào và mạnh bao nhiêu. Điểm hay là đòn đánh đi theo kẻ ra đòn: đẩy tên lính cướp sang một ô là nó chém trúng đồng bọn, xoay cung thủ là mũi tên bay hướng khác, kéo lợn rừng qua miệng hố là xong. Mỗi lượt bạn có ba năng lượng, được hoàn tác thoải mái, và có dự báo chính xác trước khi kết thúc lượt. Sau mỗi đêm bạn chọn một trong ba phần thưởng từ mười kỹ năng, các nâng cấp và sáu lá bùa, nên mỗi lượt chơi một khác. Hai trùm chờ ở đêm thứ sáu và mười hai, cùng năm mức thử thách cho người đã thấy bình minh.",
+  "howToPlay": [
+    "Ô đỏ sẽ bị đánh khi bạn kết thúc lượt, con số là lượng máu mất.",
+    "Chạm ô viền xanh để đi, mỗi bước tốn một năng lượng.",
+    "Chạm vào địch để xem nó định làm gì, đứng cạnh thì chạm lần nữa để chém và đẩy lùi.",
+    "Chọn kỹ năng ở dưới rồi chạm ô viền vàng.",
+    "Giữ mạng cho cả bạn lẫn ngọn lửa qua mười hai đêm."
+  ],
+  "controls": {
+    "touch": "Chạm vào ô, kẻ địch và kỹ năng",
+    "mouse": "Nhấp vào ô, kẻ địch và kỹ năng",
+    "keyboard": "Phím mũi tên hoặc WASD để đi và chém, 1-5 chọn kỹ năng, Z hoàn tác, phím cách để kết thúc lượt"
+  },
+  "tips": [
+    "Để địch đánh trúng nhau là đỡ tốn công nhất.",
+    "Hố loại bỏ mọi kẻ địch đẩy được và cho gấp đôi điểm.",
+    "Cố xong trong bảy lượt, trước khi viện binh tới."
+  ],
+  "features": [
+    "Mọi thông tin đều công khai, có dự báo chính xác trước khi kết thúc lượt",
+    "Mười kỹ năng, nâng cấp và sáu lá bùa",
+    "Tám loại kẻ địch, trong đó có hai trùm",
+    "Năm mức thử thách và một lượt chơi hằng ngày giống nhau cho mọi người",
+    "Tự lưu, lúc nào chơi tiếp cũng được"
+  ]
+}
